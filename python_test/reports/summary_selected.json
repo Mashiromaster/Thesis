@@ -1,0 +1,51 @@
+{
+  "source_commit": "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c",
+  "python": "3.14.6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "ghdl": "GHDL 6.0.0 (6.0.0.r0.ge589c698c) [Dunoon edition]",
+  "packages": {
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "matplotlib": "3.11.0"
+  },
+  "clock_hz": 250000000,
+  "seed": 20261203,
+  "cases": 8,
+  "passed": 8,
+  "compared_port_samples": 13984,
+  "compared_internal_samples": 0,
+  "results": [
+    {
+      "name": "parameter_ram0_atomic",
+      "passed": true
+    },
+    {
+      "name": "parameter_ram64_atomic",
+      "passed": true
+    },
+    {
+      "name": "parameter_ram128_atomic",
+      "passed": true
+    },
+    {
+      "name": "parameter_ram256_atomic",
+      "passed": true
+    },
+    {
+      "name": "parameter_ram512_atomic",
+      "passed": true
+    },
+    {
+      "name": "parameter_ram1024_atomic",
+      "passed": true
+    },
+    {
+      "name": "parameter_ram2048_atomic",
+      "passed": true
+    },
+    {
+      "name": "parameter_ram4096_atomic",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+# VHDL 模块仿真与论文插图
+
+本目录保存论文使用的 RTL 仿真工程、Python 逐周期参考模型、激励、参数、原始结果和插图。测试直接执行 `rtl/` 中归档的原始 VHDL，再与 Python 定点模型比对；图片读取保存的 RTL 输出及 VCD 内部信号绘制。
+
+快速查看：[全部波形图](figures/README.md) · [验证结果与原始数据索引](reports/validation.md) · [完整运行摘要](reports/summary.json)。
+
+## 覆盖范围
+
+| 分组 | 归档及仿真对象 | 激励与检查 |
+| --- | --- | --- |
+| 信号发生 | accumulator、trigonometric、scaler 及实际级联链路 | 正弦、余弦、锯齿波、倍频、暂停、复位、偏置及内部 PI |
+| 相位处理 | trigonometric、inv_trigonometric、unwrapper | 全部 65536 个正向相位输入码、四象限相位解算、跨模边界及有界解卷绕 |
+| 线性运算 | mixer、linear_transformer、scaler | 双音混频、和差频、二维变换、增益、偏置、限幅及回绕 |
+| FIR | fir_filter 的 16/32/64 抽头支路 | 冲激、阶跃、多频、直流增益与浮点卷积比较 |
+| IIR | iir_filter 的两条并行支路 | 四阶散布递归及 Butterworth 低通，全部前馈和反馈系数、冲激、阶跃、多频与浮点传递函数比较 |
+| PID | pid_controller | P/I/D 独立通路、漏积分、反向误差、积分状态限幅、输出限幅与自动复位 |
+| 路由 | signal_router 的 64 路数据及 64 路控制 | 路由源选择、切换、保持、禁用及四种 IO 缓冲模式 |
+| 应用控制 | pdh_state_machine、SCALO_state_machine | PDH 手动与自动标定/锁定；SCALO 相位差分、滑动窗、偏置更新、清零与 PID 交接 |
+| 参数存储 | parameter_ram_0/64/128/256/512/1024/2048/4096 | 影子写入、多参数原子提交、掩码更新与同步读回 |
+
+共 13 类信号处理及应用内核、8 档参数存储器和 1 条组合信号发生链路。标准内核分别覆盖 `buf_none`、`buf_i_only`、`buf_o_only`、`buf_for_io`，合计 82 个确定性场景。固定随机种子为 `20261203`。范围围绕论文的数字信号处理和控制逻辑；板卡顶层、厂商时钟/DDR/ADC/DAC 原语属于器件级集成工程。
+
+## 运行
+
+已有 NumPy、SciPy、Matplotlib 与 GHDL 时，从仓库根目录运行：
+
+```sh
+python3 python_test/run.py
+python3 -m unittest discover -s python_test/tests -v
+python3 tools/sync_thesis.py --check
+```
+
+创建独立 Python 环境并准备工具：
+
+```sh
+sh python_test/setup.sh
+python_test/.venv/bin/python python_test/run.py
+```
+
+Apple Silicon 的本地安装脚本从 GHDL 官方发布下载 6.0.0，并验证固定 SHA256 后解压到 `.tools/ghdl/`。已有仿真器时也可用 `--ghdl /absolute/path/to/ghdl`，或设置 `GHDL`。Linux 可使用系统安装的 GHDL。下载遵循环境中的 HTTPS 代理配置。中文图形优先使用 Arial Unicode MS 或 Noto Sans CJK SC。
+
+仅复现一个场景或仅从已有数据重新绘图：
+
+```sh
+python3 python_test/run.py --case fir64_impulse --no-plots
+python3 python_test/plot_results.py
+```
+
+完整运行更新 `reports/summary.json`；局部运行单独更新 `summary_selected.json`，不将局部结果计作全量通过。
+
+## 原始文件与数据
+
+| 路径 | 内容 |
+| --- | --- |
+| `rtl/` | 字节一致的原始 VHDL、IIR 系数设计程序及其依赖 |
+| `source_manifest.json` | 来源仓库、提交号、逐文件 SHA256 |
+| `models/` | 有符号定点、截断、回绕、饱和、同时赋值和流水线模型 |
+| `cases.py` | 原始测试场景、参数设计和固定随机种子 |
+| `testbenches/` | 可独立使用的 VHDL 测试平台源码 |
+| `vectors/*.txt.gz` | 实际输入仿真器的十六进制逐周期激励，gzip 无损压缩 |
+| `vectors/*.json` | 列定义、时钟、缓冲模式、参数字和测试条件 |
+| `data/*.csv` | 时刻、输入、参数编号、RTL 输出、参考输出及 VCD 内部状态 |
+| `data/*.vcd.gz` | 仿真器直接生成的原始 VCD，gzip 无损压缩，可供 GTKWave 打开 |
+| `reports/*.json` | 比较样本数、差异、独立数学检查和原始数据校验和 |
+| `reports/*.log.gz` | 原始仿真命令和仿真器日志 |
+| `figures/` | 16 组 PNG、SVG、PDF 插图及来源清单 |
+
+CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大于 64 位的总线为完整十六进制字符串，64 位控制总线使用精确整数。参数总线以 `parameter_id` 关联同名 `*_parameters.json`。`X` 原样保留初始化期间的不定值。
+
+时钟周期为 4 ns，输入在下降相位更新，上升沿后 1 ns 采集输出，即第 `n` 行时间为 `4*n+3 ns`。初始化先使反馈流水线接收确定输入，再复位相位和控制状态；严格比较从第 160 周期开始，随后测试中的暂停、复位、更新和状态交接全部纳入比较。没有复位分支的流水寄存器保留其原始 RTL 行为。
+
+独立数学检查包含：CORDIC 对正余弦/atan2 的误差；FIR 对浮点卷积的误差与归一化增益；IIR 对量化系数传递函数的误差；PID 输出界限；PDH 锁定可达性；SCALO 偏置和控制交接；参数存储器的原子提交与掩码更新。PID、PDH 和 SCALO 的关键内部寄存器还从 VCD 采样，与 Python 状态逐周期核对。
+
+## 论文插图
+
+第二章引用路由、信号发生、CORDIC、混频、FIR/IIR、PID 和辅助运算图；第三章引用参数原子提交图；第五章引用 DDS 控制、PDH 手动/自动过程与 SCALO 图。全部引用采用仓库内相对路径，分章与 `全文.md` 使用相同图片。
+
+仿真时钟用于定义离散时间轴。图中的数字码、逻辑状态与定点误差来自 RTL 功能仿真；板级相位噪声、模拟转换器噪声和光学稳频性能按论文相应的实验测量条件评价。

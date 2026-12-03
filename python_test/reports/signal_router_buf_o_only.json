@@ -1,0 +1,23 @@
+{
+  "name": "signal_router_buf_o_only",
+  "core": "signal_router",
+  "buffer_mode": "buf_o_only",
+  "cycles": 768,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "标准 IO 缓冲模式及边界输入回归",
+  "metadata": {},
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_in",
+    "ctrl_in"
+  ],
+  "passed": true,
+  "compared_port_samples": 1216,
+  "compared_internal_samples": 0,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {},
+  "data_sha256": "9d3626cbfc46274a4bf84d0b1898d7ffd666550c30549e1e62c17359e12bcd5a"
+}

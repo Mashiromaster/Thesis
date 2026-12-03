@@ -1,0 +1,18 @@
+{
+  "name": "pdh_auto",
+  "core": "pdh_state_machine",
+  "buffer_mode": "buf_none",
+  "cycles": 12000,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "PDH 自动幅度标定、时间标定与锁定",
+  "metadata": {
+    "scan_period_cycles": 2048
+  },
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_in",
+    "saw_input"
+  ]
+}

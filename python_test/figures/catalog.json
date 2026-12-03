@@ -1,0 +1,146 @@
+[
+  {
+    "id": "generator_chain",
+    "title": "DDS 正弦、余弦与扫描锯齿波的 RTL 仿真",
+    "cases": [
+      "generator_chain"
+    ],
+    "png_sha256": "2876addae82e7491248edaa1c13df4de5c4b370f2db865ca046210590f9fdbde"
+  },
+  {
+    "id": "cordic_precision",
+    "title": "CORDIC 正余弦输出与定点误差",
+    "cases": [
+      "cordic_sine"
+    ],
+    "png_sha256": "de8a0bb39b162bbe8cff49432259be55a4dcc3de459d0a4787929a635bd3089a"
+  },
+  {
+    "id": "atan2_precision",
+    "title": "反 CORDIC 相位解算与定点误差",
+    "cases": [
+      "cordic_atan2"
+    ],
+    "png_sha256": "23daacccd6040cf48a441d7710739d0f9c5b8da09688c9d4a53d5fa084576eca"
+  },
+  {
+    "id": "dds_control",
+    "title": "相位累加器的暂停、复位与反馈调节",
+    "cases": [
+      "dds_phase",
+      "dds_feedback"
+    ],
+    "png_sha256": "0715bda19a56a37f375a943602191cf87de1d1bb12c424ffc4994bf50ea04621"
+  },
+  {
+    "id": "fir_responses",
+    "title": "16、32 与 64 抽头 FIR 的时域和频域响应",
+    "cases": [
+      "fir16_impulse",
+      "fir16_step",
+      "fir16_multitone",
+      "fir32_impulse",
+      "fir32_step",
+      "fir32_multitone",
+      "fir64_impulse",
+      "fir64_step",
+      "fir64_multitone"
+    ],
+    "png_sha256": "f8f8cc557efb783e8ed7227712b88625ece75aa6ee2155e783b10865e1c76979"
+  },
+  {
+    "id": "iir_responses",
+    "title": "四阶 IIR 低通的时域、频域及浮点参考比较",
+    "cases": [
+      "iir_lowpass_impulse",
+      "iir_lowpass_step",
+      "iir_lowpass_multitone"
+    ],
+    "png_sha256": "5ff753ac434df5066ddc89b72d4e4ae7c212fa5ac69377aa990e05b261a2f686"
+  },
+  {
+    "id": "mixer_response",
+    "title": "数字混频器的时域输出与和差频分量",
+    "cases": [
+      "mixer_tones"
+    ],
+    "png_sha256": "b254eb1786a6efc1f4e82ca8ad1c41ce55c92ad045a8e6c7993cc55b749f4ad3"
+  },
+  {
+    "id": "linear_transform",
+    "title": "二维线性变换的输入与输出",
+    "cases": [
+      "linear_iq"
+    ],
+    "png_sha256": "3df2cde87975a80ed39e16016de280e9bd7cb39d44ba51db69d71f583c1958da"
+  },
+  {
+    "id": "scaler_response",
+    "title": "缩放模块的限幅和锯齿波幅度控制",
+    "cases": [
+      "scaler_limit",
+      "sawtooth_scaler"
+    ],
+    "png_sha256": "60c67ddcc59af2f16887e45387e9fc58d559bd2ca8860fe5323c26efd9469e86"
+  },
+  {
+    "id": "phase_unwrap",
+    "title": "相位解卷绕的模边界处理与复位",
+    "cases": [
+      "phase_unwrap"
+    ],
+    "png_sha256": "faf6f214d69d75de3410d42ec761cd1fb0268ecf8357ced0c72b0a08c85b6169"
+  },
+  {
+    "id": "pid_responses",
+    "title": "PID 各通路、漏积分及抗积分饱和响应",
+    "cases": [
+      "pid_proportional",
+      "pid_integral",
+      "pid_derivative",
+      "pid_leaky",
+      "pid_saturation"
+    ],
+    "png_sha256": "eeef62e494ed8af8a80067da9049d891da928dbe18f0ada2a589f1064bbff678"
+  },
+  {
+    "id": "router_switch",
+    "title": "动态信号路由的切换、保持、禁用及控制通道",
+    "cases": [
+      "router_switch"
+    ],
+    "png_sha256": "72da3e51f68d6c17b6cd04cffec4ab15ca7d665648440d22c1a5c04e69c9802d"
+  },
+  {
+    "id": "pdh_manual",
+    "title": "PDH 手动扫描、锁定与失锁退出的 RTL 波形",
+    "cases": [
+      "pdh_manual"
+    ],
+    "png_sha256": "2a0b3e41c5b3f0f3ad1a38135b5e760c843b7b1d39b6a3f5fd04a85c8eaea02b"
+  },
+  {
+    "id": "pdh_auto",
+    "title": "PDH 自动幅度、时间标定与锁定控制波形",
+    "cases": [
+      "pdh_auto"
+    ],
+    "png_sha256": "e42b46cea56f45fd231678ebc8abdd3d4adc5cce1006bcb50e5c477edd0f014c"
+  },
+  {
+    "id": "scalo_calibration",
+    "title": "SCALO 相位差分、滑动窗估计与本振校准",
+    "cases": [
+      "scalo_calibration"
+    ],
+    "png_sha256": "96837c288e03dea62f286669f77581fa3be5badca39164dd6dd2f59ac39ef56b"
+  },
+  {
+    "id": "parameter_atomic",
+    "title": "参数影子写入、原子提交与掩码更新",
+    "cases": [
+      "parameter_ram256_atomic"
+    ],
+    "png_sha256": "a2166a52552ab49275a3f40a611d50ac39e6b3f8225c49e190b3f974ff887146"
+  }
+]

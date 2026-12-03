@@ -13,8 +13,20 @@
 
 配套文件：[摘要](毕业论文初稿/摘要.md) · [目录](毕业论文初稿/目录.md) · [参考文献](毕业论文初稿/参考文献.md) · [全文](毕业论文初稿/全文.md) · [论文结构与实验复现说明](毕业论文初稿/初稿说明.md)。选题阶段的 [原始提纲](蒋政毕业设计提纲.md) 保留作历史参考。
 
+## 模块仿真与论文插图
+
+[`python_test/`](python_test/README.md) 保存原始 RTL 快照、Python 定点模型、VHDL 测试平台、逐周期激励、CSV 数据、VCD 波形和 16 组 PNG/SVG/PDF 插图。82 个场景覆盖 13 类核心模块、8 档参数存储器及实际级联的正弦/锯齿波发生链路；图形已插入第二、三、五章和全文。运行结果见 [`summary.json`](python_test/reports/summary.json)。
+
+```sh
+python3 python_test/run.py
+python3 -m unittest discover -s python_test/tests -v
+python3 tools/sync_thesis.py --check
+```
+
+环境准备、单场景复现和原始数据格式见[仿真工程说明](python_test/README.md)。修改分章后运行 `python3 tools/sync_thesis.py` 同步目录和全文。
+
 ## 写作与验证状态
 
 论文以可配置的 FPGA 控制平台为研究主体，PDH 与双光梳是两类应用案例。第四章介绍经验证的 Vivado 仿真反馈与 ReAct 修正闭环；第五章按板级性能、模块功能、跨应用切换和光学控制过程组织实验分析。实验复现所用的器件配置、工具约束、波形与日志记录格式见论文结构与实验复现说明。
 
-公式采用 Markdown 内的 LaTeX 语法。如需转换为 Word，可在安装 Pandoc 的环境中运行 `pandoc 毕业论文初稿/全文.md -o 论文.docx`，再按学校模板排版。
+公式采用 Markdown 内的 LaTeX 语法。如需转换为 Word，可在安装 Pandoc 的环境中运行 `pandoc 毕业论文初稿/全文.md --resource-path=毕业论文初稿 -o 论文.docx`，再按学校模板排版。

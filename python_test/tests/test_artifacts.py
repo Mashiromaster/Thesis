@@ -1,0 +1,111 @@
+"""Independent integrity checks for retained simulation evidence and figures."""
+
+import csv
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+import unittest
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from cases import SPECS,all_cases
+from models import MODELS
+from models.fixed import signed,unsigned
+from run import verify_sources
+from vcd_utils import sample_vcd
+
+
+class SimulationEvidence(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cases=all_cases()
+        cls.summary=json.loads((ROOT/"reports/summary.json").read_text())
+
+    def test_original_sources_match_manifest(self):
+        self.assertTrue(verify_sources()["source_commit"])
+
+    def test_complete_run_covers_every_case(self):
+        self.assertEqual(self.summary["cases"],len(self.cases))
+        self.assertEqual(self.summary["passed"],len(self.cases))
+        self.assertEqual({x["name"] for x in self.summary["results"]},{x.name for x in self.cases})
+
+    def test_all_buffer_modes_covered_for_thirteen_cores(self):
+        for core in list(SPECS)[:13]:
+            with self.subTest(core=core):
+                self.assertEqual({c.mode for c in self.cases if c.core==core},{"buf_none","buf_for_io","buf_i_only","buf_o_only"})
+
+    def test_raw_data_and_every_compared_port_sample(self):
+        ports=registers=0
+        for case in self.cases:
+            with self.subTest(case=case.name):
+                path=ROOT/"data"/(case.name+".csv")
+                report=json.loads((ROOT/"reports"/(case.name+".json")).read_text())
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),report["data_sha256"])
+                self.assertTrue(report["passed"])
+                self.assertEqual(report["mismatched_signal_samples"],0)
+                ports+=report["compared_port_samples"]
+                registers+=report["compared_internal_samples"]
+                with path.open() as f:
+                    rows=list(csv.DictReader(f))
+                self.assertEqual(len(rows),len(case.rows))
+                for row in rows[case.valid_from:]:
+                    for key in SPECS[case.core].outputs:
+                        self.assertNotEqual(row["rtl_"+key],"X")
+                        self.assertEqual(row["rtl_"+key],row["model_"+key])
+                for suffix,folder in ((".txt.gz","vectors"),(".vcd.gz","data"),(".log.gz","reports")):
+                    self.assertGreater((ROOT/folder/(case.name+suffix)).stat().st_size,0)
+        self.assertEqual(ports,self.summary["compared_port_samples"])
+        self.assertEqual(registers,self.summary["compared_internal_samples"])
+
+    def test_vcd_public_signals_agree_with_csv(self):
+        selected={"cordic_sine":("sin_out",16),"dds_phase":("acc_out",16),"iir_lowpass_step":("sig_out",16),"pid_saturation":("feedback_out",16),"pdh_auto":("pid_enable",1),"scalo_calibration":("phase_out",16),"parameter_ram256_atomic":("ram_data_out",256)}
+        case_map={c.name:c for c in self.cases}
+        for name,(port,width) in selected.items():
+            with self.subTest(case=name):
+                c=case_map[name]
+                samples=sample_vcd(ROOT/"data"/(name+".vcd.gz"),{"out":("tb_"+c.core.lower()+"."+port,width==16)},len(c.rows))
+                with (ROOT/"data"/(name+".csv")).open() as f: rows=list(csv.DictReader(f))
+                for i in range(c.valid_from,len(rows)):
+                    value=rows[i]["rtl_"+port]
+                    self.assertEqual(samples[i]["out"],int(value,16) if value.startswith("0x") else int(value))
+
+    def test_exhaustive_phase_codes_and_independent_accuracy(self):
+        case=next(c for c in self.cases if c.name=="cordic_full_scale")
+        self.assertEqual(len({r["phase_in"] for r in case.rows[160:160+65536]}),65536)
+        report=json.loads((ROOT/"reports/cordic_full_scale.json").read_text())
+        self.assertLess(report["analytic_checks"]["sine_cosine_math"]["max_error_lsb"],2)
+
+    def test_fixed_width_negative_rounding_and_mixer_boundaries(self):
+        self.assertEqual(signed(0x8000,16),-32768)
+        self.assertEqual(unsigned(-1,16),65535)
+        self.assertEqual(signed(-32769,16),32767)
+        m=MODELS["mixer"]()
+        for a in (-32768,-1,0,1,32767):
+            for b in (-32768,-1,0,1,32767):
+                r=m.step({"rst":0,"param":0,"sig_a_in":unsigned(a,16),"sig_b_in":unsigned(b,16)})
+                self.assertEqual(signed(r["sig_out"],16),(a*b)//65536)
+
+    def test_figures_have_sources_and_export_formats(self):
+        catalog=json.loads((ROOT/"figures/catalog.json").read_text())
+        self.assertEqual(len(catalog),16)
+        for entry in catalog:
+            for ext in ("png","svg","pdf"):
+                self.assertGreater((ROOT/"figures"/(entry["id"]+"."+ext)).stat().st_size,1000)
+            for case in entry["cases"]:
+                self.assertTrue((ROOT/"reports"/(case+".json")).is_file())
+            self.assertEqual(hashlib.sha256((ROOT/"figures"/(entry["id"]+".png")).read_bytes()).hexdigest(),entry["png_sha256"])
+
+    def test_thesis_images_and_combined_manuscript(self):
+        thesis=ROOT.parent/"毕业论文初稿"
+        for filename in ("第二章_硬件架构与数字控制实现.md","第三章_上位机软件设计.md","第五章_实验设计与验证.md","全文.md"):
+            text=(thesis/filename).read_text()
+            for target in re.findall(r"!\[[^\]]*\]\(([^)]+)\)",text):
+                self.assertTrue((thesis/target).is_file(),target)
+        parts=["摘要.md","目录.md","第一章_绪论.md","第二章_硬件架构与数字控制实现.md","第三章_上位机软件设计.md","第四章_Agent辅助设计系统.md","第五章_实验设计与验证.md","第六章_总结与展望.md","参考文献.md"]
+        expected="# 基于 FPGA 架构的微纳光学控制平台\n\n"+"\n\n".join((thesis/f).read_text().strip() for f in parts)+"\n"
+        self.assertEqual((thesis/"全文.md").read_text(),expected)
+
+
+if __name__=="__main__": unittest.main()

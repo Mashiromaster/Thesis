@@ -1,0 +1,16 @@
+{
+  "name": "linear_iq",
+  "core": "linear_transformer",
+  "buffer_mode": "buf_none",
+  "cycles": 2304,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "I/Q 二维线性变换",
+  "metadata": {},
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_a_in",
+    "sig_b_in"
+  ]
+}

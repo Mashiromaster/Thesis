@@ -1,0 +1,23 @@
+{
+  "name": "linear_iq",
+  "core": "linear_transformer",
+  "buffer_mode": "buf_none",
+  "cycles": 2304,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "I/Q 二维线性变换",
+  "metadata": {},
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_a_in",
+    "sig_b_in"
+  ],
+  "passed": true,
+  "compared_port_samples": 4288,
+  "compared_internal_samples": 0,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {},
+  "data_sha256": "ce82f324749977d8e9af83d0986fd9b7ea86081293f4e508892b3531f88df96c"
+}

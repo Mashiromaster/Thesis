@@ -1,0 +1,347 @@
+{
+  "source_commit": "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c",
+  "python": "3.14.6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "ghdl": "GHDL 6.0.0 (6.0.0.r0.ge589c698c) [Dunoon edition]",
+  "packages": {
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "matplotlib": "3.11.0"
+  },
+  "clock_hz": 250000000,
+  "seed": 20261203,
+  "cases": 82,
+  "passed": 82,
+  "compared_port_samples": 324352,
+  "compared_internal_samples": 144384,
+  "results": [
+    {
+      "name": "cordic_sine",
+      "passed": true
+    },
+    {
+      "name": "cordic_full_scale",
+      "passed": true
+    },
+    {
+      "name": "cordic_atan2",
+      "passed": true
+    },
+    {
+      "name": "dds_phase",
+      "passed": true
+    },
+    {
+      "name": "dds_feedback",
+      "passed": true
+    },
+    {
+      "name": "generator_chain",
+      "passed": true
+    },
+    {
+      "name": "sawtooth_scaler",
+      "passed": true
+    },
+    {
+      "name": "scaler_limit",
+      "passed": true
+    },
+    {
+      "name": "mixer_tones",
+      "passed": true
+    },
+    {
+      "name": "linear_iq",
+      "passed": true
+    },
+    {
+      "name": "phase_unwrap",
+      "passed": true
+    },
+    {
+      "name": "fir16_impulse",
+      "passed": true
+    },
+    {
+      "name": "fir16_step",
+      "passed": true
+    },
+    {
+      "name": "fir16_multitone",
+      "passed": true
+    },
+    {
+      "name": "fir32_impulse",
+      "passed": true
+    },
+    {
+      "name": "fir32_step",
+      "passed": true
+    },
+    {
+      "name": "fir32_multitone",
+      "passed": true
+    },
+    {
+      "name": "fir64_impulse",
+      "passed": true
+    },
+    {
+      "name": "fir64_step",
+      "passed": true
+    },
+    {
+      "name": "fir64_multitone",
+      "passed": true
+    },
+    {
+      "name": "iir_impulse",
+      "passed": true
+    },
+    {
+      "name": "iir_step",
+      "passed": true
+    },
+    {
+      "name": "iir_multitone",
+      "passed": true
+    },
+    {
+      "name": "iir_lowpass_impulse",
+      "passed": true
+    },
+    {
+      "name": "iir_lowpass_step",
+      "passed": true
+    },
+    {
+      "name": "iir_lowpass_multitone",
+      "passed": true
+    },
+    {
+      "name": "pid_proportional",
+      "passed": true
+    },
+    {
+      "name": "pid_integral",
+      "passed": true
+    },
+    {
+      "name": "pid_derivative",
+      "passed": true
+    },
+    {
+      "name": "pid_leaky",
+      "passed": true
+    },
+    {
+      "name": "pid_saturation",
+      "passed": true
+    },
+    {
+      "name": "router_switch",
+      "passed": true
+    },
+    {
+      "name": "scalo_calibration",
+      "passed": true
+    },
+    {
+      "name": "pdh_manual",
+      "passed": true
+    },
+    {
+      "name": "pdh_auto",
+      "passed": true
+    },
+    {
+      "name": "mixer_buf_for_io",
+      "passed": true
+    },
+    {
+      "name": "mixer_buf_i_only",
+      "passed": true
+    },
+    {
+      "name": "mixer_buf_o_only",
+      "passed": true
+    },
+    {
+      "name": "trigonometric_buf_for_io",
+      "passed": true
+    },
+    {
+      "name": "trigonometric_buf_i_only",
+      "passed": true
+    },
+    {
+      "name": "trigonometric_buf_o_only",
+      "passed": true
+    },
+    {
+      "name": "inv_trigonometric_buf_for_io",
+      "passed": true
+    },
+    {
+      "name": "inv_trigonometric_buf_i_only",
+      "passed": true
+    },
+    {
+      "name": "inv_trigonometric_buf_o_only",
+      "passed": true
+    },
+    {
+      "name": "linear_transformer_buf_for_io",
+      "passed": true
+    },
+    {
+      "name": "linear_transformer_buf_i_only",
+      "passed": true
+    },
+    {
+      "name": "linear_transformer_buf_o_only",
+      "passed": true
+    },
+    {
+      "name": "scaler_buf_for_io",
+      "passed": true
+    },
+    {
+      "name": "scaler_buf_i_only",
+      "passed": true
+    },
+    {
+      "name": "scaler_buf_o_only",
+      "passed": true
+    },
+    {
+      "name": "fir_filter_buf_for_io",
+      "passed": true
+    },
+    {
+      "name": "fir_filter_buf_i_only",
+      "passed": true
+    },
+    {
+      "name": "fir_filter_buf_o_only",
+      "passed": true
+    },
+    {
+      "name": "iir_filter_buf_for_io",
+      "passed": true
+    },
+    {
+      "name": "iir_filter_buf_i_only",
+      "passed": true
+    },
+    {
+      "name": "iir_filter_buf_o_only",
+      "passed": true
+    },
+    {
+      "name": "pid_controller_buf_for_io",
+      "passed": true
+    },
+    {
+      "name": "pid_controller_buf_i_only",
+      "passed": true
+    },
+    {
+      "name": "pid_controller_buf_o_only",
+      "passed": true
+    },
+    {
+      "name": "accumulator_buf_for_io",
+      "passed": true
+    },
+    {
+      "name": "accumulator_buf_i_only",
+      "passed": true
+    },
+    {
+      "name": "accumulator_buf_o_only",
+      "passed": true
+    },
+    {
+      "name": "unwrapper_buf_for_io",
+      "passed": true
+    },
+    {
+      "name": "unwrapper_buf_i_only",
+      "passed": true
+    },
+    {
+      "name": "unwrapper_buf_o_only",
+      "passed": true
+    },
+    {
+      "name": "signal_router_buf_for_io",
+      "passed": true
+    },
+    {
+      "name": "signal_router_buf_i_only",
+      "passed": true
+    },
+    {
+      "name": "signal_router_buf_o_only",
+      "passed": true
+    },
+    {
+      "name": "SCALO_state_machine_buf_for_io",
+      "passed": true
+    },
+    {
+      "name": "SCALO_state_machine_buf_i_only",
+      "passed": true
+    },
+    {
+      "name": "SCALO_state_machine_buf_o_only",
+      "passed": true
+    },
+    {
+      "name": "pdh_state_machine_buf_for_io",
+      "passed": true
+    },
+    {
+      "name": "pdh_state_machine_buf_i_only",
+      "passed": true
+    },
+    {
+      "name": "pdh_state_machine_buf_o_only",
+      "passed": true
+    },
+    {
+      "name": "parameter_ram0_atomic",
+      "passed": true
+    },
+    {
+      "name": "parameter_ram64_atomic",
+      "passed": true
+    },
+    {
+      "name": "parameter_ram128_atomic",
+      "passed": true
+    },
+    {
+      "name": "parameter_ram256_atomic",
+      "passed": true
+    },
+    {
+      "name": "parameter_ram512_atomic",
+      "passed": true
+    },
+    {
+      "name": "parameter_ram1024_atomic",
+      "passed": true
+    },
+    {
+      "name": "parameter_ram2048_atomic",
+      "passed": true
+    },
+    {
+      "name": "parameter_ram4096_atomic",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "cordic_full_scale",
+  "core": "trigonometric",
+  "buffer_mode": "buf_none",
+  "cycles": 65728,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "穷举全部 65536 个相位输入码",
+  "metadata": {
+    "phase_step": 1,
+    "exhaustive_codes": 65536
+  },
+  "stimulus_columns": [
+    "rst",
+    "phase_in"
+  ]
+}

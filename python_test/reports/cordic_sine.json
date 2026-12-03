@@ -1,0 +1,29 @@
+{
+  "name": "cordic_sine",
+  "core": "trigonometric",
+  "buffer_mode": "buf_none",
+  "cycles": 2304,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "全相位范围的正弦、余弦连续输出",
+  "metadata": {
+    "phase_step": 256
+  },
+  "stimulus_columns": [
+    "rst",
+    "phase_in"
+  ],
+  "passed": true,
+  "compared_port_samples": 4288,
+  "compared_internal_samples": 0,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {
+    "sine_cosine_math": {
+      "max_error_lsb": 0.5416991113279437,
+      "limit_lsb": 2.0,
+      "passed": true
+    }
+  },
+  "data_sha256": "1ef0a93244b65ab82fb7d8944a1c279c5fd7a80dcce5bfed3f6d806ec2ce8213"
+}

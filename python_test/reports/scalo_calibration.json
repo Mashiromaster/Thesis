@@ -1,0 +1,33 @@
+{
+  "name": "scalo_calibration",
+  "core": "SCALO_state_machine",
+  "buffer_mode": "buf_none",
+  "cycles": 2304,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "相位差分、256 点平均、本振偏置累加和锁定交接",
+  "metadata": {
+    "phase_step": 192
+  },
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "phase_in"
+  ],
+  "passed": true,
+  "compared_port_samples": 4288,
+  "compared_internal_samples": 6432,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {
+    "calibration_bias": {
+      "observed_code": -192,
+      "expected_code": -192,
+      "passed": true
+    },
+    "pid_handoff": {
+      "passed": true
+    }
+  },
+  "data_sha256": "600f6c325b0290fbf33c63499df67bc66c3a138ee0bdc82538fc854b857b3d3c"
+}

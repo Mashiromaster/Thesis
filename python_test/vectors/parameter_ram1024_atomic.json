@@ -1,0 +1,22 @@
+{
+  "name": "parameter_ram1024_atomic",
+  "core": "parameter_ram_1024",
+  "buffer_mode": "buf_none",
+  "cycles": 768,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "影子写入、多字原子提交、掩码写入和同步读回",
+  "metadata": {
+    "capacity_bits": 1024
+  },
+  "stimulus_columns": [
+    "rst",
+    "wdata_in",
+    "waddr_in",
+    "wmask_in",
+    "wval_in",
+    "wen_in",
+    "raddr_in",
+    "ren_in"
+  ]
+}

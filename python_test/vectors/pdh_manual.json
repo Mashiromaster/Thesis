@@ -1,0 +1,16 @@
+{
+  "name": "pdh_manual",
+  "core": "pdh_state_machine",
+  "buffer_mode": "buf_none",
+  "cycles": 2304,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "PDH 手动扫描、过阈持续判定、锁定与失锁退出",
+  "metadata": {},
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_in",
+    "saw_input"
+  ]
+}

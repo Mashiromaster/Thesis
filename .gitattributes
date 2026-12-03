@@ -1,0 +1,4 @@
+# Preserve the byte-exact original source archive, including its line endings.
+python_test/rtl/** -text -whitespace
+# csv.writer uses the standard CRLF record separator; preserve raw CSV bytes.
+python_test/data/*.csv -text whitespace=cr-at-eol

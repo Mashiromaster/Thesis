@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Synchronize the chapter-derived contents page and complete manuscript."""
+
+import argparse
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+THESIS=ROOT/"毕业论文初稿"
+CHAPTERS=["第一章_绪论.md","第二章_硬件架构与数字控制实现.md","第三章_上位机软件设计.md","第四章_Agent辅助设计系统.md","第五章_实验设计与验证.md","第六章_总结与展望.md"]
+
+
+def generated():
+    toc=["# 目录","","摘要 / Abstract",""]
+    for file in CHAPTERS:
+        for line in (THESIS/file).read_text().splitlines():
+            if line.startswith("# "):
+                toc += ["## "+line[2:],""]
+            elif line.startswith("## "):
+                toc.append("- "+line[3:])
+            elif line.startswith("### "):
+                toc.append("  - "+line[4:])
+        toc.append("")
+    toc += ["参考文献",""]
+    contents="\n".join(toc)
+    parts=["摘要.md","目录.md",*CHAPTERS,"参考文献.md"]
+    full="# 基于 FPGA 架构的微纳光学控制平台\n\n"+"\n\n".join((contents if p=="目录.md" else (THESIS/p).read_text()).strip() for p in parts)+"\n"
+    return {"目录.md":contents,"全文.md":full}
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check",action="store_true")
+    args=parser.parse_args()
+    stale=[]
+    for name,text in generated().items():
+        path=THESIS/name
+        if path.read_text()!=text:
+            if args.check: stale.append(name)
+            else: path.write_text(text)
+    if stale: parser.exit(1,"Out of sync: "+", ".join(stale)+"\n")
+    print("Contents and complete manuscript are synchronized.")
+
+
+if __name__=="__main__": main()

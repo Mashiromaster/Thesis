@@ -1,0 +1,19 @@
+{
+  "name": "iir_impulse",
+  "core": "iir_filter",
+  "buffer_mode": "buf_none",
+  "cycles": 4096,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "双并行四阶散布 IIR 的impulse响应",
+  "metadata": {
+    "branch_feedforward": 0.125,
+    "feedback_delay": 4,
+    "feedback_coefficient": 0.75
+  },
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_in"
+  ]
+}

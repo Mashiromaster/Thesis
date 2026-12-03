@@ -1,0 +1,14 @@
+{
+  "name": "trigonometric_buf_o_only",
+  "core": "trigonometric",
+  "buffer_mode": "buf_o_only",
+  "cycles": 768,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "标准 IO 缓冲模式及边界输入回归",
+  "metadata": {},
+  "stimulus_columns": [
+    "rst",
+    "phase_in"
+  ]
+}

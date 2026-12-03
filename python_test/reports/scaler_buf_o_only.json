@@ -1,0 +1,22 @@
+{
+  "name": "scaler_buf_o_only",
+  "core": "scaler",
+  "buffer_mode": "buf_o_only",
+  "cycles": 768,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "标准 IO 缓冲模式及边界输入回归",
+  "metadata": {},
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_in"
+  ],
+  "passed": true,
+  "compared_port_samples": 608,
+  "compared_internal_samples": 0,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {},
+  "data_sha256": "7e9a84f288d0448b5948bb2729ce6e4198cf3a36af9542a2baafae82aaa2a9ea"
+}

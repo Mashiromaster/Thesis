@@ -1,0 +1,131 @@
+# 仿真波形图索引
+
+图片均来自归档的 RTL 仿真数据，矢量版本可用于论文排版。
+
+## DDS 正弦、余弦与扫描锯齿波的 RTL 仿真
+
+![DDS 正弦、余弦与扫描锯齿波的 RTL 仿真](generator_chain.png)
+
+[PNG](generator_chain.png) · [SVG](generator_chain.svg) · [PDF](generator_chain.pdf)
+
+对应测试：[generator_chain](../reports/generator_chain.json)
+
+## CORDIC 正余弦输出与定点误差
+
+![CORDIC 正余弦输出与定点误差](cordic_precision.png)
+
+[PNG](cordic_precision.png) · [SVG](cordic_precision.svg) · [PDF](cordic_precision.pdf)
+
+对应测试：[cordic_sine](../reports/cordic_sine.json)
+
+## 反 CORDIC 相位解算与定点误差
+
+![反 CORDIC 相位解算与定点误差](atan2_precision.png)
+
+[PNG](atan2_precision.png) · [SVG](atan2_precision.svg) · [PDF](atan2_precision.pdf)
+
+对应测试：[cordic_atan2](../reports/cordic_atan2.json)
+
+## 相位累加器的暂停、复位与反馈调节
+
+![相位累加器的暂停、复位与反馈调节](dds_control.png)
+
+[PNG](dds_control.png) · [SVG](dds_control.svg) · [PDF](dds_control.pdf)
+
+对应测试：[dds_phase](../reports/dds_phase.json)、[dds_feedback](../reports/dds_feedback.json)
+
+## 16、32 与 64 抽头 FIR 的时域和频域响应
+
+![16、32 与 64 抽头 FIR 的时域和频域响应](fir_responses.png)
+
+[PNG](fir_responses.png) · [SVG](fir_responses.svg) · [PDF](fir_responses.pdf)
+
+对应测试：[fir16_impulse](../reports/fir16_impulse.json)、[fir16_step](../reports/fir16_step.json)、[fir16_multitone](../reports/fir16_multitone.json)、[fir32_impulse](../reports/fir32_impulse.json)、[fir32_step](../reports/fir32_step.json)、[fir32_multitone](../reports/fir32_multitone.json)、[fir64_impulse](../reports/fir64_impulse.json)、[fir64_step](../reports/fir64_step.json)、[fir64_multitone](../reports/fir64_multitone.json)
+
+## 四阶 IIR 低通的时域、频域及浮点参考比较
+
+![四阶 IIR 低通的时域、频域及浮点参考比较](iir_responses.png)
+
+[PNG](iir_responses.png) · [SVG](iir_responses.svg) · [PDF](iir_responses.pdf)
+
+对应测试：[iir_lowpass_impulse](../reports/iir_lowpass_impulse.json)、[iir_lowpass_step](../reports/iir_lowpass_step.json)、[iir_lowpass_multitone](../reports/iir_lowpass_multitone.json)
+
+## 数字混频器的时域输出与和差频分量
+
+![数字混频器的时域输出与和差频分量](mixer_response.png)
+
+[PNG](mixer_response.png) · [SVG](mixer_response.svg) · [PDF](mixer_response.pdf)
+
+对应测试：[mixer_tones](../reports/mixer_tones.json)
+
+## 二维线性变换的输入与输出
+
+![二维线性变换的输入与输出](linear_transform.png)
+
+[PNG](linear_transform.png) · [SVG](linear_transform.svg) · [PDF](linear_transform.pdf)
+
+对应测试：[linear_iq](../reports/linear_iq.json)
+
+## 缩放模块的限幅和锯齿波幅度控制
+
+![缩放模块的限幅和锯齿波幅度控制](scaler_response.png)
+
+[PNG](scaler_response.png) · [SVG](scaler_response.svg) · [PDF](scaler_response.pdf)
+
+对应测试：[scaler_limit](../reports/scaler_limit.json)、[sawtooth_scaler](../reports/sawtooth_scaler.json)
+
+## 相位解卷绕的模边界处理与复位
+
+![相位解卷绕的模边界处理与复位](phase_unwrap.png)
+
+[PNG](phase_unwrap.png) · [SVG](phase_unwrap.svg) · [PDF](phase_unwrap.pdf)
+
+对应测试：[phase_unwrap](../reports/phase_unwrap.json)
+
+## PID 各通路、漏积分及抗积分饱和响应
+
+![PID 各通路、漏积分及抗积分饱和响应](pid_responses.png)
+
+[PNG](pid_responses.png) · [SVG](pid_responses.svg) · [PDF](pid_responses.pdf)
+
+对应测试：[pid_proportional](../reports/pid_proportional.json)、[pid_integral](../reports/pid_integral.json)、[pid_derivative](../reports/pid_derivative.json)、[pid_leaky](../reports/pid_leaky.json)、[pid_saturation](../reports/pid_saturation.json)
+
+## 动态信号路由的切换、保持、禁用及控制通道
+
+![动态信号路由的切换、保持、禁用及控制通道](router_switch.png)
+
+[PNG](router_switch.png) · [SVG](router_switch.svg) · [PDF](router_switch.pdf)
+
+对应测试：[router_switch](../reports/router_switch.json)
+
+## PDH 手动扫描、锁定与失锁退出的 RTL 波形
+
+![PDH 手动扫描、锁定与失锁退出的 RTL 波形](pdh_manual.png)
+
+[PNG](pdh_manual.png) · [SVG](pdh_manual.svg) · [PDF](pdh_manual.pdf)
+
+对应测试：[pdh_manual](../reports/pdh_manual.json)
+
+## PDH 自动幅度、时间标定与锁定控制波形
+
+![PDH 自动幅度、时间标定与锁定控制波形](pdh_auto.png)
+
+[PNG](pdh_auto.png) · [SVG](pdh_auto.svg) · [PDF](pdh_auto.pdf)
+
+对应测试：[pdh_auto](../reports/pdh_auto.json)
+
+## SCALO 相位差分、滑动窗估计与本振校准
+
+![SCALO 相位差分、滑动窗估计与本振校准](scalo_calibration.png)
+
+[PNG](scalo_calibration.png) · [SVG](scalo_calibration.svg) · [PDF](scalo_calibration.pdf)
+
+对应测试：[scalo_calibration](../reports/scalo_calibration.json)
+
+## 参数影子写入、原子提交与掩码更新
+
+![参数影子写入、原子提交与掩码更新](parameter_atomic.png)
+
+[PNG](parameter_atomic.png) · [SVG](parameter_atomic.svg) · [PDF](parameter_atomic.pdf)
+
+对应测试：[parameter_ram256_atomic](../reports/parameter_ram256_atomic.json)

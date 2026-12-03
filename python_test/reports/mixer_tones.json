@@ -1,0 +1,22 @@
+{
+  "name": "mixer_tones",
+  "core": "mixer",
+  "buffer_mode": "buf_none",
+  "cycles": 2304,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "双音混频的和频与差频",
+  "metadata": {},
+  "stimulus_columns": [
+    "rst",
+    "sig_a_in",
+    "sig_b_in"
+  ],
+  "passed": true,
+  "compared_port_samples": 2144,
+  "compared_internal_samples": 0,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {},
+  "data_sha256": "c8518ff53485eae6ead52d2ccba1da600b697041ec419755a6d2a3b5325024d5"
+}

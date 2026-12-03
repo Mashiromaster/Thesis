@@ -1,0 +1,16 @@
+{
+  "name": "router_switch",
+  "core": "signal_router",
+  "buffer_mode": "buf_none",
+  "cycles": 2304,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "64×64 数据及控制路由、源切换、保持与禁用",
+  "metadata": {},
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_in",
+    "ctrl_in"
+  ]
+}

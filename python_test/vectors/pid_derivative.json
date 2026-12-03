@@ -1,0 +1,24 @@
+{
+  "name": "pid_derivative",
+  "core": "pid_controller",
+  "buffer_mode": "buf_none",
+  "cycles": 2304,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "PID derivative通路、积分限幅与复位",
+  "metadata": {
+    "gains": [
+      0,
+      0,
+      65536
+    ],
+    "integral_limit": 16000,
+    "output_limit": 18000
+  },
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "error_in",
+    "auto_reset_in"
+  ]
+}

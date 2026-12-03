@@ -1,0 +1,29 @@
+{
+  "name": "pdh_auto",
+  "core": "pdh_state_machine",
+  "buffer_mode": "buf_none",
+  "cycles": 12000,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "PDH 自动幅度标定、时间标定与锁定",
+  "metadata": {
+    "scan_period_cycles": 2048
+  },
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_in",
+    "saw_input"
+  ],
+  "passed": true,
+  "compared_port_samples": 35520,
+  "compared_internal_samples": 71040,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {
+    "automatic_lock_reached": {
+      "passed": true
+    }
+  },
+  "data_sha256": "a28b7046182bd847957098d42e27ac566811cee4142654a993d9f7f14c165654"
+}

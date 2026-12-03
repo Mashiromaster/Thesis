@@ -1,0 +1,18 @@
+{
+  "name": "generator_chain",
+  "core": "generator_chain",
+  "buffer_mode": "buf_none",
+  "cycles": 2304,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "实际级联累加器、CORDIC 与缩放器的正弦和锯齿波发生器",
+  "metadata": {
+    "frequency_hz": 976562.5,
+    "fast_frequency_hz": 3906250.0
+  },
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "pause_in"
+  ]
+}

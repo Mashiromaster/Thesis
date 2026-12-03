@@ -1,0 +1,23 @@
+{
+  "name": "pdh_state_machine_buf_o_only",
+  "core": "pdh_state_machine",
+  "buffer_mode": "buf_o_only",
+  "cycles": 768,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "标准 IO 缓冲模式及边界输入回归",
+  "metadata": {},
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_in",
+    "saw_input"
+  ],
+  "passed": true,
+  "compared_port_samples": 1824,
+  "compared_internal_samples": 3648,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {},
+  "data_sha256": "d3f50d2b9d5e040a755c61957072f33c1705d85bc6c4de91706ecfa7ddf17b6b"
+}

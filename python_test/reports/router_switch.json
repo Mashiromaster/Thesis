@@ -1,0 +1,23 @@
+{
+  "name": "router_switch",
+  "core": "signal_router",
+  "buffer_mode": "buf_none",
+  "cycles": 2304,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "64×64 数据及控制路由、源切换、保持与禁用",
+  "metadata": {},
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_in",
+    "ctrl_in"
+  ],
+  "passed": true,
+  "compared_port_samples": 4288,
+  "compared_internal_samples": 0,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {},
+  "data_sha256": "d3351c7f1d94e492e5668fc4aa80efc4fb46e1949468f7af0058f5b6e16a1141"
+}
