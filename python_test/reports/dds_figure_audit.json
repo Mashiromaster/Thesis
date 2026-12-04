@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "checks": {
+    "raw_time_grid": true,
+    "feedback_disabled_in_phase_test": true,
+    "acc_out_increment": true,
+    "acc_out_wrap_period": true,
+    "fast_out_increment": true,
+    "fast_out_wrap_period": true,
+    "fourfold_modular_phase_relation": true,
+    "pause_holds_previous_codes": true,
+    "reset_clears_both_outputs": true,
+    "dds_phase_recorded_sha256": true,
+    "dds_phase_vcd_equals_csv": true,
+    "dds_feedback_recorded_sha256": true,
+    "dds_feedback_vcd_equals_csv": true
+  },
+  "frequency_word_hex": "0x100000000000000",
+  "clock_period_ns": 4,
+  "normal_frequency_hz": 976562.5,
+  "fast_frequency_hz": 3906250.0,
+  "increment_codes_per_cycle": {
+    "acc_out": [
+      256
+    ],
+    "fast_out": [
+      1024
+    ]
+  },
+  "free_running_wrap_period_cycles": {
+    "acc_out": [
+      256
+    ],
+    "fast_out": [
+      64
+    ]
+  },
+  "pause_intervals": [
+    {
+      "start_cycle": 900,
+      "end_cycle_exclusive": 1000,
+      "active_samples": 100,
+      "duration_ns": 400,
+      "stimulus_start_ns": 3600,
+      "stimulus_end_ns": 4000,
+      "first_sample_ns": 3603,
+      "next_inactive_sample_ns": 4003,
+      "normal_codes": [
+        1024
+      ],
+      "fast_codes": [
+        4096
+      ]
+    }
+  ],
+  "automatic_reset_intervals": [
+    {
+      "start_cycle": 1500,
+      "end_cycle_exclusive": 1516,
+      "active_samples": 16,
+      "duration_ns": 64,
+      "stimulus_start_ns": 6000,
+      "stimulus_end_ns": 6064,
+      "first_sample_ns": 6003,
+      "next_inactive_sample_ns": 6067,
+      "normal_codes": [
+        0
+      ],
+      "fast_codes": [
+        0
+      ]
+    }
+  ],
+  "previous_plot_time_origin_ns": 643,
+  "corrected_time_basis": "CSV time_ns / 1000; original simulation sample timestamps in microseconds",
+  "sources": {
+    "dds_phase": {
+      "csv_sha256": "3b8e531556aaf904fc14aefe5787b77b667e5f049c15360ca86653c4ed1f273a",
+      "vcd_sha256": "e77370c79747faf86c38c12bcd25b7e8b5ecfc19f226cae373f03aac691cd36f",
+      "compared_vcd_samples": 8576
+    },
+    "dds_feedback": {
+      "csv_sha256": "a32de1751f3aa417a2cbe0bca02a098ca16d5f8f2078c792f45fa7d38b332416",
+      "vcd_sha256": "8a59bbada0a725a923925ae0684523f95ff17e6a72391610c9ab364368bd4fa9",
+      "compared_vcd_samples": 8576
+    }
+  }
+}

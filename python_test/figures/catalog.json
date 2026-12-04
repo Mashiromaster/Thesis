@@ -30,7 +30,15 @@
       "dds_phase",
       "dds_feedback"
     ],
-    "png_sha256": "0715bda19a56a37f375a943602191cf87de1d1bb12c424ffc4994bf50ea04621"
+    "png_sha256": "99c1c11969d0ed7f6206e29400cadf780828d98fb6716c5a51bbf9910b39b071",
+    "time_basis": "original_simulation_sample_time_ns",
+    "sample_time_ns": "4*n+3",
+    "display": "post-step, signed 16-bit phase codes",
+    "panels": {
+      "a": "dds_phase",
+      "b": "dds_phase",
+      "c": "dds_feedback"
+    }
   },
   {
     "id": "fir_responses",

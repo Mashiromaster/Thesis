@@ -15,6 +15,7 @@ from models import MODELS
 from models.fixed import signed,unsigned
 from run import verify_sources
 from vcd_utils import sample_vcd
+from audit_dds import audit
 
 
 class SimulationEvidence(unittest.TestCase):
@@ -76,6 +77,10 @@ class SimulationEvidence(unittest.TestCase):
         self.assertEqual(len({r["phase_in"] for r in case.rows[160:160+65536]}),65536)
         report=json.loads((ROOT/"reports/cordic_full_scale.json").read_text())
         self.assertLess(report["analytic_checks"]["sine_cosine_math"]["max_error_lsb"],2)
+
+    def test_dds_frequency_pause_reset_and_vcd_contract(self):
+        result=audit()
+        self.assertTrue(result["passed"],result["checks"])
 
     def test_fixed_width_negative_rounding_and_mixer_boundaries(self):
         self.assertEqual(signed(0x8000,16),-32768)

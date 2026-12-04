@@ -1,5 +1,6 @@
 test_all_buffer_modes_covered_for_thirteen_cores (test_artifacts.SimulationEvidence.test_all_buffer_modes_covered_for_thirteen_cores) ... ok
 test_complete_run_covers_every_case (test_artifacts.SimulationEvidence.test_complete_run_covers_every_case) ... ok
+test_dds_frequency_pause_reset_and_vcd_contract (test_artifacts.SimulationEvidence.test_dds_frequency_pause_reset_and_vcd_contract) ... ok
 test_exhaustive_phase_codes_and_independent_accuracy (test_artifacts.SimulationEvidence.test_exhaustive_phase_codes_and_independent_accuracy) ... ok
 test_figures_have_sources_and_export_formats (test_artifacts.SimulationEvidence.test_figures_have_sources_and_export_formats) ... ok
 test_fixed_width_negative_rounding_and_mixer_boundaries (test_artifacts.SimulationEvidence.test_fixed_width_negative_rounding_and_mixer_boundaries) ... ok
@@ -9,6 +10,6 @@ test_thesis_images_and_combined_manuscript (test_artifacts.SimulationEvidence.te
 test_vcd_public_signals_agree_with_csv (test_artifacts.SimulationEvidence.test_vcd_public_signals_agree_with_csv) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.498s
+Ran 10 tests in 0.567s
 
 OK

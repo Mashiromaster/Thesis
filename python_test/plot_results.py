@@ -118,20 +118,29 @@ def cordics():
 def dds_control():
     d=load("dds_phase");q=slice(700,1700)
     f=load("dds_feedback")
+    t=d["time_ns"]/1000
+    tf=f["time_ns"]/1000
     fig,axes=plt.subplots(3,1,figsize=(8,7.8))
-    axes[0].plot(times(d)[q],d["rtl_acc_out"][q],label="常规相位")
-    axes[0].plot(times(d)[q],d["rtl_fast_out"][q],alpha=.7,label="四倍频相位")
-    axes[0].legend(ncol=2)
-    style(axes[0],"(a) DDS 相位暂停与恢复",ylabel="相位码")
-    axes[1].step(times(d)[q],d["pause_in"][q],where="post",label="暂停")
-    axes[1].step(times(d)[q],d["auto_reset_in"][q],where="post",label="自动复位")
-    axes[1].legend(ncol=2);axes[1].set_ylim(-.1,1.5)
-    style(axes[1],"(b) 控制输入",ylabel="逻辑电平")
+    axes[0].step(t[q],d["rtl_acc_out"][q],where="post",label="常规相位")
+    axes[0].step(t[q],d["rtl_fast_out"][q],where="post",alpha=.7,label="四倍频相位")
+    axes[0].legend(ncol=2,loc="upper right",fontsize=8)
+    style(axes[0],"(a) DDS 相位暂停、恢复与自动复位",xlabel="仿真采样时间 / μs",ylabel="有符号相位码")
+    axes[1].step(t[q],d["pause_in"][q],where="post",label="暂停")
+    axes[1].step(t[q],d["auto_reset_in"][q],where="post",label="自动复位")
+    axes[1].legend(ncol=2);axes[1].set_ylim(-.1,1.5);axes[1].set_yticks([0,1])
+    style(axes[1],"(b) 暂停与复位输入（与图 a 同一测试）",xlabel="仿真采样时间 / μs",ylabel="逻辑电平")
+    for ax in axes[:2]:
+        ax.set_xlim(t[q.start],t[q.stop-1])
+        ax.axvspan(t[900],t[1000],color=COLORS[0],alpha=.07)
+        ax.axvspan(t[1500],t[1516],color=COLORS[1],alpha=.11)
+    axes[1].text((t[900]+t[1000])/2,.52,"暂停 400 ns",ha="center",fontsize=8)
+    axes[1].annotate("复位 64 ns",xy=(t[1500],1),xytext=(t[1500]-.45,.58),fontsize=8,ha="center",arrowprops={"arrowstyle":"->","color":"0.4"})
     phase=f["rtl_fast_out"][200:]
     diff=(np.diff(phase)+32768)%65536-32768
-    axes[2].plot(times(f)[201:],diff,label="反馈后的辅助相位增量")
-    style(axes[2],"(c) 内部 PI 与外部偏置对频率增量的调节",ylabel="增量 / 码·周期$^{-1}$")
+    axes[2].step(tf[201:],diff,where="post",linewidth=.8,label="反馈后的辅助相位增量")
+    style(axes[2],"(c) 独立反馈测试中的辅助相位增量",xlabel="仿真采样时间 / μs",ylabel="增量 / 码·周期$^{-1}$")
     save(fig,"dds_control","相位累加器的暂停、复位与反馈调节",["dds_phase","dds_feedback"])
+    CATALOG[-1].update({"time_basis":"original_simulation_sample_time_ns","sample_time_ns":"4*n+3","display":"post-step, signed 16-bit phase codes","panels":{"a":"dds_phase","b":"dds_phase","c":"dds_feedback"}})
 
 
 def fir():
