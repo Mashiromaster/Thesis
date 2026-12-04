@@ -1,0 +1,45 @@
+{
+  "source_commit": "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c",
+  "files": [
+    {
+      "path": "env.py",
+      "original_path": "python control/env.py",
+      "sha256": "968c05405ba7bcae1520d536a9fb8b4736527d32bb73131aa475bc55ec9e38f2"
+    },
+    {
+      "path": "port_numbers.py",
+      "original_path": "python control/port_numbers.py",
+      "sha256": "31d86ebd4b1cc1acadaebf140822cc36f168bf0b5642a32be676a3b217c8d74a"
+    },
+    {
+      "path": "qt_ui_mainwindow.py",
+      "original_path": "python control/qt_ui_mainwindow.py",
+      "sha256": "2b6fb448d9013cb0a9a584e60a1bc87b7acea62c3152a4b493bea87148fc995c"
+    },
+    {
+      "path": "qt_port.py",
+      "original_path": "python control/qt_port.py",
+      "sha256": "4992866b126e616f4796817794c60eca4aab66f8f4e76dab66665dc3e55ea7b7"
+    },
+    {
+      "path": "qt_uart.py",
+      "original_path": "python control/qt_uart.py",
+      "sha256": "3d0048f8a14561eae688762a086c35031b91b30dc49f1ecd00467187880c524b"
+    },
+    {
+      "path": "qt_module.py",
+      "original_path": "python control/qt_module.py",
+      "sha256": "44b64db9bc2b4b3a957cfb0256324ccb8a926e4bd8b96b11b7b9e9d4621d7a82"
+    },
+    {
+      "path": "code_generator.py",
+      "original_path": "FPGA_Agent/code_generator.py",
+      "sha256": "cffb878d0191aa1c8fc49f5cb4fd496fa3d4295a07a64047320572a056853947"
+    },
+    {
+      "path": "module_registry.py",
+      "original_path": "FPGA_Agent/module_registry.py",
+      "sha256": "eacf6329e64a6a818e56948652a26937cecee0d3aab6fb108d23fcd5f4a1b28e"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "name": "pdh_configuration",
+  "passed": true,
+  "evidence_type": "archived_source_configuration",
+  "source_commit": "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c",
+  "routes": [
+    {
+      "destination": "TRI_IN",
+      "source": "ACC_SLOW_OUT",
+      "destination_port": 4,
+      "source_port": 4,
+      "kind": "data"
+    },
+    {
+      "destination": "MIXER_IN_A",
+      "source": "TRI_SIN",
+      "destination_port": 12,
+      "source_port": 2,
+      "kind": "data"
+    },
+    {
+      "destination": "MIXER_IN_B",
+      "source": "INPUT_C",
+      "destination_port": 13,
+      "source_port": 58,
+      "kind": "data"
+    },
+    {
+      "destination": "FIR_IN",
+      "source": "MIXER_OUT",
+      "destination_port": 11,
+      "source_port": 16,
+      "kind": "data"
+    },
+    {
+      "destination": "PID_IN",
+      "source": "FIR_OUT",
+      "destination_port": 10,
+      "source_port": 15,
+      "kind": "data"
+    },
+    {
+      "destination": "LN_TRANSFORMER_IN_A",
+      "source": "PID_OUT",
+      "destination_port": 25,
+      "source_port": 14,
+      "kind": "data"
+    },
+    {
+      "destination": "LN_TRANSFORMER_IN_B",
+      "source": "ACC2_SLOW_OUT",
+      "destination_port": 26,
+      "source_port": 26,
+      "kind": "data"
+    },
+    {
+      "destination": "SCALER_IN",
+      "source": "LN_TRANSFORMER_OUT_A",
+      "destination_port": 5,
+      "source_port": 28,
+      "kind": "data"
+    },
+    {
+      "destination": "OUTPUT_B",
+      "source": "SCALER_OUT",
+      "destination_port": 57,
+      "source_port": 5,
+      "kind": "data"
+    },
+    {
+      "destination": "OUTPUT_C",
+      "source": "TRI_SIN",
+      "destination_port": 58,
+      "source_port": 2,
+      "kind": "data"
+    },
+    {
+      "destination": "FIR2_IN",
+      "source": "INPUT_C",
+      "destination_port": 19,
+      "source_port": 58,
+      "kind": "data"
+    },
+    {
+      "destination": "PDHFSM_IN_POWER",
+      "source": "FIR2_OUT",
+      "destination_port": 37,
+      "source_port": 21,
+      "kind": "data"
+    },
+    {
+      "destination": "PDHFSM_IN_SCAN",
+      "source": "ACC2_SLOW_OUT",
+      "destination_port": 38,
+      "source_port": 26,
+      "kind": "data"
+    },
+    {
+      "destination": "PID_RESET",
+      "source": "PDHFSM_PID_RESET_CTRL",
+      "destination_port": 65,
+      "source_port": 66,
+      "kind": "control"
+    },
+    {
+      "destination": "ACC2_PAUSE",
+      "source": "PDHFSM_SCAN_RESET_CTRL",
+      "destination_port": 70,
+      "source_port": 68,
+      "kind": "control"
+    }
+  ],
+  "data_routes": 13,
+  "control_routes": 2,
+  "power_path": [
+    "INPUT_C",
+    "FIR2",
+    "PDHFSM_IN_POWER"
+  ],
+  "error_path": [
+    "INPUT_C",
+    "MIXER",
+    "FIR",
+    "PID_IN"
+  ],
+  "actuator_path": [
+    "PID_OUT + ACC2_SLOW_OUT",
+    "LN_TRANSFORMER_OUT_A",
+    "SCALER",
+    "OUTPUT_B"
+  ],
+  "mixer_control_connected": false,
+  "scope": "Archived setup_pdh wiring, not a measured optical transfer function."
+}

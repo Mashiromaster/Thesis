@@ -2,3 +2,5 @@
 python_test/rtl/** -text -whitespace
 # csv.writer uses the standard CRLF record separator; preserve raw CSV bytes.
 python_test/data/*.csv -text whitespace=cr-at-eol
+# Preserve archived configuration source bytes and original line endings.
+python_test/paper_audit/sources/** -text -whitespace

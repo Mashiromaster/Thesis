@@ -25,7 +25,10 @@
 已有 NumPy、SciPy、Matplotlib 与 GHDL 时，从仓库根目录运行：
 
 ```sh
-python3 python_test/run.py
+python3 python_test/run.py --no-plots
+python3 python_test/runtime_aba.py
+python3 python_test/audit_pdh.py
+python3 python_test/plot_results.py
 python3 -m unittest discover -s python_test/tests -v
 python3 tools/sync_thesis.py --check
 ```
@@ -63,7 +66,7 @@ python3 python_test/plot_results.py
 | `data/*.vcd.gz` | 仿真器直接生成的原始 VCD，gzip 无损压缩，可供 GTKWave 打开 |
 | `reports/*.json` | 比较样本数、差异、独立数学检查和原始数据校验和 |
 | `reports/*.log.gz` | 原始仿真命令和仿真器日志 |
-| `figures/` | 16 组 PNG、SVG、PDF 插图及来源清单 |
+| `figures/` | 18 组 PNG、SVG、PDF 图件及来源清单（17 组波形/数值图、1 张配置图） |
 
 CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大于 64 位的总线为完整十六进制字符串，64 位控制总线使用精确整数。参数总线以 `parameter_id` 关联同名 `*_parameters.json`。`X` 原样保留初始化期间的不定值。
 
@@ -73,8 +76,28 @@ CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大
 
 ## 论文插图
 
-第二章引用路由、信号发生、CORDIC、混频、FIR/IIR、PID 和辅助运算图；第三章引用参数原子提交图；第五章引用 DDS 控制、PDH 手动/自动过程与 SCALO 图。全部引用采用仓库内相对路径，分章与 `全文.md` 使用相同图片。
+第二章引用路由、信号发生、CORDIC、混频、FIR/IIR、PID 和辅助运算图；第三章引用参数原子提交图；第五章引用 DDS 控制、A→B→A 切换、PDH 手动/自动过程、实际接线与 SCALO 图。全部引用采用仓库内相对路径，分章与 `全文.md` 使用相同图片。
 
 仿真时钟用于定义离散时间轴。图中的数字码、逻辑状态与定点误差来自 RTL 功能仿真；板级相位噪声、模拟转换器噪声和光学稳频性能按论文相应的实验测量条件评价。
 
 图 5-1（`dds_control`）直接使用 CSV 中的原始采样时间 `time_ns / 1000`，两路相位按有符号码以阶梯线显示；（a）、（b）来自同一暂停/复位场景，（c）来自独立反馈场景。运行 `python3 python_test/audit_dds.py` 可复核相位增量、模关系、周期、暂停、复位以及 CSV 与 VCD 的一致性，结果保存在 `reports/dds_figure_audit.json`。
+
+## 本轮补充验证与论文核对
+
+- [A→B→A 报告](reports/runtime_aba.json)：固定 RTL 中并列实例化 FIR/IIR 与共同 PID，仅改写路由 RAM。16,320 次端口比对无失配，两次回读及数据/控制统一提交均符合预期。片内提交至路由输入切换为 16 ns；这是功能仿真传播量。
+- [PDH 实际接线](reports/pdh_configuration.json)：对归档 `setup_pdh` 作 AST 核对，13 条数据连接、2 条控制连接；功率判定与解调误差分开，扫描与调制使用独立累加器。
+- [PDH 事件](reports/pdh_events.json)：原始 VCD 的时间标定完成采样点为 22.227 μs，PID 使能采样点为 37.015 μs。
+- [审阅建议与依据](paper_audit/README.md)：贡献归属、技术修正、章节与材料对应关系。
+
+`runtime_aba.py` 保留独立测试平台、参数、激励、CSV、VCD 与日志。该补充集与 `summary.json` 的 82 场景分开统计；`reports/revision_validation.json` 汇总本轮从原始 RTL 重新运行的结果及归档 CSV 一致性。
+
+仅重画本轮图件可运行：
+
+```sh
+python3 python_test/plot_results.py --only pdh runtime_reconfiguration pdh_wiring
+python3 tools/audit_thesis.py
+```
+
+完整重画仍使用 `plot_results.py`。局部绘图保留其他图件及其清单记录。
+
+公式渲染检查另采用 Node.js 22.12 及以上版本和锁定的 KaTeX/Markdown 依赖：运行 `npm ci --prefix tools --ignore-scripts` 后执行 `npm --prefix tools run check:math`。结构检查与渲染报告分别保存为 `reports/paper_structure.json` 和 `reports/thesis_math.json`。运行 `python3 python_test/replay_validation.py` 可在临时目录复跑并核对归档数据，保持原有基准数据不变。

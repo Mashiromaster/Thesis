@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Check chapter references, numbered figures, bibliography and generated text."""
+
+import json
+from pathlib import Path
+import re
+
+from sync_thesis import CHAPTERS, THESIS, generated
+
+
+def audit():
+    errors=[]
+    chapter_text={name:(THESIS/name).read_text() for name in CHAPTERS}
+    sections={}
+    for name,text in chapter_text.items():
+        for n,line in enumerate(text.splitlines(),1):
+            match=re.match(r"#{2,3} (\d+(?:\.\d+)+)\s",line)
+            if match:
+                key=match[1]
+                if key in sections: errors.append(f"Duplicate section {key}")
+                sections[key]={"file":name,"line":n}
+    figures=[]
+    cross_references=0
+    citations=set()
+    for name,text in chapter_text.items():
+        lines=text.splitlines()
+        for n,line in enumerate(lines):
+            # Count explicit section references, not numbers within equations.
+            for ref in re.findall(r"(?:第\s*|见\s*)(\d+\.\d+(?:\.\d+)?)\s*节",line):
+                cross_references+=1
+                if ref not in sections: errors.append(f"{name}:{n+1}: missing section {ref}")
+            image=re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)",line)
+            if image:
+                path=THESIS/image[2]
+                if not path.is_file(): errors.append(f"{name}:{n+1}: missing image {image[2]}")
+                following=next((x for x in lines[n+1:] if x.strip()),"")
+                caption=re.match(r"图 (\d+-\d+)\s",following)
+                if not caption: errors.append(f"{name}:{n+1}: image needs numbered caption")
+                else: figures.append({"number":caption[1],"path":image[2],"file":name})
+        prose=re.sub(r"`[^`]*`","",text)
+        for group in re.findall(r"\[(\d+(?:\s*[,，–-]\s*\d+)*)\]",prose):
+            if "–" in group or "-" in group:
+                start,end=map(int,re.split("[–-]",group));citations.update(range(start,end+1))
+            else: citations.update(map(int,re.split("[,，]",group)))
+    refs=(THESIS/"参考文献.md").read_text()
+    numbers=[int(x) for x in re.findall(r"^\[(\d+)\]",refs,re.M)]
+    if numbers!=list(range(1,len(numbers)+1)): errors.append("Bibliography numbers are not consecutive")
+    if citations-set(numbers): errors.append(f"Unknown citations: {citations-set(numbers)}")
+    if set(numbers)-citations: errors.append(f"Uncited references: {set(numbers)-citations}")
+    figure_ids=[x["number"] for x in figures]
+    if len(set(figure_ids))!=len(figure_ids): errors.append("Duplicate figure numbers")
+    for chapter in range(1,7):
+        actual=[int(x.split("-")[1]) for x in figure_ids if x.startswith(str(chapter)+"-")]
+        if actual!=list(range(1,len(actual)+1)): errors.append(f"Nonconsecutive figures in chapter {chapter}")
+    for name,text in generated().items():
+        if (THESIS/name).read_text()!=text: errors.append(f"Generated manuscript is stale: {name}")
+    catalog=json.loads((THESIS.parent/"python_test/figures/catalog.json").read_text())
+    if {Path(x["path"]).stem for x in figures}!={x["id"] for x in catalog}:
+        errors.append("Manuscript figure paths differ from the figure catalog")
+    report={"passed":not errors,"chapters":len(CHAPTERS),"sections":len(sections),
+      "figures":figures,"figure_count":len(figures),"bibliography_entries":len(numbers),
+      "cited_references":sorted(citations),"explicit_section_references":cross_references,"errors":errors}
+    return report
+
+
+if __name__=="__main__":
+    result=audit()
+    output=THESIS.parent/"python_test/reports/paper_structure.json"
+    output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
+    print(json.dumps({k:v for k,v in result.items() if k!="figures"},ensure_ascii=False,indent=2))
+    raise SystemExit(0 if result["passed"] else 1)

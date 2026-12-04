@@ -1,0 +1,16 @@
+{
+  "name": "thesis-validation-tools",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "check:math": "node check_math.cjs"
+  },
+  "dependencies": {
+    "katex": "0.19.1",
+    "markdown-it": "15.0.3",
+    "markdown-it-texmath": "1.0.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

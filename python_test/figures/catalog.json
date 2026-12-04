@@ -121,19 +121,21 @@
   },
   {
     "id": "pdh_manual",
-    "title": "PDH 手动扫描、锁定与失锁退出的 RTL 波形",
+    "title": "PDH 手动模式的持续判定与控制交接",
     "cases": [
       "pdh_manual"
     ],
-    "png_sha256": "2a0b3e41c5b3f0f3ad1a38135b5e760c843b7b1d39b6a3f5fd04a85c8eaea02b"
+    "png_sha256": "89a21d2c9c4c6a0c8101c8e87e4c09cbdd85e111f7c8c1e70bf930889ec3655e"
   },
   {
     "id": "pdh_auto",
-    "title": "PDH 自动幅度、时间标定与锁定控制波形",
+    "title": "PDH 自动标定、实际扫描输入与 PID 接管",
     "cases": [
-      "pdh_auto"
+      "pdh_auto",
+      "pdh_events"
     ],
-    "png_sha256": "e42b46cea56f45fd231678ebc8abdd3d4adc5cce1006bcb50e5c477edd0f014c"
+    "png_sha256": "1c57f2b056d116370d883153c1bb771552c665dd28c0cd46a122fbc81fad2b5b",
+    "time_basis": "original_simulation_sample_time_ns"
   },
   {
     "id": "scalo_calibration",
@@ -150,5 +152,22 @@
       "parameter_ram256_atomic"
     ],
     "png_sha256": "a2166a52552ab49275a3f40a611d50ac39e6b3f8225c49e190b3f974ff887146"
+  },
+  {
+    "id": "runtime_aba",
+    "title": "固定 RTL 中 A→B→A 拓扑切换与配置回读",
+    "cases": [
+      "runtime_aba"
+    ],
+    "png_sha256": "ca70fa9754b8f26d26bb5665ec8110f7c9cbf318a709627b24c9bd9ce8c00613"
+  },
+  {
+    "id": "pdh_wiring",
+    "title": "PDH 配置的功率判定、解调误差与执行器路径",
+    "cases": [
+      "pdh_configuration"
+    ],
+    "png_sha256": "90cbf5b3d320ed571c830cc1242cdda8ac6172be92af94c7d08992fe80fa5d3d",
+    "evidence_type": "archived_source_configuration"
   }
 ]

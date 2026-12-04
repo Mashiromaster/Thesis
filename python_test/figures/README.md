@@ -1,6 +1,6 @@
-# 仿真波形图索引
+# 论文图件与数据索引
 
-图片均来自归档的 RTL 仿真数据，矢量版本可用于论文排版。
+波形来自归档 RTL 数据；PDH 接线图来自归档配置。各图提供可用于论文排版的矢量版本。
 
 ## DDS 正弦、余弦与扫描锯齿波的 RTL 仿真
 
@@ -8,7 +8,7 @@
 
 [PNG](generator_chain.png) · [SVG](generator_chain.svg) · [PDF](generator_chain.pdf)
 
-对应测试：[generator_chain](../reports/generator_chain.json)
+对应依据：[generator_chain](../reports/generator_chain.json)
 
 ## CORDIC 正余弦输出与定点误差
 
@@ -16,7 +16,7 @@
 
 [PNG](cordic_precision.png) · [SVG](cordic_precision.svg) · [PDF](cordic_precision.pdf)
 
-对应测试：[cordic_sine](../reports/cordic_sine.json)
+对应依据：[cordic_sine](../reports/cordic_sine.json)
 
 ## 反 CORDIC 相位解算与定点误差
 
@@ -24,7 +24,7 @@
 
 [PNG](atan2_precision.png) · [SVG](atan2_precision.svg) · [PDF](atan2_precision.pdf)
 
-对应测试：[cordic_atan2](../reports/cordic_atan2.json)
+对应依据：[cordic_atan2](../reports/cordic_atan2.json)
 
 ## 相位累加器的暂停、复位与反馈调节
 
@@ -32,7 +32,7 @@
 
 [PNG](dds_control.png) · [SVG](dds_control.svg) · [PDF](dds_control.pdf)
 
-对应测试：[dds_phase](../reports/dds_phase.json)、[dds_feedback](../reports/dds_feedback.json)
+对应依据：[dds_phase](../reports/dds_phase.json)、[dds_feedback](../reports/dds_feedback.json)
 
 ## 16、32 与 64 抽头 FIR 的时域和频域响应
 
@@ -40,7 +40,7 @@
 
 [PNG](fir_responses.png) · [SVG](fir_responses.svg) · [PDF](fir_responses.pdf)
 
-对应测试：[fir16_impulse](../reports/fir16_impulse.json)、[fir16_step](../reports/fir16_step.json)、[fir16_multitone](../reports/fir16_multitone.json)、[fir32_impulse](../reports/fir32_impulse.json)、[fir32_step](../reports/fir32_step.json)、[fir32_multitone](../reports/fir32_multitone.json)、[fir64_impulse](../reports/fir64_impulse.json)、[fir64_step](../reports/fir64_step.json)、[fir64_multitone](../reports/fir64_multitone.json)
+对应依据：[fir16_impulse](../reports/fir16_impulse.json)、[fir16_step](../reports/fir16_step.json)、[fir16_multitone](../reports/fir16_multitone.json)、[fir32_impulse](../reports/fir32_impulse.json)、[fir32_step](../reports/fir32_step.json)、[fir32_multitone](../reports/fir32_multitone.json)、[fir64_impulse](../reports/fir64_impulse.json)、[fir64_step](../reports/fir64_step.json)、[fir64_multitone](../reports/fir64_multitone.json)
 
 ## 四阶 IIR 低通的时域、频域及浮点参考比较
 
@@ -48,7 +48,7 @@
 
 [PNG](iir_responses.png) · [SVG](iir_responses.svg) · [PDF](iir_responses.pdf)
 
-对应测试：[iir_lowpass_impulse](../reports/iir_lowpass_impulse.json)、[iir_lowpass_step](../reports/iir_lowpass_step.json)、[iir_lowpass_multitone](../reports/iir_lowpass_multitone.json)
+对应依据：[iir_lowpass_impulse](../reports/iir_lowpass_impulse.json)、[iir_lowpass_step](../reports/iir_lowpass_step.json)、[iir_lowpass_multitone](../reports/iir_lowpass_multitone.json)
 
 ## 数字混频器的时域输出与和差频分量
 
@@ -56,7 +56,7 @@
 
 [PNG](mixer_response.png) · [SVG](mixer_response.svg) · [PDF](mixer_response.pdf)
 
-对应测试：[mixer_tones](../reports/mixer_tones.json)
+对应依据：[mixer_tones](../reports/mixer_tones.json)
 
 ## 二维线性变换的输入与输出
 
@@ -64,7 +64,7 @@
 
 [PNG](linear_transform.png) · [SVG](linear_transform.svg) · [PDF](linear_transform.pdf)
 
-对应测试：[linear_iq](../reports/linear_iq.json)
+对应依据：[linear_iq](../reports/linear_iq.json)
 
 ## 缩放模块的限幅和锯齿波幅度控制
 
@@ -72,7 +72,7 @@
 
 [PNG](scaler_response.png) · [SVG](scaler_response.svg) · [PDF](scaler_response.pdf)
 
-对应测试：[scaler_limit](../reports/scaler_limit.json)、[sawtooth_scaler](../reports/sawtooth_scaler.json)
+对应依据：[scaler_limit](../reports/scaler_limit.json)、[sawtooth_scaler](../reports/sawtooth_scaler.json)
 
 ## 相位解卷绕的模边界处理与复位
 
@@ -80,7 +80,7 @@
 
 [PNG](phase_unwrap.png) · [SVG](phase_unwrap.svg) · [PDF](phase_unwrap.pdf)
 
-对应测试：[phase_unwrap](../reports/phase_unwrap.json)
+对应依据：[phase_unwrap](../reports/phase_unwrap.json)
 
 ## PID 各通路、漏积分及抗积分饱和响应
 
@@ -88,7 +88,7 @@
 
 [PNG](pid_responses.png) · [SVG](pid_responses.svg) · [PDF](pid_responses.pdf)
 
-对应测试：[pid_proportional](../reports/pid_proportional.json)、[pid_integral](../reports/pid_integral.json)、[pid_derivative](../reports/pid_derivative.json)、[pid_leaky](../reports/pid_leaky.json)、[pid_saturation](../reports/pid_saturation.json)
+对应依据：[pid_proportional](../reports/pid_proportional.json)、[pid_integral](../reports/pid_integral.json)、[pid_derivative](../reports/pid_derivative.json)、[pid_leaky](../reports/pid_leaky.json)、[pid_saturation](../reports/pid_saturation.json)
 
 ## 动态信号路由的切换、保持、禁用及控制通道
 
@@ -96,23 +96,23 @@
 
 [PNG](router_switch.png) · [SVG](router_switch.svg) · [PDF](router_switch.pdf)
 
-对应测试：[router_switch](../reports/router_switch.json)
+对应依据：[router_switch](../reports/router_switch.json)
 
-## PDH 手动扫描、锁定与失锁退出的 RTL 波形
+## PDH 手动模式的持续判定与控制交接
 
-![PDH 手动扫描、锁定与失锁退出的 RTL 波形](pdh_manual.png)
+![PDH 手动模式的持续判定与控制交接](pdh_manual.png)
 
 [PNG](pdh_manual.png) · [SVG](pdh_manual.svg) · [PDF](pdh_manual.pdf)
 
-对应测试：[pdh_manual](../reports/pdh_manual.json)
+对应依据：[pdh_manual](../reports/pdh_manual.json)
 
-## PDH 自动幅度、时间标定与锁定控制波形
+## PDH 自动标定、实际扫描输入与 PID 接管
 
-![PDH 自动幅度、时间标定与锁定控制波形](pdh_auto.png)
+![PDH 自动标定、实际扫描输入与 PID 接管](pdh_auto.png)
 
 [PNG](pdh_auto.png) · [SVG](pdh_auto.svg) · [PDF](pdh_auto.pdf)
 
-对应测试：[pdh_auto](../reports/pdh_auto.json)
+对应依据：[pdh_auto](../reports/pdh_auto.json)、[pdh_events](../reports/pdh_events.json)
 
 ## SCALO 相位差分、滑动窗估计与本振校准
 
@@ -120,7 +120,7 @@
 
 [PNG](scalo_calibration.png) · [SVG](scalo_calibration.svg) · [PDF](scalo_calibration.pdf)
 
-对应测试：[scalo_calibration](../reports/scalo_calibration.json)
+对应依据：[scalo_calibration](../reports/scalo_calibration.json)
 
 ## 参数影子写入、原子提交与掩码更新
 
@@ -128,4 +128,20 @@
 
 [PNG](parameter_atomic.png) · [SVG](parameter_atomic.svg) · [PDF](parameter_atomic.pdf)
 
-对应测试：[parameter_ram256_atomic](../reports/parameter_ram256_atomic.json)
+对应依据：[parameter_ram256_atomic](../reports/parameter_ram256_atomic.json)
+
+## 固定 RTL 中 A→B→A 拓扑切换与配置回读
+
+![固定 RTL 中 A→B→A 拓扑切换与配置回读](runtime_aba.png)
+
+[PNG](runtime_aba.png) · [SVG](runtime_aba.svg) · [PDF](runtime_aba.pdf)
+
+对应依据：[runtime_aba](../reports/runtime_aba.json)
+
+## PDH 配置的功率判定、解调误差与执行器路径
+
+![PDH 配置的功率判定、解调误差与执行器路径](pdh_wiring.png)
+
+[PNG](pdh_wiring.png) · [SVG](pdh_wiring.svg) · [PDF](pdh_wiring.pdf)
+
+对应依据：[pdh_configuration](../reports/pdh_configuration.json)

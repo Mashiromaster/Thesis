@@ -292,38 +292,133 @@ def router():
 
 
 def pdh():
-    d=load("pdh_manual");q=slice(160,1250)
-    fig,axes=plt.subplots(3,1,figsize=(8,7))
-    axes[0].plot(times(d)[q],d["sig_in"][q],label="扫描信号")
-    axes[0].axhline(-1000,color=COLORS[1],linestyle=":",label="扫描阈值")
+    from audit_pdh import events
+    d=load("pdh_manual");q=slice(160,1250);t=d["time_ns"]/1000
+    fig,axes=plt.subplots(3,1,figsize=(8,7.4),sharex=True)
+    axes[0].step(t[q],d["sig_in"][q],where="post",label="判定输入（仿真激励）")
+    axes[0].axhline(-1000,color=COLORS[1],linestyle=":",label="捕获阈值")
     axes[0].axhline(3000,color=COLORS[2],linestyle=":",label="失锁阈值")
-    axes[0].legend(ncol=3)
-    style(axes[0],"(a) 输入及判定阈值")
-    axes[1].plot(times(d)[q],d["vcd_time_counter"][q])
-    style(axes[1],"(b) 过阈持续时间计数",ylabel="时钟周期")
-    for j,(key,label) in enumerate((("rtl_pid_enable","PID"),("rtl_mixer_enable","混频器"),("rtl_sawtooth_enable","扫描"))):
-        axes[2].step(times(d)[q],d[key][q]+j*1.5,where="post",label=label)
-    axes[2].legend(ncol=3);axes[2].set_yticks([0,1.5,3],["PID","混频器","扫描"])
-    style(axes[2],"(c) 扫描、锁定和失锁退出的控制交接",ylabel="控制电平（低有效）")
-    save(fig,"pdh_manual","PDH 手动扫描、锁定与失锁退出的 RTL 波形",["pdh_manual"])
-    d=load("pdh_auto");q=slice(160,11000)
-    fig,axes=plt.subplots(3,1,figsize=(8,8))
-    axes[0].plot(times(d)[q],d["sig_in"][q],label="共振扫描测试激励",linewidth=1)
-    axes[0].plot(times(d)[q],d["vcd_auto_scan_threshold"][q],label="自动扫描阈值")
-    axes[0].plot(times(d)[q],d["vcd_auto_lock_threshold"][q],label="自动锁定阈值")
-    axes[0].legend(ncol=2,loc="upper right")
-    axes[0].set_ylim(-16000,22000)
-    style(axes[0],"(a) 周期扫描输入与自动幅度标定")
-    axes[1].plot(times(d)[q],d["vcd_scan_duration"][q],label="扫描时间门限")
-    axes[1].plot(times(d)[q],d["vcd_lock_duration"][q],label="失锁时间门限")
-    axes[1].legend(ncol=2)
-    style(axes[1],"(b) 从 VCD 提取的自动时间标定",ylabel="时钟周期")
-    for j,(key,label) in enumerate((("rtl_pid_enable","PID"),("rtl_mixer_enable","混频器"),("rtl_sawtooth_enable","扫描"))):
-        axes[2].step(times(d)[q],d[key][q]+j*1.5,where="post",label=label)
-    axes[2].set_yticks([0,1.5,3],["PID","混频器","扫描"])
-    axes[2].legend(ncol=3)
-    style(axes[2],"(c) 自动标定后的锁定交接",ylabel="控制电平（低有效）")
-    save(fig,"pdh_auto","PDH 自动幅度、时间标定与锁定控制波形",["pdh_auto"])
+    axes[0].legend(ncol=3,fontsize=8)
+    style(axes[0],"(a) 功率判定支路的合成输入及阈值",xlabel="仿真采样时间 / μs")
+    axes[1].step(t[q],d["vcd_time_counter"][q],where="post")
+    style(axes[1],"(b) 连续过阈计数",xlabel="仿真采样时间 / μs",ylabel="时钟周期")
+    controls=(("rtl_pid_enable","PID 控制"),("rtl_mixer_enable","混频器控制"),("rtl_sawtooth_enable","扫描控制"))
+    for j,(key,label) in enumerate(controls):
+        axes[2].step(t[q],d[key][q]+j*1.5,where="post",label=label)
+    axes[2].legend(ncol=3,fontsize=8);axes[2].set_yticks([0,1,1.5,2.5,3,4],["0","1","0","1","0","1"])
+    style(axes[2],"(c) 状态机控制端口（各轨道 0/1，0 为使能）",xlabel="仿真采样时间 / μs",ylabel="控制电平")
+    for ax in axes: ax.set_xlim(t[q.start],t[q.stop-1])
+    save(fig,"pdh_manual","PDH 手动模式的持续判定与控制交接",["pdh_manual"])
+
+    d=load("pdh_auto");q=slice(160,10500);t=d["time_ns"]/1000
+    ev=events()
+    (ROOT/"reports/pdh_events.json").write_text(json.dumps(ev,ensure_ascii=False,indent=2)+"\n")
+    fig,axes=plt.subplots(4,1,figsize=(8.4,9),sharex=True)
+    axes[0].step(t[q],d["sig_in"][q],where="post",label="判定输入（仿真激励）",linewidth=.9)
+    axes[0].plot(t[q],d["vcd_auto_scan_threshold"][q],label="捕获阈值",linestyle="--")
+    axes[0].plot(t[q],d["vcd_auto_lock_threshold"][q],label="失锁阈值",linestyle=":")
+    axes[0].legend(ncol=3,fontsize=8)
+    style(axes[0],"(a) 判定输入与幅度标定阈值",xlabel="仿真采样时间 / μs")
+    axes[1].step(t[q],d["saw_input"][q],where="post",label="saw_input：实际回扫检测输入",linewidth=.9)
+    jumps=np.flatnonzero(d["vcd_sawtooth_jump"]==1)
+    jumps=jumps[(jumps>=q.start)&(jumps<q.stop)]
+    axes[1].scatter(t[jumps],d["saw_input"][jumps],marker="v",s=23,color=COLORS[1],label="RTL 检出的扫描边界",zorder=4)
+    axes[1].legend(ncol=2,fontsize=8)
+    style(axes[1],"(b) 扫描输入与回扫事件",xlabel="仿真采样时间 / μs",ylabel="有符号相位码")
+    axes[2].step(t[q],d["vcd_scan_duration"][q],where="post",label="捕获门限：400 周期")
+    axes[2].step(t[q],d["vcd_lock_duration"][q],where="post",label="失锁门限：3200 周期")
+    axes[2].legend(ncol=2,loc="upper left",fontsize=8)
+    style(axes[2],"(c) 时间标定结果",xlabel="仿真采样时间 / μs",ylabel="时钟周期")
+    for j,(key,label) in enumerate(controls):
+        axes[3].step(t[q],d[key][q]+j*1.5,where="post",label=label)
+    axes[3].legend(ncol=3,loc="upper left",fontsize=8)
+    axes[3].set_yticks([0,1,1.5,2.5,3,4],["0","1","0","1","0","1"])
+    style(axes[3],"(d) PID 接管与扫描保持的控制交接",xlabel="仿真采样时间 / μs",ylabel="控制电平")
+    for key,color in (("time_calibration_done",COLORS[2]),("pid_takeover",COLORS[3])):
+        when=ev["events"][key]["time_ns"]/1000
+        for ax in axes: ax.axvline(when,color=color,linestyle="--",linewidth=.8,alpha=.7)
+    done=ev["events"]["time_calibration_done"]["time_ns"]/1000
+    take=ev["events"]["pid_takeover"]["time_ns"]/1000
+    axes[2].annotate(f"时间标定完成\n{done:.3f} μs",xy=(done,3200),xytext=(done-8,2000),fontsize=8,color=COLORS[2],arrowprops={"arrowstyle":"->","color":COLORS[2]})
+    axes[3].annotate(f"PID 接管\n{take:.3f} μs",xy=(take,0),xytext=(take-8,.35),fontsize=8,color=COLORS[3],arrowprops={"arrowstyle":"->","color":COLORS[3]})
+    for ax in axes: ax.set_xlim(t[q.start],t[q.stop-1])
+    save(fig,"pdh_auto","PDH 自动标定、实际扫描输入与 PID 接管",["pdh_auto","pdh_events"])
+    CATALOG[-1]["time_basis"]="original_simulation_sample_time_ns"
+
+
+def runtime_reconfiguration():
+    d=load("runtime_aba");r=json.loads((ROOT/"reports/runtime_aba.json").read_text())
+    t=d["time_ns"]/1000;q=slice(300,1700)
+    fig,axes=plt.subplots(3,1,figsize=(8.5,8.4))
+    axes[0].plot(t[q],d["rtl_fir"][q],label="持续运行的 FIR 分支",color=".7",linewidth=.8)
+    axes[0].plot(t[q],d["rtl_iir"][q],label="持续运行的 IIR 分支",color=COLORS[2],alpha=.5,linewidth=.8)
+    axes[0].plot(t[q],d["rtl_monitor"][q],label="路由后的 PID 输出",color=COLORS[0],linewidth=1)
+    first,last=[e["router_effective_cycle"] for e in r["events"]]
+    axes[0].axvspan(t[first],t[last],color=COLORS[1],alpha=.1)
+    axes[0].legend(ncol=3,fontsize=8,loc="lower left")
+    for x,label in ((t[450],"A：FIR → PID"),(t[880],"B：IIR → PID"),(t[1430],"A：FIR → PID")):
+        axes[0].text(x,10500,label,ha="center",fontsize=9)
+    style(axes[0],"(a) 同一固定 RTL 设计中的运行时往返切换",xlabel="仿真采样时间 / μs")
+    axes[0].set_xlim(t[q.start],t[q.stop-1]);axes[0].set_ylim(-13000,13000)
+    z=slice(594,640)
+    sel=np.array([(int(x)>>16)&63 for x in d["rtl_route_word"]])
+    axes[1].step(t[z],sel[z],where="post",label="有效路由源：1=FIR，2=IIR")
+    axes[1].step(t[z],d["wval_in"][z],where="post",label="提交输入",color=COLORS[1])
+    for cycle,label,yy in ((620,"提交",1.08),(622,"参数生效",1.48),(624,"路由输入生效",1.82)):
+        axes[1].axvline(t[cycle],linestyle=":",color=".45",linewidth=.7)
+        axes[1].annotate(label,xy=(t[cycle],yy),xytext=(t[cycle]+.006,yy),fontsize=8)
+    axes[1].legend(ncol=2,fontsize=8,loc="lower right");axes[1].set_ylim(-.15,2.35)
+    style(axes[1],"(b) 影子写入与提交后的片内传播（局部放大）",xlabel="仿真采样时间 / μs",ylabel="源编号 / 提交电平")
+    idx=np.arange(384,512);local=(idx-384)*4
+    axes[2].step(local,d["rtl_monitor"][idx],where="post",label="切换前 A")
+    axes[2].step(local,d["rtl_monitor"][idx+1024],where="post",linestyle="--",label="切回后 A（周期对齐）")
+    axes[2].legend(ncol=2,fontsize=8,loc="lower left")
+    axes[2].set_ylim(-13000,12000)
+    axes[2].text(.98,.08,f"128 点对齐窗口最大差值：{r['A_return_max_error_lsb']} LSB",ha="right",va="bottom",transform=axes[2].transAxes,fontsize=9,bbox={"facecolor":"white","edgecolor":"none","alpha":.85})
+    style(axes[2],"(c) 周期激励下 A 构型的返回一致性",xlabel="窗口内相对时间 / ns")
+    save(fig,"runtime_aba","固定 RTL 中 A→B→A 拓扑切换与配置回读",["runtime_aba"])
+
+
+def pdh_wiring():
+    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+    from audit_pdh import configuration
+    audit=configuration()
+    (ROOT/"reports/pdh_configuration.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2)+"\n")
+    fig,ax=plt.subplots(figsize=(13.2,7.1));ax.set_xlim(-.2,17.5);ax.set_ylim(-2,8.3);ax.axis("off")
+    blue,orange,green,purple=COLORS
+    def box(x,y,text,width=1.55,height=.85,color=blue):
+        ax.add_patch(FancyBboxPatch((x-width/2,y-height/2),width,height,boxstyle="round,pad=0.06",facecolor="white",edgecolor=color,linewidth=1.4,zorder=4))
+        ax.text(x,y,text,ha="center",va="center",fontsize=9,zorder=5)
+    def line(points,color=blue,dashed=False,label=None,where=None):
+        for a,b in zip(points[:-2],points[1:-1]): ax.plot([a[0],b[0]],[a[1],b[1]],color=color,linewidth=1.4,linestyle="--" if dashed else "-",zorder=2)
+        ax.add_patch(FancyArrowPatch(points[-2],points[-1],arrowstyle="-|>",mutation_scale=10,linewidth=1.4,color=color,linestyle="--" if dashed else "-",zorder=3))
+        if label: ax.text(*where,label,color=color,fontsize=8,ha="center",va="bottom",bbox={"facecolor":"white","edgecolor":"none","pad":1},zorder=6)
+    ax.text(0,8,"(a) 归档配置中的实际接线：数据路由 13 条，控制路由 2 条",fontsize=12,weight="bold")
+    for x,y,text,c in ((1,7,"ACCM\n调制相位",purple),(4,7,"CORDIC\n正弦参考",purple),(7,7,"OUTPUT_C\nEOM 驱动",purple),
+        (1,4.7,"INPUT_C\n探测器采样",blue),(4,4.7,"MIXER\n同步解调",blue),(6.5,4.7,"FIR\n误差低通",blue),
+        (9,4.7,"PID\n反馈校正",blue),(11.5,4.7,"LTRN\n0.5(PID+扫描)",orange),(14,4.7,"SCALER\n增益/偏置/限幅",orange),
+        (16.5,4.7,"OUTPUT_B\n执行器驱动",orange),(4,2.1,"FIR2\n功率低通",green),(7.8,2.1,"PDH FSM\n捕获/交接",green),
+        (11.5,.8,"ACC2\n独立扫描相位",orange)):
+        box(x,y,text,color=c)
+    line([(1.82,7),(3.17,7)],purple)
+    line([(4.82,7),(6.17,7)],purple)
+    line([(4,6.51),(4,5.19)],purple,label="同一调制参考",where=(5.1,5.9))
+    for a,b,c in ((1,4,blue),(4,6.5,blue),(6.5,9,blue),(9,11.5,blue),(11.5,14,orange),(14,16.5,orange)):
+        line([(a+.82,4.7),(b-.82,4.7)],c)
+    line([(1,4.21),(1,2.1),(3.17,2.1)],green,label="判定功率支路",where=(1.8,2.5))
+    line([(4.82,2.1),(6.97,2.1)],green,label="sig_in",where=(5.85,2.2))
+    line([(11.5,1.29),(11.5,4.21)],orange,label="扫描 + 保持值",where=(12.5,3.0))
+    line([(10.67,.8),(7.8,.8),(7.8,1.61)],orange,label="saw_input",where=(8.9,.9))
+    line([(7.8,2.59),(7.8,3.55),(9,3.55),(9,4.21)],green,True,label="PID_RESET",where=(8.5,3.6))
+    line([(8.62,2.1),(10,2.1),(10,.45),(10.67,.45)],green,True,label="ACC2_PAUSE",where=(9.6,2.25))
+    ax.text(13.7,1.2,"实线：数据信号\n虚线：复位/暂停控制\n混频器控制输出未接入本配置",fontsize=9,ha="center",va="center",bbox={"facecolor":"#f4f6f8","edgecolor":"none","pad":6})
+    ax.text(0,-.3,"(b) 状态交接所依赖的观测量",fontsize=11,weight="bold")
+    steps=[("手动捕获","功率阈值 + 连续计数"),("自动标定","功率极值 + 扫描边界\n过阈持续时间"),("进入锁定","解除 PID 复位\n暂停 ACC2 扫描"),("失锁退出","功率阈值 + 持续计数\n结合 pc_cmd 命令")]
+    for i,(title,desc) in enumerate(steps):
+        x=1.8+i*4.3
+        box(x,-1.25,title+"\n"+desc,width=3.9,height=1.02,color=green if i<2 else orange)
+    save(fig,"pdh_wiring","PDH 配置的功率判定、解调误差与执行器路径",["pdh_configuration"])
+    CATALOG[-1]["evidence_type"]="archived_source_configuration"
 
 
 def scalo():
@@ -367,17 +462,28 @@ def parameter_ram():
     save(fig,"parameter_atomic","参数影子写入、原子提交与掩码更新",["parameter_ram256_atomic"])
 
 
-def make_all():
+def make_all(selected=None):
     configure()
     CATALOG.clear()
-    for fn in (generators,cordics,dds_control,fir,iir,mixer_and_linear,scaler_unwrap,pid,router,pdh,scalo,parameter_ram): fn()
+    functions=(generators,cordics,dds_control,fir,iir,mixer_and_linear,scaler_unwrap,pid,router,pdh,scalo,parameter_ram,runtime_reconfiguration,pdh_wiring)
+    previous=json.loads((ROOT/"figures/catalog.json").read_text()) if selected else []
+    for fn in functions:
+        if not selected or fn.__name__ in selected: fn()
+    if selected:
+        changed={entry["id"]:entry for entry in CATALOG}
+        merged=[changed.pop(entry["id"],entry) for entry in previous]
+        merged.extend(changed.values());CATALOG[:]=merged
     (ROOT/"figures/catalog.json").write_text(json.dumps(CATALOG,ensure_ascii=False,indent=2)+"\n")
-    gallery=["# 仿真波形图索引","","图片均来自归档的 RTL 仿真数据，矢量版本可用于论文排版。",""]
+    gallery=["# 论文图件与数据索引","","波形来自归档 RTL 数据；PDH 接线图来自归档配置。各图提供可用于论文排版的矢量版本。",""]
     for entry in CATALOG:
         name=entry["id"]
-        gallery += ["## "+entry["title"],"",f"![{entry['title']}]({name}.png)","",f"[PNG]({name}.png) · [SVG]({name}.svg) · [PDF]({name}.pdf)","","对应测试："+"、".join(f"[{c}](../reports/{c}.json)" for c in entry["cases"]),""]
+        gallery += ["## "+entry["title"],"",f"![{entry['title']}]({name}.png)","",f"[PNG]({name}.png) · [SVG]({name}.svg) · [PDF]({name}.pdf)","","对应依据："+"、".join(f"[{c}](../reports/{c}.json)" for c in entry["cases"]),""]
     (ROOT/"figures/README.md").write_text("\n".join(gallery))
-    print(f"Wrote {len(CATALOG)} figures in PNG, SVG and PDF")
+    print(f"Catalog contains {len(CATALOG)} figures in PNG, SVG and PDF")
 
 
-if __name__=="__main__": make_all()
+if __name__=="__main__":
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only",nargs="+",help="Regenerate selected function groups, keeping other exports unchanged")
+    make_all(parser.parse_args().only)

@@ -1,0 +1,31 @@
+{
+  "name": "pdh_events",
+  "passed": true,
+  "sample_time_ns": "4*n+3",
+  "events": {
+    "amplitude_thresholds_ready": {
+      "cycle": 1463,
+      "time_ns": 5855
+    },
+    "time_calibration_done": {
+      "cycle": 5556,
+      "time_ns": 22227
+    },
+    "pid_takeover": {
+      "cycle": 9253,
+      "time_ns": 37015
+    }
+  },
+  "jump_cycles_before_takeover": [
+    1184,
+    3232,
+    5280,
+    7328
+  ],
+  "scan_threshold_codes": -5000,
+  "lock_threshold_codes": 5000,
+  "scan_duration_cycles": 400,
+  "lock_duration_cycles": 3200,
+  "measurement_done_source": "tb_pdh_state_machine.dut.measurement_done",
+  "scope": "Synthetic power-decision stimulus and FSM control outputs; no optical plant model."
+}

@@ -8,17 +8,20 @@
 | 第二章 硬件架构与数字控制实现 | 控制理论、平台分层、板级接口、动态路由、DSP 模块与性能预算 | [第二章](毕业论文初稿/第二章_硬件架构与数字控制实现.md) |
 | 第三章 上位机软件设计 | 通信封装、参数映射、校准流程和可视化节点编辑 | [第三章](毕业论文初稿/第三章_上位机软件设计.md) |
 | 第四章 大语言模型智能体辅助设计系统 | 工具调用、错误反馈、知识库、代码生成、仿真反馈驱动的工具级 RSI 机制及可靠性边界 | [第四章](毕业论文初稿/第四章_Agent辅助设计系统.md) |
-| 第五章 实验设计与验证 | 板级与功能测试、PDH 和双梳应用实现及智能体闭环验证 | [第五章](毕业论文初稿/第五章_实验设计与验证.md) |
-| 第六章 总结与展望 | 已完成工作、主要贡献、现存不足和后续方向 | [第六章](毕业论文初稿/第六章_总结与展望.md) |
+| 第五章 实验设计与验证 | RTL 与运行时切换结果、PDH/双梳控制交接及分层测量 | [第五章](毕业论文初稿/第五章_实验设计与验证.md) |
+| 第六章 总结与展望 | 研究结果、贡献依据、适用范围和扩展方向 | [第六章](毕业论文初稿/第六章_总结与展望.md) |
 
 配套文件：[摘要](毕业论文初稿/摘要.md) · [目录](毕业论文初稿/目录.md) · [参考文献](毕业论文初稿/参考文献.md) · [全文](毕业论文初稿/全文.md) · [论文结构与实验复现说明](毕业论文初稿/初稿说明.md)。选题阶段的 [原始提纲](蒋政毕业设计提纲.md) 保留作历史参考。
 
 ## 模块仿真与论文插图
 
-[`python_test/`](python_test/README.md) 保存原始 RTL 快照、Python 定点模型、VHDL 测试平台、逐周期激励、CSV 数据、VCD 波形和 16 组 PNG/SVG/PDF 插图。82 个场景覆盖 13 类核心模块、8 档参数存储器及实际级联的正弦/锯齿波发生链路；图形已插入第二、三、五章和全文。运行结果见 [`summary.json`](python_test/reports/summary.json)。
+[`python_test/`](python_test/README.md) 保存原始 RTL 快照、Python 定点模型、VHDL 测试平台、逐周期激励、CSV 数据、VCD 波形和 18 组 PNG/SVG/PDF 图件。82 个场景覆盖 13 类核心模块、8 档参数存储器及实际级联的正弦/锯齿波发生链路；图形已插入第二、三、五章和全文。运行结果见 [`summary.json`](python_test/reports/summary.json)。
 
 ```sh
-python3 python_test/run.py
+python3 python_test/run.py --no-plots
+python3 python_test/runtime_aba.py
+python3 python_test/audit_pdh.py
+python3 python_test/plot_results.py
 python3 -m unittest discover -s python_test/tests -v
 python3 tools/sync_thesis.py --check
 ```
@@ -27,6 +30,17 @@ python3 tools/sync_thesis.py --check
 
 ## 写作与验证状态
 
-论文以可配置的 FPGA 控制平台为研究主体，PDH 与双光梳是两类应用案例。第四章介绍经验证的 Vivado 仿真反馈与 ReAct 修正闭环；第五章按板级性能、模块功能、跨应用切换和光学控制过程组织实验分析。实验复现所用的器件配置、工具约束、波形与日志记录格式见论文结构与实验复现说明。
+论文以可配置的 FPGA 控制平台为研究主体，PDH 与双光梳是两类应用案例。第四章分别说明辅助画布配置、接口框架生成和 Vivado/ReAct 模块扩展的验收流程；第五章报告固定 RTL 的功能与切换结果，单列实现、板级与光学性能的测量口径。实验复现所用的器件配置、工具约束、波形与日志记录格式见论文结构与实验复现说明。
 
 公式采用 Markdown 内的 LaTeX 语法。如需转换为 Word，可在安装 Pandoc 的环境中运行 `pandoc 毕业论文初稿/全文.md --resource-path=毕业论文初稿 -o 论文.docx`，再按学校模板排版。
+
+本轮围绕“运行时重配如何支持不同光学控制流程”修订，修改建议对应关系见[修订与证据索引](python_test/paper_audit/README.md)。82 场景在临时目录复跑通过，归档 CSV 逐字节一致；A→B→A 补充实验另完成 16,320 次端口比对。PDH 实际接线和自动流程波形已按归档配置与原始时标修正。
+
+复跑并比较归档数据，以及检查结构和公式：
+
+```sh
+python3 python_test/replay_validation.py
+python3 tools/audit_thesis.py
+npm ci --prefix tools --ignore-scripts
+npm --prefix tools run check:math
+```
