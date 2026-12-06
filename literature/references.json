@@ -1,0 +1,3434 @@
+[
+  {
+    "title": "Optical atomic clocks",
+    "authors": [
+      {
+        "family": "Ludlow",
+        "given": "Andrew D."
+      },
+      {
+        "family": "Boyd",
+        "given": "Martin M."
+      },
+      {
+        "family": "Ye",
+        "given": "Jun"
+      },
+      {
+        "family": "Peik",
+        "given": "E."
+      },
+      {
+        "family": "Schmidt",
+        "given": "P. O."
+      }
+    ],
+    "author_count": 5,
+    "journal": "Reviews of Modern Physics",
+    "year": 2015,
+    "volume": "87",
+    "issue": "2",
+    "pages": "637-701",
+    "metadata_verification": "publisher-deposited Crossref record and publisher page",
+    "doi": "10.1103/revmodphys.87.637",
+    "type": "journal-article",
+    "topic": "precision_optics",
+    "supported_summary_zh": "综述光学原子钟的技术组成与精度要求，可支撑激光频率稳定及光频测量的研究背景。",
+    "source_url": "https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.87.637",
+    "crossref_url": "https://api.crossref.org/works/10.1103/RevModPhys.87.637",
+    "lookup_date": "2026-12-06",
+    "id": "ludlow2015",
+    "sources": [
+      "https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.87.637",
+      "https://doi.org/10.1103/revmodphys.87.637",
+      "https://api.crossref.org/works/10.1103/revmodphys.87.637"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 1
+  },
+  {
+    "title": "Visible Lasers with Subhertz Linewidths",
+    "authors": [
+      {
+        "family": "Young",
+        "given": "B. C."
+      },
+      {
+        "family": "Cruz",
+        "given": "F. C."
+      },
+      {
+        "family": "Itano",
+        "given": "W. M."
+      },
+      {
+        "family": "Bergquist",
+        "given": "J. C."
+      }
+    ],
+    "author_count": 4,
+    "journal": "Physical Review Letters",
+    "year": 1999,
+    "volume": "82",
+    "issue": "19",
+    "pages": "3799-3802",
+    "metadata_verification": "publisher-deposited Crossref record",
+    "doi": "10.1103/physrevlett.82.3799",
+    "type": "journal-article",
+    "topic": "stable_cavity",
+    "supported_summary_zh": "高精细度隔振 Fabry–Pérot 腔支持可见激光亚赫兹线宽，支撑参考腔反馈稳频的技术背景。",
+    "source_url": "https://doi.org/10.1103/PhysRevLett.82.3799",
+    "crossref_url": "https://api.crossref.org/works/10.1103/PhysRevLett.82.3799",
+    "lookup_date": "2026-12-06",
+    "id": "young1999",
+    "sources": [
+      "https://doi.org/10.1103/PhysRevLett.82.3799",
+      "https://doi.org/10.1103/physrevlett.82.3799",
+      "https://api.crossref.org/works/10.1103/physrevlett.82.3799"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 2
+  },
+  {
+    "title": "A sub-40-mHz-linewidth laser based on a silicon single-crystal optical cavity",
+    "authors": [
+      {
+        "family": "Kessler",
+        "given": "T."
+      },
+      {
+        "family": "Hagemann",
+        "given": "C."
+      },
+      {
+        "family": "Grebing",
+        "given": "C."
+      },
+      {
+        "family": "Legero",
+        "given": "T."
+      },
+      {
+        "family": "Sterr",
+        "given": "U."
+      },
+      {
+        "family": "Riehle",
+        "given": "F."
+      },
+      {
+        "family": "Martin",
+        "given": "M. J."
+      },
+      {
+        "family": "Chen",
+        "given": "L."
+      },
+      {
+        "family": "Ye",
+        "given": "J."
+      }
+    ],
+    "author_count": 9,
+    "journal": "Nature Photonics",
+    "year": 2012,
+    "volume": "6",
+    "issue": "10",
+    "pages": "687-692",
+    "metadata_verification": "publisher-deposited Crossref record and publisher page",
+    "doi": "10.1038/nphoton.2012.217",
+    "type": "journal-article",
+    "topic": "stable_cavity",
+    "supported_summary_zh": "硅单晶参考腔实现极窄线宽激光，支撑精密稳频对腔热噪声、温度和振动控制的要求。",
+    "source_url": "https://www.nature.com/articles/nphoton.2012.217",
+    "crossref_url": "https://api.crossref.org/works/10.1038/nphoton.2012.217",
+    "lookup_date": "2026-12-06",
+    "id": "kessler2012",
+    "sources": [
+      "https://www.nature.com/articles/nphoton.2012.217",
+      "https://doi.org/10.1038/nphoton.2012.217",
+      "https://api.crossref.org/works/10.1038/nphoton.2012.217"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 3
+  },
+  {
+    "title": "1.5 μm Lasers with Sub-10 mHz Linewidth",
+    "authors": [
+      {
+        "family": "Matei",
+        "given": "D. G."
+      },
+      {
+        "family": "Legero",
+        "given": "T."
+      },
+      {
+        "family": "Häfner",
+        "given": "S."
+      },
+      {
+        "family": "Grebing",
+        "given": "C."
+      },
+      {
+        "family": "Weyrich",
+        "given": "R."
+      },
+      {
+        "family": "Zhang",
+        "given": "W."
+      },
+      {
+        "family": "Sonderhouse",
+        "given": "L."
+      },
+      {
+        "family": "Robinson",
+        "given": "J. M."
+      },
+      {
+        "family": "Ye",
+        "given": "J."
+      },
+      {
+        "family": "Riehle",
+        "given": "F."
+      },
+      {
+        "family": "Sterr",
+        "given": "U."
+      }
+    ],
+    "author_count": 11,
+    "journal": "Physical Review Letters",
+    "year": 2017,
+    "volume": "118",
+    "issue": "26",
+    "pages": "263202",
+    "metadata_verification": "publisher-deposited Crossref record",
+    "doi": "10.1103/physrevlett.118.263202",
+    "type": "journal-article",
+    "topic": "stable_cavity",
+    "supported_summary_zh": "独立低温硅腔稳频激光达到毫赫兹级线宽，论文同时讨论线宽、相位噪声与相干时间之间的关系。",
+    "source_url": "https://doi.org/10.1103/PhysRevLett.118.263202",
+    "crossref_url": "https://api.crossref.org/works/10.1103/PhysRevLett.118.263202",
+    "lookup_date": "2026-12-06",
+    "id": "matei2017",
+    "sources": [
+      "https://doi.org/10.1103/PhysRevLett.118.263202",
+      "https://doi.org/10.1103/physrevlett.118.263202",
+      "https://api.crossref.org/works/10.1103/physrevlett.118.263202"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 4
+  },
+  {
+    "title": "Colloquium: Femtosecond optical frequency combs",
+    "authors": [
+      {
+        "family": "Cundiff",
+        "given": "Steven T."
+      },
+      {
+        "family": "Ye",
+        "given": "Jun"
+      }
+    ],
+    "author_count": 2,
+    "journal": "Reviews of Modern Physics",
+    "year": 2003,
+    "volume": "75",
+    "issue": "1",
+    "pages": "325-342",
+    "metadata_verification": "publisher-deposited Crossref record",
+    "doi": "10.1103/revmodphys.75.325",
+    "type": "journal-article",
+    "topic": "frequency_comb",
+    "supported_summary_zh": "综述飞秒光学频率梳的产生、稳定及应用，可支撑重复频率、载波包络偏移与梳齿公式。",
+    "source_url": "https://doi.org/10.1103/RevModPhys.75.325",
+    "crossref_url": "https://api.crossref.org/works/10.1103/RevModPhys.75.325",
+    "lookup_date": "2026-12-06",
+    "id": "cundiff2003",
+    "sources": [
+      "https://doi.org/10.1103/RevModPhys.75.325",
+      "https://doi.org/10.1103/revmodphys.75.325",
+      "https://api.crossref.org/works/10.1103/revmodphys.75.325"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 5
+  },
+  {
+    "title": "Optical frequency combs: Coherently uniting the electromagnetic spectrum",
+    "authors": [
+      {
+        "family": "Diddams",
+        "given": "Scott A."
+      },
+      {
+        "family": "Vahala",
+        "given": "Kerry"
+      },
+      {
+        "family": "Udem",
+        "given": "Thomas"
+      }
+    ],
+    "author_count": 3,
+    "journal": "Science",
+    "year": 2020,
+    "volume": "369",
+    "issue": "6501",
+    "pages": "eaay3676",
+    "metadata_verification": "publisher-deposited Crossref record",
+    "doi": "10.1126/science.aay3676",
+    "type": "journal-article",
+    "topic": "frequency_comb",
+    "supported_summary_zh": "综述自参考光频梳在电磁频谱连接和精密计量中的作用，适合讨论相干控制与频率链路。",
+    "source_url": "https://doi.org/10.1126/science.aay3676",
+    "crossref_url": "https://api.crossref.org/works/10.1126/science.aay3676",
+    "lookup_date": "2026-12-06",
+    "id": "diddams2020",
+    "sources": [
+      "https://doi.org/10.1126/science.aay3676",
+      "https://api.crossref.org/works/10.1126/science.aay3676"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 6
+  },
+  {
+    "title": "Dual-comb spectroscopy",
+    "authors": [
+      {
+        "family": "Coddington",
+        "given": "Ian"
+      },
+      {
+        "family": "Newbury",
+        "given": "Nathan"
+      },
+      {
+        "family": "Swann",
+        "given": "William"
+      }
+    ],
+    "author_count": 3,
+    "journal": "Optica",
+    "year": 2016,
+    "volume": "3",
+    "issue": "4",
+    "pages": "414-426",
+    "metadata_verification": "publisher-deposited Crossref record",
+    "doi": "10.1364/optica.3.000414",
+    "type": "journal-article",
+    "topic": "dual_comb",
+    "supported_summary_zh": "系统综述双梳频域映射、相干性要求与测量方式，可支撑双光梳应用的观测量与评价指标。",
+    "source_url": "https://opg.optica.org/optica/abstract.cfm?uri=optica-3-4-414",
+    "crossref_url": "https://api.crossref.org/works/10.1364/OPTICA.3.000414",
+    "lookup_date": "2026-12-06",
+    "id": "coddington2016",
+    "sources": [
+      "https://opg.optica.org/optica/abstract.cfm?uri=optica-3-4-414",
+      "https://doi.org/10.1364/optica.3.000414",
+      "https://api.crossref.org/works/10.1364/optica.3.000414"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 7
+  },
+  {
+    "title": "Frequency comb spectroscopy",
+    "authors": [
+      {
+        "family": "Picqué",
+        "given": "Nathalie"
+      },
+      {
+        "family": "Hänsch",
+        "given": "Theodor W."
+      }
+    ],
+    "author_count": 2,
+    "journal": "Nature Photonics",
+    "year": 2019,
+    "volume": "13",
+    "issue": "3",
+    "pages": "146-157",
+    "metadata_verification": "publisher-deposited Crossref record",
+    "doi": "10.1038/s41566-018-0347-5",
+    "type": "journal-article",
+    "topic": "dual_comb",
+    "supported_summary_zh": "综述频率梳光谱学与无机械扫描的双梳仪器，适合说明可复用控制系统服务多种光谱测量任务。",
+    "source_url": "https://doi.org/10.1038/s41566-018-0347-5",
+    "crossref_url": "https://api.crossref.org/works/10.1038/s41566-018-0347-5",
+    "lookup_date": "2026-12-06",
+    "id": "picque2019",
+    "sources": [
+      "https://doi.org/10.1038/s41566-018-0347-5",
+      "https://api.crossref.org/works/10.1038/s41566-018-0347-5"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 8
+  },
+  {
+    "title": "Optical microcavities",
+    "authors": [
+      {
+        "family": "Vahala",
+        "given": "Kerry J."
+      }
+    ],
+    "author_count": 1,
+    "journal": "Nature",
+    "year": 2003,
+    "volume": "424",
+    "issue": "6950",
+    "pages": "839-846",
+    "metadata_verification": "publisher-deposited Crossref record",
+    "doi": "10.1038/nature01939",
+    "type": "journal-article",
+    "topic": "microcavity",
+    "supported_summary_zh": "综述光学微腔的高品质因子、场增强与应用，支撑微纳光学装置对谐振跟踪的需求。",
+    "source_url": "https://doi.org/10.1038/nature01939",
+    "crossref_url": "https://api.crossref.org/works/10.1038/nature01939",
+    "lookup_date": "2026-12-06",
+    "id": "vahala2003",
+    "sources": [
+      "https://doi.org/10.1038/nature01939",
+      "https://api.crossref.org/works/10.1038/nature01939"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 9
+  },
+  {
+    "title": "Dynamical thermal behavior and thermal self-stability of microcavities",
+    "authors": [
+      {
+        "family": "Carmon",
+        "given": "Tal"
+      },
+      {
+        "family": "Yang",
+        "given": "Lan"
+      },
+      {
+        "family": "Vahala",
+        "given": "Kerry J."
+      }
+    ],
+    "author_count": 3,
+    "journal": "Optics Express",
+    "year": 2004,
+    "volume": "12",
+    "issue": "20",
+    "pages": "4742-4750",
+    "metadata_verification": "publisher-deposited Crossref record",
+    "doi": "10.1364/opex.12.004742",
+    "type": "journal-article",
+    "topic": "microcavity_thermal",
+    "supported_summary_zh": "实验与理论分析微腔热自稳定平衡及热迟滞，适合说明不同装置需要不同谐振捕获策略。",
+    "source_url": "https://opg.optica.org/oe/abstract.cfm?uri=oe-12-20-4742",
+    "crossref_url": "https://api.crossref.org/works/10.1364/OPEX.12.004742",
+    "lookup_date": "2026-12-06",
+    "id": "carmon2004",
+    "sources": [
+      "https://opg.optica.org/oe/abstract.cfm?uri=oe-12-20-4742",
+      "https://doi.org/10.1364/opex.12.004742",
+      "https://api.crossref.org/works/10.1364/opex.12.004742"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 10
+  },
+  {
+    "title": "Cavity optomechanics",
+    "authors": [
+      {
+        "family": "Aspelmeyer",
+        "given": "Markus"
+      },
+      {
+        "family": "Kippenberg",
+        "given": "Tobias J."
+      },
+      {
+        "family": "Marquardt",
+        "given": "Florian"
+      }
+    ],
+    "author_count": 3,
+    "journal": "Reviews of Modern Physics",
+    "year": 2014,
+    "volume": "86",
+    "issue": "4",
+    "pages": "1391-1452",
+    "metadata_verification": "publisher-deposited Crossref record and publisher page",
+    "doi": "10.1103/revmodphys.86.1391",
+    "type": "journal-article",
+    "topic": "optomechanics",
+    "supported_summary_zh": "综述光腔与微纳机械运动的耦合、测量及反馈相关动力学，支撑光力学控制应用的研究背景。",
+    "source_url": "https://doi.org/10.1103/RevModPhys.86.1391",
+    "crossref_url": "https://api.crossref.org/works/10.1103/RevModPhys.86.1391",
+    "lookup_date": "2026-12-06",
+    "id": "aspelmeyer2014",
+    "sources": [
+      "https://doi.org/10.1103/RevModPhys.86.1391",
+      "https://doi.org/10.1103/revmodphys.86.1391",
+      "https://api.crossref.org/works/10.1103/revmodphys.86.1391"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 11
+  },
+  {
+    "title": "Microresonator-Based Optical Frequency Combs",
+    "authors": [
+      {
+        "family": "Kippenberg",
+        "given": "T. J."
+      },
+      {
+        "family": "Holzwarth",
+        "given": "R."
+      },
+      {
+        "family": "Diddams",
+        "given": "S. A."
+      }
+    ],
+    "author_count": 3,
+    "journal": "Science",
+    "year": 2011,
+    "volume": "332",
+    "issue": "6029",
+    "pages": "555-559",
+    "metadata_verification": "publisher-deposited Crossref record",
+    "doi": "10.1126/science.1193968",
+    "type": "journal-article",
+    "topic": "microcomb",
+    "supported_summary_zh": "介绍微谐振腔非线性参量转换产生光频梳的原理，适合拓展多类梳源与控制对象的背景。",
+    "source_url": "https://doi.org/10.1126/science.1193968",
+    "crossref_url": "https://api.crossref.org/works/10.1126/science.1193968",
+    "lookup_date": "2026-12-06",
+    "id": "kippenberg2011",
+    "sources": [
+      "https://doi.org/10.1126/science.1193968",
+      "https://api.crossref.org/works/10.1126/science.1193968"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 12
+  },
+  {
+    "title": "Temporal solitons in optical microresonators",
+    "authors": [
+      {
+        "family": "Herr",
+        "given": "T."
+      },
+      {
+        "family": "Brasch",
+        "given": "V."
+      },
+      {
+        "family": "Jost",
+        "given": "J. D."
+      },
+      {
+        "family": "Wang",
+        "given": "C. Y."
+      },
+      {
+        "family": "Kondratiev",
+        "given": "N. M."
+      },
+      {
+        "family": "Gorodetsky",
+        "given": "M. L."
+      },
+      {
+        "family": "Kippenberg",
+        "given": "T. J."
+      }
+    ],
+    "author_count": 7,
+    "journal": "Nature Photonics",
+    "year": 2014,
+    "volume": "8",
+    "issue": "2",
+    "pages": "145-152",
+    "metadata_verification": "publisher-deposited Crossref record",
+    "doi": "10.1038/nphoton.2013.343",
+    "type": "journal-article",
+    "topic": "microcomb",
+    "supported_summary_zh": "展示微谐振腔中的耗散时间孤子，揭示泵浦失谐、热效应和状态选择的重要性。",
+    "source_url": "https://doi.org/10.1038/nphoton.2013.343",
+    "crossref_url": "https://api.crossref.org/works/10.1038/nphoton.2013.343",
+    "lookup_date": "2026-12-06",
+    "id": "herr2014",
+    "sources": [
+      "https://doi.org/10.1038/nphoton.2013.343",
+      "https://api.crossref.org/works/10.1038/nphoton.2013.343"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 13
+  },
+  {
+    "title": "Dissipative Kerr solitons in optical microresonators",
+    "authors": [
+      {
+        "family": "Kippenberg",
+        "given": "Tobias J."
+      },
+      {
+        "family": "Gaeta",
+        "given": "Alexander L."
+      },
+      {
+        "family": "Lipson",
+        "given": "Michal"
+      },
+      {
+        "family": "Gorodetsky",
+        "given": "Michael L."
+      }
+    ],
+    "author_count": 4,
+    "journal": "Science",
+    "year": 2018,
+    "volume": "361",
+    "issue": "6402",
+    "pages": "eaan8083",
+    "metadata_verification": "publisher-deposited Crossref record",
+    "doi": "10.1126/science.aan8083",
+    "type": "journal-article",
+    "topic": "microcomb",
+    "supported_summary_zh": "综述微谐振腔耗散 Kerr 孤子的产生和应用，适合讨论复杂光学系统中的捕获、状态切换与稳态维持。",
+    "source_url": "https://doi.org/10.1126/science.aan8083",
+    "crossref_url": "https://api.crossref.org/works/10.1126/science.aan8083",
+    "lookup_date": "2026-12-06",
+    "id": "kippenberg2018",
+    "sources": [
+      "https://doi.org/10.1126/science.aan8083",
+      "https://api.crossref.org/works/10.1126/science.aan8083"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 14
+  },
+  {
+    "title": "Laser phase and frequency stabilization using an optical resonator",
+    "authors": [
+      {
+        "family": "Drever",
+        "given": "R. W. P."
+      },
+      {
+        "family": "Hall",
+        "given": "J. L."
+      },
+      {
+        "family": "Kowalski",
+        "given": "F. V."
+      },
+      {
+        "family": "Hough",
+        "given": "J."
+      },
+      {
+        "family": "Ford",
+        "given": "G. M."
+      },
+      {
+        "family": "Munley",
+        "given": "A. J."
+      },
+      {
+        "family": "Ward",
+        "given": "H."
+      }
+    ],
+    "author_count": 7,
+    "journal": "Applied Physics B",
+    "year": 1983,
+    "volume": "31",
+    "issue": "2",
+    "pages": "97-105",
+    "metadata_verification": "publisher-deposited Crossref record",
+    "doi": "10.1007/bf00702605",
+    "type": "journal-article",
+    "topic": "pdh",
+    "supported_summary_zh": "PDH 原始研究以相位调制边带与参考腔反射信号构成高灵敏鉴别器，适合引用于误差信号产生及反馈带宽讨论。",
+    "source_url": "https://link.springer.com/article/10.1007/BF00702605",
+    "crossref_url": "https://api.crossref.org/works/10.1007/BF00702605",
+    "lookup_date": "2026-12-06",
+    "id": "drever1983",
+    "sources": [
+      "https://link.springer.com/article/10.1007/BF00702605",
+      "https://doi.org/10.1007/bf00702605",
+      "https://api.crossref.org/works/10.1007/bf00702605"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 15
+  },
+  {
+    "title": "An introduction to Pound–Drever–Hall laser frequency stabilization",
+    "authors": [
+      {
+        "family": "Black",
+        "given": "Eric D."
+      }
+    ],
+    "author_count": 1,
+    "journal": "American Journal of Physics",
+    "year": 2001,
+    "volume": "69",
+    "issue": "1",
+    "pages": "79-87",
+    "metadata_verification": "publisher-deposited Crossref record and publisher page",
+    "doi": "10.1119/1.1286663",
+    "type": "journal-article",
+    "topic": "pdh",
+    "supported_summary_zh": "以教学性推导阐释 PDH 调制、腔反射、同步解调和鉴频信号，可引用于第一章公式及解调相位分析。",
+    "source_url": "https://pubs.aip.org/ajp/article/69/1/79/1055569/An-introduction-to-Pound-Drever-Hall-laser",
+    "crossref_url": "https://api.crossref.org/works/10.1119/1.1286663",
+    "lookup_date": "2026-12-06",
+    "id": "black2001",
+    "sources": [
+      "https://pubs.aip.org/ajp/article/69/1/79/1055569/An-introduction-to-Pound-Drever-Hall-laser",
+      "https://doi.org/10.1119/1.1286663",
+      "https://api.crossref.org/works/10.1119/1.1286663"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 16
+  },
+  {
+    "doi": "10.1063/1.4938282",
+    "title": "An open source digital servo for atomic, molecular, and optical physics experiments",
+    "authors": [
+      {
+        "family": "Leibrandt",
+        "given": "D. R."
+      },
+      {
+        "family": "Heidecker",
+        "given": "J."
+      }
+    ],
+    "journal": "Review of Scientific Instruments",
+    "year": 2015,
+    "volume": "86",
+    "issue": "12",
+    "pages": "123115",
+    "type": "journal-article",
+    "topic": "digital_servo",
+    "supported_finding": "给出面向 AMO 实验的通用数字伺服、可配置环路滤波、MIMO 与自动捕获，可用于平台架构和延迟比较。",
+    "source_urls": [
+      "https://doi.org/10.1063/1.4938282",
+      "https://api.crossref.org/works/10.1063/1.4938282"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "leibrandt2015",
+    "author_count": 2,
+    "sources": [
+      "https://doi.org/10.1063/1.4938282",
+      "https://api.crossref.org/works/10.1063/1.4938282"
+    ],
+    "number": 17
+  },
+  {
+    "doi": "10.1063/1.5039344",
+    "title": "An open and flexible digital phase-locked loop for optical metrology",
+    "authors": [
+      {
+        "family": "Tourigny-Plante",
+        "given": "Alex"
+      },
+      {
+        "family": "Michaud-Belleau",
+        "given": "Vincent"
+      },
+      {
+        "family": "Bourbeau Hébert",
+        "given": "Nicolas"
+      },
+      {
+        "family": "Bergeron",
+        "given": "Hugo"
+      },
+      {
+        "family": "Genest",
+        "given": "Jérôme"
+      },
+      {
+        "family": "Deschênes",
+        "given": "Jean-Daniel"
+      }
+    ],
+    "journal": "Review of Scientific Instruments",
+    "year": 2018,
+    "volume": "89",
+    "issue": "9",
+    "pages": "093103",
+    "type": "journal-article",
+    "topic": "digital_PLL",
+    "supported_finding": "以开放 FPGA 固件和 PC 界面实现数字锁相及诊断，并分析平台延迟和光纤传播的带宽限制。",
+    "source_urls": [
+      "https://doi.org/10.1063/1.5039344",
+      "https://api.crossref.org/works/10.1063/1.5039344"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "dpll2018",
+    "author_count": 6,
+    "sources": [
+      "https://doi.org/10.1063/1.5039344",
+      "https://api.crossref.org/works/10.1063/1.5039344"
+    ],
+    "number": 18
+  },
+  {
+    "doi": "10.1063/5.0157330",
+    "title": "A many-channel FPGA control system",
+    "authors": [
+      {
+        "family": "Schussheim",
+        "given": "Daniel T."
+      },
+      {
+        "family": "Gibble",
+        "given": "Kurt"
+      }
+    ],
+    "journal": "Review of Scientific Instruments",
+    "year": 2023,
+    "volume": "94",
+    "issue": "8",
+    "pages": "085101",
+    "type": "journal-article",
+    "topic": "many_channel_control",
+    "supported_finding": "给出多通道 FPGA 控制、快速与低带宽伺服并存的体系，适合讨论多通道扩展。",
+    "source_urls": [
+      "https://doi.org/10.1063/5.0157330",
+      "https://api.crossref.org/works/10.1063/5.0157330"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "manychannel2023",
+    "author_count": 2,
+    "sources": [
+      "https://doi.org/10.1063/5.0157330",
+      "https://api.crossref.org/works/10.1063/5.0157330"
+    ],
+    "number": 19
+  },
+  {
+    "doi": "10.1063/5.0178481",
+    "title": "Python Red Pitaya Lockbox (PyRPL): An open source software package for digital feedback control in quantum optics experiments",
+    "authors": [
+      {
+        "family": "Neuhaus",
+        "given": "Leonhard"
+      },
+      {
+        "family": "Croquette",
+        "given": "Michaël"
+      },
+      {
+        "family": "Metzdorff",
+        "given": "Rémi"
+      },
+      {
+        "family": "Chua",
+        "given": "Sheon"
+      },
+      {
+        "family": "Jacquet",
+        "given": "Pierre-Edouard"
+      },
+      {
+        "family": "Journeaux",
+        "given": "Alexandre"
+      },
+      {
+        "family": "Heidmann",
+        "given": "Antoine"
+      },
+      {
+        "family": "Briant",
+        "given": "Tristan"
+      },
+      {
+        "family": "Jacqmin",
+        "given": "Thibaut"
+      },
+      {
+        "family": "Cohadon",
+        "given": "Pierre-François"
+      },
+      {
+        "family": "Deléglise",
+        "given": "Samuel"
+      }
+    ],
+    "journal": "Review of Scientific Instruments",
+    "year": 2024,
+    "volume": "95",
+    "issue": "3",
+    "pages": "033003",
+    "type": "journal-article",
+    "topic": "PyRPL",
+    "supported_finding": "介绍 PyRPL 的数字误差信号、复杂环路滤波、实时增益调整、自动捕获与集成诊断，可替换原网页引用。",
+    "source_urls": [
+      "https://doi.org/10.1063/5.0178481",
+      "https://api.crossref.org/works/10.1063/5.0178481"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "neuhaus2024",
+    "author_count": 11,
+    "sources": [
+      "https://doi.org/10.1063/5.0178481",
+      "https://api.crossref.org/works/10.1063/5.0178481"
+    ],
+    "number": 20
+  },
+  {
+    "doi": "10.1063/5.0009524",
+    "title": "Digital laser frequency and intensity stabilization based on the STEMlab platform (originally Red Pitaya)",
+    "authors": [
+      {
+        "family": "Preuschoff",
+        "given": "T."
+      },
+      {
+        "family": "Schlosser",
+        "given": "M."
+      },
+      {
+        "family": "Birkl",
+        "given": "G."
+      }
+    ],
+    "journal": "Review of Scientific Instruments",
+    "year": 2020,
+    "volume": "91",
+    "issue": "8",
+    "pages": "083001",
+    "type": "journal-article",
+    "topic": "STEMlab_laser",
+    "supported_finding": "在 STEMlab 上实现激光频率与强度稳定，适合比较商品化 FPGA 板卡的数字伺服实现。",
+    "source_urls": [
+      "https://doi.org/10.1063/5.0009524",
+      "https://api.crossref.org/works/10.1063/5.0009524"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "stemlab2020",
+    "author_count": 3,
+    "sources": [
+      "https://doi.org/10.1063/5.0009524",
+      "https://api.crossref.org/works/10.1063/5.0009524"
+    ],
+    "number": 21
+  },
+  {
+    "doi": "10.1063/5.0090384",
+    "title": "Linien: A versatile, user-friendly, open-source FPGA-based tool for frequency stabilization and spectroscopy parameter optimization",
+    "authors": [
+      {
+        "family": "Wiegand",
+        "given": "B."
+      },
+      {
+        "family": "Leykauf",
+        "given": "B."
+      },
+      {
+        "family": "Jördens",
+        "given": "R."
+      },
+      {
+        "family": "Krutzik",
+        "given": "M."
+      }
+    ],
+    "journal": "Review of Scientific Instruments",
+    "year": 2022,
+    "volume": "93",
+    "issue": "6",
+    "pages": "063001",
+    "type": "journal-article",
+    "topic": "Linien",
+    "supported_finding": "介绍可配置调制解调、IIR/PID、自动锁点选择与谱测量，支持自动化辅助配置相关工作比较。",
+    "source_urls": [
+      "https://doi.org/10.1063/5.0090384",
+      "https://api.crossref.org/works/10.1063/5.0090384"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "linien2022",
+    "author_count": 4,
+    "sources": [
+      "https://doi.org/10.1063/5.0090384",
+      "https://api.crossref.org/works/10.1063/5.0090384"
+    ],
+    "number": 22
+  },
+  {
+    "doi": "10.1063/5.0152305",
+    "title": "Field-programmable-gate-array-based digital frequency stabilization of low-phase-noise diode lasers",
+    "authors": [
+      {
+        "family": "Avalos",
+        "given": "Victor"
+      },
+      {
+        "family": "Nie",
+        "given": "Xiaoyu"
+      },
+      {
+        "family": "Yang",
+        "given": "Anbang"
+      },
+      {
+        "family": "He",
+        "given": "Canming"
+      },
+      {
+        "family": "Kumar",
+        "given": "Sunil"
+      },
+      {
+        "family": "Dieckmann",
+        "given": "Kai"
+      }
+    ],
+    "journal": "Review of Scientific Instruments",
+    "year": 2023,
+    "volume": "94",
+    "issue": "6",
+    "pages": "063001",
+    "type": "journal-article",
+    "topic": "digital_laser_comparison",
+    "supported_finding": "比较 FPGA 数字与模拟伺服用于高精细度腔稳频的性能，支持器件噪声与实际环路评价。",
+    "source_urls": [
+      "https://doi.org/10.1063/5.0152305",
+      "https://api.crossref.org/works/10.1063/5.0152305"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "diodefpga2023",
+    "author_count": 6,
+    "sources": [
+      "https://doi.org/10.1063/5.0152305",
+      "https://api.crossref.org/works/10.1063/5.0152305"
+    ],
+    "number": 23
+  },
+  {
+    "doi": "10.1088/1748-0221/14/05/p05012",
+    "title": "An FPGA based all-in-one function generator, lock-in amplifier and auto-relockable PID system",
+    "authors": [
+      {
+        "family": "Roy",
+        "given": "A."
+      },
+      {
+        "family": "Sharma",
+        "given": "Lakhi"
+      },
+      {
+        "family": "Chakraborty",
+        "given": "I."
+      },
+      {
+        "family": "Panja",
+        "given": "S."
+      },
+      {
+        "family": "Ojha",
+        "given": "V.N."
+      },
+      {
+        "family": "De",
+        "given": "S."
+      }
+    ],
+    "journal": "Journal of Instrumentation",
+    "year": 2019,
+    "volume": "14",
+    "issue": "05",
+    "pages": "P05012",
+    "type": "journal-article",
+    "topic": "integrated_FPGA_instrument",
+    "supported_finding": "将函数发生、锁相检测和自动重锁 PID 集成于 FPGA，可支持模块复用和应用流程相关工作。",
+    "source_urls": [
+      "https://doi.org/10.1088/1748-0221/14/05/p05012",
+      "https://api.crossref.org/works/10.1088/1748-0221/14/05/p05012"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "allinone2019",
+    "author_count": 6,
+    "sources": [
+      "https://doi.org/10.1088/1748-0221/14/05/p05012",
+      "https://api.crossref.org/works/10.1088/1748-0221/14/05/p05012"
+    ],
+    "number": 24
+  },
+  {
+    "title": "Thermal-Noise Limit in the Frequency Stabilization of Lasers with Rigid Cavities",
+    "authors": [
+      {
+        "family": "Numata",
+        "given": "Kenji"
+      },
+      {
+        "family": "Kemery",
+        "given": "Amy"
+      },
+      {
+        "family": "Camp",
+        "given": "Jordan"
+      }
+    ],
+    "author_count": 3,
+    "journal": "Physical Review Letters",
+    "year": 2004,
+    "volume": "93",
+    "issue": "25",
+    "pages": "250602",
+    "metadata_verification": "publisher-deposited Crossref record",
+    "doi": "10.1103/physrevlett.93.250602",
+    "type": "journal-article",
+    "topic": "thermal_noise",
+    "supported_summary_zh": "以涨落耗散和腔力学分析评估刚性参考腔布朗热噪声，说明数字伺服之外的物理噪声底。",
+    "source_url": "https://doi.org/10.1103/PhysRevLett.93.250602",
+    "crossref_url": "https://api.crossref.org/works/10.1103/PhysRevLett.93.250602",
+    "lookup_date": "2026-12-06",
+    "id": "numata2004",
+    "sources": [
+      "https://doi.org/10.1103/PhysRevLett.93.250602",
+      "https://doi.org/10.1103/physrevlett.93.250602",
+      "https://api.crossref.org/works/10.1103/physrevlett.93.250602"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 25
+  },
+  {
+    "title": "Subhertz linewidth diode lasers by stabilization to vibrationally and thermally compensated ultralow-expansion glass Fabry-Pérot cavities",
+    "authors": [
+      {
+        "family": "Alnis",
+        "given": "J."
+      },
+      {
+        "family": "Matveev",
+        "given": "A."
+      },
+      {
+        "family": "Kolachevsky",
+        "given": "N."
+      },
+      {
+        "family": "Udem",
+        "given": "Th."
+      },
+      {
+        "family": "Hänsch",
+        "given": "T. W."
+      }
+    ],
+    "author_count": 5,
+    "journal": "Physical Review A",
+    "year": 2008,
+    "volume": "77",
+    "issue": "5",
+    "pages": "053809",
+    "metadata_verification": "publisher-deposited Crossref record and publisher page",
+    "doi": "10.1103/physreva.77.053809",
+    "type": "journal-article",
+    "topic": "stable_cavity",
+    "supported_summary_zh": "通过振动与热补偿的 ULE 腔获得亚赫兹二极管激光，说明腔支撑结构和温度工作点对稳定性的影响。",
+    "source_url": "https://doi.org/10.1103/PhysRevA.77.053809",
+    "crossref_url": "https://api.crossref.org/works/10.1103/PhysRevA.77.053809",
+    "lookup_date": "2026-12-06",
+    "id": "alnis2008",
+    "sources": [
+      "https://doi.org/10.1103/PhysRevA.77.053809",
+      "https://doi.org/10.1103/physreva.77.053809",
+      "https://api.crossref.org/works/10.1103/physreva.77.053809"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 26
+  },
+  {
+    "title": "8 × 10⁻¹⁷ fractional laser frequency instability with a long room-temperature cavity",
+    "authors": [
+      {
+        "family": "Häfner",
+        "given": "Sebastian"
+      },
+      {
+        "family": "Falke",
+        "given": "Stephan"
+      },
+      {
+        "family": "Grebing",
+        "given": "Christian"
+      },
+      {
+        "family": "Vogt",
+        "given": "Stefan"
+      },
+      {
+        "family": "Legero",
+        "given": "Thomas"
+      },
+      {
+        "family": "Merimaa",
+        "given": "Mikko"
+      },
+      {
+        "family": "Lisdat",
+        "given": "Christian"
+      },
+      {
+        "family": "Sterr",
+        "given": "Uwe"
+      }
+    ],
+    "author_count": 8,
+    "journal": "Optics Letters",
+    "year": 2015,
+    "volume": "40",
+    "issue": "9",
+    "pages": "2112-2115",
+    "metadata_verification": "publisher-deposited Crossref record",
+    "doi": "10.1364/ol.40.002112",
+    "type": "journal-article",
+    "topic": "stable_cavity",
+    "supported_summary_zh": "长室温玻璃参考腔结合热控和优化支撑降低频率不稳定度，说明稳定性评价需要联合考虑腔设计和控制。",
+    "source_url": "https://opg.optica.org/ol/abstract.cfm?uri=ol-40-9-2112",
+    "crossref_url": "https://api.crossref.org/works/10.1364/OL.40.002112",
+    "lookup_date": "2026-12-06",
+    "id": "hafner2015",
+    "sources": [
+      "https://opg.optica.org/ol/abstract.cfm?uri=ol-40-9-2112",
+      "https://doi.org/10.1364/ol.40.002112",
+      "https://api.crossref.org/works/10.1364/ol.40.002112"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 27
+  },
+  {
+    "title": "Statistics of atomic frequency standards",
+    "authors": [
+      {
+        "family": "Allan",
+        "given": "D.W."
+      }
+    ],
+    "author_count": 1,
+    "journal": "Proceedings of the IEEE",
+    "year": 1966,
+    "volume": "54",
+    "issue": "2",
+    "pages": "221-230",
+    "doi": "10.1109/proc.1966.4634",
+    "type": "journal-article",
+    "topic": "frequency_stability_statistics",
+    "supported_summary_zh": "从有限数据样本的频率波动统计及噪声谱出发建立频率稳定度评价方法，可直接支撑论文阿伦方差定义及平均时间依赖的稳定度指标。",
+    "source_url": "https://doi.org/10.1109/PROC.1966.4634",
+    "crossref_url": "https://api.crossref.org/works/10.1109/PROC.1966.4634",
+    "metadata_verification": "publisher-deposited Crossref record and NIST time-frequency reference catalogue",
+    "lookup_date": "2026-12-06",
+    "id": "allan1966",
+    "sources": [
+      "https://doi.org/10.1109/PROC.1966.4634",
+      "https://doi.org/10.1109/proc.1966.4634",
+      "https://api.crossref.org/works/10.1109/proc.1966.4634"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 28
+  },
+  {
+    "title": "Simple approach to the relation between laser frequency noise and laser line shape",
+    "authors": [
+      {
+        "family": "Di Domenico",
+        "given": "Gianni"
+      },
+      {
+        "family": "Schilt",
+        "given": "Stéphane"
+      },
+      {
+        "family": "Thomann",
+        "given": "Pierre"
+      }
+    ],
+    "author_count": 3,
+    "journal": "Applied Optics",
+    "year": 2010,
+    "volume": "49",
+    "issue": "25",
+    "pages": "4801-4807",
+    "doi": "10.1364/ao.49.004801",
+    "type": "journal-article",
+    "topic": "laser_noise_linewidth",
+    "supported_summary_zh": "从频率噪声功率谱近似估计激光线宽，建立β分离线及相应有效噪声面积方法，可直接引用于第1.3.5节线宽指标。",
+    "source_url": "https://opg.optica.org/ao/abstract.cfm?uri=ao-49-25-4801",
+    "crossref_url": "https://api.crossref.org/works/10.1364/AO.49.004801",
+    "metadata_verification": "publisher-deposited Crossref record and Optica publisher page",
+    "lookup_date": "2026-12-06",
+    "id": "linewidth2010",
+    "number": 29,
+    "verification_date": "2026-12-06",
+    "sources": [
+      "https://opg.optica.org/ao/abstract.cfm?uri=ao-49-25-4801",
+      "https://api.crossref.org/works/10.1364/ao.49.004801"
+    ]
+  },
+  {
+    "title": "Coherent dual-comb spectroscopy at high signal-to-noise ratio",
+    "authors": [
+      {
+        "family": "Coddington",
+        "given": "I."
+      },
+      {
+        "family": "Swann",
+        "given": "W."
+      },
+      {
+        "family": "Newbury",
+        "given": "N."
+      }
+    ],
+    "author_count": 3,
+    "journal": "Physical Review A",
+    "year": 2010,
+    "volume": "82",
+    "issue": "4",
+    "pages": "043817",
+    "metadata_verification": "publisher-deposited Crossref record",
+    "doi": "10.1103/physreva.82.043817",
+    "type": "journal-article",
+    "topic": "dual_comb",
+    "supported_summary_zh": "相干双梳测量保留参考频率准确度并测量复响应，说明双梳相位相干及信噪比的重要性。",
+    "source_url": "https://doi.org/10.1103/PhysRevA.82.043817",
+    "crossref_url": "https://api.crossref.org/works/10.1103/PhysRevA.82.043817",
+    "lookup_date": "2026-12-06",
+    "id": "coddington2010",
+    "sources": [
+      "https://doi.org/10.1103/PhysRevA.82.043817",
+      "https://doi.org/10.1103/physreva.82.043817",
+      "https://api.crossref.org/works/10.1103/physreva.82.043817"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 30
+  },
+  {
+    "title": "Adaptive real-time dual-comb spectroscopy",
+    "authors": [
+      {
+        "family": "Ideguchi",
+        "given": "Takuro"
+      },
+      {
+        "family": "Poisson",
+        "given": "Antonin"
+      },
+      {
+        "family": "Guelachvili",
+        "given": "Guy"
+      },
+      {
+        "family": "Picqué",
+        "given": "Nathalie"
+      },
+      {
+        "family": "Hänsch",
+        "given": "Theodor W."
+      }
+    ],
+    "author_count": 5,
+    "journal": "Nature Communications",
+    "year": 2014,
+    "volume": "5",
+    "issue": "1",
+    "pages": "3375",
+    "metadata_verification": "publisher-deposited Crossref record",
+    "doi": "10.1038/ncomms4375",
+    "type": "journal-article",
+    "topic": "dual_comb",
+    "supported_summary_zh": "利用自适应信号补偿双梳相位及定时波动，支撑相位漂移跟踪和实时校正的研究现状。",
+    "source_url": "https://doi.org/10.1038/ncomms4375",
+    "crossref_url": "https://api.crossref.org/works/10.1038/ncomms4375",
+    "lookup_date": "2026-12-06",
+    "id": "ideguchi2014",
+    "sources": [
+      "https://doi.org/10.1038/ncomms4375",
+      "https://api.crossref.org/works/10.1038/ncomms4375"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 31
+  },
+  {
+    "title": "Dual-comb spectroscopy",
+    "authors": [
+      {
+        "family": "Picqué",
+        "given": "Nathalie"
+      },
+      {
+        "family": "Hänsch",
+        "given": "Theodor W."
+      }
+    ],
+    "author_count": 2,
+    "journal": "Nature Reviews Methods Primers",
+    "year": 2026,
+    "volume": "6",
+    "issue": "1",
+    "pages": "36",
+    "metadata_verification": "publisher-deposited Crossref record",
+    "doi": "10.1038/s43586-026-00481-8",
+    "type": "journal-article",
+    "topic": "dual_comb",
+    "supported_summary_zh": "2026 年双梳方法综述解释光谱到射频映射及实验方法，提供双光梳控制、数据获取和测量设计的近期背景。",
+    "source_url": "https://doi.org/10.1038/s43586-026-00481-8",
+    "crossref_url": "https://api.crossref.org/works/10.1038/s43586-026-00481-8",
+    "lookup_date": "2026-12-06",
+    "id": "dualcomb2026",
+    "sources": [
+      "https://doi.org/10.1038/s43586-026-00481-8",
+      "https://api.crossref.org/works/10.1038/s43586-026-00481-8"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 32
+  },
+  {
+    "title": "Optical frequency metrology",
+    "authors": [
+      {
+        "family": "Udem",
+        "given": "Th."
+      },
+      {
+        "family": "Holzwarth",
+        "given": "R."
+      },
+      {
+        "family": "Hänsch",
+        "given": "T. W."
+      }
+    ],
+    "author_count": 3,
+    "journal": "Nature",
+    "year": 2002,
+    "volume": "416",
+    "issue": "6877",
+    "pages": "233-237",
+    "metadata_verification": "publisher-deposited Crossref record",
+    "doi": "10.1038/416233a",
+    "type": "journal-article",
+    "topic": "frequency_comb",
+    "supported_summary_zh": "介绍光学频率计量及频率梳连接射频与光学频率的基本思想，可用于梳齿频率关系与测量背景。",
+    "source_url": "https://doi.org/10.1038/416233a",
+    "crossref_url": "https://api.crossref.org/works/10.1038/416233a",
+    "lookup_date": "2026-12-06",
+    "id": "udem2002",
+    "sources": [
+      "https://doi.org/10.1038/416233a",
+      "https://api.crossref.org/works/10.1038/416233a"
+    ],
+    "verification_date": "2026-12-06",
+    "number": 33
+  },
+  {
+    "doi": "10.1109/tec.1959.5222693",
+    "title": "The CORDIC Trigonometric Computing Technique",
+    "authors": [
+      {
+        "family": "Volder",
+        "given": "Jack E."
+      }
+    ],
+    "journal": "IRE Transactions on Electronic Computers",
+    "year": 1959,
+    "volume": "EC-8",
+    "issue": "3",
+    "pages": "330-334",
+    "type": "journal-article",
+    "topic": "CORDIC_original",
+    "supported_finding": "CORDIC 原始期刊论文，可支持以移位和加法实现角度旋转与三角函数计算。",
+    "source_urls": [
+      "https://doi.org/10.1109/tec.1959.5222693",
+      "https://api.crossref.org/works/10.1109/tec.1959.5222693"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "volder1959",
+    "author_count": 1,
+    "sources": [
+      "https://doi.org/10.1109/tec.1959.5222693",
+      "https://api.crossref.org/works/10.1109/tec.1959.5222693"
+    ],
+    "number": 34
+  },
+  {
+    "doi": "10.1109/29.32286",
+    "title": "Pipeline interleaving and parallelism in recursive digital filters. I. Pipelining using scattered look-ahead and decomposition",
+    "authors": [
+      {
+        "family": "Parhi",
+        "given": "K.K."
+      },
+      {
+        "family": "Messerschmitt",
+        "given": "D.G."
+      }
+    ],
+    "journal": "IEEE Transactions on Acoustics, Speech, and Signal Processing",
+    "year": 1989,
+    "volume": "37",
+    "issue": "7",
+    "pages": "1099-1117",
+    "type": "journal-article",
+    "topic": "IIR_look_ahead",
+    "supported_finding": "用散布前瞻与分解对递归数字滤波器流水线化，可直接支持四阶 IIR 设计依据。",
+    "source_urls": [
+      "https://doi.org/10.1109/29.32286",
+      "https://api.crossref.org/works/10.1109/29.32286"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "parhi1989",
+    "author_count": 2,
+    "sources": [
+      "https://doi.org/10.1109/29.32286",
+      "https://api.crossref.org/works/10.1109/29.32286"
+    ],
+    "number": 35
+  },
+  {
+    "doi": "10.1038/s42256-024-00832-8",
+    "title": "Augmenting large language models with chemistry tools",
+    "authors": [
+      {
+        "family": "Bran",
+        "given": "Andres M."
+      },
+      {
+        "family": "Cox",
+        "given": "Sam"
+      },
+      {
+        "family": "Schilter",
+        "given": "Oliver"
+      },
+      {
+        "family": "Baldassari",
+        "given": "Carlo"
+      },
+      {
+        "family": "White",
+        "given": "Andrew D."
+      },
+      {
+        "family": "Schwaller",
+        "given": "Philippe"
+      }
+    ],
+    "journal": "Nature Machine Intelligence",
+    "year": 2024,
+    "volume": "6",
+    "issue": "5",
+    "pages": "525-535",
+    "article_number": "",
+    "type": "journal-article",
+    "topic": "react_tools",
+    "supported_claim": "ChemCrow specifies a thought/action/tool-input/observation loop with expert tools, directly discussing ReAct.",
+    "suggested_section": "4.2/4.3/4.6",
+    "priority": 1,
+    "sources": [
+      "https://doi.org/10.1038/s42256-024-00832-8",
+      "https://api.crossref.org/works/10.1038/s42256-024-00832-8"
+    ],
+    "publisher": "Springer Science and Business Media LLC",
+    "language": "en",
+    "metadata_source": "Crossref publisher-deposited record",
+    "id": "brancrow2024",
+    "author_count": 6,
+    "verification_date": "2026-12-06",
+    "number": 36,
+    "metadata_corrections": "First author normalized as BRAN Andres M. from publisher author list."
+  },
+  {
+    "doi": "10.1109/tct.1972.1083419",
+    "title": "Chebyshev Approximation for Nonrecursive Digital Filters with Linear Phase",
+    "authors": [
+      {
+        "family": "Parks",
+        "given": "T."
+      },
+      {
+        "family": "McClellan",
+        "given": "J."
+      }
+    ],
+    "journal": "IEEE Transactions on Circuit Theory",
+    "year": 1972,
+    "volume": "19",
+    "issue": "2",
+    "pages": "189-194",
+    "type": "journal-article",
+    "topic": "linear_phase_FIR",
+    "supported_finding": "给出线性相位非递归滤波器的 Chebyshev 逼近设计，支持 FIR 频率选择性与设计方法。",
+    "source_urls": [
+      "https://doi.org/10.1109/tct.1972.1083419",
+      "https://api.crossref.org/works/10.1109/tct.1972.1083419"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "parks1972",
+    "author_count": 2,
+    "sources": [
+      "https://doi.org/10.1109/tct.1972.1083419",
+      "https://api.crossref.org/works/10.1109/tct.1972.1083419"
+    ],
+    "number": 37
+  },
+  {
+    "doi": "10.1063/1.4973470",
+    "title": "Active cancellation of acoustical resonances with an FPGA FIR filter",
+    "authors": [
+      {
+        "family": "Ryou",
+        "given": "Albert"
+      },
+      {
+        "family": "Simon",
+        "given": "Jonathan"
+      }
+    ],
+    "journal": "Review of Scientific Instruments",
+    "year": 2017,
+    "volume": "88",
+    "issue": "1",
+    "pages": "013101",
+    "type": "journal-article",
+    "topic": "FIR_resonance_cancellation",
+    "supported_finding": "用 FPGA FIR 逆滤波抑制光学谐振器的机械共振与反共振，支持滤波器对执行器带宽的影响。",
+    "source_urls": [
+      "https://doi.org/10.1063/1.4973470",
+      "https://api.crossref.org/works/10.1063/1.4973470"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "firresonance2017",
+    "author_count": 2,
+    "sources": [
+      "https://doi.org/10.1063/1.4973470",
+      "https://api.crossref.org/works/10.1063/1.4973470"
+    ],
+    "number": 38
+  },
+  {
+    "doi": "10.1063/1.5143477",
+    "title": "Extending the piezoelectric transducer bandwidth of an optical interferometer by suppressing resonance using a high dimensional IIR filter implemented on an FPGA",
+    "authors": [
+      {
+        "family": "Okada",
+        "given": "Masanori"
+      },
+      {
+        "family": "Serikawa",
+        "given": "Takahiro"
+      },
+      {
+        "family": "Dannatt",
+        "given": "James"
+      },
+      {
+        "family": "Kobayashi",
+        "given": "Masaya"
+      },
+      {
+        "family": "Sakaguchi",
+        "given": "Atsushi"
+      },
+      {
+        "family": "Petersen",
+        "given": "Ian"
+      },
+      {
+        "family": "Furusawa",
+        "given": "Akira"
+      }
+    ],
+    "journal": "Review of Scientific Instruments",
+    "year": 2020,
+    "volume": "91",
+    "issue": "5",
+    "pages": "055102",
+    "type": "journal-article",
+    "topic": "IIR_actuator_resonance",
+    "supported_finding": "在 FPGA 上实现 24 阶 IIR 逆滤波抑制压电执行器共振，说明延迟与执行器相位需共同分析。",
+    "source_urls": [
+      "https://doi.org/10.1063/1.5143477",
+      "https://api.crossref.org/works/10.1063/1.5143477"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "iirresonance2020",
+    "author_count": 7,
+    "sources": [
+      "https://doi.org/10.1063/1.5143477",
+      "https://api.crossref.org/works/10.1063/1.5143477"
+    ],
+    "number": 39
+  },
+  {
+    "doi": "10.1109/tcsi.2009.2025803",
+    "title": "50 Years of CORDIC: Algorithms, Architectures, and Applications",
+    "authors": [
+      {
+        "family": "Meher",
+        "given": "P.K."
+      },
+      {
+        "family": "Valls",
+        "given": "J."
+      },
+      {
+        "family": "Juang",
+        "given": "Tso-Bing"
+      },
+      {
+        "family": "Sridharan",
+        "given": "K."
+      },
+      {
+        "family": "Maharatna",
+        "given": "K."
+      }
+    ],
+    "journal": "IEEE Transactions on Circuits and Systems I: Regular Papers",
+    "year": 2009,
+    "volume": "56",
+    "issue": "9",
+    "pages": "1893-1907",
+    "type": "journal-article",
+    "topic": "CORDIC_architectures",
+    "supported_finding": "总结 CORDIC 算法和硬件架构，支持迭代级数、面积与流水线权衡讨论。",
+    "source_urls": [
+      "https://doi.org/10.1109/tcsi.2009.2025803",
+      "https://api.crossref.org/works/10.1109/tcsi.2009.2025803"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "meher2009",
+    "author_count": 5,
+    "sources": [
+      "https://doi.org/10.1109/tcsi.2009.2025803",
+      "https://api.crossref.org/works/10.1109/tcsi.2009.2025803"
+    ],
+    "number": 40,
+    "metadata_corrections": "Third author normalized as JUANG Tso-Bing according to publisher author listing."
+  },
+  {
+    "doi": "10.1016/s0967-0661(01)00062-4",
+    "title": "The future of PID control",
+    "authors": [
+      {
+        "family": "Åström",
+        "given": "K.J."
+      },
+      {
+        "family": "Hägglund",
+        "given": "T."
+      }
+    ],
+    "journal": "Control Engineering Practice",
+    "year": 2001,
+    "volume": "9",
+    "issue": "11",
+    "pages": "1163-1175",
+    "type": "journal-article",
+    "topic": "PID_control",
+    "supported_finding": "讨论 PID 的设计、实现和自动调节方向，适合控制器结构和参数映射背景。",
+    "source_urls": [
+      "https://doi.org/10.1016/s0967-0661(01)00062-4",
+      "https://api.crossref.org/works/10.1016/s0967-0661(01)00062-4"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "astrom2001",
+    "author_count": 2,
+    "sources": [
+      "https://doi.org/10.1016/s0967-0661(01)00062-4",
+      "https://api.crossref.org/works/10.1016/s0967-0661(01)00062-4"
+    ],
+    "number": 41
+  },
+  {
+    "doi": "10.1016/0005-1098(87)90029-x",
+    "title": "Conditioning technique, a general anti-windup and bumpless transfer method",
+    "authors": [
+      {
+        "family": "Hanus",
+        "given": "R."
+      },
+      {
+        "family": "Kinnaert",
+        "given": "M."
+      },
+      {
+        "family": "Henrotte",
+        "given": "J.-L."
+      }
+    ],
+    "journal": "Automatica",
+    "year": 1987,
+    "volume": "23",
+    "issue": "6",
+    "pages": "729-739",
+    "type": "journal-article",
+    "topic": "conditioning_bumpless_transfer",
+    "supported_finding": "提出条件化抗饱和与无扰切换方法，为状态一致性和执行器饱和讨论提供基础。",
+    "source_urls": [
+      "https://doi.org/10.1016/0005-1098(87)90029-x",
+      "https://api.crossref.org/works/10.1016/0005-1098(87)90029-x"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "hanus1987",
+    "author_count": 3,
+    "sources": [
+      "https://doi.org/10.1016/0005-1098(87)90029-x",
+      "https://api.crossref.org/works/10.1016/0005-1098(87)90029-x"
+    ],
+    "number": 42
+  },
+  {
+    "doi": "10.1109/37.526915",
+    "title": "Anti-windup, bumpless, and conditioned transfer techniques for PID controllers",
+    "authors": [
+      {
+        "family": "Peng",
+        "given": "Youbin"
+      },
+      {
+        "family": "Vrančić",
+        "given": "Damir"
+      },
+      {
+        "family": "Hanus",
+        "given": "Raymond"
+      }
+    ],
+    "journal": "IEEE Control Systems Magazine",
+    "year": 1996,
+    "volume": "16",
+    "issue": "4",
+    "pages": "48-57",
+    "type": "journal-article",
+    "topic": "PID_antiwindup",
+    "supported_finding": "讨论 PID 抗饱和与无扰切换，适合积分状态限幅和拓扑切换中的状态协调。",
+    "source_urls": [
+      "https://doi.org/10.1109/37.526915",
+      "https://api.crossref.org/works/10.1109/37.526915"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "peng1996",
+    "author_count": 3,
+    "sources": [
+      "https://doi.org/10.1109/37.526915",
+      "https://api.crossref.org/works/10.1109/37.526915",
+      "https://difusion.ulb.ac.be/vufind/Record/ULB-DIPOT:oai:dipot.ulb.ac.be:2013/164505/Details"
+    ],
+    "number": 43,
+    "metadata_corrections": "Author names completed from publisher/author version because Crossref omits its author array."
+  },
+  {
+    "doi": "10.1145/508352.508353",
+    "title": "Reconfigurable computing: a survey of systems and software",
+    "authors": [
+      {
+        "family": "Compton",
+        "given": "Katherine"
+      },
+      {
+        "family": "Hauck",
+        "given": "Scott"
+      }
+    ],
+    "journal": "ACM Computing Surveys",
+    "year": 2002,
+    "volume": "34",
+    "issue": "2",
+    "pages": "171-210",
+    "type": "journal-article",
+    "topic": "reconfigurable_computing",
+    "supported_finding": "综述可重构硬件系统与软件组织，可用于区分固定硬件资源、配置与架构扩展。",
+    "source_urls": [
+      "https://doi.org/10.1145/508352.508353",
+      "https://api.crossref.org/works/10.1145/508352.508353"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "compton2002",
+    "author_count": 2,
+    "sources": [
+      "https://doi.org/10.1145/508352.508353",
+      "https://api.crossref.org/works/10.1145/508352.508353"
+    ],
+    "number": 44
+  },
+  {
+    "doi": "10.1109/49.761034",
+    "title": "Analog-to-digital converter survey and analysis",
+    "authors": [
+      {
+        "family": "Walden",
+        "given": "R.H."
+      }
+    ],
+    "journal": "IEEE Journal on Selected Areas in Communications",
+    "year": 1999,
+    "volume": "17",
+    "issue": "4",
+    "pages": "539-550",
+    "type": "journal-article",
+    "topic": "ADC_noise_jitter",
+    "supported_finding": "分析 ADC 分辨率、采样率与噪声及采样时刻不确定性的联系，可支持转换器性能预算。",
+    "source_urls": [
+      "https://doi.org/10.1109/49.761034",
+      "https://api.crossref.org/works/10.1109/49.761034"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "walden1999",
+    "author_count": 1,
+    "sources": [
+      "https://doi.org/10.1109/49.761034",
+      "https://api.crossref.org/works/10.1109/49.761034"
+    ],
+    "number": 45
+  },
+  {
+    "doi": "10.1109/tau.1971.1162151",
+    "title": "A digital frequency synthesizer",
+    "authors": [
+      {
+        "family": "Tierney",
+        "given": "J."
+      },
+      {
+        "family": "Rader",
+        "given": "C."
+      },
+      {
+        "family": "Gold",
+        "given": "B."
+      }
+    ],
+    "journal": "IEEE Transactions on Audio and Electroacoustics",
+    "year": 1971,
+    "volume": "19",
+    "issue": "1",
+    "pages": "48-57",
+    "type": "journal-article",
+    "topic": "DDS_original",
+    "supported_finding": "直接数字频率合成原始期刊论文，支持相位累加与数控信号发生的理论基础。",
+    "source_urls": [
+      "https://doi.org/10.1109/tau.1971.1162151",
+      "https://api.crossref.org/works/10.1109/tau.1971.1162151"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "tierney1971",
+    "author_count": 3,
+    "sources": [
+      "https://doi.org/10.1109/tau.1971.1162151",
+      "https://api.crossref.org/works/10.1109/tau.1971.1162151"
+    ],
+    "number": 46
+  },
+  {
+    "id": "numpy",
+    "doi": "10.1038/s41586-020-2649-2",
+    "title": "Array programming with NumPy",
+    "authors": [
+      {
+        "family": "Harris",
+        "given": "Charles R."
+      },
+      {
+        "family": "Millman",
+        "given": "K. Jarrod"
+      },
+      {
+        "family": "van der Walt",
+        "given": "Stéfan J."
+      },
+      {
+        "family": "Gommers",
+        "given": "Ralf"
+      },
+      {
+        "family": "Virtanen",
+        "given": "Pauli"
+      },
+      {
+        "family": "Cournapeau",
+        "given": "David"
+      },
+      {
+        "family": "Wieser",
+        "given": "Eric"
+      },
+      {
+        "family": "Taylor",
+        "given": "Julian"
+      },
+      {
+        "family": "Berg",
+        "given": "Sebastian"
+      },
+      {
+        "family": "Smith",
+        "given": "Nathaniel J."
+      },
+      {
+        "family": "Kern",
+        "given": "Robert"
+      },
+      {
+        "family": "Picus",
+        "given": "Matti"
+      },
+      {
+        "family": "Hoyer",
+        "given": "Stephan"
+      },
+      {
+        "family": "van Kerkwijk",
+        "given": "Marten H."
+      },
+      {
+        "family": "Brett",
+        "given": "Matthew"
+      },
+      {
+        "family": "Haldane",
+        "given": "Allan"
+      },
+      {
+        "family": "del Río",
+        "given": "Jaime Fernández"
+      },
+      {
+        "family": "Wiebe",
+        "given": "Mark"
+      },
+      {
+        "family": "Peterson",
+        "given": "Pearu"
+      },
+      {
+        "family": "Gérard-Marchant",
+        "given": "Pierre"
+      },
+      {
+        "family": "Sheppard",
+        "given": "Kevin"
+      },
+      {
+        "family": "Reddy",
+        "given": "Tyler"
+      },
+      {
+        "family": "Weckesser",
+        "given": "Warren"
+      },
+      {
+        "family": "Abbasi",
+        "given": "Hameer"
+      },
+      {
+        "family": "Gohlke",
+        "given": "Christoph"
+      },
+      {
+        "family": "Oliphant",
+        "given": "Travis E."
+      }
+    ],
+    "journal": "Nature",
+    "year": 2020,
+    "volume": "585",
+    "issue": "7825",
+    "pages": "357-362",
+    "type": "journal-article",
+    "topic": "scientific_software",
+    "source_urls": [
+      "https://doi.org/10.1038/s41586-020-2649-2",
+      "https://api.crossref.org/works/10.1038/s41586-020-2649-2"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "supported_finding": "数组运算与逐周期数据处理。",
+    "author_count": 26,
+    "sources": [
+      "https://doi.org/10.1038/s41586-020-2649-2",
+      "https://api.crossref.org/works/10.1038/s41586-020-2649-2"
+    ],
+    "number": 47
+  },
+  {
+    "id": "scipy",
+    "doi": "10.1038/s41592-019-0686-2",
+    "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+    "authors": [
+      {
+        "family": "Virtanen",
+        "given": "Pauli"
+      },
+      {
+        "family": "Gommers",
+        "given": "Ralf"
+      },
+      {
+        "family": "Oliphant",
+        "given": "Travis E."
+      },
+      {
+        "family": "Haberland",
+        "given": "Matt"
+      },
+      {
+        "family": "Reddy",
+        "given": "Tyler"
+      },
+      {
+        "family": "Cournapeau",
+        "given": "David"
+      },
+      {
+        "family": "Burovski",
+        "given": "Evgeni"
+      },
+      {
+        "family": "Peterson",
+        "given": "Pearu"
+      },
+      {
+        "family": "Weckesser",
+        "given": "Warren"
+      },
+      {
+        "family": "Bright",
+        "given": "Jonathan"
+      },
+      {
+        "family": "van der Walt",
+        "given": "Stéfan J."
+      },
+      {
+        "family": "Brett",
+        "given": "Matthew"
+      },
+      {
+        "family": "Wilson",
+        "given": "Joshua"
+      },
+      {
+        "family": "Millman",
+        "given": "K. Jarrod"
+      },
+      {
+        "family": "Mayorov",
+        "given": "Nikolay"
+      },
+      {
+        "family": "Nelson",
+        "given": "Andrew R. J."
+      },
+      {
+        "family": "Jones",
+        "given": "Eric"
+      },
+      {
+        "family": "Kern",
+        "given": "Robert"
+      },
+      {
+        "family": "Larson",
+        "given": "Eric"
+      },
+      {
+        "family": "Carey",
+        "given": "C J"
+      },
+      {
+        "family": "Polat",
+        "given": "İlhan"
+      },
+      {
+        "family": "Feng",
+        "given": "Yu"
+      },
+      {
+        "family": "Moore",
+        "given": "Eric W."
+      },
+      {
+        "family": "VanderPlas",
+        "given": "Jake"
+      },
+      {
+        "family": "Laxalde",
+        "given": "Denis"
+      },
+      {
+        "family": "Perktold",
+        "given": "Josef"
+      },
+      {
+        "family": "Cimrman",
+        "given": "Robert"
+      },
+      {
+        "family": "Henriksen",
+        "given": "Ian"
+      },
+      {
+        "family": "Quintero",
+        "given": "E. A."
+      },
+      {
+        "family": "Harris",
+        "given": "Charles R."
+      },
+      {
+        "family": "Archibald",
+        "given": "Anne M."
+      },
+      {
+        "family": "Ribeiro",
+        "given": "Antônio H."
+      },
+      {
+        "family": "Pedregosa",
+        "given": "Fabian"
+      },
+      {
+        "family": "van Mulbregt",
+        "given": "Paul"
+      },
+      {
+        "family": "SciPy 1.0 Contributors",
+        "given": ""
+      },
+      {
+        "family": "Vijaykumar",
+        "given": "Aditya"
+      },
+      {
+        "family": "Bardelli",
+        "given": "Alessandro Pietro"
+      },
+      {
+        "family": "Rothberg",
+        "given": "Alex"
+      },
+      {
+        "family": "Hilboll",
+        "given": "Andreas"
+      },
+      {
+        "family": "Kloeckner",
+        "given": "Andreas"
+      },
+      {
+        "family": "Scopatz",
+        "given": "Anthony"
+      },
+      {
+        "family": "Lee",
+        "given": "Antony"
+      },
+      {
+        "family": "Rokem",
+        "given": "Ariel"
+      },
+      {
+        "family": "Woods",
+        "given": "C. Nathan"
+      },
+      {
+        "family": "Fulton",
+        "given": "Chad"
+      },
+      {
+        "family": "Masson",
+        "given": "Charles"
+      },
+      {
+        "family": "Häggström",
+        "given": "Christian"
+      },
+      {
+        "family": "Fitzgerald",
+        "given": "Clark"
+      },
+      {
+        "family": "Nicholson",
+        "given": "David A."
+      },
+      {
+        "family": "Hagen",
+        "given": "David R."
+      },
+      {
+        "family": "Pasechnik",
+        "given": "Dmitrii V."
+      },
+      {
+        "family": "Olivetti",
+        "given": "Emanuele"
+      },
+      {
+        "family": "Martin",
+        "given": "Eric"
+      },
+      {
+        "family": "Wieser",
+        "given": "Eric"
+      },
+      {
+        "family": "Silva",
+        "given": "Fabrice"
+      },
+      {
+        "family": "Lenders",
+        "given": "Felix"
+      },
+      {
+        "family": "Wilhelm",
+        "given": "Florian"
+      },
+      {
+        "family": "Young",
+        "given": "G."
+      },
+      {
+        "family": "Price",
+        "given": "Gavin A."
+      },
+      {
+        "family": "Ingold",
+        "given": "Gert-Ludwig"
+      },
+      {
+        "family": "Allen",
+        "given": "Gregory E."
+      },
+      {
+        "family": "Lee",
+        "given": "Gregory R."
+      },
+      {
+        "family": "Audren",
+        "given": "Hervé"
+      },
+      {
+        "family": "Probst",
+        "given": "Irvin"
+      },
+      {
+        "family": "Dietrich",
+        "given": "Jörg P."
+      },
+      {
+        "family": "Silterra",
+        "given": "Jacob"
+      },
+      {
+        "family": "Webber",
+        "given": "James T"
+      },
+      {
+        "family": "Slavič",
+        "given": "Janko"
+      },
+      {
+        "family": "Nothman",
+        "given": "Joel"
+      },
+      {
+        "family": "Buchner",
+        "given": "Johannes"
+      },
+      {
+        "family": "Kulick",
+        "given": "Johannes"
+      },
+      {
+        "family": "Schönberger",
+        "given": "Johannes L."
+      },
+      {
+        "family": "de Miranda Cardoso",
+        "given": "José Vinícius"
+      },
+      {
+        "family": "Reimer",
+        "given": "Joscha"
+      },
+      {
+        "family": "Harrington",
+        "given": "Joseph"
+      },
+      {
+        "family": "Rodríguez",
+        "given": "Juan Luis Cano"
+      },
+      {
+        "family": "Nunez-Iglesias",
+        "given": "Juan"
+      },
+      {
+        "family": "Kuczynski",
+        "given": "Justin"
+      },
+      {
+        "family": "Tritz",
+        "given": "Kevin"
+      },
+      {
+        "family": "Thoma",
+        "given": "Martin"
+      },
+      {
+        "family": "Newville",
+        "given": "Matthew"
+      },
+      {
+        "family": "Kümmerer",
+        "given": "Matthias"
+      },
+      {
+        "family": "Bolingbroke",
+        "given": "Maximilian"
+      },
+      {
+        "family": "Tartre",
+        "given": "Michael"
+      },
+      {
+        "family": "Pak",
+        "given": "Mikhail"
+      },
+      {
+        "family": "Smith",
+        "given": "Nathaniel J."
+      },
+      {
+        "family": "Nowaczyk",
+        "given": "Nikolai"
+      },
+      {
+        "family": "Shebanov",
+        "given": "Nikolay"
+      },
+      {
+        "family": "Pavlyk",
+        "given": "Oleksandr"
+      },
+      {
+        "family": "Brodtkorb",
+        "given": "Per A."
+      },
+      {
+        "family": "Lee",
+        "given": "Perry"
+      },
+      {
+        "family": "McGibbon",
+        "given": "Robert T."
+      },
+      {
+        "family": "Feldbauer",
+        "given": "Roman"
+      },
+      {
+        "family": "Lewis",
+        "given": "Sam"
+      },
+      {
+        "family": "Tygier",
+        "given": "Sam"
+      },
+      {
+        "family": "Sievert",
+        "given": "Scott"
+      },
+      {
+        "family": "Vigna",
+        "given": "Sebastiano"
+      },
+      {
+        "family": "Peterson",
+        "given": "Stefan"
+      },
+      {
+        "family": "More",
+        "given": "Surhud"
+      },
+      {
+        "family": "Pudlik",
+        "given": "Tadeusz"
+      },
+      {
+        "family": "Oshima",
+        "given": "Takuya"
+      },
+      {
+        "family": "Pingel",
+        "given": "Thomas J."
+      },
+      {
+        "family": "Robitaille",
+        "given": "Thomas P."
+      },
+      {
+        "family": "Spura",
+        "given": "Thomas"
+      },
+      {
+        "family": "Jones",
+        "given": "Thouis R."
+      },
+      {
+        "family": "Cera",
+        "given": "Tim"
+      },
+      {
+        "family": "Leslie",
+        "given": "Tim"
+      },
+      {
+        "family": "Zito",
+        "given": "Tiziano"
+      },
+      {
+        "family": "Krauss",
+        "given": "Tom"
+      },
+      {
+        "family": "Upadhyay",
+        "given": "Utkarsh"
+      },
+      {
+        "family": "Halchenko",
+        "given": "Yaroslav O."
+      },
+      {
+        "family": "Vázquez-Baeza",
+        "given": "Yoshiki"
+      }
+    ],
+    "journal": "Nature Methods",
+    "year": 2020,
+    "volume": "17",
+    "issue": "3",
+    "pages": "261-272",
+    "type": "journal-article",
+    "topic": "scientific_software",
+    "source_urls": [
+      "https://doi.org/10.1038/s41592-019-0686-2",
+      "https://api.crossref.org/works/10.1038/s41592-019-0686-2"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "supported_finding": "科学计算与滤波器系数设计的方法基础。",
+    "author_count": 112,
+    "sources": [
+      "https://doi.org/10.1038/s41592-019-0686-2",
+      "https://api.crossref.org/works/10.1038/s41592-019-0686-2"
+    ],
+    "number": 48
+  },
+  {
+    "doi": "10.1038/s41586-023-06221-2",
+    "title": "Scientific discovery in the age of artificial intelligence",
+    "authors": [
+      {
+        "family": "Wang",
+        "given": "Hanchen"
+      },
+      {
+        "family": "Fu",
+        "given": "Tianfan"
+      },
+      {
+        "family": "Du",
+        "given": "Yuanqi"
+      },
+      {
+        "family": "Gao",
+        "given": "Wenhao"
+      },
+      {
+        "family": "Huang",
+        "given": "Kexin"
+      },
+      {
+        "family": "Liu",
+        "given": "Ziming"
+      },
+      {
+        "family": "Chandak",
+        "given": "Payal"
+      },
+      {
+        "family": "Liu",
+        "given": "Shengchao"
+      },
+      {
+        "family": "Van Katwyk",
+        "given": "Peter"
+      },
+      {
+        "family": "Deac",
+        "given": "Andreea"
+      },
+      {
+        "family": "Anandkumar",
+        "given": "Anima"
+      },
+      {
+        "family": "Bergen",
+        "given": "Karianne"
+      },
+      {
+        "family": "Gomes",
+        "given": "Carla P."
+      },
+      {
+        "family": "Ho",
+        "given": "Shirley"
+      },
+      {
+        "family": "Kohli",
+        "given": "Pushmeet"
+      },
+      {
+        "family": "Lasenby",
+        "given": "Joan"
+      },
+      {
+        "family": "Leskovec",
+        "given": "Jure"
+      },
+      {
+        "family": "Liu",
+        "given": "Tie-Yan"
+      },
+      {
+        "family": "Manrai",
+        "given": "Arjun"
+      },
+      {
+        "family": "Marks",
+        "given": "Debora"
+      },
+      {
+        "family": "Ramsundar",
+        "given": "Bharath"
+      },
+      {
+        "family": "Song",
+        "given": "Le"
+      },
+      {
+        "family": "Sun",
+        "given": "Jimeng"
+      },
+      {
+        "family": "Tang",
+        "given": "Jian"
+      },
+      {
+        "family": "Veličković",
+        "given": "Petar"
+      },
+      {
+        "family": "Welling",
+        "given": "Max"
+      },
+      {
+        "family": "Zhang",
+        "given": "Linfeng"
+      },
+      {
+        "family": "Coley",
+        "given": "Connor W."
+      },
+      {
+        "family": "Bengio",
+        "given": "Yoshua"
+      },
+      {
+        "family": "Zitnik",
+        "given": "Marinka"
+      }
+    ],
+    "journal": "Nature",
+    "year": 2023,
+    "volume": "620",
+    "issue": "7972",
+    "pages": "47-60",
+    "article_number": "",
+    "type": "journal-article",
+    "topic": "ai_science",
+    "supported_claim": "Review of how AI supports scientific representations, experimental workflows, and discovery across disciplines.",
+    "suggested_section": "1.2 or 4.1",
+    "priority": 1,
+    "sources": [
+      "https://doi.org/10.1038/s41586-023-06221-2",
+      "https://api.crossref.org/works/10.1038/s41586-023-06221-2"
+    ],
+    "publisher": "Springer Science and Business Media LLC",
+    "language": "en",
+    "metadata_source": "Crossref publisher-deposited record",
+    "id": "wangscience2023",
+    "author_count": 30,
+    "verification_date": "2026-12-06",
+    "number": 49
+  },
+  {
+    "doi": "10.1007/s11432-024-4222-0",
+    "title": "The rise and potential of large language model based agents: a survey",
+    "authors": [
+      {
+        "family": "Xi",
+        "given": "Zhiheng"
+      },
+      {
+        "family": "Chen",
+        "given": "Wenxiang"
+      },
+      {
+        "family": "Guo",
+        "given": "Xin"
+      },
+      {
+        "family": "He",
+        "given": "Wei"
+      },
+      {
+        "family": "Ding",
+        "given": "Yiwen"
+      },
+      {
+        "family": "Hong",
+        "given": "Boyang"
+      },
+      {
+        "family": "Zhang",
+        "given": "Ming"
+      },
+      {
+        "family": "Wang",
+        "given": "Junzhe"
+      },
+      {
+        "family": "Jin",
+        "given": "Senjie"
+      },
+      {
+        "family": "Zhou",
+        "given": "Enyu"
+      },
+      {
+        "family": "Zheng",
+        "given": "Rui"
+      },
+      {
+        "family": "Fan",
+        "given": "Xiaoran"
+      },
+      {
+        "family": "Wang",
+        "given": "Xiao"
+      },
+      {
+        "family": "Xiong",
+        "given": "Limao"
+      },
+      {
+        "family": "Zhou",
+        "given": "Yuhao"
+      },
+      {
+        "family": "Wang",
+        "given": "Weiran"
+      },
+      {
+        "family": "Jiang",
+        "given": "Changhao"
+      },
+      {
+        "family": "Zou",
+        "given": "Yicheng"
+      },
+      {
+        "family": "Liu",
+        "given": "Xiangyang"
+      },
+      {
+        "family": "Yin",
+        "given": "Zhangyue"
+      },
+      {
+        "family": "Dou",
+        "given": "Shihan"
+      },
+      {
+        "family": "Weng",
+        "given": "Rongxiang"
+      },
+      {
+        "family": "Qin",
+        "given": "Wenjuan"
+      },
+      {
+        "family": "Zheng",
+        "given": "Yongyan"
+      },
+      {
+        "family": "Qiu",
+        "given": "Xipeng"
+      },
+      {
+        "family": "Huang",
+        "given": "Xuanjing"
+      },
+      {
+        "family": "Zhang",
+        "given": "Qi"
+      },
+      {
+        "family": "Gui",
+        "given": "Tao"
+      }
+    ],
+    "journal": "Science China Information Sciences",
+    "year": 2025,
+    "volume": "68",
+    "issue": "2",
+    "pages": "121101",
+    "article_number": "121101",
+    "type": "journal-article",
+    "topic": "agent_architecture",
+    "supported_claim": "Survey organizes LLM agents by architecture, capability acquisition and application, including tool interfaces and planning.",
+    "suggested_section": "4.1/4.4",
+    "priority": 1,
+    "sources": [
+      "https://doi.org/10.1007/s11432-024-4222-0",
+      "https://api.crossref.org/works/10.1007/s11432-024-4222-0"
+    ],
+    "publisher": "Springer Science and Business Media LLC",
+    "language": "en",
+    "metadata_source": "Crossref publisher-deposited record",
+    "id": "agentreview2025",
+    "author_count": 28,
+    "verification_date": "2026-12-06",
+    "number": 50
+  },
+  {
+    "doi": "10.1038/s41586-023-06792-0",
+    "title": "Autonomous chemical research with large language models",
+    "authors": [
+      {
+        "family": "Boiko",
+        "given": "Daniil A."
+      },
+      {
+        "family": "MacKnight",
+        "given": "Robert"
+      },
+      {
+        "family": "Kline",
+        "given": "Ben"
+      },
+      {
+        "family": "Gomes",
+        "given": "Gabe"
+      }
+    ],
+    "journal": "Nature",
+    "year": 2023,
+    "volume": "624",
+    "issue": "7992",
+    "pages": "570-578",
+    "article_number": "",
+    "type": "journal-article",
+    "topic": "llm_tools",
+    "supported_claim": "Coscientist links language-model planning to documentation search, code execution and experimental automation.",
+    "suggested_section": "4.1/4.3",
+    "priority": 1,
+    "sources": [
+      "https://doi.org/10.1038/s41586-023-06792-0",
+      "https://api.crossref.org/works/10.1038/s41586-023-06792-0"
+    ],
+    "publisher": "Springer Science and Business Media LLC",
+    "language": "en",
+    "metadata_source": "Crossref publisher-deposited record",
+    "id": "boiko2023",
+    "author_count": 4,
+    "verification_date": "2026-12-06",
+    "number": 51
+  },
+  {
+    "doi": "10.1109/tcad.2024.3383347",
+    "title": "ChatEDA: A Large Language Model Powered Autonomous Agent for EDA",
+    "authors": [
+      {
+        "family": "Wu",
+        "given": "Haoyuan"
+      },
+      {
+        "family": "He",
+        "given": "Zhuolun"
+      },
+      {
+        "family": "Zhang",
+        "given": "Xinyun"
+      },
+      {
+        "family": "Yao",
+        "given": "Xufeng"
+      },
+      {
+        "family": "Zheng",
+        "given": "Su"
+      },
+      {
+        "family": "Zheng",
+        "given": "Haisheng"
+      },
+      {
+        "family": "Yu",
+        "given": "Bei"
+      }
+    ],
+    "journal": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+    "year": 2024,
+    "volume": "43",
+    "issue": "10",
+    "pages": "3184-3197",
+    "article_number": "",
+    "type": "journal-article",
+    "topic": "eda_agent",
+    "supported_claim": "ChatEDA decomposes tasks, generates tool-control scripts and executes an RTL-to-GDSII EDA flow using an LLM and external tools.",
+    "suggested_section": "4.1/4.3/4.6",
+    "priority": 1,
+    "sources": [
+      "https://doi.org/10.1109/TCAD.2024.3383347",
+      "https://api.crossref.org/works/10.1109/TCAD.2024.3383347",
+      "https://www.cse.cuhk.edu.hk/~byu/papers/J115-TCAD2024-ChatEDA.pdf",
+      "https://ieeexplore.ieee.org/document/10485372",
+      "https://doi.org/10.1109/tcad.2024.3383347",
+      "https://api.crossref.org/works/10.1109/tcad.2024.3383347"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "language": "en",
+    "metadata_source": "Crossref publisher-deposited record",
+    "id": "chateda2024",
+    "author_count": 7,
+    "verification_date": "2026-12-06",
+    "number": 52
+  },
+  {
+    "doi": "10.1109/tcad.2024.3483089",
+    "title": "RTLCoder: Fully Open-Source and Efficient LLM-Assisted RTL Code Generation Technique",
+    "authors": [
+      {
+        "family": "Liu",
+        "given": "Shang"
+      },
+      {
+        "family": "Fang",
+        "given": "Wenji"
+      },
+      {
+        "family": "Lu",
+        "given": "Yao"
+      },
+      {
+        "family": "Wang",
+        "given": "Jing"
+      },
+      {
+        "family": "Zhang",
+        "given": "Qijun"
+      },
+      {
+        "family": "Zhang",
+        "given": "Hongce"
+      },
+      {
+        "family": "Xie",
+        "given": "Zhiyao"
+      }
+    ],
+    "journal": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+    "year": 2025,
+    "volume": "44",
+    "issue": "4",
+    "pages": "1448-1461",
+    "article_number": "",
+    "type": "journal-article",
+    "topic": "rtl_generation",
+    "supported_claim": "RTLCoder studies customized open-source language models for RTL generation and benchmarks functional correctness on HDL problems.",
+    "suggested_section": "4.5/5.2.8",
+    "priority": 1,
+    "sources": [
+      "https://doi.org/10.1109/TCAD.2024.3483089",
+      "https://api.crossref.org/works/10.1109/TCAD.2024.3483089",
+      "https://ieeexplore.ieee.org/document/10720939",
+      "https://researchportal.hkust.edu.hk/en/publications/rtlcoder-fully-open-source-and-efficient-llm-assisted-rtl-code-ge-2",
+      "https://doi.org/10.1109/tcad.2024.3483089",
+      "https://api.crossref.org/works/10.1109/tcad.2024.3483089"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "language": "en",
+    "metadata_source": "Crossref publisher-deposited record",
+    "id": "rtlcoder2025",
+    "author_count": 7,
+    "verification_date": "2026-12-06",
+    "number": 53
+  },
+  {
+    "doi": "10.1145/3643681",
+    "title": "VeriGen: A Large Language Model for Verilog Code Generation",
+    "authors": [
+      {
+        "family": "Thakur",
+        "given": "Shailja"
+      },
+      {
+        "family": "Ahmad",
+        "given": "Baleegh"
+      },
+      {
+        "family": "Pearce",
+        "given": "Hammond"
+      },
+      {
+        "family": "Tan",
+        "given": "Benjamin"
+      },
+      {
+        "family": "Dolan-Gavitt",
+        "given": "Brendan"
+      },
+      {
+        "family": "Karri",
+        "given": "Ramesh"
+      },
+      {
+        "family": "Garg",
+        "given": "Siddharth"
+      }
+    ],
+    "journal": "ACM Transactions on Design Automation of Electronic Systems",
+    "year": 2024,
+    "volume": "29",
+    "issue": "3",
+    "pages": "46:1-46:31",
+    "article_number": "46",
+    "type": "journal-article",
+    "topic": "rtl_generation",
+    "supported_claim": "VeriGen fine-tunes code language models for Verilog and evaluates generated completions with syntax checks and independent testbenches.",
+    "suggested_section": "4.5/4.6/5.2.8",
+    "priority": 1,
+    "sources": [
+      "https://doi.org/10.1145/3643681",
+      "https://api.crossref.org/works/10.1145/3643681",
+      "https://dl.acm.org/doi/10.1145/3643681"
+    ],
+    "publisher": "Association for Computing Machinery (ACM)",
+    "language": "en",
+    "metadata_source": "Crossref publisher-deposited record",
+    "bibliography_pages": "46:1-46:31",
+    "id": "verigen2024",
+    "author_count": 7,
+    "verification_date": "2026-12-06",
+    "number": 54
+  },
+  {
+    "doi": "10.1126/science.abq1158",
+    "title": "Competition-level code generation with AlphaCode",
+    "authors": [
+      {
+        "family": "Li",
+        "given": "Yujia"
+      },
+      {
+        "family": "Choi",
+        "given": "David"
+      },
+      {
+        "family": "Chung",
+        "given": "Junyoung"
+      },
+      {
+        "family": "Kushman",
+        "given": "Nate"
+      },
+      {
+        "family": "Schrittwieser",
+        "given": "Julian"
+      },
+      {
+        "family": "Leblond",
+        "given": "Rémi"
+      },
+      {
+        "family": "Eccles",
+        "given": "Tom"
+      },
+      {
+        "family": "Keeling",
+        "given": "James"
+      },
+      {
+        "family": "Gimeno",
+        "given": "Felix"
+      },
+      {
+        "family": "Dal Lago",
+        "given": "Agustin"
+      },
+      {
+        "family": "Hubert",
+        "given": "Thomas"
+      },
+      {
+        "family": "Choy",
+        "given": "Peter"
+      },
+      {
+        "family": "de Masson d’Autume",
+        "given": "Cyprien"
+      },
+      {
+        "family": "Babuschkin",
+        "given": "Igor"
+      },
+      {
+        "family": "Chen",
+        "given": "Xinyun"
+      },
+      {
+        "family": "Huang",
+        "given": "Po-Sen"
+      },
+      {
+        "family": "Welbl",
+        "given": "Johannes"
+      },
+      {
+        "family": "Gowal",
+        "given": "Sven"
+      },
+      {
+        "family": "Cherepanov",
+        "given": "Alexey"
+      },
+      {
+        "family": "Molloy",
+        "given": "James"
+      },
+      {
+        "family": "Mankowitz",
+        "given": "Daniel J."
+      },
+      {
+        "family": "Sutherland Robson",
+        "given": "Esme"
+      },
+      {
+        "family": "Kohli",
+        "given": "Pushmeet"
+      },
+      {
+        "family": "de Freitas",
+        "given": "Nando"
+      },
+      {
+        "family": "Kavukcuoglu",
+        "given": "Koray"
+      },
+      {
+        "family": "Vinyals",
+        "given": "Oriol"
+      }
+    ],
+    "journal": "Science",
+    "year": 2022,
+    "volume": "378",
+    "issue": "6624",
+    "pages": "1092-1097",
+    "article_number": "",
+    "type": "journal-article",
+    "topic": "code_generation",
+    "supported_claim": "AlphaCode generates program candidates and applies filtering and test-based selection, motivating executable evaluation of generated code.",
+    "suggested_section": "4.5/5.2.8",
+    "priority": 1,
+    "sources": [
+      "https://doi.org/10.1126/science.abq1158",
+      "https://api.crossref.org/works/10.1126/science.abq1158"
+    ],
+    "publisher": "American Association for the Advancement of Science (AAAS)",
+    "language": "en",
+    "metadata_source": "Crossref publisher-deposited record",
+    "id": "alphacode2022",
+    "author_count": 26,
+    "verification_date": "2026-12-06",
+    "number": 55
+  },
+  {
+    "doi": "10.1145/3695988",
+    "title": "Large Language Models for Software Engineering: A Systematic Literature Review",
+    "authors": [
+      {
+        "family": "Hou",
+        "given": "Xinyi"
+      },
+      {
+        "family": "Zhao",
+        "given": "Yanjie"
+      },
+      {
+        "family": "Liu",
+        "given": "Yue"
+      },
+      {
+        "family": "Yang",
+        "given": "Zhou"
+      },
+      {
+        "family": "Wang",
+        "given": "Kailong"
+      },
+      {
+        "family": "Li",
+        "given": "Li"
+      },
+      {
+        "family": "Luo",
+        "given": "Xiapu"
+      },
+      {
+        "family": "Lo",
+        "given": "David"
+      },
+      {
+        "family": "Grundy",
+        "given": "John"
+      },
+      {
+        "family": "Wang",
+        "given": "Haoyu"
+      }
+    ],
+    "journal": "ACM Transactions on Software Engineering and Methodology",
+    "year": 2024,
+    "volume": "33",
+    "issue": "8",
+    "pages": "220:1-220:79",
+    "article_number": "220",
+    "type": "journal-article",
+    "topic": "code_testing",
+    "supported_claim": "Systematic review covers code generation and other software-engineering uses of LLMs and their evaluation limitations.",
+    "suggested_section": "4.5/4.7",
+    "priority": 1,
+    "sources": [
+      "https://doi.org/10.1145/3695988",
+      "https://api.crossref.org/works/10.1145/3695988",
+      "https://dl.acm.org/doi/10.1145/3695988",
+      "https://xinyi-hou.github.io/files/hou2024large.pdf"
+    ],
+    "publisher": "Association for Computing Machinery (ACM)",
+    "language": "en",
+    "metadata_source": "Crossref publisher-deposited record",
+    "bibliography_pages": "220:1-220:79",
+    "publication_verification": {
+      "year": 2024,
+      "volume": "33",
+      "issue": "8",
+      "article_number": "220",
+      "article_pages": "220:1-220:79",
+      "crossref_published_print": [
+        2024,
+        11,
+        30
+      ],
+      "crossref_published_online": [
+        2024,
+        12,
+        3
+      ],
+      "publisher_pdf_citation": "2024;33(8), Article 220, 79 pages",
+      "author_hosted_publisher_pdf": "https://xinyi-hou.github.io/files/hou2024large.pdf"
+    },
+    "id": "softwarereview2024",
+    "author_count": 10,
+    "verification_date": "2026-12-06",
+    "number": 56
+  },
+  {
+    "doi": "10.1038/s41586-024-07421-0",
+    "title": "Detecting hallucinations in large language models using semantic entropy",
+    "authors": [
+      {
+        "family": "Farquhar",
+        "given": "Sebastian"
+      },
+      {
+        "family": "Kossen",
+        "given": "Jannik"
+      },
+      {
+        "family": "Kuhn",
+        "given": "Lorenz"
+      },
+      {
+        "family": "Gal",
+        "given": "Yarin"
+      }
+    ],
+    "journal": "Nature",
+    "year": 2024,
+    "volume": "630",
+    "issue": "8017",
+    "pages": "625-630",
+    "article_number": "",
+    "type": "journal-article",
+    "topic": "llm_reliability",
+    "supported_claim": "Semantic entropy detects some hallucinated language-model responses, motivating grounded external evaluation.",
+    "suggested_section": "4.7",
+    "priority": 2,
+    "sources": [
+      "https://doi.org/10.1038/s41586-024-07421-0",
+      "https://api.crossref.org/works/10.1038/s41586-024-07421-0"
+    ],
+    "publisher": "Springer Science and Business Media LLC",
+    "language": "en",
+    "metadata_source": "Crossref publisher-deposited record",
+    "id": "entropy2024",
+    "author_count": 4,
+    "verification_date": "2026-12-06",
+    "number": 57
+  },
+  {
+    "id": "matplotlib",
+    "doi": "10.1109/mcse.2007.55",
+    "title": "Matplotlib: A 2D Graphics Environment",
+    "authors": [
+      {
+        "family": "Hunter",
+        "given": "John D."
+      }
+    ],
+    "journal": "Computing in Science & Engineering",
+    "year": 2007,
+    "volume": "9",
+    "issue": "3",
+    "pages": "90-95",
+    "type": "journal-article",
+    "topic": "scientific_software",
+    "source_urls": [
+      "https://doi.org/10.1109/mcse.2007.55",
+      "https://api.crossref.org/works/10.1109/mcse.2007.55"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "supported_finding": "由原始仿真数据生成可复现科学图件。",
+    "author_count": 1,
+    "sources": [
+      "https://doi.org/10.1109/mcse.2007.55",
+      "https://api.crossref.org/works/10.1109/mcse.2007.55"
+    ],
+    "number": 58
+  },
+  {
+    "doi": "10.1109/proc.1978.10837",
+    "title": "On the use of windows for harmonic analysis with the discrete Fourier transform",
+    "authors": [
+      {
+        "family": "Harris",
+        "given": "F.J."
+      }
+    ],
+    "journal": "Proceedings of the IEEE",
+    "year": 1978,
+    "volume": "66",
+    "issue": "1",
+    "pages": "51-83",
+    "type": "journal-article",
+    "topic": "FFT_windowing",
+    "supported_finding": "分析离散傅里叶谐波测量的窗函数与谱泄漏，可支持仿真频谱和 ADC 动态性能测量口径。",
+    "source_urls": [
+      "https://doi.org/10.1109/proc.1978.10837",
+      "https://api.crossref.org/works/10.1109/proc.1978.10837"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "harris1978",
+    "author_count": 1,
+    "sources": [
+      "https://doi.org/10.1109/proc.1978.10837",
+      "https://api.crossref.org/works/10.1109/proc.1978.10837"
+    ],
+    "number": 59
+  },
+  {
+    "doi": "10.1109/tim.2015.2450296",
+    "title": "ADC Standard IEC 60748-4-3: Precision Measurement of Alternative ENOB Without a Sine Wave",
+    "authors": [
+      {
+        "family": "Belcher",
+        "given": "R. Allan"
+      }
+    ],
+    "journal": "IEEE Transactions on Instrumentation and Measurement",
+    "year": 2015,
+    "volume": "64",
+    "issue": "12",
+    "pages": "3183-3200",
+    "type": "journal-article",
+    "topic": "ENOB_SINAD",
+    "supported_finding": "明确正弦输入 ENOB 与 SINAD 的关系，并讨论波峰因子与测试波形对有效位数解释的影响。",
+    "source_urls": [
+      "https://doi.org/10.1109/tim.2015.2450296",
+      "https://api.crossref.org/works/10.1109/tim.2015.2450296"
+    ],
+    "metadata_verified_from": "publisher-deposited Crossref DOI record",
+    "verification_date": "2026-12-06",
+    "id": "belcher2015",
+    "author_count": 1,
+    "sources": [
+      "https://doi.org/10.1109/tim.2015.2450296",
+      "https://api.crossref.org/works/10.1109/tim.2015.2450296"
+    ],
+    "number": 60
+  }
+]

@@ -44,3 +44,7 @@ python3 tools/audit_thesis.py
 npm ci --prefix tools --ignore-scripts
 npm --prefix tools run check:math
 ```
+
+## 参考文献
+
+参考文献已扩充为 60 篇英文期刊论文，正文采用按首次出现顺序编号的方括号上标，并按北京大学硕士论文规范著录。核验记录和学校格式来源见[文献调研说明](literature/README.md)，另附[Word 参考文献排版版](毕业论文初稿/参考文献_北大硕士格式.docx)和[BibTeX](literature/references.bib)。

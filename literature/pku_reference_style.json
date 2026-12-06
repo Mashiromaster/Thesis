@@ -1,0 +1,44 @@
+{
+  "institution": "北京大学物理学院",
+  "degree": "硕士",
+  "verified_date": "2026-12-06",
+  "guide": {
+    "title": "北京大学研究生学位论文写作指南 V2.0",
+    "landing_page": "https://grs.pku.edu.cn/xwgz11/xwsy11/ssxw111/clxz08/50118yjsy346392.htm",
+    "url": "https://grs.pku.edu.cn/docs/2018-03/20180301082929918531.pdf",
+    "sha256": "e5a410856b800e1111e5559230056d98bd2a48770f2abce8359f196160d86d5d",
+    "reference_pdf_pages": [
+      10,
+      20,
+      22
+    ]
+  },
+  "template": {
+    "title": "硕士研究生学位论文格式模板(2024)",
+    "landing_page": "https://grs.pku.edu.cn/xwgz11/xwsy11/ssxw111/clxz08/50118yjsy346393.htm",
+    "url": "https://grs.pku.edu.cn/docs/2024-02/20240229092055895909.doc",
+    "sha256": "bcdf2bbd7cac76a1cb281397580004eb1f23f0f8a56d5c1dc782fd3d2f5c9f36"
+  },
+  "citation_style": "sequential superscript square brackets, numbered by first appearance",
+  "reference_type": "journal articles",
+  "author_style": "surname first and uppercase; given names retain publisher spelling; first three authors followed by et al. when needed",
+  "latin_font": "Times New Roman",
+  "cjk_font": "宋体",
+  "reference_font_pt": 10.5,
+  "line_spacing_pt": 16,
+  "space_before_pt": 3,
+  "space_after_pt": 0,
+  "hanging_indent_pt": 21,
+  "heading_font": "黑体",
+  "heading_pt": 16,
+  "page_setup_emu": {
+    "page_width": 7560310,
+    "page_height": 10692130,
+    "top_margin": 1080135,
+    "bottom_margin": 900430,
+    "left_margin": 935990,
+    "right_margin": 935990,
+    "header_distance": 540385,
+    "footer_distance": 629920
+  }
+}

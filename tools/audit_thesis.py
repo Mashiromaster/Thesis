@@ -39,14 +39,33 @@ def audit():
                 else: figures.append({"number":caption[1],"path":image[2],"file":name})
         prose=re.sub(r"`[^`]*`","",text)
         for group in re.findall(r"\[(\d+(?:\s*[,，–-]\s*\d+)*)\]",prose):
-            if "–" in group or "-" in group:
-                start,end=map(int,re.split("[–-]",group));citations.update(range(start,end+1))
-            else: citations.update(map(int,re.split("[,，]",group)))
+            for part in re.split("[,，]", group):
+                if "–" in part or "-" in part:
+                    start,end=map(int,re.split("[–-]",part))
+                    citations.update(range(start,end+1))
+                else:
+                    citations.add(int(part))
     refs=(THESIS/"参考文献.md").read_text()
     numbers=[int(x) for x in re.findall(r"^\[(\d+)\]",refs,re.M)]
     if numbers!=list(range(1,len(numbers)+1)): errors.append("Bibliography numbers are not consecutive")
     if citations-set(numbers): errors.append(f"Unknown citations: {citations-set(numbers)}")
     if set(numbers)-citations: errors.append(f"Uncited references: {set(numbers)-citations}")
+    first_appearances=[]
+    for text in chapter_text.values():
+        for group in re.findall(r"<sup>\[([\d,\s-]+)\]</sup>",text):
+            for part in group.split(","):
+                limits=part.split("-")
+                values=range(int(limits[0]),int(limits[-1])+1)
+                for number in values:
+                    if number not in first_appearances:
+                        first_appearances.append(number)
+    if first_appearances!=numbers:
+        errors.append("Superscript citations are not numbered by first appearance")
+    records=json.loads((THESIS.parent/"literature/references.json").read_text())
+    if len(records)!=60 or len({r["doi"].lower() for r in records})!=60:
+        errors.append("Bibliography must contain 60 distinct DOI records")
+    if any(r["type"]!="journal-article" for r in records):
+        errors.append("Bibliography contains a non-journal item")
     figure_ids=[x["number"] for x in figures]
     if len(set(figure_ids))!=len(figure_ids): errors.append("Duplicate figure numbers")
     for chapter in range(1,7):
