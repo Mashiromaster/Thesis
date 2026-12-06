@@ -23,7 +23,7 @@ def generated():
     toc += ["参考文献",""]
     contents="\n".join(toc)
     parts=["摘要.md","目录.md",*CHAPTERS,"参考文献.md"]
-    full="# 基于 FPGA 架构的微纳光学控制平台\n\n"+"\n\n".join((contents if p=="目录.md" else (THESIS/p).read_text()).strip() for p in parts)+"\n"
+    full="# 基于 FPGA的智能微纳光学控制系统\n\n"+"\n\n".join((contents if p=="目录.md" else (THESIS/p).read_text()).strip() for p in parts)+"\n"
     return {"目录.md":contents,"全文.md":full}
 
 

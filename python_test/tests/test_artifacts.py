@@ -109,7 +109,7 @@ class SimulationEvidence(unittest.TestCase):
             for target in re.findall(r"!\[[^\]]*\]\(([^)]+)\)",text):
                 self.assertTrue((thesis/target).is_file(),target)
         parts=["摘要.md","目录.md","第一章_绪论.md","第二章_硬件架构与数字控制实现.md","第三章_上位机软件设计.md","第四章_Agent辅助设计系统.md","第五章_实验设计与验证.md","第六章_总结与展望.md","参考文献.md"]
-        expected="# 基于 FPGA 架构的微纳光学控制平台\n\n"+"\n\n".join((thesis/f).read_text().strip() for f in parts)+"\n"
+        expected="# 基于 FPGA的智能微纳光学控制系统\n\n"+"\n\n".join((thesis/f).read_text().strip() for f in parts)+"\n"
         self.assertEqual((thesis/"全文.md").read_text(),expected)
 
 
