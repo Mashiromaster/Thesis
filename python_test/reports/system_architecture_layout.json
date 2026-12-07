@@ -1,0 +1,378 @@
+{
+  "passed": true,
+  "print_width_mm": 156,
+  "print_height_mm": 112.125,
+  "minimum_font_pt": 8.0,
+  "caption_location": "Numbered caption in manuscript below image; no global title inside artwork.",
+  "chapter_labels": "omitted consistently",
+  "checks": {
+    "text_within_node_boxes": true,
+    "node_boxes_disjoint": true,
+    "connector_lines_clear_of_text": true,
+    "connectors_outside_box_interiors": true,
+    "named_ports_on_exact_box_boundaries": true,
+    "orthogonal_connectors": true
+  },
+  "nodes": {
+    "task": {
+      "bounds": [
+        3,
+        94,
+        27,
+        15
+      ],
+      "text": "用户意图\n实验任务"
+    },
+    "agent": {
+      "bounds": [
+        42,
+        94,
+        43,
+        15
+      ],
+      "text": "Agent：查询与规划\n受限工具与错误反馈"
+    },
+    "extension": {
+      "bounds": [
+        99,
+        94,
+        28,
+        15
+      ],
+      "text": "模块扩展设计\n生成、验证与封装"
+    },
+    "qt": {
+      "bounds": [
+        3,
+        61,
+        45,
+        15
+      ],
+      "text": "Qt 上位机\n画布编辑与物理量映射\n配置状态与结果管理"
+    },
+    "registers": {
+      "bounds": [
+        80,
+        61,
+        47,
+        15
+      ],
+      "text": "配置 RAM 与状态寄存器\n影子写入、统一提交与回读"
+    },
+    "adc": {
+      "bounds": [
+        3,
+        33,
+        22,
+        14
+      ],
+      "text": "ADC\n观测采样"
+    },
+    "fpga": {
+      "bounds": [
+        38,
+        33,
+        52,
+        14
+      ],
+      "text": "FPGA 实时反馈\n数据／布尔路由、运算与状态机"
+    },
+    "dac": {
+      "bounds": [
+        103,
+        33,
+        24,
+        14
+      ],
+      "text": "DAC／执行器\n校正输出"
+    },
+    "plant": {
+      "bounds": [
+        38,
+        6,
+        52,
+        14
+      ],
+      "text": "被控光学系统\n激光、参考腔或拍频链"
+    },
+    "planning_layer": {
+      "bounds": [
+        134,
+        92,
+        24,
+        19
+      ],
+      "text": "智能规划层\n（非实时）"
+    },
+    "configuration_layer": {
+      "bounds": [
+        134,
+        59,
+        24,
+        19
+      ],
+      "text": "配置与交互层\n（非实时）"
+    },
+    "realtime_layer": {
+      "bounds": [
+        134,
+        6,
+        24,
+        41
+      ],
+      "text": "硬件实时\n反馈闭环\n（确定性延迟）"
+    }
+  },
+  "connections": [
+    {
+      "source": [
+        "task",
+        "right"
+      ],
+      "target": [
+        "agent",
+        "left"
+      ],
+      "points": [
+        [
+          30,
+          101.5
+        ],
+        [
+          42,
+          101.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "agent",
+        "right"
+      ],
+      "target": [
+        "extension",
+        "left"
+      ],
+      "points": [
+        [
+          85,
+          101.5
+        ],
+        [
+          99,
+          101.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "agent",
+        "bottom"
+      ],
+      "target": [
+        "qt",
+        "top"
+      ],
+      "points": [
+        [
+          63.5,
+          94
+        ],
+        [
+          63.5,
+          84
+        ],
+        [
+          25.5,
+          84
+        ],
+        [
+          25.5,
+          76
+        ]
+      ],
+      "dashed": true,
+      "both_directions": true
+    },
+    {
+      "source": [
+        "qt",
+        "right",
+        0.72
+      ],
+      "target": [
+        "registers",
+        "left",
+        0.72
+      ],
+      "points": [
+        [
+          48,
+          71.8
+        ],
+        [
+          80,
+          71.8
+        ]
+      ],
+      "dashed": true,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "registers",
+        "left",
+        0.28
+      ],
+      "target": [
+        "qt",
+        "right",
+        0.28
+      ],
+      "points": [
+        [
+          80,
+          65.2
+        ],
+        [
+          48,
+          65.2
+        ]
+      ],
+      "dashed": true,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "adc",
+        "right"
+      ],
+      "target": [
+        "fpga",
+        "left"
+      ],
+      "points": [
+        [
+          25,
+          40.0
+        ],
+        [
+          38,
+          40.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "fpga",
+        "right"
+      ],
+      "target": [
+        "dac",
+        "left"
+      ],
+      "points": [
+        [
+          90,
+          40.0
+        ],
+        [
+          103,
+          40.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "registers",
+        "bottom",
+        0.38
+      ],
+      "target": [
+        "fpga",
+        "top",
+        0.75
+      ],
+      "points": [
+        [
+          97.86,
+          61
+        ],
+        [
+          97.86,
+          53
+        ],
+        [
+          77,
+          53
+        ],
+        [
+          77.0,
+          47
+        ]
+      ],
+      "dashed": true,
+      "both_directions": true
+    },
+    {
+      "source": [
+        "dac",
+        "bottom"
+      ],
+      "target": [
+        "plant",
+        "right"
+      ],
+      "points": [
+        [
+          115.0,
+          33
+        ],
+        [
+          115,
+          13
+        ],
+        [
+          90,
+          13.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "plant",
+        "left"
+      ],
+      "target": [
+        "adc",
+        "bottom"
+      ],
+      "points": [
+        [
+          38,
+          13.0
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          14.0,
+          33
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    }
+  ]
+}

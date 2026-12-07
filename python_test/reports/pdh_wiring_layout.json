@@ -1,0 +1,536 @@
+{
+  "passed": true,
+  "print_width_mm": 156,
+  "print_height_mm": 118.95,
+  "minimum_font_pt": 8.0,
+  "caption_location": "Numbered caption in manuscript below image; no global title inside artwork.",
+  "chapter_labels": "omitted consistently",
+  "checks": {
+    "text_within_node_boxes": true,
+    "node_boxes_disjoint": true,
+    "connector_lines_clear_of_text": true,
+    "connectors_outside_box_interiors": true,
+    "named_ports_on_exact_box_boundaries": true,
+    "orthogonal_connectors": true
+  },
+  "nodes": {
+    "accm": {
+      "bounds": [
+        3,
+        103,
+        19,
+        13
+      ],
+      "text": "ACCM\n调制相位"
+    },
+    "cordic": {
+      "bounds": [
+        25,
+        103,
+        19,
+        13
+      ],
+      "text": "CORDIC\n正弦参考"
+    },
+    "eom": {
+      "bounds": [
+        47,
+        103,
+        19,
+        13
+      ],
+      "text": "OUTPUT_C\nEOM 驱动"
+    },
+    "input": {
+      "bounds": [
+        3,
+        72,
+        19,
+        15
+      ],
+      "text": "INPUT_C\n探测器采样"
+    },
+    "mixer": {
+      "bounds": [
+        25,
+        72,
+        19,
+        15
+      ],
+      "text": "MIXER\n同步解调"
+    },
+    "fir": {
+      "bounds": [
+        47,
+        72,
+        19,
+        15
+      ],
+      "text": "FIR\n误差低通"
+    },
+    "pid": {
+      "bounds": [
+        69,
+        72,
+        19,
+        15
+      ],
+      "text": "PID\n反馈校正"
+    },
+    "linear": {
+      "bounds": [
+        91,
+        72,
+        19,
+        15
+      ],
+      "text": "LTRN\n线性叠加"
+    },
+    "scaler": {
+      "bounds": [
+        113,
+        72,
+        19,
+        15
+      ],
+      "text": "SCALER\n增益／偏置\n输出限幅"
+    },
+    "output": {
+      "bounds": [
+        135,
+        72,
+        19,
+        15
+      ],
+      "text": "OUTPUT_B\n执行器驱动"
+    },
+    "power_fir": {
+      "bounds": [
+        25,
+        44,
+        19,
+        14
+      ],
+      "text": "FIR2\n功率低通"
+    },
+    "fsm": {
+      "bounds": [
+        58,
+        44,
+        23,
+        14
+      ],
+      "text": "PDH FSM\n捕获与交接"
+    },
+    "scan": {
+      "bounds": [
+        91,
+        32,
+        19,
+        14
+      ],
+      "text": "ACC2\n独立扫描相位"
+    },
+    "manual": {
+      "bounds": [
+        3,
+        5,
+        35,
+        13
+      ],
+      "text": "手动启动：00→01\n功率阈值与连续计数"
+    },
+    "automatic": {
+      "bounds": [
+        43,
+        5,
+        35,
+        13
+      ],
+      "text": "自动启动：00→10\n扫描边界\n幅度与时间标定"
+    },
+    "handover": {
+      "bounds": [
+        83,
+        5,
+        35,
+        13
+      ],
+      "text": "进入锁定\nPID 使能／扫描暂停"
+    },
+    "exit": {
+      "bounds": [
+        123,
+        5,
+        35,
+        13
+      ],
+      "text": "失锁退出\n持续计数与命令条件"
+    }
+  },
+  "connections": [
+    {
+      "source": [
+        "accm",
+        "right"
+      ],
+      "target": [
+        "cordic",
+        "left"
+      ],
+      "points": [
+        [
+          22,
+          109.5
+        ],
+        [
+          25,
+          109.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "cordic",
+        "right"
+      ],
+      "target": [
+        "eom",
+        "left"
+      ],
+      "points": [
+        [
+          44,
+          109.5
+        ],
+        [
+          47,
+          109.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "cordic",
+        "bottom"
+      ],
+      "target": [
+        "mixer",
+        "top"
+      ],
+      "points": [
+        [
+          34.5,
+          103
+        ],
+        [
+          34.5,
+          87
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "input",
+        "right"
+      ],
+      "target": [
+        "mixer",
+        "left"
+      ],
+      "points": [
+        [
+          22,
+          79.5
+        ],
+        [
+          25,
+          79.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "mixer",
+        "right"
+      ],
+      "target": [
+        "fir",
+        "left"
+      ],
+      "points": [
+        [
+          44,
+          79.5
+        ],
+        [
+          47,
+          79.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "fir",
+        "right"
+      ],
+      "target": [
+        "pid",
+        "left"
+      ],
+      "points": [
+        [
+          66,
+          79.5
+        ],
+        [
+          69,
+          79.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "pid",
+        "right"
+      ],
+      "target": [
+        "linear",
+        "left"
+      ],
+      "points": [
+        [
+          88,
+          79.5
+        ],
+        [
+          91,
+          79.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "linear",
+        "right"
+      ],
+      "target": [
+        "scaler",
+        "left"
+      ],
+      "points": [
+        [
+          110,
+          79.5
+        ],
+        [
+          113,
+          79.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "scaler",
+        "right"
+      ],
+      "target": [
+        "output",
+        "left"
+      ],
+      "points": [
+        [
+          132,
+          79.5
+        ],
+        [
+          135,
+          79.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "input",
+        "bottom"
+      ],
+      "target": [
+        "power_fir",
+        "left"
+      ],
+      "points": [
+        [
+          12.5,
+          72
+        ],
+        [
+          12.5,
+          51
+        ],
+        [
+          25,
+          51.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "power_fir",
+        "right"
+      ],
+      "target": [
+        "fsm",
+        "left"
+      ],
+      "points": [
+        [
+          44,
+          51.0
+        ],
+        [
+          58,
+          51.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "scan",
+        "top"
+      ],
+      "target": [
+        "linear",
+        "bottom"
+      ],
+      "points": [
+        [
+          100.5,
+          46
+        ],
+        [
+          100.5,
+          72
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "scan",
+        "bottom",
+        0.24
+      ],
+      "target": [
+        "fsm",
+        "bottom",
+        0.33
+      ],
+      "points": [
+        [
+          95.56,
+          32
+        ],
+        [
+          95.56,
+          28
+        ],
+        [
+          65.59,
+          28
+        ],
+        [
+          65.59,
+          44
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "fsm",
+        "top",
+        0.8
+      ],
+      "target": [
+        "pid",
+        "bottom"
+      ],
+      "points": [
+        [
+          76.4,
+          58
+        ],
+        [
+          76.4,
+          65
+        ],
+        [
+          78.5,
+          65
+        ],
+        [
+          78.5,
+          72
+        ]
+      ],
+      "dashed": true,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "fsm",
+        "right"
+      ],
+      "target": [
+        "scan",
+        "left"
+      ],
+      "points": [
+        [
+          81,
+          51.0
+        ],
+        [
+          86,
+          51
+        ],
+        [
+          86,
+          39
+        ],
+        [
+          91,
+          39.0
+        ]
+      ],
+      "dashed": true,
+      "both_directions": false
+    }
+  ],
+  "data_route_count": 13,
+  "control_route_count": 2
+}

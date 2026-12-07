@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publication figures drawn exclusively from saved RTL CSV/VCD measurements."""
+"""Publication plots and diagrams built from retained traces and source records."""
 
 import csv
 import hashlib
@@ -47,10 +47,10 @@ def style(ax,title,xlabel="时间 / μs",ylabel="幅度 / 数字码"):
     ax.grid(True)
 
 
-def save(fig,name,title,cases):
-    fig.tight_layout(pad=1.5)
+def save(fig,name,title,cases,layout=True):
+    if layout: fig.tight_layout(pad=1.5)
     for ext in ("png","svg","pdf"):
-        fig.savefig(ROOT/"figures"/(name+"."+ext),bbox_inches="tight")
+        fig.savefig(ROOT/"figures"/(name+"."+ext),bbox_inches="tight" if layout else None)
         if ext=="svg":
             svg=ROOT/"figures"/(name+".svg")
             svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines())+"\n")
@@ -449,80 +449,27 @@ def boundary_figures():
 
 
 def system_architecture():
-    from matplotlib.patches import FancyBboxPatch
-    fig,ax=plt.subplots(figsize=(10,6));ax.set_xlim(0,10);ax.set_ylim(0,6);ax.axis("off")
-    def box(x,y,w,h,label,color):
-        ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle="round,pad=.05",facecolor=color,edgecolor=".35",linewidth=.8))
-        ax.text(x+w/2,y+h/2,label,ha="center",va="center",fontsize=10)
-    def arrow(a,b,label="",color=".25",dashed=False):
-        ax.annotate("",xy=b,xytext=a,arrowprops={"arrowstyle":"->","color":color,"linestyle":"--" if dashed else "-","lw":1.4})
-        if label: ax.text((a[0]+b[0])/2,(a[1]+b[1])/2+.13,label,ha="center",fontsize=9,color=color)
-    box(.3,4.8,2.4,.8,"用户意图 / 实验任务", "#f6e8d9")
-    box(3.5,4.8,2.6,.8,"Agent：查询、规划\n受限工具与错误反馈", "#f6e8d9")
-    box(7,4.8,2.7,.8,"模块扩展设计\n生成 → 验证 → 封装", "#f6e8d9")
-    arrow((2.7,5.2),(3.5,5.2));arrow((6.1,5.2),(7,5.2))
-    box(.3,3,3.4,.95,"Qt：画布、物理量定标\n配置状态与执行结果分层", "#e3edf6")
-    box(5.5,3,4.2,.95,"配置 RAM 与状态寄存器\n影子写入、统一提交、回读", "#e3edf6")
-    arrow((4.6,4.8),(2,3.95),"工具调用",COLORS[1],True)
-    arrow((3.7,3.62),(5.5,3.62),"命令提交",COLORS[0],True)
-    arrow((5.5,3.22),(3.7,3.22),"协议应答 / 寄存器回读",COLORS[0],True)
-    box(.3,1.2,1.35,.9,"ADC\n观测采样", "#e1f0e6")
-    box(2.35,1.2,4.6,.9,"FPGA 实时反馈（第二章）\n数据 / 布尔路由、运算与应用状态机", "#e1f0e6")
-    box(7.65,1.2,2.05,.9,"DAC / 执行器\n校正输出", "#e1f0e6")
-    arrow((1.65,1.65),(2.35,1.65));arrow((6.95,1.65),(7.65,1.65))
-    arrow((7.6,3),(6.3,2.1),"参数 / 状态接口",COLORS[0],True)
-    box(2.35,.05,4.6,.6,"被控光学系统：激光、参考腔或拍频链", "#e1f0e6")
-    ax.plot([8.7,8.7,6.95],[1.2,.35,.35],color=COLORS[2]);arrow((6.95,.35),(6.65,.35),color=COLORS[2])
-    ax.plot([2.35,.95,.95],[.35,.35,1.2],color=COLORS[2]);arrow((.95,.9),(.95,1.2),color=COLORS[2])
-    ax.text(.35,2.5,"配置与 Agent 路径不参与逐采样实时反馈；物理性能按第五章测量口径评价。",fontsize=10)
-    ax.set_title("系统总图：实时反馈、Qt 配置回读与 Agent 工具调用",fontsize=13,pad=12)
+    from academic_diagrams import system_figure
+    fig,layout=system_figure()
     report={"type":"source-based architecture diagram","realtime":"ADC -> FPGA route/compute/state -> DAC -> optical plant",
             "configuration":"Qt -> protocol -> parameter RAM; reply/readback -> Qt",
             "agent":"Constrained canvas tools, outside the real-time feedback loop",
             "sources":["paper_audit/sources/env.py","paper_audit/sources/qt_ui_mainwindow.py","paper_audit/sources/code_generator.py"]}
     (ROOT/"reports/system_architecture.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
-    save(fig,"system_architecture","系统实时反馈、上位机配置回读与智能体工具调用",["system_architecture"])
+    (ROOT/"reports/system_architecture_layout.json").write_text(json.dumps(layout,ensure_ascii=False,indent=2)+"\n")
+    save(fig,"system_architecture","系统实时反馈、上位机配置回读与智能体工具调用",
+         ["system_architecture","system_architecture_layout"],layout=False)
 
 
 def pdh_wiring():
-    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+    from academic_diagrams import pdh_figure
     from audit_pdh import configuration
     audit=configuration()
     (ROOT/"reports/pdh_configuration.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2)+"\n")
-    fig,ax=plt.subplots(figsize=(13.2,7.1));ax.set_xlim(-.2,17.5);ax.set_ylim(-2,8.3);ax.axis("off")
-    blue,orange,green,purple=COLORS
-    def box(x,y,text,width=1.55,height=.85,color=blue):
-        ax.add_patch(FancyBboxPatch((x-width/2,y-height/2),width,height,boxstyle="round,pad=0.06",facecolor="white",edgecolor=color,linewidth=1.4,zorder=4))
-        ax.text(x,y,text,ha="center",va="center",fontsize=9,zorder=5)
-    def line(points,color=blue,dashed=False,label=None,where=None):
-        for a,b in zip(points[:-2],points[1:-1]): ax.plot([a[0],b[0]],[a[1],b[1]],color=color,linewidth=1.4,linestyle="--" if dashed else "-",zorder=2)
-        ax.add_patch(FancyArrowPatch(points[-2],points[-1],arrowstyle="-|>",mutation_scale=10,linewidth=1.4,color=color,linestyle="--" if dashed else "-",zorder=3))
-        if label: ax.text(*where,label,color=color,fontsize=8,ha="center",va="bottom",bbox={"facecolor":"white","edgecolor":"none","pad":1},zorder=6)
-    ax.text(0,8,"(a) 归档配置中的实际接线：数据路由 13 条，控制路由 2 条",fontsize=12,weight="bold")
-    for x,y,text,c in ((1,7,"ACCM\n调制相位",purple),(4,7,"CORDIC\n正弦参考",purple),(7,7,"OUTPUT_C\nEOM 驱动",purple),
-        (1,4.7,"INPUT_C\n探测器采样",blue),(4,4.7,"MIXER\n同步解调",blue),(6.5,4.7,"FIR\n误差低通",blue),
-        (9,4.7,"PID\n反馈校正",blue),(11.5,4.7,"LTRN\n0.5(PID+扫描)",orange),(14,4.7,"SCALER\n增益/偏置/限幅",orange),
-        (16.5,4.7,"OUTPUT_B\n执行器驱动",orange),(4,2.1,"FIR2\n功率低通",green),(7.8,2.1,"PDH FSM\n捕获/交接",green),
-        (11.5,.8,"ACC2\n独立扫描相位",orange)):
-        box(x,y,text,color=c)
-    line([(1.82,7),(3.17,7)],purple)
-    line([(4.82,7),(6.17,7)],purple)
-    line([(4,6.51),(4,5.19)],purple,label="同一调制参考",where=(5.1,5.9))
-    for a,b,c in ((1,4,blue),(4,6.5,blue),(6.5,9,blue),(9,11.5,blue),(11.5,14,orange),(14,16.5,orange)):
-        line([(a+.82,4.7),(b-.82,4.7)],c)
-    line([(1,4.21),(1,2.1),(3.17,2.1)],green,label="判定功率支路",where=(1.8,2.5))
-    line([(4.82,2.1),(6.97,2.1)],green,label="sig_in",where=(5.85,2.2))
-    line([(11.5,1.29),(11.5,4.21)],orange,label="扫描 + 保持值",where=(12.5,3.0))
-    line([(10.67,.8),(7.8,.8),(7.8,1.61)],orange,label="saw_input",where=(8.9,.9))
-    line([(7.8,2.59),(7.8,3.55),(9,3.55),(9,4.21)],green,True,label="PID_RESET",where=(8.5,3.6))
-    line([(8.62,2.1),(10,2.1),(10,.45),(10.67,.45)],green,True,label="ACC2_PAUSE",where=(9.6,2.25))
-    ax.text(13.7,1.2,"实线：数据信号\n虚线：复位/暂停控制\n混频器控制输出未接入本配置",fontsize=9,ha="center",va="center",bbox={"facecolor":"#f4f6f8","edgecolor":"none","pad":6})
-    ax.text(0,-.3,"(b) 状态交接所依赖的观测量",fontsize=11,weight="bold")
-    steps=[("手动启动：00 → 01","命令边沿 + 功率阈值\n连续计数"),("自动启动：00 → 10","命令边沿 + 扫描边界\n幅度与时间标定"),("进入锁定","解除 PID 复位\n暂停 ACC2 扫描"),("失锁退出","功率阈值 + 持续计数\n再次捕获须重发启动边沿")]
-    for i,(title,desc) in enumerate(steps):
-        x=2.0+i*4.3
-        box(x,-1.25,title+"\n"+desc,width=3.9,height=1.02,color=green if i<2 else orange)
-    save(fig,"pdh_wiring","PDH 配置的功率判定、解调误差与执行器路径",["pdh_configuration"])
+    fig,layout=pdh_figure()
+    (ROOT/"reports/pdh_wiring_layout.json").write_text(json.dumps(layout,ensure_ascii=False,indent=2)+"\n")
+    save(fig,"pdh_wiring","PDH 配置的功率判定、解调误差与执行器路径",
+         ["pdh_configuration","pdh_wiring_layout"],layout=False)
     CATALOG[-1]["evidence_type"]="archived_source_configuration"
 
 

@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-07",
+  "scope": "Layout revision of two existing thesis diagrams; source simulation data unchanged.",
+  "figures": [
+    {
+      "figure": "system_architecture",
+      "passed": true,
+      "pdf_pages": 1,
+      "pdf_width_mm": 156.0,
+      "minimum_font_pt": 8.0,
+      "rendered_pdf_visually_reviewed": true,
+      "geometry_checks": {
+        "text_within_node_boxes": true,
+        "node_boxes_disjoint": true,
+        "connector_lines_clear_of_text": true,
+        "connectors_outside_box_interiors": true,
+        "named_ports_on_exact_box_boundaries": true,
+        "orthogonal_connectors": true
+      },
+      "sha256": {
+        "png": "c8921ec6326f5e598639bb041cf143de7969ec0b279ac55a9c52d3f444db598a",
+        "svg": "baecc83f978cd949d96c827db7150629feb922170b1376d07147ccd16ce3367e",
+        "pdf": "a2a223f44e10d8d4d7a936568e5b8a31a7b599e08f0bdc57e16f62feb883164b"
+      }
+    },
+    {
+      "figure": "pdh_wiring",
+      "passed": true,
+      "pdf_pages": 1,
+      "pdf_width_mm": 156.0,
+      "minimum_font_pt": 8.0,
+      "rendered_pdf_visually_reviewed": true,
+      "geometry_checks": {
+        "text_within_node_boxes": true,
+        "node_boxes_disjoint": true,
+        "connector_lines_clear_of_text": true,
+        "connectors_outside_box_interiors": true,
+        "named_ports_on_exact_box_boundaries": true,
+        "orthogonal_connectors": true
+      },
+      "sha256": {
+        "png": "15a01378b2d76f4d658f9b759725d6e6ba9f2bba1efd95b3b563c0ba38868515",
+        "svg": "d45e8f7b1c1b163d158e7e36ff6e21d1c649a268d6d32459061e134f874d6376",
+        "pdf": "ce94fcedcbc288e4e28e870700ad417749509ceee2d04807d73b0b7b9eb13ef3"
+      }
+    }
+  ],
+  "manuscript_caption_placement": "below image",
+  "pku_caption_spec_for_final_typesetting": {
+    "source_url": "https://grs.pku.edu.cn/docs/2018-03/20180301082929918531.pdf",
+    "source_pdf_page": 9,
+    "source_sha256": "e5a410856b800e1111e5559230056d98bd2a48770f2abce8359f196160d86d5d",
+    "position": "below figure",
+    "font": "宋体",
+    "font_pt": 11,
+    "alignment": "center",
+    "space_before_pt": 6,
+    "space_after_pt": 12,
+    "line_spacing": "single"
+  },
+  "unit_tests_passed": 20,
+  "structure_audit_passed": true,
+  "math_render_errors": []
+}

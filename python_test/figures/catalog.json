@@ -166,9 +166,10 @@
     "id": "pdh_wiring",
     "title": "PDH 配置的功率判定、解调误差与执行器路径",
     "cases": [
-      "pdh_configuration"
+      "pdh_configuration",
+      "pdh_wiring_layout"
     ],
-    "png_sha256": "24d1907937072f70545b61e1a72b5148496f126d8b6c3e325ec2796464b23ce6",
+    "png_sha256": "15a01378b2d76f4d658f9b759725d6e6ba9f2bba1efd95b3b563c0ba38868515",
     "evidence_type": "archived_source_configuration"
   },
   {
@@ -205,8 +206,9 @@
     "id": "system_architecture",
     "title": "系统实时反馈、上位机配置回读与智能体工具调用",
     "cases": [
-      "system_architecture"
+      "system_architecture",
+      "system_architecture_layout"
     ],
-    "png_sha256": "7ed0e15a62e81883fff84e50e43db877c9fef08ded121b9ac6814540201161f9"
+    "png_sha256": "c8921ec6326f5e598639bb041cf143de7969ec0b279ac55a9c52d3f444db598a"
   }
 ]

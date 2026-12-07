@@ -144,7 +144,7 @@
 
 [PNG](pdh_wiring.png) · [SVG](pdh_wiring.svg) · [PDF](pdh_wiring.pdf)
 
-对应依据：[pdh_configuration](../reports/pdh_configuration.json)
+对应依据：[pdh_configuration](../reports/pdh_configuration.json)、[pdh_wiring_layout](../reports/pdh_wiring_layout.json)
 
 ## PDH 二次启动的旧门限保留及复位对照
 
@@ -176,4 +176,4 @@
 
 [PNG](system_architecture.png) · [SVG](system_architecture.svg) · [PDF](system_architecture.pdf)
 
-对应依据：[system_architecture](../reports/system_architecture.json)
+对应依据：[system_architecture](../reports/system_architecture.json)、[system_architecture_layout](../reports/system_architecture_layout.json)
