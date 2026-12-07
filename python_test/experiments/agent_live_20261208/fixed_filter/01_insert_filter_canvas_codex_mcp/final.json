@@ -1,0 +1,207 @@
+{
+  "nodes": [
+    {
+      "name": "ACCM",
+      "component_name": "累加器",
+      "params": {
+        "low": "",
+        "high": "",
+        "divisor": "",
+        "lf_kp": 0,
+        "lf_ki": 0,
+        "enable_auto_reset": false,
+        "freq": 0.0,
+        "ratio": 0
+      },
+      "scene_rect": [
+        -648.0,
+        -90.0,
+        -520.0,
+        90.0
+      ],
+      "position": [
+        -584.0,
+        0.0
+      ]
+    },
+    {
+      "name": "FIRF",
+      "component_name": "FIR滤波器",
+      "params": {
+        "coef_0": 0,
+        "coef_1": 0,
+        "coef_2": 0,
+        "coef_3": 0,
+        "coef_4": 0,
+        "coef_5": 0,
+        "coef_6": 0,
+        "coef_7": 0,
+        "coef_8": 0,
+        "coef_9": 0,
+        "coef_10": 0,
+        "coef_11": 0,
+        "coef_12": 0,
+        "coef_13": 0,
+        "coef_14": 0,
+        "coef_15": 0,
+        "coef_16": 0,
+        "coef_17": 0,
+        "coef_18": 0,
+        "coef_19": 0,
+        "coef_20": 0,
+        "coef_21": 0,
+        "coef_22": 0,
+        "coef_23": 0,
+        "coef_24": 0,
+        "coef_25": 0,
+        "coef_26": 0,
+        "coef_27": 0,
+        "coef_28": 0,
+        "coef_29": 0,
+        "coef_30": 0,
+        "coef_31": 0,
+        "coef_32": 0,
+        "coef_33": 0,
+        "coef_34": 0,
+        "coef_35": 0,
+        "coef_36": 0,
+        "coef_37": 0,
+        "coef_38": 0,
+        "coef_39": 0,
+        "coef_40": 0,
+        "coef_41": 0,
+        "coef_42": 0,
+        "coef_43": 0,
+        "coef_44": 0,
+        "coef_45": 0,
+        "coef_46": 0,
+        "coef_47": 0,
+        "coef_48": 0,
+        "coef_49": 0,
+        "coef_50": 0,
+        "coef_51": 0,
+        "coef_52": 0,
+        "coef_53": 0,
+        "coef_54": 0,
+        "coef_55": 0,
+        "coef_56": 0,
+        "coef_57": 0,
+        "coef_58": 0,
+        "coef_59": 0,
+        "coef_60": 0,
+        "coef_61": 0,
+        "coef_62": 0,
+        "coef_63": 0,
+        "norm_64": 0,
+        "norm_32": 0,
+        "norm_16": 0,
+        "taps": 0
+      },
+      "scene_rect": [
+        -64.0,
+        -42.0,
+        64.0,
+        42.0
+      ],
+      "position": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "PIDC",
+      "component_name": "PID控制器",
+      "params": {
+        "gain_p": 0,
+        "gain_i": 0,
+        "gain_d": 0,
+        "setpoint": 0,
+        "limit_integral": 0,
+        "limit_sum": 0,
+        "leak_digit": 0,
+        "enable_auto_reset": false,
+        "overall_gain": 0.0,
+        "pi_corner": 0.0,
+        "pd_corner": 0.0,
+        "saturation_gain": 0.0,
+        "saturation_turning_frequency": 0.0
+      },
+      "scene_rect": [
+        228.0,
+        -54.0,
+        356.0,
+        54.0
+      ],
+      "position": [
+        292.0,
+        0.0
+      ]
+    },
+    {
+      "name": "SCLR",
+      "component_name": "线性缩放器",
+      "params": {
+        "scale": 0,
+        "bias": 0,
+        "upper_limit": 0,
+        "lower_limit": 0,
+        "enable_wrapping": false,
+        "gain": 0.0
+      },
+      "scene_rect": [
+        520.0,
+        -42.0,
+        648.0,
+        42.0
+      ],
+      "position": [
+        584.0,
+        0.0
+      ]
+    },
+    {
+      "name": "TRIG",
+      "component_name": "三角函数运算器",
+      "params": {},
+      "scene_rect": [
+        -356.0,
+        -54.0,
+        -228.0,
+        54.0
+      ],
+      "position": [
+        -292.0,
+        0.0
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "ACCM",
+      0,
+      "TRIG",
+      0
+    ],
+    [
+      "FIRF",
+      0,
+      "PIDC",
+      1
+    ],
+    [
+      "PIDC",
+      0,
+      "SCLR",
+      0
+    ],
+    [
+      "TRIG",
+      0,
+      "FIRF",
+      0
+    ]
+  ],
+  "serial_open": false,
+  "mode": "Free Mode",
+  "layout_call_count": 1
+}

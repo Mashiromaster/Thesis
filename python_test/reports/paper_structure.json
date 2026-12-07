@@ -1,7 +1,7 @@
 {
   "passed": true,
   "chapters": 6,
-  "sections": 169,
+  "sections": 170,
   "figures": [
     {
       "number": "1-1",
@@ -179,6 +179,6 @@
     60,
     61
   ],
-  "explicit_section_references": 43,
+  "explicit_section_references": 46,
   "errors": []
 }

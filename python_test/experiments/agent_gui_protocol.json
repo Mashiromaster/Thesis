@@ -1,6 +1,12 @@
 {
   "name": "Paired manual GUI and Agent configuration protocol",
   "status": "protocol_only_no_trial_results",
+  "paired_trial_count": 0,
+  "separate_execution_evidence": {
+    "report": "../reports/agent_live.json",
+    "scope": "Single-actor desktop MCP tool execution and exact replays, with original application authentication failure retained; no paired manual-GUI samples.",
+    "paired_trial_results_included": false
+  },
   "source_commit": "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c",
   "conditions": {
     "actors": [

@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "source": "/Users/mashiro/Project/FPGA_Agent/DClocking",
+  "cases": [
+    {
+      "case": "empty",
+      "passed": true,
+      "node_count": 0,
+      "edge_count": 0
+    },
+    {
+      "case": "chain",
+      "passed": true,
+      "node_count": 3,
+      "edge_count": 2
+    },
+    {
+      "case": "disconnected",
+      "passed": true,
+      "node_count": 3,
+      "edge_count": 0
+    },
+    {
+      "case": "feedback",
+      "passed": true,
+      "node_count": 3,
+      "edge_count": 3
+    }
+  ]
+}

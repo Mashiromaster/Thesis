@@ -1,0 +1,82 @@
+{
+  "nodes": [
+    {
+      "name": "ACCM",
+      "component_name": "累加器",
+      "params": {
+        "low": "",
+        "high": "",
+        "divisor": "",
+        "lf_kp": 0,
+        "lf_ki": 0,
+        "enable_auto_reset": false,
+        "freq": 0.0,
+        "ratio": 0
+      },
+      "scene_rect": [
+        -384.0,
+        -90.0,
+        -256.0,
+        90.0
+      ],
+      "position": [
+        -320.0,
+        0.0
+      ]
+    },
+    {
+      "name": "SCLR",
+      "component_name": "线性缩放器",
+      "params": {
+        "scale": 0,
+        "bias": 0,
+        "upper_limit": 0,
+        "lower_limit": 0,
+        "enable_wrapping": false,
+        "gain": 0.0
+      },
+      "scene_rect": [
+        256.0,
+        -42.0,
+        384.0,
+        42.0
+      ],
+      "position": [
+        320.0,
+        0.0
+      ]
+    },
+    {
+      "name": "TRIG",
+      "component_name": "三角函数运算器",
+      "params": {},
+      "scene_rect": [
+        -64.0,
+        -54.0,
+        64.0,
+        54.0
+      ],
+      "position": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "ACCM",
+      0,
+      "TRIG",
+      0
+    ],
+    [
+      "TRIG",
+      0,
+      "SCLR",
+      0
+    ]
+  ],
+  "serial_open": false,
+  "mode": "Free Mode",
+  "layout_call_count": 1
+}

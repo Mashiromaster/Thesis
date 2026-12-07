@@ -1,0 +1,26 @@
+diff --git a/FPGA_Agent/canvas_bridge.py b/FPGA_Agent/canvas_bridge.py
+index eecf5e8..7e0e336 100644
+--- a/FPGA_Agent/canvas_bridge.py
++++ b/FPGA_Agent/canvas_bridge.py
+@@ -334,12 +334,15 @@ class CanvasBridge:
+                      if isinstance(item, NodeItem)]
+             edges = [item for item in self._scene.items()
+                      if isinstance(item, EdgeItem)]
+-            if hasattr(self._mw, '_optimize_grid_layout'):
+-                positions = self._mw._optimize_grid_layout(nodes, edges)
+-                if positions:
+-                    for node, pos in positions.items():
+-                        if hasattr(node, 'setPos'):
+-                            node.setPos(pos)
++            node_map = {node.name: node for node in nodes}
++            internal_edges = []
++            for edge in edges:
++                source = getattr(edge.start_port, 'parent_node', None)
++                destination = getattr(edge.end_port, 'parent_node', None)
++                if source in nodes and destination in nodes:
++                    internal_edges.append((source.name, destination.name))
++            layers = self._mw._optimize_grid_layout(set(node_map), internal_edges)
++            self._mw._position_synced_nodes(layers, node_map)
+             return {"success": True,
+                     "detail": f"Laid out {len(nodes)} nodes."}
+         except Exception as e:

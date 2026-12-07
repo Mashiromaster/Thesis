@@ -1,0 +1,307 @@
+{
+  "trial_id": "01_insert_filter_canvas_codex_mcp",
+  "task": {
+    "id": "insert_filter_canvas",
+    "prompt": "当前画布为累加器→三角函数运算器→PID控制器→线性缩放器。在正弦输出与PID误差信号输入之间插入一个FIR滤波器，保留其他连接及已有节点参数，并自动布局。FIR保留默认参数。本任务只验收画布拓扑和布局，不评价滤波响应，不连接设备。",
+    "initial": "ACCM:0 -> TRIG:0; TRIG:0 -> PIDC:1; PIDC:0 -> SCLR:0",
+    "nodes": {
+      "ACCM": "累加器",
+      "TRIG": "三角函数运算器",
+      "PIDC": "PID控制器",
+      "SCLR": "线性缩放器",
+      "FIRF": "FIR滤波器"
+    },
+    "edges": [
+      [
+        "ACCM",
+        0,
+        "TRIG",
+        0
+      ],
+      [
+        "TRIG",
+        0,
+        "FIRF",
+        0
+      ],
+      [
+        "FIRF",
+        0,
+        "PIDC",
+        1
+      ],
+      [
+        "PIDC",
+        0,
+        "SCLR",
+        0
+      ]
+    ]
+  },
+  "actor": "codex_mcp",
+  "exact_replay": false,
+  "started_at_utc": "2026-12-07T16:38:41.857243+00:00",
+  "tool_calls": [
+    {
+      "tool": "list_modules",
+      "arguments": {
+        "scope": "on_canvas"
+      },
+      "result": {
+        "nodes_on_canvas": [
+          {
+            "name": "SCLR",
+            "display_name": "线性缩放器1",
+            "component_name": "线性缩放器",
+            "index": 0,
+            "position": [
+              459.0,
+              0.0
+            ],
+            "num_inputs": 1,
+            "num_outputs": 1
+          },
+          {
+            "name": "PIDC",
+            "display_name": "PID控制器1",
+            "component_name": "PID控制器",
+            "index": 0,
+            "position": [
+              153.0,
+              0.0
+            ],
+            "num_inputs": 2,
+            "num_outputs": 1
+          },
+          {
+            "name": "TRIG",
+            "display_name": "三角函数运算器1",
+            "component_name": "三角函数运算器",
+            "index": 0,
+            "position": [
+              -153.0,
+              0.0
+            ],
+            "num_inputs": 1,
+            "num_outputs": 2
+          },
+          {
+            "name": "ACCM",
+            "display_name": "累加器1",
+            "component_name": "累加器",
+            "index": 0,
+            "position": [
+              -459.0,
+              0.0
+            ],
+            "num_inputs": 5,
+            "num_outputs": 2
+          }
+        ],
+        "connections_on_canvas": [
+          {
+            "source": {
+              "node": "PIDC",
+              "port_idx": 0
+            },
+            "destination": {
+              "node": "SCLR",
+              "port_idx": 0
+            }
+          },
+          {
+            "source": {
+              "node": "TRIG",
+              "port_idx": 0
+            },
+            "destination": {
+              "node": "PIDC",
+              "port_idx": 1
+            }
+          },
+          {
+            "source": {
+              "node": "ACCM",
+              "port_idx": 0
+            },
+            "destination": {
+              "node": "TRIG",
+              "port_idx": 0
+            }
+          }
+        ]
+      },
+      "elapsed_seconds": 0.0001360420137643814
+    },
+    {
+      "tool": "get_module_info",
+      "arguments": {
+        "module_type": "FIR滤波器"
+      },
+      "result": {
+        "display_name": "FIR滤波器",
+        "purpose": "64-tap FIR filter with programmable coefficients. Supports lowpass, highpass, bandpass design via scipy.",
+        "max_instances": 4,
+        "category": "filter",
+        "internal_names": [
+          "FIRF",
+          "FIR2",
+          "FIR3",
+          "FIR4"
+        ],
+        "inputs": [
+          {
+            "index": 0,
+            "name": "IN",
+            "display": "信号输入",
+            "signal": [
+              "level",
+              "differential"
+            ],
+            "description": "Signal to be filtered."
+          }
+        ],
+        "outputs": [
+          {
+            "index": 0,
+            "name": "OUT",
+            "display": "信号输出",
+            "signal": [
+              "level",
+              "differential"
+            ],
+            "description": "Filtered signal output."
+          }
+        ],
+        "direct_params": [],
+        "indirect_params": [],
+        "special_methods": [
+          {
+            "name": "design_lowpass",
+            "description": "Design a lowpass FIR filter",
+            "params": {
+              "freq_pass": {
+                "type": "float",
+                "description": "Passband cutoff (Hz)"
+              },
+              "freq_stop": {
+                "type": "float",
+                "description": "Stopband cutoff (Hz)"
+              },
+              "freq_sample": {
+                "type": "float",
+                "description": "Sample rate (Hz)"
+              },
+              "weight": {
+                "type": "float",
+                "description": "Stopband weight (default 1)"
+              },
+              "taps": {
+                "type": "int",
+                "description": "Tap count: 16, 32, or 64"
+              }
+            }
+          }
+        ],
+        "typical_connections": [
+          "F_.IN <— signal source (mixer output, ADC, etc.)",
+          "F_.OUT —> next processing stage"
+        ]
+      },
+      "elapsed_seconds": 5.487492308020592e-05
+    },
+    {
+      "tool": "disconnect_module",
+      "arguments": {
+        "node_name": "PIDC",
+        "port_index": 1
+      },
+      "result": {
+        "success": true,
+        "detail": "Disconnected PIDC:In2"
+      },
+      "elapsed_seconds": 0.0011762080248445272
+    },
+    {
+      "tool": "create_module",
+      "arguments": {
+        "module_type": "FIR滤波器"
+      },
+      "result": {
+        "success": true,
+        "node_name": "FIRF",
+        "display_name": "FIR滤波器1",
+        "component_name": "FIR滤波器",
+        "index": 0,
+        "position": [
+          709.0,
+          0.0
+        ]
+      },
+      "elapsed_seconds": 0.0001466250978410244
+    },
+    {
+      "tool": "connect_modules",
+      "arguments": {
+        "source_node": "TRIG",
+        "source_port": 0,
+        "destination_node": "FIRF",
+        "destination_port": 0
+      },
+      "result": {
+        "success": true,
+        "connection": "TRIG:Out1 → FIRF:In1"
+      },
+      "elapsed_seconds": 0.0006362919230014086
+    },
+    {
+      "tool": "connect_modules",
+      "arguments": {
+        "source_node": "FIRF",
+        "source_port": 0,
+        "destination_node": "PIDC",
+        "destination_port": 1
+      },
+      "result": {
+        "success": true,
+        "connection": "FIRF:Out1 → PIDC:In2"
+      },
+      "elapsed_seconds": 0.0006268329452723265
+    },
+    {
+      "tool": "auto_layout",
+      "arguments": {},
+      "result": {
+        "success": true,
+        "detail": "Laid out 5 nodes."
+      },
+      "elapsed_seconds": 0.0002133338712155819
+    }
+  ],
+  "llm_requests": [],
+  "canvas_correct": true,
+  "topology_correct": true,
+  "checks": {
+    "exact_node_set": true,
+    "exact_edges_and_no_extra_edges": true,
+    "single_driver": true,
+    "existing_parameters_preserved": true,
+    "node_rectangles_do_not_overlap": true,
+    "layout_call_succeeded": true,
+    "device_stayed_disconnected": true
+  },
+  "node_overlaps": [],
+  "expected_topology_hash": "c2f895f2196d6d95d574f4df8b081a4a1efa7a1d9bc2aa682e7584ec75f2c9ae",
+  "elapsed_seconds": 0.7156326659023762,
+  "timeout_seconds": 300,
+  "timed_out": false,
+  "human_corrections": 0,
+  "tool_error_count": 0,
+  "tool_call_count": 7,
+  "initial_canvas_hash": "5ee2fb8562764c3d4d16651be95e83f8b07c7d70eefc5d7664b3ddddb86e8422",
+  "final_canvas_hash": "3a38d9d7a9feb5283d988da4173c709450d78f33f194df544429f784199afb66",
+  "submission_acknowledged": null,
+  "register_readback_matches": null,
+  "observed_output_matches": null,
+  "acceptance_level": "canvas_correct"
+}

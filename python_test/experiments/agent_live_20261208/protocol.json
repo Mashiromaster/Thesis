@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "acceptance_level": "canvas_correct",
+  "control_surface": "mcp__cua_repl desktop operations on an instrumented real Qt application",
+  "source_commit": "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c",
+  "repeat_policy": "One live MCP-controlled plan per task, followed by two exact tool-plan replays. Replays test execution reproducibility, not independent model generations.",
+  "timeout_seconds": 300,
+  "tasks": [
+    {
+      "id": "build_chain_canvas",
+      "prompt": "从空画布创建累加器、三角函数运算器和线性缩放器。将累加器的常规相位输出连接至三角函数输入，再将正弦输出连接至线性缩放器输入，并自动布局。使用默认参数。本任务只验收画布拓扑和布局，不连接设备。",
+      "initial": "empty graph",
+      "nodes": {
+        "ACCM": "累加器",
+        "TRIG": "三角函数运算器",
+        "SCLR": "线性缩放器"
+      },
+      "edges": [
+        [
+          "ACCM",
+          0,
+          "TRIG",
+          0
+        ],
+        [
+          "TRIG",
+          0,
+          "SCLR",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "insert_filter_canvas",
+      "prompt": "当前画布为累加器→三角函数运算器→PID控制器→线性缩放器。在正弦输出与PID误差信号输入之间插入一个FIR滤波器，保留其他连接及已有节点参数，并自动布局。FIR保留默认参数。本任务只验收画布拓扑和布局，不评价滤波响应，不连接设备。",
+      "initial": "ACCM:0 -> TRIG:0; TRIG:0 -> PIDC:1; PIDC:0 -> SCLR:0",
+      "nodes": {
+        "ACCM": "累加器",
+        "TRIG": "三角函数运算器",
+        "PIDC": "PID控制器",
+        "SCLR": "线性缩放器",
+        "FIRF": "FIR滤波器"
+      },
+      "edges": [
+        [
+          "ACCM",
+          0,
+          "TRIG",
+          0
+        ],
+        [
+          "TRIG",
+          0,
+          "FIRF",
+          0
+        ],
+        [
+          "FIRF",
+          0,
+          "PIDC",
+          1
+        ],
+        [
+          "PIDC",
+          0,
+          "SCLR",
+          0
+        ]
+      ]
+    }
+  ]
+}
