@@ -12,10 +12,12 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager
 import numpy as np
 from scipy import signal
+from waveform_layout import arrange, note
 
 ROOT=Path(__file__).resolve().parent
 COLORS=["#17659A","#D36A2C","#368062","#9B477E"]
 CATALOG=[]
+WAVEFORM_LAYOUTS={}
 
 
 def configure():
@@ -48,7 +50,8 @@ def style(ax,title,xlabel="时间 / μs",ylabel="幅度 / 数字码"):
 
 
 def save(fig,name,title,cases,layout=True):
-    if layout: fig.tight_layout(pad=1.5)
+    if layout:
+        WAVEFORM_LAYOUTS[name]=arrange(fig)
     for ext in ("png","svg","pdf"):
         fig.savefig(ROOT/"figures"/(name+"."+ext),bbox_inches="tight" if layout else None)
         if ext=="svg":
@@ -82,6 +85,7 @@ def generators():
     for ax in axes:
         ax.axvspan((1100-160)*.004,(1200-160)*.004,color="0.85",alpha=.8)
         ax.set_xlim(t[q.start],t[q.stop-1])
+    note(axes[2],"灰色区间：暂停 400 ns（3.760–4.160 μs）")
     save(fig,"generator_chain","DDS 正弦、余弦与扫描锯齿波的 RTL 仿真",["generator_chain"])
 
 
@@ -133,8 +137,7 @@ def dds_control():
         ax.set_xlim(t[q.start],t[q.stop-1])
         ax.axvspan(t[900],t[1000],color=COLORS[0],alpha=.07)
         ax.axvspan(t[1500],t[1516],color=COLORS[1],alpha=.11)
-    axes[1].text((t[900]+t[1000])/2,.52,"暂停 400 ns",ha="center",fontsize=8)
-    axes[1].annotate("复位 64 ns",xy=(t[1500],1),xytext=(t[1500]-.45,.58),fontsize=8,ha="center",arrowprops={"arrowstyle":"->","color":"0.4"})
+    note(axes[1],f"暂停：{t[900]:.3f}–{t[1000]:.3f} μs（400 ns）；自动复位：{t[1500]:.3f}–{t[1516]:.3f} μs（64 ns）")
     phase=f["rtl_fast_out"][200:]
     diff=(np.diff(phase)+32768)%65536-32768
     axes[2].step(tf[201:],diff,where="post",linewidth=.8,label="反馈后的辅助相位增量")
@@ -207,9 +210,9 @@ def mixer_and_linear():
     style(axes[0],"(a) 双音相乘与位宽截断")
     freq,mag=spectrum(d["rtl_sig_out"][512:2048])
     axes[1].plot(freq,mag)
-    for f,label in ((1.953125,"差频"),(29.296875,"和频")):
-        axes[1].axvline(f,color="0.6",linestyle=":",linewidth=1)
-        axes[1].text(f+1,-22,label,fontsize=9)
+    for f,label,linestyle in ((1.953125,"差频",":"),(29.296875,"和频","--")):
+        axes[1].axvline(f,color="0.6",linestyle=linestyle,linewidth=1,label=f"{label} {f:.6f} MHz")
+    axes[1].legend(ncol=2)
     axes[1].set_xlim(0,45);axes[1].set_ylim(-120,0)
     style(axes[1],"(b) 混频输出频谱",xlabel="频率 / MHz",ylabel="幅度 / dBFS")
     save(fig,"mixer_response","数字混频器的时域输出与和差频分量",["mixer_tones"])
@@ -280,9 +283,11 @@ def router():
     axes[0].plot(times(d)[q],channel("rtl_sig_out",0)[q],color="black",linestyle="--",label="目标通道 0")
     axes[0].legend(ncol=2)
     style(axes[0],"(a) 路由源切换、保持与禁用",ylabel="无符号数据码")
+    stages=[]
     for start,end,label in ((512,768,"切换源 1"),(768,1024,"保持"),(1024,1280,"禁用"),(1280,1500,"源 63")):
         if label in ("保持","禁用"): axes[0].axvspan((start-160)*.004,(end-160)*.004,color="0.8",alpha=.3)
-        axes[0].text((start-160)*.004+.04,.9,label,fontsize=9,transform=axes[0].get_xaxis_transform())
+        stages.append(f"{label}：{(start-160)*.004:.3f}–{(end-160)*.004:.3f} μs")
+    note(axes[0],"；".join(stages))
     ctrl=d["rtl_ctrl_out"]
     ctrl=np.array([int(x) & 1 for x in ctrl])
     axes[1].step(times(d)[q],ctrl[q],where="post")
@@ -339,8 +344,8 @@ def pdh():
         for ax in axes: ax.axvline(when,color=color,linestyle="--",linewidth=.8,alpha=.7)
     done=ev["events"]["time_calibration_done"]["time_ns"]/1000
     take=ev["events"]["pid_takeover"]["time_ns"]/1000
-    axes[2].annotate(f"时间标定完成\n{done:.3f} μs",xy=(done,3200),xytext=(done-8,2000),fontsize=8,color=COLORS[2],arrowprops={"arrowstyle":"->","color":COLORS[2]})
-    axes[3].annotate(f"PID 接管\n{take:.3f} μs",xy=(take,0),xytext=(take-8,.35),fontsize=8,color=COLORS[3],arrowprops={"arrowstyle":"->","color":COLORS[3]})
+    note(axes[2],f"绿色虚线：时间标定完成，{done:.3f} μs",color=COLORS[2])
+    note(axes[3],f"紫色虚线：PID 接管，{take:.3f} μs",color=COLORS[3])
     for ax in axes: ax.set_xlim(t[q.start],t[q.stop-1])
     save(fig,"pdh_auto","PDH 自动标定、实际扫描输入与 PID 接管",["pdh_auto","pdh_events"])
     CATALOG[-1]["time_basis"]="original_simulation_sample_time_ns"
@@ -356,8 +361,7 @@ def runtime_reconfiguration():
     first,last=[e["router_effective_cycle"] for e in r["events"]]
     axes[0].axvspan(t[first],t[last],color=COLORS[1],alpha=.1)
     axes[0].legend(ncol=3,fontsize=8,loc="lower left")
-    for x,label in ((t[450],"A：FIR → PID"),(t[880],"B：IIR → PID"),(t[1430],"A：FIR → PID")):
-        axes[0].text(x,10500,label,ha="center",fontsize=9)
+    note(axes[0],f"A→B→A：高亮区间 {t[first]:.3f}–{t[last]:.3f} μs 为 B（IIR→PID），其余时段为 A（FIR→PID）。")
     style(axes[0],"(a) 同一固定 RTL 设计中的运行时往返切换",xlabel="仿真采样时间 / μs")
     axes[0].set_xlim(t[q.start],t[q.stop-1]);axes[0].set_ylim(-13000,13000)
     z=slice(594,640)
@@ -373,9 +377,8 @@ def runtime_reconfiguration():
     axes[3].step(t[z],np.roll(d["rtl_fir"],1)[z],where="post",label="FIR 源（对齐路由一级）",color=".6",alpha=.7)
     axes[3].step(t[z],np.roll(d["rtl_iir"],1)[z],where="post",label="IIR 源（对齐路由一级）",color=COLORS[2],alpha=.7)
     axes[3].step(t[z],d["rtl_pid_input"][z],where="post",label="实际 PID 输入（624）",color=COLORS[0])
-    for cycle,label in ((624,"输入 16 ns"),(628,"PID 输出 32 ns"),(629,"监测口 36 ns")):
-        axes[3].axvline(t[cycle],linestyle=":",color=".45",linewidth=.7)
-        axes[3].text(t[cycle]+.001,1.02 if cycle!=628 else 1.17,label,transform=axes[3].get_xaxis_transform(),fontsize=8)
+    for cycle,label,color in ((624,"输入 16 ns",COLORS[1]),(628,"PID 输出 32 ns",COLORS[2]),(629,"监测口 36 ns",COLORS[3])):
+        axes[3].axvline(t[cycle],linestyle=":",color=color,linewidth=.7,label=f"周期 {cycle}：{label}")
     axes[3].legend(ncol=1,fontsize=8,loc="lower left")
     style(axes[3],"(b3) 实际数据与寄存传播",xlabel="仿真采样时间 / μs")
     for axis in axes[1:4]: axis.set_xlim(t[z.start],t[z.stop-1])
@@ -384,7 +387,7 @@ def runtime_reconfiguration():
     axes[4].step(local,d["rtl_monitor"][idx+1024],where="post",linestyle="--",label="切回后 A（周期对齐）")
     axes[4].legend(ncol=2,fontsize=8,loc="lower left")
     axes[4].set_ylim(-13000,12000)
-    axes[4].text(.98,.08,f"128 点对齐窗口最大差值：{r['A_return_max_error_lsb']} LSB",ha="right",va="bottom",transform=axes[4].transAxes,fontsize=9,bbox={"facecolor":"white","edgecolor":"none","alpha":.85})
+    note(axes[4],f"128 点对齐窗口最大差值：{r['A_return_max_error_lsb']} LSB")
     style(axes[4],"(c) 周期激励下 A 构型的返回一致性",xlabel="窗口内相对时间 / ns")
     save(fig,"runtime_aba","固定 RTL 中 A→B→A 拓扑切换与配置回读",["runtime_aba","runtime_propagation"])
 
@@ -418,7 +421,7 @@ def boundary_figures():
         axes[1].step(d["cycle"][q],d["rtl_pid_reset_out"][q],where="post",label=label)
     for a in axes: a.legend(fontsize=8);a.set_ylim(-.1,1.5)
     axes[1].axvline(829,color=".4",linestyle=":")
-    axes[1].text(832,.5,"829：反馈释放\n距偏置更新 129 周期",fontsize=9)
+    note(axes[1],"虚线：第 829 周期释放反馈，距偏置更新 129 周期。")
     style(axes[0],"(a) 两组锁定命令",xlabel="时钟周期",ylabel="命令电平")
     style(axes[1],"(b) 相同校准完成时刻与不同撤销结果",xlabel="时钟周期",ylabel="PID 复位（1=有效）")
     save(fig,"scalo_cancel_boundary","SCALO 校准中撤销与锁定后撤销的差异",["scalo_cancel_early","scalo_cancel_locking"])
@@ -429,7 +432,7 @@ def boundary_figures():
         axes[0,0].semilogx([float(p["cutoff_hz"]) for p in pp],[float(p["maximum_pole_modulus"]) for p in pp],label=f"并联支路 {branch}")
     axes[0,0].axhline(1,color=".4",linestyle=":");axes[0,0].legend(fontsize=8)
     style(axes[0,0],"(a) 截止频率与量化后最大极点模",xlabel="截止频率 / Hz",ylabel="最大极点模")
-    axes[0,0].text(.04,.08,"1 kHz：两支路 D(1)=0，存在单位根",transform=axes[0,0].transAxes,fontsize=8)
+    note(axes[0,0],"1 kHz：两支路 D(1)=0，存在单位根。")
     for index,fc in enumerate((1000,10_000_000)):
         d=load(f"iir_long_{fc}");stride=max(1,len(d["cycle"])//2500);z=slice(0,None,stride);t=d["time_ns"]/1e6
         ax=axes[1,index]
@@ -517,6 +520,7 @@ def parameter_ram():
 def make_all(selected=None):
     configure()
     CATALOG.clear()
+    WAVEFORM_LAYOUTS.clear()
     functions=(generators,cordics,dds_control,fir,iir,mixer_and_linear,scaler_unwrap,pid,router,pdh,scalo,parameter_ram,runtime_reconfiguration,pdh_wiring,boundary_figures,system_architecture)
     previous=json.loads((ROOT/"figures/catalog.json").read_text()) if selected else []
     for fn in functions:
@@ -531,6 +535,13 @@ def make_all(selected=None):
         name=entry["id"]
         gallery += ["## "+entry["title"],"",f"![{entry['title']}]({name}.png)","",f"[PNG]({name}.png) · [SVG]({name}.svg) · [PDF]({name}.pdf)","","对应依据："+"、".join(f"[{c}](../reports/{c}.json)" for c in entry["cases"]),""]
     (ROOT/"figures/README.md").write_text("\n".join(gallery))
+    layout_path=ROOT/"reports/waveform_layout.json"
+    if WAVEFORM_LAYOUTS:
+        retained=json.loads(layout_path.read_text())["figures"] if selected and layout_path.exists() else {}
+        retained.update(WAVEFORM_LAYOUTS)
+        layout_path.write_text(json.dumps({"passed":all(x["passed"] for x in retained.values()),
+            "scope":"Waveform legends and explanatory text are placed in separate strips outside data axes; diagram artwork is handled separately.",
+            "figure_count":len(retained),"figures":retained},ensure_ascii=False,indent=2)+"\n")
     print(f"Catalog contains {len(CATALOG)} figures in PNG, SVG and PDF")
 
 

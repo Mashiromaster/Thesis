@@ -1,0 +1,910 @@
+{
+  "passed": true,
+  "scope": "Waveform legends and explanatory text are placed in separate strips outside data axes; diagram artwork is handled separately.",
+  "figure_count": 20,
+  "figures": {
+    "generator_chain": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 4,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "正弦输出",
+            "余弦输出"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [
+            "四倍频相位经缩放及偏置"
+          ],
+          "notes": [],
+          "legend_columns": 1,
+          "information_strip": true
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "legend_labels": [
+            "常规相位",
+            "四倍频相位"
+          ],
+          "notes": [
+            "灰色区间：暂停 400 ns（3.760–4.160 μs）"
+          ],
+          "legend_columns": 2,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        9.807
+      ]
+    },
+    "cordic_precision": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 2,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "RTL 正弦",
+            "RTL 余弦"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [
+            "正弦误差",
+            "余弦误差"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        7.088
+      ]
+    },
+    "atan2_precision": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 1,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "数学 atan2",
+            "RTL 相位"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [],
+          "notes": [],
+          "legend_columns": 1,
+          "information_strip": false
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        6.579
+      ]
+    },
+    "dds_control": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 3,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "常规相位",
+            "四倍频相位"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [
+            "暂停",
+            "自动复位"
+          ],
+          "notes": [
+            "暂停：3.603–4.003 μs（400 ns）；自动复位：6.003–6.067 μs（64 ns）"
+          ],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "legend_labels": [],
+          "notes": [],
+          "legend_columns": 1,
+          "information_strip": false
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        9.385
+      ]
+    },
+    "fir_responses": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 4,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "16 抽头",
+            "32 抽头",
+            "64 抽头"
+          ],
+          "notes": [],
+          "legend_columns": 3,
+          "information_strip": true
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "legend_labels": [
+            "16 抽头",
+            "32 抽头",
+            "64 抽头"
+          ],
+          "notes": [],
+          "legend_columns": 3,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [
+            "16 抽头 RTL",
+            "32 抽头 RTL",
+            "64 抽头 RTL"
+          ],
+          "notes": [],
+          "legend_columns": 3,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "legend_labels": [
+            "多频输入",
+            "64 抽头输出"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        10.0,
+        7.908
+      ]
+    },
+    "iir_responses": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 3,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "量化系数浮点参考",
+            "RTL"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "legend_labels": [],
+          "notes": [],
+          "legend_columns": 1,
+          "information_strip": false
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [
+            "量化系数理论值",
+            "RTL 冲激响应"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "legend_labels": [
+            "多频输入",
+            "RTL 低通输出"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        10.0,
+        7.928
+      ]
+    },
+    "mixer_response": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 2,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "输入 A",
+            "输入 B",
+            "混频输出"
+          ],
+          "notes": [],
+          "legend_columns": 3,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [
+            "差频 1.953125 MHz",
+            "和频 29.296875 MHz"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        6.858
+      ]
+    },
+    "linear_transform": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 2,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "输入 A",
+            "输入 B"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [
+            "变换输出 A",
+            "变换输出 B"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        6.858
+      ]
+    },
+    "scaler_response": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 2,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "输入",
+            "增益 2、偏置 1200、限幅输出"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [
+            "相位斜坡",
+            "增益 0.5、偏置 2000"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        6.858
+      ]
+    },
+    "phase_unwrap": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 1,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "模 2π 相位输入",
+            "有界解卷绕输出"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [],
+          "notes": [],
+          "legend_columns": 1,
+          "information_strip": false
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        6.579
+      ]
+    },
+    "pid_responses": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 5,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "误差输入",
+            "RTL 反馈输出"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "legend_labels": [
+            "误差输入",
+            "RTL 反馈输出"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [
+            "误差输入",
+            "RTL 反馈输出"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "legend_labels": [
+            "误差输入",
+            "RTL 反馈输出"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "legend_labels": [],
+          "notes": [],
+          "legend_columns": 1,
+          "information_strip": false
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "legend_labels": [
+            "误差输入",
+            "RTL 限幅输出"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        10.0,
+        10.262
+      ]
+    },
+    "router_switch": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 2,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "源通道 0",
+            "源通道 1",
+            "源通道 63",
+            "目标通道 0"
+          ],
+          "notes": [
+            "切换源 1：1.408–2.432 μs；保持：2.432–3.456 μs；禁用：3.456–4.480 μs；源 63：4.480–5.360 μs"
+          ],
+          "legend_columns": 3,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [],
+          "notes": [],
+          "legend_columns": 1,
+          "information_strip": false
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        6.977
+      ]
+    },
+    "pdh_manual": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 2,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "判定输入（仿真激励）",
+            "捕获阈值",
+            "失锁阈值"
+          ],
+          "notes": [],
+          "legend_columns": 3,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [],
+          "notes": [],
+          "legend_columns": 1,
+          "information_strip": false
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "legend_labels": [
+            "PID 控制",
+            "混频器控制",
+            "扫描控制"
+          ],
+          "notes": [],
+          "legend_columns": 3,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        8.899
+      ]
+    },
+    "pdh_auto": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 6,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "判定输入（仿真激励）",
+            "捕获阈值",
+            "失锁阈值"
+          ],
+          "notes": [],
+          "legend_columns": 3,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [
+            "saw_input：实际回扫检测输入",
+            "RTL 检出的扫描边界"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "legend_labels": [
+            "捕获门限：400 周期",
+            "失锁门限：3200 周期"
+          ],
+          "notes": [
+            "绿色虚线：时间标定完成，22.227 μs"
+          ],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "legend_labels": [
+            "PID 控制",
+            "混频器控制",
+            "扫描控制"
+          ],
+          "notes": [
+            "紫色虚线：PID 接管，37.015 μs"
+          ],
+          "legend_columns": 3,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        8.4,
+        11.954
+      ]
+    },
+    "scalo_calibration": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 2,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "单周期相位差",
+            "滑动窗累加值 / 256"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [],
+          "notes": [],
+          "legend_columns": 1,
+          "information_strip": false
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "legend_labels": [
+            "校准传播计数",
+            "PID 复位"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        9.17
+      ]
+    },
+    "parameter_atomic": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 3,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "影子写入使能",
+            "原子提交"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [
+            "有效参数字 0",
+            "有效参数字 1"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "legend_labels": [
+            "参数字 0 的低 16 位",
+            "参数字 0 的高 16 位"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        9.583
+      ]
+    },
+    "runtime_aba": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 7,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "持续运行的 FIR 分支",
+            "持续运行的 IIR 分支",
+            "路由后的 PID 输出"
+          ],
+          "notes": [
+            "A→B→A：高亮区间 2.499–4.739 μs 为 B（IIR→PID），其余时段为 A（FIR→PID）。"
+          ],
+          "legend_columns": 3,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [
+            "有效配置字：1=FIR，2=IIR（622）"
+          ],
+          "notes": [],
+          "legend_columns": 1,
+          "information_strip": true
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "legend_labels": [
+            "提交（620）",
+            "布尔路由标记（624）"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "legend_labels": [
+            "FIR 源（对齐路由一级）",
+            "IIR 源（对齐路由一级）",
+            "实际 PID 输入（624）",
+            "周期 624：输入 16 ns",
+            "周期 628：PID 输出 32 ns",
+            "周期 629：监测口 36 ns"
+          ],
+          "notes": [],
+          "legend_columns": 3,
+          "information_strip": true
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "legend_labels": [
+            "切换前 A",
+            "切回后 A（周期对齐）"
+          ],
+          "notes": [
+            "128 点对齐窗口最大差值：0 LSB"
+          ],
+          "legend_columns": 2,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        8.5,
+        15.132
+      ]
+    },
+    "pdh_restart_boundary": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 3,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "自动命令：10 / 撤销：00",
+            "本轮时间标定完成"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [
+            "保留参数：400 周期",
+            "复位后重新标定"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "legend_labels": [
+            "保留旧门限",
+            "首次启动：450 周期",
+            "复位后重启：450 周期"
+          ],
+          "notes": [],
+          "legend_columns": 3,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        8.5,
+        9.263
+      ]
+    },
+    "scalo_cancel_boundary": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 3,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "校准阶段撤销（710）",
+            "LOCKING 阶段撤销（900）"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [
+            "校准阶段撤销（710）",
+            "LOCKING 阶段撤销（900）"
+          ],
+          "notes": [
+            "虚线：第 829 周期释放反馈，距偏置更新 129 周期。"
+          ],
+          "legend_columns": 2,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        8.5,
+        7.003
+      ]
+    },
+    "iir_stability_boundary": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 5,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "并联支路 1",
+            "并联支路 2"
+          ],
+          "notes": [
+            "1 kHz：两支路 D(1)=0，存在单位根。"
+          ],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "legend_labels": [
+            "支路 1",
+            "支路 2"
+          ],
+          "notes": [],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [
+            "支路 1 递归状态",
+            "支路 2 递归状态",
+            "16 位输出",
+            "阶跃 / 零输入"
+          ],
+          "notes": [],
+          "legend_columns": 3,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "legend_labels": [
+            "支路 1 递归状态",
+            "支路 2 递归状态",
+            "16 位输出",
+            "阶跃 / 零输入"
+          ],
+          "notes": [],
+          "legend_columns": 3,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        10.0,
+        8.547
+      ]
+    }
+  }
+}
