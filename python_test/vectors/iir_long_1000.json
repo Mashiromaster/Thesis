@@ -1,0 +1,106 @@
+{
+  "name": "iir_long_1000",
+  "core": "iir_filter",
+  "buffer_mode": "buf_none",
+  "cycles": 262144,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "Long step followed by zero input; retain recursive internal states",
+  "metadata": {
+    "cutoff_hz": 1000,
+    "sample_rate_hz": 250000000,
+    "step_start_cycle": 256,
+    "zero_input_start_cycle": 131072,
+    "quantized_branches": [
+      {
+        "branch": 1,
+        "b_q24": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a_q25": [
+          67104457,
+          -33550025
+        ],
+        "denominator_at_one_integer": 0,
+        "b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "a": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.9998686611652374,
+          0.0,
+          0.0,
+          0.0,
+          0.9998686611652374
+        ],
+        "maximum_pole_modulus": 1.0
+      },
+      {
+        "branch": 2,
+        "b_q24": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a_q25": [
+          67104457,
+          -33550025
+        ],
+        "denominator_at_one_integer": 0,
+        "b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "a": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.9998686611652374,
+          0.0,
+          0.0,
+          0.0,
+          0.9998686611652374
+        ],
+        "maximum_pole_modulus": 1.0
+      }
+    ]
+  },
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_in"
+  ]
+}

@@ -15,7 +15,7 @@
 
 ## 模块仿真与论文插图
 
-[`python_test/`](python_test/README.md) 保存原始 RTL 快照、Python 定点模型、VHDL 测试平台、逐周期激励、CSV 数据、VCD 波形和 18 组 PNG/SVG/PDF 图件。82 个场景覆盖 13 类核心模块、8 档参数存储器及实际级联的正弦/锯齿波发生链路；图形已插入第二、三、五章和全文。运行结果见 [`summary.json`](python_test/reports/summary.json)。
+[`python_test/`](python_test/README.md) 保存原始 RTL 快照、Python 定点模型、VHDL 测试平台、逐周期激励、CSV 数据、VCD 波形和 22 组 PNG/SVG/PDF 图件。82 个场景覆盖 13 类核心模块、8 档参数存储器及实际级联的正弦/锯齿波发生链路；图形已插入第一、二、三、五章和全文。运行结果见 [`summary.json`](python_test/reports/summary.json)。
 
 ```sh
 python3 python_test/run.py --no-plots
@@ -47,4 +47,6 @@ npm --prefix tools run check:math
 
 ## 参考文献
 
-参考文献已扩充为 60 篇英文期刊论文，正文采用按首次出现顺序编号的方括号上标，并按北京大学硕士论文规范著录。核验记录和学校格式来源见[文献调研说明](literature/README.md)，另附[Word 参考文献排版版](毕业论文初稿/参考文献_北大硕士格式.docx)和[BibTeX](literature/references.bib)。
+参考文献包含 60 篇英文期刊论文及 1 篇 ReAct 原始会议论文，正文采用按首次出现顺序编号的方括号上标，并按北京大学硕士论文规范著录。核验记录和学校格式来源见[文献调研说明](literature/README.md)，另附[Word 参考文献排版版](毕业论文初稿/参考文献_北大硕士格式.docx)和[BibTeX](literature/references.bib)。
+
+本轮新增九个数值与状态边界场景、两组始终选中目标支路的 RTL 对照及五项源码合约检查。入口和适用范围见 [补充验证](python_test/README.md#状态与数值边界复核)。

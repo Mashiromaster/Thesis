@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "checks": {
+    "A_to_B_route_word_matches_target_baseline": true,
+    "A_to_B_control_marker_matches_target_baseline": true,
+    "A_to_B_pid_input_matches_target_baseline": true,
+    "A_to_B_pid_matches_target_baseline": true,
+    "A_to_B_monitor_matches_target_baseline": true,
+    "B_to_A_route_word_matches_target_baseline": true,
+    "B_to_A_control_marker_matches_target_baseline": true,
+    "B_to_A_pid_input_matches_target_baseline": true,
+    "B_to_A_pid_matches_target_baseline": true,
+    "B_to_A_monitor_matches_target_baseline": true
+  },
+  "events": [
+    {
+      "transition": "A_to_B",
+      "commit_cycle": 620,
+      "route_word": {
+        "first_new_cycle": 622,
+        "delay_ns": 8
+      },
+      "control_marker": {
+        "first_new_cycle": 624,
+        "delay_ns": 16
+      },
+      "pid_input": {
+        "first_new_cycle": 624,
+        "delay_ns": 16
+      },
+      "pid": {
+        "first_new_cycle": 628,
+        "delay_ns": 32
+      },
+      "monitor": {
+        "first_new_cycle": 629,
+        "delay_ns": 36
+      },
+      "monitor_difference_from_target_lsb": {
+        "window_cycles": [
+          620,
+          693
+        ],
+        "peak_before_arrival": 207,
+        "peak_after_arrival": 0
+      }
+    },
+    {
+      "transition": "B_to_A",
+      "commit_cycle": 1180,
+      "route_word": {
+        "first_new_cycle": 1182,
+        "delay_ns": 8
+      },
+      "control_marker": {
+        "first_new_cycle": 1184,
+        "delay_ns": 16
+      },
+      "pid_input": {
+        "first_new_cycle": 1184,
+        "delay_ns": 16
+      },
+      "pid": {
+        "first_new_cycle": 1188,
+        "delay_ns": 32
+      },
+      "monitor": {
+        "first_new_cycle": 1189,
+        "delay_ns": 36
+      },
+      "monitor_difference_from_target_lsb": {
+        "window_cycles": [
+          1180,
+          1253
+        ],
+        "peak_before_arrival": 300,
+        "peak_after_arrival": 0
+      }
+    }
+  ],
+  "baseline": "Original RTL, always selects target FIR or IIR branch; identical input, parameters, clock and P-only PID.",
+  "scope": "Propagation and baseline-relative differences for continuously running branches, not integral-loop bumpless transfer.",
+  "data_sha256": {
+    "runtime_aba": "2bcb84c3748027bd5047adf41750f6ac3411a382b2cb9c1ad1deb59ce63b47b1",
+    "runtime_always_a": "a6b3d1c513609c6c64db37330a2576d180a6b92b8988f023611f6d6f1470e4b3",
+    "runtime_always_b": "d34c1a805bdc85c60e88f79d966317ec7140aca50f8a994dcab344a03311a111"
+  }
+}

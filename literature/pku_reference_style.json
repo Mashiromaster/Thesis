@@ -20,7 +20,7 @@
     "sha256": "bcdf2bbd7cac76a1cb281397580004eb1f23f0f8a56d5c1dc782fd3d2f5c9f36"
   },
   "citation_style": "sequential superscript square brackets, numbered by first appearance",
-  "reference_type": "journal articles",
+  "reference_type": "60 journal articles plus the original ReAct conference paper",
   "author_style": "surname first and uppercase; given names retain publisher spelling; first three authors followed by et al. when needed",
   "latin_font": "Times New Roman",
   "cjk_font": "宋体",

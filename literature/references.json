@@ -3295,6 +3295,58 @@
     "number": 56
   },
   {
+    "id": "yao2023react",
+    "number": 57,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "authors": [
+      {
+        "family": "Yao",
+        "given": "Shunyu"
+      },
+      {
+        "family": "Zhao",
+        "given": "Jeffrey"
+      },
+      {
+        "family": "Yu",
+        "given": "Dian"
+      },
+      {
+        "family": "Du",
+        "given": "Nan"
+      },
+      {
+        "family": "Shafran",
+        "given": "Izhak"
+      },
+      {
+        "family": "Narasimhan",
+        "given": "Karthik"
+      },
+      {
+        "family": "Cao",
+        "given": "Yuan"
+      }
+    ],
+    "author_count": 7,
+    "type": "proceedings-article",
+    "booktitle": "The Eleventh International Conference on Learning Representations",
+    "year": 2023,
+    "url": "https://openreview.net/forum?id=WE_vluYUL-X",
+    "access_date": "2026-12-07",
+    "doi": "10.48550/arxiv.2210.03629",
+    "doi_note": "DOI identifies the arXiv camera-ready manuscript; the conference record is linked separately.",
+    "sources": [
+      "https://arxiv.org/abs/2210.03629",
+      "https://openreview.net/forum?id=WE_vluYUL-X",
+      "https://react-lm.github.io/"
+    ],
+    "verification_date": "2026-12-07",
+    "topic": "ReAct_original_method",
+    "supported_summary_zh": "ReAct 原始方法将推理轨迹与行动交替组织，并通过环境交互取得观察。用于方法定义；ChemCrow 保留为科研工具使用实例。",
+    "metadata_verification": "Author arXiv v3 record identifies the ICLR camera-ready manuscript; original project page confirms author order and method title."
+  },
+  {
     "doi": "10.1038/s41586-024-07421-0",
     "title": "Detecting hallucinations in large language models using semantic entropy",
     "authors": [
@@ -3336,7 +3388,7 @@
     "id": "entropy2024",
     "author_count": 4,
     "verification_date": "2026-12-06",
-    "number": 57
+    "number": 58
   },
   {
     "id": "matplotlib",
@@ -3367,7 +3419,7 @@
       "https://doi.org/10.1109/mcse.2007.55",
       "https://api.crossref.org/works/10.1109/mcse.2007.55"
     ],
-    "number": 58
+    "number": 59
   },
   {
     "doi": "10.1109/proc.1978.10837",
@@ -3398,7 +3450,7 @@
       "https://doi.org/10.1109/proc.1978.10837",
       "https://api.crossref.org/works/10.1109/proc.1978.10837"
     ],
-    "number": 59
+    "number": 60
   },
   {
     "doi": "10.1109/tim.2015.2450296",
@@ -3429,6 +3481,6 @@
       "https://doi.org/10.1109/tim.2015.2450296",
       "https://api.crossref.org/works/10.1109/tim.2015.2450296"
     ],
-    "number": 60
+    "number": 61
   }
 ]

@@ -1,0 +1,117 @@
+{
+  "passed": true,
+  "source_commit": "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c",
+  "scope": "Archived RTL boundary characterization; distinct from 82 nominal baseline scenarios and from board/optical experiments.",
+  "cases": 9,
+  "compared_port_samples": 584720,
+  "state_machine_internal_samples": 521288,
+  "iir_recursive_state_samples": 719936,
+  "compared_internal_samples": 1241224,
+  "checks": {
+    "pdh_retained": true,
+    "pdh_reset": true,
+    "pdh_fresh": true,
+    "pdh_retained_old_threshold": true,
+    "manual_loss_requires_command_edge_for_restart": true,
+    "scalo_early_cancel_not_consumed_in_calibration": true,
+    "scalo_locking_cancel_consumed": true,
+    "recursive_states_match_iir_long_1000": true,
+    "recursive_states_match_iir_long_10000000": true,
+    "recursive_states_match_iir_unitroot_seeded": true,
+    "seeded_unit_root_state_not_asymptotically_zero_in_record": true,
+    "iir_1khz_exact_unit_root": true,
+    "all_supplementary_cycle_comparisons_match": true
+  },
+  "findings": {
+    "pdh_retained": {
+      "first_pid_enable_cycle": 17445,
+      "measurement_done_at_enable": 0,
+      "scan_duration_at_enable": 400,
+      "lock_duration_at_enable": 3200
+    },
+    "pdh_reset": {
+      "first_pid_enable_cycle": null,
+      "measurement_done_at_enable": null,
+      "scan_duration_at_enable": null,
+      "lock_duration_at_enable": null
+    },
+    "pdh_fresh": {
+      "first_pid_enable_cycle": null,
+      "measurement_done_at_enable": null,
+      "scan_duration_at_enable": null,
+      "lock_duration_at_enable": null
+    },
+    "pdh_manual": {
+      "feedback_enable_cycles": [
+        391,
+        1391
+      ],
+      "feedback_reset_cycles": [
+        761,
+        1761
+      ]
+    },
+    "scalo_early": {
+      "bias_update_cycle": 700,
+      "feedback_release_cycle": 829,
+      "bias_to_release_cycles": 129,
+      "final_pid_reset": 0
+    },
+    "scalo_locking": {
+      "bias_update_cycle": 700,
+      "feedback_release_cycle": 829,
+      "bias_to_release_cycles": 129,
+      "final_pid_reset": 1
+    },
+    "iir_1000": {
+      "cycles": 262144,
+      "duration_ms": 1.048576,
+      "tail_output_min_lsb": 0,
+      "tail_output_max_lsb": 0,
+      "peak_recursive_state_integer": 0,
+      "final_recursive_states": {
+        "vcd_branch1_y0": 0,
+        "vcd_branch2_y0": 0
+      },
+      "tail_peak_state_integer": 0,
+      "recursive_state_mismatches": 0
+    },
+    "iir_10000000": {
+      "cycles": 32768,
+      "duration_ms": 0.131072,
+      "tail_output_min_lsb": -1,
+      "tail_output_max_lsb": -1,
+      "peak_recursive_state_integer": 29867566,
+      "final_recursive_states": {
+        "vcd_branch1_y0": -1,
+        "vcd_branch2_y0": 0
+      },
+      "tail_peak_state_integer": 2,
+      "recursive_state_mismatches": 0
+    },
+    "iir_unitroot_seeded": {
+      "cycles": 65536,
+      "duration_ms": 0.262144,
+      "tail_output_min_lsb": -32768,
+      "tail_output_max_lsb": 32767,
+      "peak_recursive_state_integer": 536870380,
+      "final_recursive_states": {
+        "vcd_branch1_y0": 365727061,
+        "vcd_branch2_y0": 264624963
+      },
+      "tail_peak_state_integer": 536850664,
+      "recursive_state_mismatches": 0
+    }
+  },
+  "data_sha256": {
+    "pdh_restart_retained": "70736546b6b74d26a26b8af39fd4728fa7ed28636903c7b8c869056e6c782441",
+    "pdh_restart_reset": "7393d0f52f210e2dfd6dc2ca66bf0710514457e17e3dce5127128fb5a8cc7d50",
+    "pdh_restart_fresh": "a330a389b9c99640370d45953f7fe76cc2b0332d0089311456ce810ebac618fd",
+    "pdh_manual_recovery": "f83afce2121643bb1bbd186c4d6abea2c32914816df70f1565b8818c928b1b8f",
+    "scalo_cancel_early": "72b0b7a0d51482d97538afa6019901d75f799320315cd13882419cbfeb9007a2",
+    "scalo_cancel_locking": "3001088fa0cf777c818b54005ca5adf61eebc9fcc60cdd36ae5e9ac568ecc030",
+    "iir_long_1000": "ed385f44607082ab99169eb605d9bc24bb64a0f008fba0df323e97160e6ce55a",
+    "iir_long_10000000": "eb1dd6b6b301c00e6152c880e7091e0f3790710b59cbb23fb818b2a13a72efa4",
+    "iir_unitroot_seeded": "18d7ec37fabddce5f4a49bdb236dc8794da90db1b413d3d6929013246e54c7c6"
+  }
+}

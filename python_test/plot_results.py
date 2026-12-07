@@ -192,7 +192,7 @@ def iir():
     axes[1,1].legend()
     style(axes[0,0],"(a) 四阶散布前瞻结构的冲激响应",xlabel="相对输入冲激的时钟周期")
     style(axes[0,1],"(b) 稳定阶跃响应")
-    style(axes[1,0],"(c) 低通幅频特性与量化噪声底",xlabel="频率 / MHz",ylabel="增益 / dB")
+    style(axes[1,0],"(c) 有限长冲激响应与参考幅频对比",xlabel="频率 / MHz",ylabel="增益 / dB")
     style(axes[1,1],"(d) 多频输入的滤波结果")
     save(fig,"iir_responses","四阶 IIR 低通的时域、频域及浮点参考比较",["iir_lowpass_impulse","iir_lowpass_step","iir_lowpass_multitone"])
 
@@ -349,7 +349,7 @@ def pdh():
 def runtime_reconfiguration():
     d=load("runtime_aba");r=json.loads((ROOT/"reports/runtime_aba.json").read_text())
     t=d["time_ns"]/1000;q=slice(300,1700)
-    fig,axes=plt.subplots(3,1,figsize=(8.5,8.4))
+    fig,axes=plt.subplots(5,1,figsize=(8.5,11.5),gridspec_kw={"height_ratios":[2,1,1,1.6,2]})
     axes[0].plot(t[q],d["rtl_fir"][q],label="持续运行的 FIR 分支",color=".7",linewidth=.8)
     axes[0].plot(t[q],d["rtl_iir"][q],label="持续运行的 IIR 分支",color=COLORS[2],alpha=.5,linewidth=.8)
     axes[0].plot(t[q],d["rtl_monitor"][q],label="路由后的 PID 输出",color=COLORS[0],linewidth=1)
@@ -362,21 +362,126 @@ def runtime_reconfiguration():
     axes[0].set_xlim(t[q.start],t[q.stop-1]);axes[0].set_ylim(-13000,13000)
     z=slice(594,640)
     sel=np.array([(int(x)>>16)&63 for x in d["rtl_route_word"]])
-    axes[1].step(t[z],sel[z],where="post",label="有效路由源：1=FIR，2=IIR")
-    axes[1].step(t[z],d["wval_in"][z],where="post",label="提交输入",color=COLORS[1])
-    for cycle,label,yy in ((620,"提交",1.08),(622,"参数生效",1.48),(624,"路由输入生效",1.82)):
-        axes[1].axvline(t[cycle],linestyle=":",color=".45",linewidth=.7)
-        axes[1].annotate(label,xy=(t[cycle],yy),xytext=(t[cycle]+.006,yy),fontsize=8)
-    axes[1].legend(ncol=2,fontsize=8,loc="lower right");axes[1].set_ylim(-.15,2.35)
-    style(axes[1],"(b) 影子写入与提交后的片内传播（局部放大）",xlabel="仿真采样时间 / μs",ylabel="源编号 / 提交电平")
+    axes[1].step(t[z],sel[z],where="post",label="有效配置字：1=FIR，2=IIR（622）")
+    axes[1].set_yticks([1,2]);axes[1].set_ylim(.8,2.4)
+    axes[1].legend(loc="upper left",fontsize=8)
+    style(axes[1],"(b1) 提交后 8 ns：配置字生效",xlabel="仿真采样时间 / μs",ylabel="源编号")
+    axes[2].step(t[z],d["wval_in"][z],where="post",label="提交（620）",color=COLORS[1])
+    axes[2].step(t[z],d["rtl_control_marker"][z],where="post",label="布尔路由标记（624）",color=COLORS[2])
+    axes[2].set_ylim(-.1,1.55);axes[2].set_yticks([0,1]);axes[2].legend(ncol=2,fontsize=8,loc="upper left")
+    style(axes[2],"(b2) 提交后 16 ns：独立标记到达控制端口",xlabel="仿真采样时间 / μs",ylabel="逻辑电平")
+    axes[3].step(t[z],np.roll(d["rtl_fir"],1)[z],where="post",label="FIR 源（对齐路由一级）",color=".6",alpha=.7)
+    axes[3].step(t[z],np.roll(d["rtl_iir"],1)[z],where="post",label="IIR 源（对齐路由一级）",color=COLORS[2],alpha=.7)
+    axes[3].step(t[z],d["rtl_pid_input"][z],where="post",label="实际 PID 输入（624）",color=COLORS[0])
+    for cycle,label in ((624,"输入 16 ns"),(628,"PID 输出 32 ns"),(629,"监测口 36 ns")):
+        axes[3].axvline(t[cycle],linestyle=":",color=".45",linewidth=.7)
+        axes[3].text(t[cycle]+.001,1.02 if cycle!=628 else 1.17,label,transform=axes[3].get_xaxis_transform(),fontsize=8)
+    axes[3].legend(ncol=1,fontsize=8,loc="lower left")
+    style(axes[3],"(b3) 实际数据与寄存传播",xlabel="仿真采样时间 / μs")
+    for axis in axes[1:4]: axis.set_xlim(t[z.start],t[z.stop-1])
     idx=np.arange(384,512);local=(idx-384)*4
-    axes[2].step(local,d["rtl_monitor"][idx],where="post",label="切换前 A")
-    axes[2].step(local,d["rtl_monitor"][idx+1024],where="post",linestyle="--",label="切回后 A（周期对齐）")
-    axes[2].legend(ncol=2,fontsize=8,loc="lower left")
-    axes[2].set_ylim(-13000,12000)
-    axes[2].text(.98,.08,f"128 点对齐窗口最大差值：{r['A_return_max_error_lsb']} LSB",ha="right",va="bottom",transform=axes[2].transAxes,fontsize=9,bbox={"facecolor":"white","edgecolor":"none","alpha":.85})
-    style(axes[2],"(c) 周期激励下 A 构型的返回一致性",xlabel="窗口内相对时间 / ns")
-    save(fig,"runtime_aba","固定 RTL 中 A→B→A 拓扑切换与配置回读",["runtime_aba"])
+    axes[4].step(local,d["rtl_monitor"][idx],where="post",label="切换前 A")
+    axes[4].step(local,d["rtl_monitor"][idx+1024],where="post",linestyle="--",label="切回后 A（周期对齐）")
+    axes[4].legend(ncol=2,fontsize=8,loc="lower left")
+    axes[4].set_ylim(-13000,12000)
+    axes[4].text(.98,.08,f"128 点对齐窗口最大差值：{r['A_return_max_error_lsb']} LSB",ha="right",va="bottom",transform=axes[4].transAxes,fontsize=9,bbox={"facecolor":"white","edgecolor":"none","alpha":.85})
+    style(axes[4],"(c) 周期激励下 A 构型的返回一致性",xlabel="窗口内相对时间 / ns")
+    save(fig,"runtime_aba","固定 RTL 中 A→B→A 拓扑切换与配置回读",["runtime_aba","runtime_propagation"])
+
+
+def boundary_figures():
+    d=load("pdh_restart_retained");fresh=load("pdh_restart_fresh");reset=load("pdh_restart_reset")
+    t=d["time_ns"]/1000;q=slice(9000,23000)
+    params=json.loads((ROOT/"vectors/pdh_restart_retained_parameters.json").read_text())
+    command=np.array([int(params[str(int(i))],16)&3 for i in d["parameter_id"]])
+    fig,axes=plt.subplots(3,1,figsize=(8.5,7.5),sharex=True)
+    axes[0].step(t[q],command[q],where="post",label="自动命令：10 / 撤销：00")
+    axes[0].step(t[q],d["vcd_measurement_done"][q],where="post",label="本轮时间标定完成")
+    axes[0].legend(ncol=2,fontsize=8)
+    style(axes[0],"(a) 第一轮撤销与第二轮命令边沿",xlabel="采样时间 / μs",ylabel="命令 / 标记")
+    axes[1].step(t[q],d["vcd_scan_duration"][q],where="post",label="保留参数：400 周期")
+    axes[1].step(t[q],reset["vcd_scan_duration"][q],where="post",label="复位后重新标定",linestyle="--")
+    axes[1].legend(ncol=2,fontsize=8)
+    style(axes[1],"(b) 旧时间门限保留与复位对照",xlabel="采样时间 / μs",ylabel="捕获门限 / 周期")
+    for data,label in ((d,"保留旧门限"),(fresh,"首次启动：450 周期"),(reset,"复位后重启：450 周期")):
+        axes[2].step(t[q],1-data["rtl_pid_enable"][q],where="post",label=label)
+    axes[2].legend(fontsize=8,loc="upper left");axes[2].set_ylim(-.1,1.6)
+    style(axes[2],"(c) 第二轮标定标记为零时的反馈使能",xlabel="采样时间 / μs",ylabel="反馈使能（1=有效）")
+    save(fig,"pdh_restart_boundary","PDH 二次启动的旧门限保留及复位对照",["pdh_restart_retained","pdh_restart_fresh","pdh_restart_reset"])
+    early=load("scalo_cancel_early");late=load("scalo_cancel_locking");q=slice(680,950)
+    fig,axes=plt.subplots(2,1,figsize=(8.5,5.7),sharex=True)
+    for d,label in ((early,"校准阶段撤销（710）"),(late,"LOCKING 阶段撤销（900）")):
+        name="scalo_cancel_early" if d is early else "scalo_cancel_locking"
+        p=json.loads((ROOT/"vectors"/(name+"_parameters.json")).read_text())
+        cmd=np.array([int(p[str(int(i))],16)&1 for i in d["parameter_id"]])
+        axes[0].step(d["cycle"][q],cmd[q],where="post",label=label)
+        axes[1].step(d["cycle"][q],d["rtl_pid_reset_out"][q],where="post",label=label)
+    for a in axes: a.legend(fontsize=8);a.set_ylim(-.1,1.5)
+    axes[1].axvline(829,color=".4",linestyle=":")
+    axes[1].text(832,.5,"829：反馈释放\n距偏置更新 129 周期",fontsize=9)
+    style(axes[0],"(a) 两组锁定命令",xlabel="时钟周期",ylabel="命令电平")
+    style(axes[1],"(b) 相同校准完成时刻与不同撤销结果",xlabel="时钟周期",ylabel="PID 复位（1=有效）")
+    save(fig,"scalo_cancel_boundary","SCALO 校准中撤销与锁定后撤销的差异",["scalo_cancel_early","scalo_cancel_locking"])
+    with (ROOT/"data/iir_pole_sweep.csv").open() as f: poles=list(csv.DictReader(f))
+    fig,axes=plt.subplots(2,2,figsize=(10,7.6))
+    for branch in (1,2):
+        pp=[p for p in poles if int(p["branch"])==branch]
+        axes[0,0].semilogx([float(p["cutoff_hz"]) for p in pp],[float(p["maximum_pole_modulus"]) for p in pp],label=f"并联支路 {branch}")
+    axes[0,0].axhline(1,color=".4",linestyle=":");axes[0,0].legend(fontsize=8)
+    style(axes[0,0],"(a) 截止频率与量化后最大极点模",xlabel="截止频率 / Hz",ylabel="最大极点模")
+    axes[0,0].text(.04,.08,"1 kHz：两支路 D(1)=0，存在单位根",transform=axes[0,0].transAxes,fontsize=8)
+    for index,fc in enumerate((1000,10_000_000)):
+        d=load(f"iir_long_{fc}");stride=max(1,len(d["cycle"])//2500);z=slice(0,None,stride);t=d["time_ns"]/1e6
+        ax=axes[1,index]
+        for key,label in (("vcd_branch1_y0","支路 1 递归状态"),("vcd_branch2_y0","支路 2 递归状态")):
+            ax.plot(t[z],d[key][z]/2048,label=label)
+        ax.plot(t[z],d["rtl_sig_out"][z],linestyle="--",label="16 位输出",alpha=.8)
+        ax.plot(t[z],d["sig_in"][z],color=".65",linewidth=.7,label="阶跃 / 零输入")
+        ax.legend(fontsize=7)
+        frequency="1 kHz" if index==0 else "10 MHz"
+        style(ax,f"({'c' if index==0 else 'd'}) {frequency}：长阶跃及零输入",xlabel="采样时间 / ms",ylabel="等效输出码（状态 / 2048）")
+    d=load("iir_unitroot_seeded");z=slice(4096,None,32)
+    axes[0,1].plot(d["time_ns"][z]/1e6,d["vcd_branch1_y0"][z],label="支路 1")
+    axes[0,1].plot(d["time_ns"][z]/1e6,d["vcd_branch2_y0"][z],label="支路 2")
+    axes[0,1].legend(fontsize=8)
+    style(axes[0,1],"(b) 激励后切入 1 kHz 配置：零输入递归状态",xlabel="采样时间 / ms",ylabel="递归状态 / 整数码")
+    save(fig,"iir_stability_boundary","IIR 量化极点与长阶跃、零输入状态",["iir_pole_sweep","iir_long_1000","iir_long_10000000","iir_unitroot_seeded"])
+
+
+def system_architecture():
+    from matplotlib.patches import FancyBboxPatch
+    fig,ax=plt.subplots(figsize=(10,6));ax.set_xlim(0,10);ax.set_ylim(0,6);ax.axis("off")
+    def box(x,y,w,h,label,color):
+        ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle="round,pad=.05",facecolor=color,edgecolor=".35",linewidth=.8))
+        ax.text(x+w/2,y+h/2,label,ha="center",va="center",fontsize=10)
+    def arrow(a,b,label="",color=".25",dashed=False):
+        ax.annotate("",xy=b,xytext=a,arrowprops={"arrowstyle":"->","color":color,"linestyle":"--" if dashed else "-","lw":1.4})
+        if label: ax.text((a[0]+b[0])/2,(a[1]+b[1])/2+.13,label,ha="center",fontsize=9,color=color)
+    box(.3,4.8,2.4,.8,"用户意图 / 实验任务", "#f6e8d9")
+    box(3.5,4.8,2.6,.8,"Agent：查询、规划\n受限工具与错误反馈", "#f6e8d9")
+    box(7,4.8,2.7,.8,"模块扩展设计\n生成 → 验证 → 封装", "#f6e8d9")
+    arrow((2.7,5.2),(3.5,5.2));arrow((6.1,5.2),(7,5.2))
+    box(.3,3,3.4,.95,"Qt：画布、物理量定标\n配置状态与执行结果分层", "#e3edf6")
+    box(5.5,3,4.2,.95,"配置 RAM 与状态寄存器\n影子写入、统一提交、回读", "#e3edf6")
+    arrow((4.6,4.8),(2,3.95),"工具调用",COLORS[1],True)
+    arrow((3.7,3.62),(5.5,3.62),"命令提交",COLORS[0],True)
+    arrow((5.5,3.22),(3.7,3.22),"协议应答 / 寄存器回读",COLORS[0],True)
+    box(.3,1.2,1.35,.9,"ADC\n观测采样", "#e1f0e6")
+    box(2.35,1.2,4.6,.9,"FPGA 实时反馈（第二章）\n数据 / 布尔路由、运算与应用状态机", "#e1f0e6")
+    box(7.65,1.2,2.05,.9,"DAC / 执行器\n校正输出", "#e1f0e6")
+    arrow((1.65,1.65),(2.35,1.65));arrow((6.95,1.65),(7.65,1.65))
+    arrow((7.6,3),(6.3,2.1),"参数 / 状态接口",COLORS[0],True)
+    box(2.35,.05,4.6,.6,"被控光学系统：激光、参考腔或拍频链", "#e1f0e6")
+    ax.plot([8.7,8.7,6.95],[1.2,.35,.35],color=COLORS[2]);arrow((6.95,.35),(6.65,.35),color=COLORS[2])
+    ax.plot([2.35,.95,.95],[.35,.35,1.2],color=COLORS[2]);arrow((.95,.9),(.95,1.2),color=COLORS[2])
+    ax.text(.35,2.5,"配置与 Agent 路径不参与逐采样实时反馈；物理性能按第五章测量口径评价。",fontsize=10)
+    ax.set_title("系统总图：实时反馈、Qt 配置回读与 Agent 工具调用",fontsize=13,pad=12)
+    report={"type":"source-based architecture diagram","realtime":"ADC -> FPGA route/compute/state -> DAC -> optical plant",
+            "configuration":"Qt -> protocol -> parameter RAM; reply/readback -> Qt",
+            "agent":"Constrained canvas tools, outside the real-time feedback loop",
+            "sources":["paper_audit/sources/env.py","paper_audit/sources/qt_ui_mainwindow.py","paper_audit/sources/code_generator.py"]}
+    (ROOT/"reports/system_architecture.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
+    save(fig,"system_architecture","系统实时反馈、上位机配置回读与智能体工具调用",["system_architecture"])
 
 
 def pdh_wiring():
@@ -413,9 +518,9 @@ def pdh_wiring():
     line([(8.62,2.1),(10,2.1),(10,.45),(10.67,.45)],green,True,label="ACC2_PAUSE",where=(9.6,2.25))
     ax.text(13.7,1.2,"实线：数据信号\n虚线：复位/暂停控制\n混频器控制输出未接入本配置",fontsize=9,ha="center",va="center",bbox={"facecolor":"#f4f6f8","edgecolor":"none","pad":6})
     ax.text(0,-.3,"(b) 状态交接所依赖的观测量",fontsize=11,weight="bold")
-    steps=[("手动捕获","功率阈值 + 连续计数"),("自动标定","功率极值 + 扫描边界\n过阈持续时间"),("进入锁定","解除 PID 复位\n暂停 ACC2 扫描"),("失锁退出","功率阈值 + 持续计数\n结合 pc_cmd 命令")]
+    steps=[("手动启动：00 → 01","命令边沿 + 功率阈值\n连续计数"),("自动启动：00 → 10","命令边沿 + 扫描边界\n幅度与时间标定"),("进入锁定","解除 PID 复位\n暂停 ACC2 扫描"),("失锁退出","功率阈值 + 持续计数\n再次捕获须重发启动边沿")]
     for i,(title,desc) in enumerate(steps):
-        x=1.8+i*4.3
+        x=2.0+i*4.3
         box(x,-1.25,title+"\n"+desc,width=3.9,height=1.02,color=green if i<2 else orange)
     save(fig,"pdh_wiring","PDH 配置的功率判定、解调误差与执行器路径",["pdh_configuration"])
     CATALOG[-1]["evidence_type"]="archived_source_configuration"
@@ -465,7 +570,7 @@ def parameter_ram():
 def make_all(selected=None):
     configure()
     CATALOG.clear()
-    functions=(generators,cordics,dds_control,fir,iir,mixer_and_linear,scaler_unwrap,pid,router,pdh,scalo,parameter_ram,runtime_reconfiguration,pdh_wiring)
+    functions=(generators,cordics,dds_control,fir,iir,mixer_and_linear,scaler_unwrap,pid,router,pdh,scalo,parameter_ram,runtime_reconfiguration,pdh_wiring,boundary_figures,system_architecture)
     previous=json.loads((ROOT/"figures/catalog.json").read_text()) if selected else []
     for fn in functions:
         if not selected or fn.__name__ in selected: fn()

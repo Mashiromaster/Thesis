@@ -1,0 +1,18 @@
+{
+  "name": "scalo_cancel_early",
+  "core": "SCALO_state_machine",
+  "buffer_mode": "buf_none",
+  "cycles": 1100,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "Lock-command cancellation during calibration versus after entering LOCKING",
+  "metadata": {
+    "command_rise_cycle": 700,
+    "command_fall_cycle": 710
+  },
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "phase_in"
+  ]
+}

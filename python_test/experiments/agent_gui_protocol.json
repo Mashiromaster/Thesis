@@ -1,0 +1,84 @@
+{
+  "name": "Paired manual GUI and Agent configuration protocol",
+  "status": "protocol_only_no_trial_results",
+  "source_commit": "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c",
+  "conditions": {
+    "actors": [
+      "manual_gui",
+      "agent"
+    ],
+    "assignment": "Alternate actor order by task and repeat; use identical initial graph and target; retain failures and timeouts.",
+    "clock": "Monotonic elapsed wall time, task visible to specified acceptance level; report unsuccessful time limits separately.",
+    "completion_levels": [
+      "canvas_correct",
+      "submission_acknowledged",
+      "register_readback_matches",
+      "observed_output_matches"
+    ],
+    "offline_policy": "Only canvas correctness may be scored offline.",
+    "human_corrections": "Count direct human edits separately from model tool-feedback corrections.",
+    "device_task_requirement": "At least one paired task must retain command submission, register readback and synchronized output from the same hardware configuration."
+  },
+  "tasks": [
+    {
+      "id": "sine_10mhz",
+      "initial": "empty graph",
+      "target": "Expanded sine generator with 10 MHz parameter and declared internal connections"
+    },
+    {
+      "id": "pdh_configuration",
+      "initial": "empty graph",
+      "target_source": "../reports/pdh_configuration.json",
+      "target": "13 data routes and 2 Boolean routes, with declared module instances"
+    },
+    {
+      "id": "insert_lowpass",
+      "initial": "source -> PID -> output",
+      "target": "source -> lowpass -> PID -> output; unrelated edges unchanged"
+    },
+    {
+      "id": "retune_generator",
+      "initial": "graph with the specified 10 MHz generator",
+      "target": "Only the selected generator changes to 20 MHz"
+    },
+    {
+      "id": "reject_third_pid",
+      "initial": "two PID instances",
+      "target": "Explicit instance-limit result, legal graph retained"
+    },
+    {
+      "id": "reject_boolean_data",
+      "initial": "normal type-check mode and one Boolean source",
+      "target": "Reject Boolean output -> PID data input without graph change"
+    }
+  ],
+  "trial_record_fields": [
+    "task_id",
+    "actor",
+    "trial_id",
+    "source_commit",
+    "initial_canvas_hash",
+    "expected_topology_hash",
+    "final_canvas_hash",
+    "model_and_sampling_parameters",
+    "elapsed_seconds",
+    "timeout_seconds",
+    "human_corrections",
+    "tool_feedback_corrections",
+    "tool_call_count",
+    "canvas_correct",
+    "submission_acknowledged",
+    "register_readback_matches",
+    "observed_output_matches",
+    "operator_confirmation_event",
+    "command_log_path",
+    "readback_path",
+    "output_data_path"
+  ],
+  "summary_rules": [
+    "Report each acceptance level separately.",
+    "Denominator includes failed and timed-out trials.",
+    "Compare paired task completion times with the same stopping criterion.",
+    "Do not infer model benefit from source contract probes or baseline RTL scenario counts."
+  ]
+}

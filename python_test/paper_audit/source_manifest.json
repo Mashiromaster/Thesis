@@ -40,6 +40,11 @@
       "path": "module_registry.py",
       "original_path": "FPGA_Agent/module_registry.py",
       "sha256": "eacf6329e64a6a818e56948652a26937cecee0d3aab6fb108d23fcd5f4a1b28e"
+    },
+    {
+      "path": "tool_executor.py",
+      "original_path": "FPGA_Agent/tool_executor.py",
+      "sha256": "3f61911924799b0c5820f34f3c242b20b2b8b1fad5acdb2061116b5dee8b0f47"
     }
   ]
 }

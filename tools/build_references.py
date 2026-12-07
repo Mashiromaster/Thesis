@@ -22,6 +22,9 @@ def author_text(paper):
 
 
 def entry_text(paper):
+    if paper["type"] == "proceedings-article":
+        return (f"{author_text(paper)}. {paper['title'].rstrip('.')}[C/OL]//"
+                f"{paper['booktitle']}. {paper['year']}[{paper['access_date']}]. {paper['url']}.")
     issue = f"({paper['issue']})" if paper.get("issue") else ""
     pages = paper["pages"].replace("–", "-").replace("−", "-")
     return (
@@ -49,12 +52,13 @@ def bibtex(papers):
             for author in paper["authors"]
         )
         fields = {"author": authors, "title": paper["title"],
-                  "journal": paper["journal"], "year": str(paper["year"]),
-                  "volume": paper["volume"], "number": paper.get("issue", ""),
-                  "pages": paper["pages"].replace("–", "-").replace("-", "--"),
+                  "journal": paper.get("journal", ""), "booktitle": paper.get("booktitle", ""), "year": str(paper["year"]),
+                  "volume": paper.get("volume", ""), "number": paper.get("issue", ""),
+                  "pages": paper.get("pages", "").replace("–", "-").replace("-", "--"),
                   "doi": paper["doi"]}
         body = ",\n".join(f"  {key} = {{{value}}}" for key, value in fields.items() if value)
-        entries.append(f"@article{{{paper['id']},\n{body}\n}}")
+        kind="article" if paper["type"]=="journal-article" else "inproceedings"
+        entries.append(f"@{kind}{{{paper['id']},\n{body}\n}}")
     return "\n\n".join(entries) + "\n"
 
 
@@ -125,14 +129,16 @@ def main():
     parser.add_argument("--docx", action="store_true")
     args = parser.parse_args()
     papers = json.loads(DATA.read_text())
-    assert len(papers) == 60
-    assert [p["number"] for p in papers] == list(range(1, 61))
-    assert len({p["doi"].lower() for p in papers}) == 60
-    assert all(p["type"] == "journal-article" for p in papers)
+    assert len(papers) == 61
+    assert [p["number"] for p in papers] == list(range(1, 62))
+    assert len({p["doi"].lower() for p in papers}) == 61
+    assert sum(p["type"] == "journal-article" for p in papers) == 60
+    assert sum(p["type"] == "proceedings-article" for p in papers) == 1
     for paper in papers:
         assert paper["authors"], f"Missing authors: {paper['id']}"
         assert all(author["family"] for author in paper["authors"][:3]), paper["id"]
-        assert all(paper.get(field) for field in ("title", "journal", "year", "volume", "pages")), paper["id"]
+        fields=("title", "journal", "year", "volume", "pages") if paper["type"]=="journal-article" else ("title","booktitle","year","url","access_date")
+        assert all(paper.get(field) for field in fields), paper["id"]
     outputs = {THESIS / "参考文献.md": markdown(papers),
                ROOT / "literature" / "references.bib": bibtex(papers)}
     for path, text in outputs.items():
@@ -143,7 +149,7 @@ def main():
             path.write_text(text)
     if args.docx:
         print(word_document(papers, json.loads(STYLE.read_text())))
-    print("60 journal references are synchronized.")
+    print("61 references are synchronized: 60 journal articles and the original ReAct conference paper.")
 
 
 if __name__ == "__main__":

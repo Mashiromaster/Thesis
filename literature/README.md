@@ -1,6 +1,6 @@
 # 文献调研与北大硕士论文参考文献格式
 
-本次选入 60 篇英文期刊论文，覆盖光学稳频、参考腔与频率梳、FPGA 数字伺服、DSP 与控制算法、科学计算及大语言模型辅助设计。每篇均在正文中引用，编号按六章正文首次出现的顺序确定。
+本次保留 60 篇英文期刊论文，并增补 ReAct 的原始会议论文，合计 61 篇。期刊文献覆盖光学稳频、参考腔与频率梳、FPGA 数字伺服、DSP 与控制算法、科学计算及大语言模型辅助设计。每篇均在正文中引用，编号按六章正文首次出现的顺序确定。
 
 ## 学校规范依据
 
@@ -16,7 +16,7 @@ Word 参考文献单独排版为 `毕业论文初稿/参考文献_北大硕士�
 
 [Peng、Vrančić 与 Hanus 的 ULB 机构记录](https://difusion.ulb.ac.be/vufind/Record/ULB-DIPOT:oai:dipot.ulb.ac.be:2013/164505/Details)
 
-正文中的 Moku 连接接口和 AD9680 器件规格保留原厂资料注释。60 篇编号文献的出版类型均为期刊论文，PyRPL 采用 2024 年 Review of Scientific Instruments 正式论文，工具反馈循环采用 Nature Machine Intelligence 的 ChemCrow 论文及硬件设计期刊研究。
+正文中的 Moku 连接接口和 AD9680 器件规格保留原厂资料注释。60 篇期刊论文之外，ReAct 的方法定义引用 Yao 等的 ICLR 2023 原文，按 [C/OL] 单独著录；所附 arXiv DOI 指向该文的 camera-ready 稿，不作为会议出版 DOI。ChemCrow 保留为科研工具使用案例。PyRPL 采用 2024 年 Review of Scientific Instruments 正式论文。全部 61 篇按正文首次出现顺序重新编号。
 
 ## 文件与复现
 

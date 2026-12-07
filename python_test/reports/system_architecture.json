@@ -1,0 +1,11 @@
+{
+  "type": "source-based architecture diagram",
+  "realtime": "ADC -> FPGA route/compute/state -> DAC -> optical plant",
+  "configuration": "Qt -> protocol -> parameter RAM; reply/readback -> Qt",
+  "agent": "Constrained canvas tools, outside the real-time feedback loop",
+  "sources": [
+    "paper_audit/sources/env.py",
+    "paper_audit/sources/qt_ui_mainwindow.py",
+    "paper_audit/sources/code_generator.py"
+  ]
+}

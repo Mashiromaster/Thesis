@@ -66,7 +66,7 @@ python3 python_test/plot_results.py
 | `data/*.vcd.gz` | 仿真器直接生成的原始 VCD，gzip 无损压缩，可供 GTKWave 打开 |
 | `reports/*.json` | 比较样本数、差异、独立数学检查和原始数据校验和 |
 | `reports/*.log.gz` | 原始仿真命令和仿真器日志 |
-| `figures/` | 18 组 PNG、SVG、PDF 图件及来源清单（17 组波形/数值图、1 张配置图） |
+| `figures/` | 22 组 PNG、SVG、PDF 图件及来源清单（20 组波形/数值图、2 张架构或配置图） |
 
 CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大于 64 位的总线为完整十六进制字符串，64 位控制总线使用精确整数。参数总线以 `parameter_id` 关联同名 `*_parameters.json`。`X` 原样保留初始化期间的不定值。
 
@@ -101,3 +101,26 @@ python3 tools/audit_thesis.py
 完整重画仍使用 `plot_results.py`。局部绘图保留其他图件及其清单记录。
 
 公式渲染检查另采用 Node.js 22.12 及以上版本和锁定的 KaTeX/Markdown 依赖：运行 `npm ci --prefix tools --ignore-scripts` 后执行 `npm --prefix tools run check:math`。结构检查与渲染报告分别保存为 `reports/paper_structure.json` 和 `reports/thesis_math.json`。运行 `python3 python_test/replay_validation.py` 可在临时目录复跑并核对归档数据，保持原有基准数据不变。
+
+## 状态与数值边界复核
+
+本轮按原始 RTL 增加九个边界场景，独立于 82 个基准场景。测试的“通过”表示实际 RTL 与定点模型一致、预定边界已复现，不表示所有被测配置均满足应用要求。
+
+```sh
+python3 python_test/runtime_aba.py --baselines
+python3 python_test/boundary_validation.py
+python3 python_test/audit_agent_contracts.py
+python3 python_test/plot_results.py --only iir runtime_reconfiguration pdh_wiring boundary_figures system_architecture
+python3 -m unittest discover -s python_test/tests -v
+```
+
+- `runtime_always_a/b` 是相同输入、参数、时钟下始终选定 FIR/IIR 的真实 RTL 对照。`runtime_propagation.json` 区分配置字 8 ns、实际 PID 输入 16 ns、PID 输出 32 ns、监测口 36 ns；传播期间的目标基线差为 207/300 LSB，到达后 64 点为 0 LSB。原始 `runtime_aba.csv` 保持不变。
+- `pdh_restart_retained/reset/fresh` 对照 800 周期标定后以 450 周期重启、复位后重启和首次启动；第二轮仅保留旧门限时使能反馈。`pdh_manual_recovery` 检验失锁退出、保持命令及重新给出启动边沿。
+- `scalo_cancel_early/locking` 区分校准中撤销与进入锁定后撤销；偏置更新至反馈释放为 129 周期。
+- `iir_pole_sweep.csv` 保留 123 个截止频率、两支路的量化反馈系数、整数 D(1) 与最大极点模。`iir_long_1000/10000000` 保存长阶跃与零输入；`iir_unitroot_seeded` 先激励递归状态，再于第 4096 周期切入 1 kHz 系数并置零输入，保存内部状态回绕与输出限幅记录。
+- `boundary_validation.json` 汇总 584720 次端口、1241224 次内部状态比对（其中 719936 次为 IIR 递归状态）。CSV、VCD、激励、参数和仿真日志均按场景原名保存。
+- `agent_contracts.json` 为执行归档 Python 方法的隔离源码合约检查，覆盖 5 项调用路径。它使用替身对象，不是模型效果、手动 GUI 用时或实际设备试验。
+
+三类补充测试均保留原始设计提交与数据哈希。运行 `boundary_validation.py --audit-only` 从已有数据重算报告；该步骤不重跑 RTL。图 1-1 为源码架构图，图 5-7 至 5-9 为边界波形与数值图。
+
+手动 GUI 与 Agent 的共同任务、成功等级和记录字段见 [对照协议](experiments/agent_gui_protocol.json)。协议不含试验结果，实际成对测试须填入操作、模型、提交、回读与输出记录；板级与光学结果按论文第 5.8 节的同步测量条件归档。

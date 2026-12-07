@@ -1,28 +1,28 @@
 {
   "passed": true,
-  "verification_date": "2026-12-06",
-  "reference_count": 60,
+  "verification_date": "2026-12-07",
+  "reference_count": 61,
+  "journal_article_count": 60,
+  "conference_paper_count": 1,
   "journal_count": 35,
   "year_range": [
     1959,
     2026
   ],
   "checks": {
-    "exactly_60_journal_articles": true,
-    "60_unique_dois": true,
+    "60_journal_articles_and_1_original_conference_paper": true,
+    "61_unique_dois": true,
     "complete_bibliographic_fields": true,
-    "author_counts_match": true,
-    "first_citation_order_1_to_60": true,
-    "word_60_entries": true,
-    "word_60_correct_doi_links": true,
+    "first_citation_order_1_to_61": true,
+    "word_61_entries": true,
+    "word_61_correct_doi_links": true,
     "word_font_and_size": true,
     "word_line_spacing_and_indent": true,
     "word_page_setup_matches_school_template": true,
-    "render_contains_all_60_entries": true,
-    "render_contains_all_60_dois": true,
+    "render_contains_all_61_entries": true,
+    "render_contains_all_61_dois": true,
     "render_all_pages_visually_reviewed": true
   },
-  "metadata_sources": "Publisher-deposited Crossref records, publisher pages and author institution records; source URLs retained per article.",
   "citation_order": [
     1,
     2,
@@ -83,7 +83,8 @@
     57,
     58,
     59,
-    60
+    60,
+    61
   ],
   "word_render": {
     "page_count": 4,
@@ -93,11 +94,11 @@
       3,
       4
     ],
-    "review": "All pages visually inspected for typography, wrapping, hanging indents, entry integrity and scientific notation."
+    "review": "All pages visually inspected; original ReAct conference source distinguished from journal articles."
   },
   "sha256": {
-    "literature/references.json": "86578298d944ca37e3a7d5ac30862c526520c4c092ca410df7324e85421c039a",
-    "毕业论文初稿/参考文献_北大硕士格式.docx": "da20b9e7f458e6576ad2e9d0c370a34a7098280bb854ad498a79489d7318c5c6",
-    "毕业论文初稿/参考文献.md": "c5568621e482f77bc2a6125576b88bbd334924b7af89ba6dbd15475fcd98b084"
+    "literature/references.json": "b4ea1739066f7e877ec334fbdb36efc4fafb87abab37169452bb63d4e8621b22",
+    "毕业论文初稿/参考文献_北大硕士格式.docx": "f0fd0a1e4fd5150105e3295fefd84bbeae8331138fdf6fdbd2fee740f018e3a3",
+    "毕业论文初稿/参考文献.md": "6fd7800a852ec81f3c968af1824fd448377aeba4fd8c1f52423453cb626ef645"
   }
 }

@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-07",
+  "base_thesis_commit": "c5ad6a5",
+  "scope": "Thesis evidence and boundary revision; original RTL and baseline CSV unchanged. No board or human-versus-agent efficiency results are claimed.",
+  "baseline_csv_files_byte_identical_to_base": 82,
+  "original_aba_csv_byte_identical_to_base": true,
+  "new_boundary_cases": 9,
+  "boundary_compared_port_samples": 584720,
+  "boundary_compared_internal_samples": 1241224,
+  "static_routing_control_experiments": 2,
+  "source_contract_checks": 5,
+  "unit_tests_passed": 20,
+  "chapters": 6,
+  "figures": 22,
+  "references": 61,
+  "full_manuscript_math_expressions": 383,
+  "math_render_errors": 0,
+  "reference_word_pages": 4,
+  "source_reports": {
+    "python_test/reports/boundary_validation.json": "75ed470d7ec1f3eab7b257268abca15235aea269686d7a36d852782c8193fc9d",
+    "python_test/reports/runtime_propagation.json": "262054635cda87ba551c76b2f7de34b0f08445d675762b91a74d051086a762e7",
+    "python_test/reports/agent_contracts.json": "c2d033af89cff10f9a2a048509a0f88b723a155c30392ce456c383a1e8a67b77",
+    "python_test/reports/paper_structure.json": "0ec6b5b07414a6cf9c62b0a9dd732174fbd60826ee17c76ac03c58311fc8375c",
+    "python_test/reports/thesis_math.json": "b7b45473ee4c435ee60a69c0d7b58f524345d968d79db7533e27e623faad85f6",
+    "literature/reference_audit.json": "556d345fa078bdd865ed299a93ff121e7e8334c2751ac18fb81683e5bc3dcd07"
+  }
+}

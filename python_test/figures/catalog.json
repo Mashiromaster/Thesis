@@ -64,7 +64,7 @@
       "iir_lowpass_step",
       "iir_lowpass_multitone"
     ],
-    "png_sha256": "5ff753ac434df5066ddc89b72d4e4ae7c212fa5ac69377aa990e05b261a2f686"
+    "png_sha256": "78bc1cf005e0af99aa74cb6c40cd4b21612e27f0efb890252bd0f5709df3fea0"
   },
   {
     "id": "mixer_response",
@@ -157,9 +157,10 @@
     "id": "runtime_aba",
     "title": "固定 RTL 中 A→B→A 拓扑切换与配置回读",
     "cases": [
-      "runtime_aba"
+      "runtime_aba",
+      "runtime_propagation"
     ],
-    "png_sha256": "ca70fa9754b8f26d26bb5665ec8110f7c9cbf318a709627b24c9bd9ce8c00613"
+    "png_sha256": "43cdc54ccc682735c1322b379e3bb51695bf2ee2aa71ca263905fdb8f1295c01"
   },
   {
     "id": "pdh_wiring",
@@ -167,7 +168,45 @@
     "cases": [
       "pdh_configuration"
     ],
-    "png_sha256": "90cbf5b3d320ed571c830cc1242cdda8ac6172be92af94c7d08992fe80fa5d3d",
+    "png_sha256": "24d1907937072f70545b61e1a72b5148496f126d8b6c3e325ec2796464b23ce6",
     "evidence_type": "archived_source_configuration"
+  },
+  {
+    "id": "pdh_restart_boundary",
+    "title": "PDH 二次启动的旧门限保留及复位对照",
+    "cases": [
+      "pdh_restart_retained",
+      "pdh_restart_fresh",
+      "pdh_restart_reset"
+    ],
+    "png_sha256": "02abf4f7649bae11d2e04e7c44e134be50bcea066d768004fc734d5b4e1b4a96"
+  },
+  {
+    "id": "scalo_cancel_boundary",
+    "title": "SCALO 校准中撤销与锁定后撤销的差异",
+    "cases": [
+      "scalo_cancel_early",
+      "scalo_cancel_locking"
+    ],
+    "png_sha256": "b0f213d45a970e53297393618080fc24d5794560bf3ab8403284f0f64e1fcc10"
+  },
+  {
+    "id": "iir_stability_boundary",
+    "title": "IIR 量化极点与长阶跃、零输入状态",
+    "cases": [
+      "iir_pole_sweep",
+      "iir_long_1000",
+      "iir_long_10000000",
+      "iir_unitroot_seeded"
+    ],
+    "png_sha256": "f5ad24eeff45debc1130b36031459c5cf56e45758fc9052af10be47420a70691"
+  },
+  {
+    "id": "system_architecture",
+    "title": "系统实时反馈、上位机配置回读与智能体工具调用",
+    "cases": [
+      "system_architecture"
+    ],
+    "png_sha256": "7ed0e15a62e81883fff84e50e43db877c9fef08ded121b9ac6814540201161f9"
   }
 ]

@@ -136,7 +136,7 @@
 
 [PNG](runtime_aba.png) · [SVG](runtime_aba.svg) · [PDF](runtime_aba.pdf)
 
-对应依据：[runtime_aba](../reports/runtime_aba.json)
+对应依据：[runtime_aba](../reports/runtime_aba.json)、[runtime_propagation](../reports/runtime_propagation.json)
 
 ## PDH 配置的功率判定、解调误差与执行器路径
 
@@ -145,3 +145,35 @@
 [PNG](pdh_wiring.png) · [SVG](pdh_wiring.svg) · [PDF](pdh_wiring.pdf)
 
 对应依据：[pdh_configuration](../reports/pdh_configuration.json)
+
+## PDH 二次启动的旧门限保留及复位对照
+
+![PDH 二次启动的旧门限保留及复位对照](pdh_restart_boundary.png)
+
+[PNG](pdh_restart_boundary.png) · [SVG](pdh_restart_boundary.svg) · [PDF](pdh_restart_boundary.pdf)
+
+对应依据：[pdh_restart_retained](../reports/pdh_restart_retained.json)、[pdh_restart_fresh](../reports/pdh_restart_fresh.json)、[pdh_restart_reset](../reports/pdh_restart_reset.json)
+
+## SCALO 校准中撤销与锁定后撤销的差异
+
+![SCALO 校准中撤销与锁定后撤销的差异](scalo_cancel_boundary.png)
+
+[PNG](scalo_cancel_boundary.png) · [SVG](scalo_cancel_boundary.svg) · [PDF](scalo_cancel_boundary.pdf)
+
+对应依据：[scalo_cancel_early](../reports/scalo_cancel_early.json)、[scalo_cancel_locking](../reports/scalo_cancel_locking.json)
+
+## IIR 量化极点与长阶跃、零输入状态
+
+![IIR 量化极点与长阶跃、零输入状态](iir_stability_boundary.png)
+
+[PNG](iir_stability_boundary.png) · [SVG](iir_stability_boundary.svg) · [PDF](iir_stability_boundary.pdf)
+
+对应依据：[iir_pole_sweep](../reports/iir_pole_sweep.json)、[iir_long_1000](../reports/iir_long_1000.json)、[iir_long_10000000](../reports/iir_long_10000000.json)、[iir_unitroot_seeded](../reports/iir_unitroot_seeded.json)
+
+## 系统实时反馈、上位机配置回读与智能体工具调用
+
+![系统实时反馈、上位机配置回读与智能体工具调用](system_architecture.png)
+
+[PNG](system_architecture.png) · [SVG](system_architecture.svg) · [PDF](system_architecture.pdf)
+
+对应依据：[system_architecture](../reports/system_architecture.json)

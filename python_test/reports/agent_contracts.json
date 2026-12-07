@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "evidence_type": "isolated_source_contract_probe",
+  "scope": "Archived Python methods with stand-ins; no actual LLM, GUI operation time, serial acknowledgement, register readback or device output was measured.",
+  "checks": {
+    "confirm_false_blocks_clear": true,
+    "model_confirm_true_directly_clears": true,
+    "generate_dispatch_does_not_register": true,
+    "offline_route_sends_nothing": true,
+    "upload_call_does_not_read_back": true
+  },
+  "observed_calls": {
+    "canvas_clears": 1,
+    "generator": 1,
+    "runtime_registration": 0,
+    "offline_route_writes": 0,
+    "online_standin_uploads": 1,
+    "readbacks_during_upload_path": 0
+  },
+  "route_method_stdout": [
+    "[route] serial port not open, routing not sent",
+    "[route] sent: online stand-in (2 -> 1)"
+  ],
+  "source_sha256": {
+    "tool_executor.py": "3f61911924799b0c5820f34f3c242b20b2b8b1fad5acdb2061116b5dee8b0f47",
+    "qt_ui_mainwindow.py": "2b6fb448d9013cb0a9a584e60a1bc87b7acea62c3152a4b493bea87148fc995c"
+  }
+}

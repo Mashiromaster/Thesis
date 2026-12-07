@@ -114,9 +114,9 @@ def verify_saved():
     return report
 
 
-def run(ghdl):
+def run(ghdl, name="runtime_aba", input_rows=None):
     verify_sources()
-    rows = stimuli()
+    rows = stimuli() if input_rows is None else input_rows
     fp, q, h = fir_parameters(16)
     ip, branches = iir_lowpass_parameters()
     pp = registers({0:65536,4:20000,5:20000}) # unity P, I=D=0
@@ -124,9 +124,9 @@ def run(ghdl):
     stimulus = "".join(f"{r['rst']:X} {r['sig_in']:04X} {r['wdata_in']:08X} "
       f"{r['waddr_in']:02X} {r['wen_in']:X} {r['wval_in']:X} {r['raddr_in']:02X}\n" for r in rows)
     parameters = f"{fp:01024X} {ip:0256X} {pp:064X}\n"
-    write_gzip(ROOT/"vectors/runtime_aba.txt.gz",stimulus)
-    (ROOT/"vectors/runtime_aba_parameters.txt").write_text(parameters)
-    (ROOT/"vectors/runtime_aba.json").write_text(json.dumps({"cycles":len(rows),
+    write_gzip(ROOT/"vectors"/(name+".txt.gz"),stimulus)
+    (ROOT/"vectors"/(name+"_parameters.txt")).write_text(parameters)
+    (ROOT/"vectors"/(name+".json")).write_text(json.dumps({"cycles":len(rows),
       "clock_period_ns":4,"stimulus_block_cycles":128,"input_period_cycles":64,"input_tones_hz":[3906250,46875000],
       "topology_A":"source -> FIR16 -> PID(P=1) -> monitor",
       "topology_B":"source -> IIR4 -> PID(P=1) -> monitor",
@@ -146,10 +146,10 @@ def run(ghdl):
         command([ghdl,"-a","--std=08",*sources],build,log)
         command([ghdl,"-e","--std=08","tb_runtime_aba"],build,log)
         command([ghdl,"-r","--std=08","tb_runtime_aba",
-          "--vcdgz="+str(ROOT/"data/runtime_aba.vcd.gz"),"--assert-level=error"],build,log)
+          "--vcdgz="+str(ROOT/"data"/(name+".vcd.gz")),"--assert-level=error"],build,log)
         actual=list(csv.reader((build/"rtl.csv").open()))
-    write_gzip(ROOT/"reports/runtime_aba.log.gz","\n".join(log))
-    with (ROOT/"data/runtime_aba.csv").open("w",newline="") as out:
+    write_gzip(ROOT/"reports"/(name+".log.gz"),"\n".join(log))
+    with (ROOT/"data"/(name+".csv")).open("w",newline="") as out:
         columns=list(rows[0])+[prefix+k for k in FIELDS for prefix in ("rtl_","model_")]
         writer=csv.DictWriter(out,fieldnames=columns);writer.writeheader()
         for r,values,reference_row in zip(rows,actual,expected,strict=True):
@@ -162,13 +162,65 @@ def run(ghdl):
                     for prefix in ("rtl_","model_"):
                         if item[prefix+k]!="X": item[prefix+k]=signed(item[prefix+k],16)
             writer.writerow(item)
-    report=verify_saved()
-    (ROOT/"reports/runtime_aba.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
+    if name == "runtime_aba":
+        report=verify_saved()
+    else:
+        with (ROOT/"data"/(name+".csv")).open() as f:
+            saved=list(csv.DictReader(f))
+        mismatches=sum(r["rtl_"+k]!=r["model_"+k] for r in saved[160:] for k in FIELDS)
+        report={"name":name,"passed":mismatches==0,"mismatched_signal_samples":mismatches,
+                "compared_port_samples":(len(rows)-160)*len(FIELDS),
+                "data_sha256":hashlib.sha256((ROOT/"data"/(name+".csv")).read_bytes()).hexdigest(),
+                "scope":"Always-selected branch RTL control experiment, same input and parameters as runtime_aba."}
+    (ROOT/"reports"/(name+".json")).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps(report,ensure_ascii=False,indent=2))
     if not report["passed"]: raise SystemExit(1)
+
+
+def static_baselines(ghdl):
+    for name, data, ctrl in (("runtime_always_a",DATA_A,CTRL_A),("runtime_always_b",DATA_B,CTRL_B)):
+        rows=stimuli()
+        for row in rows:
+            row["wdata_in"]=data if row["waddr_in"]==0 else ctrl
+        run(ghdl,name,rows)
+
+
+def propagation_audit(write_report=True):
+    def load(name):
+        with (ROOT/"data"/(name+".csv")).open() as f: return list(csv.DictReader(f))
+    observed=load("runtime_aba")
+    a,b=load("runtime_always_a"),load("runtime_always_b")
+    events=[]; checks={}
+    for commit,old,target,label in ((620,a,b,"A_to_B"),(1180,b,a,"B_to_A")):
+        event={"transition":label,"commit_cycle":commit}
+        for key in ("route_word","control_marker","pid_input","pid","monitor"):
+            field="rtl_"+key
+            changed=next(n for n in range(commit,commit+24) if observed[n][field]!=old[n][field])
+            agrees=all(observed[n][field]==target[n][field] for n in range(changed,changed+64))
+            event[key]={"first_new_cycle":changed,"delay_ns":4*(changed-commit)}
+            checks[f"{label}_{key}_matches_target_baseline"]=agrees
+        end=event["monitor"]["first_new_cycle"]
+        event["monitor_difference_from_target_lsb"]={
+            "window_cycles":[commit,end+64],
+            "peak_before_arrival":max(abs(int(observed[n]["rtl_monitor"])-int(target[n]["rtl_monitor"])) for n in range(commit,end)),
+            "peak_after_arrival":max(abs(int(observed[n]["rtl_monitor"])-int(target[n]["rtl_monitor"])) for n in range(end,end+64))}
+        events.append(event)
+    report={"passed":all(checks.values()),"checks":checks,"events":events,
+            "baseline":"Original RTL, always selects target FIR or IIR branch; identical input, parameters, clock and P-only PID.",
+            "scope":"Propagation and baseline-relative differences for continuously running branches, not integral-loop bumpless transfer.",
+            "data_sha256":{n:hashlib.sha256((ROOT/"data"/(n+".csv")).read_bytes()).hexdigest() for n in ("runtime_aba","runtime_always_a","runtime_always_b")}}
+    if write_report:
+        (ROOT/"reports/runtime_propagation.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
+    return report
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ghdl",default=shutil.which("ghdl") or str(ROOT/".tools/ghdl/bin/ghdl"))
-    run(parser.parse_args().ghdl)
+    parser.add_argument("--baselines",action="store_true",help="Run always-A and always-B RTL controls and audit the existing A/B/A trace")
+    args=parser.parse_args()
+    if args.baselines:
+        static_baselines(args.ghdl)
+        result=propagation_audit(); print(json.dumps(result,ensure_ascii=False,indent=2))
+        if not result["passed"]: raise SystemExit(1)
+    else: run(args.ghdl)

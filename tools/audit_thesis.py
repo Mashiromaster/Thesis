@@ -62,10 +62,10 @@ def audit():
     if first_appearances!=numbers:
         errors.append("Superscript citations are not numbered by first appearance")
     records=json.loads((THESIS.parent/"literature/references.json").read_text())
-    if len(records)!=60 or len({r["doi"].lower() for r in records})!=60:
-        errors.append("Bibliography must contain 60 distinct DOI records")
-    if any(r["type"]!="journal-article" for r in records):
-        errors.append("Bibliography contains a non-journal item")
+    if len(records)!=61 or len({r["doi"].lower() for r in records})!=61:
+        errors.append("Bibliography must contain 61 distinct DOI records")
+    if sum(r["type"]=="journal-article" for r in records)!=60 or sum(r["type"]=="proceedings-article" for r in records)!=1:
+        errors.append("Bibliography must retain 60 journal articles and the original ReAct conference paper")
     figure_ids=[x["number"] for x in figures]
     if len(set(figure_ids))!=len(figure_ids): errors.append("Duplicate figure numbers")
     for chapter in range(1,7):

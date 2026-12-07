@@ -1,8 +1,13 @@
 {
   "passed": true,
   "chapters": 6,
-  "sections": 164,
+  "sections": 169,
   "figures": [
+    {
+      "number": "1-1",
+      "path": "../python_test/figures/system_architecture.png",
+      "file": "第一章_绪论.md"
+    },
     {
       "number": "2-1",
       "path": "../python_test/figures/router_switch.png",
@@ -92,10 +97,25 @@
       "number": "5-6",
       "path": "../python_test/figures/scalo_calibration.png",
       "file": "第五章_实验设计与验证.md"
+    },
+    {
+      "number": "5-7",
+      "path": "../python_test/figures/pdh_restart_boundary.png",
+      "file": "第五章_实验设计与验证.md"
+    },
+    {
+      "number": "5-8",
+      "path": "../python_test/figures/scalo_cancel_boundary.png",
+      "file": "第五章_实验设计与验证.md"
+    },
+    {
+      "number": "5-9",
+      "path": "../python_test/figures/iir_stability_boundary.png",
+      "file": "第五章_实验设计与验证.md"
     }
   ],
-  "figure_count": 18,
-  "bibliography_entries": 60,
+  "figure_count": 22,
+  "bibliography_entries": 61,
   "cited_references": [
     1,
     2,
@@ -156,8 +176,9 @@
     57,
     58,
     59,
-    60
+    60,
+    61
   ],
-  "explicit_section_references": 39,
+  "explicit_section_references": 43,
   "errors": []
 }

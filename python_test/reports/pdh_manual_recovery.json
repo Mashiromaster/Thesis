@@ -1,0 +1,23 @@
+{
+  "name": "pdh_manual_recovery",
+  "core": "pdh_state_machine",
+  "buffer_mode": "buf_none",
+  "cycles": 2304,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "Manual loss exit, held command, explicit 00-to-01 restart and reacquisition",
+  "metadata": {},
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_in",
+    "saw_input"
+  ],
+  "passed": true,
+  "compared_port_samples": 6432,
+  "compared_internal_samples": 15008,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {},
+  "data_sha256": "f83afce2121643bb1bbd186c4d6abea2c32914816df70f1565b8818c928b1b8f"
+}

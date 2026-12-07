@@ -1,0 +1,29 @@
+{
+  "name": "pdh_restart_fresh",
+  "core": "pdh_state_machine",
+  "buffer_mode": "buf_none",
+  "cycles": 24000,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "800-cycle calibration followed by 450-cycle restart; retained/reset/fresh comparison",
+  "metadata": {
+    "second_start_cycle": 11000,
+    "first_low_cycles": 800,
+    "second_low_cycles": 450,
+    "reset_before_second_start": false,
+    "first_calibration_enabled": false
+  },
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_in",
+    "saw_input"
+  ],
+  "passed": true,
+  "compared_port_samples": 71520,
+  "compared_internal_samples": 166880,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {},
+  "data_sha256": "a330a389b9c99640370d45953f7fe76cc2b0332d0089311456ce810ebac618fd"
+}
