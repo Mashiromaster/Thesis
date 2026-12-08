@@ -1,0 +1,543 @@
+{
+  "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+  "server_name": "dclocking-local",
+  "transport": "real stdio child process",
+  "tools": [
+    {
+      "name": "list_module_types",
+      "read_only": true
+    },
+    {
+      "name": "get_module_spec",
+      "read_only": true
+    },
+    {
+      "name": "validate_parameters",
+      "read_only": true
+    },
+    {
+      "name": "validate_connection",
+      "read_only": true
+    },
+    {
+      "name": "validate_design",
+      "read_only": true
+    }
+  ],
+  "calls": [
+    {
+      "tool": "list_module_types",
+      "arguments": {},
+      "is_error": false,
+      "response": {
+        "ok": true,
+        "count": 17,
+        "modules": [
+          {
+            "module_type": "PID控制器",
+            "display_name": "PID控制器",
+            "category": "control",
+            "kind": "module"
+          },
+          {
+            "module_type": "累加器",
+            "display_name": "累加器",
+            "category": "signal_gen",
+            "kind": "module"
+          },
+          {
+            "module_type": "三角函数运算器",
+            "display_name": "三角函数运算器",
+            "category": "math",
+            "kind": "module"
+          },
+          {
+            "module_type": "反三角函数运算器",
+            "display_name": "反三角函数运算器",
+            "category": "math",
+            "kind": "module"
+          },
+          {
+            "module_type": "线性缩放器",
+            "display_name": "线性缩放器",
+            "category": "conditioning",
+            "kind": "module"
+          },
+          {
+            "module_type": "FIR滤波器",
+            "display_name": "FIR滤波器",
+            "category": "filter",
+            "kind": "module"
+          },
+          {
+            "module_type": "IIR滤波器",
+            "display_name": "IIR滤波器",
+            "category": "filter",
+            "kind": "module"
+          },
+          {
+            "module_type": "线性变换器",
+            "display_name": "线性变换器",
+            "category": "math",
+            "kind": "module"
+          },
+          {
+            "module_type": "混频器",
+            "display_name": "混频器",
+            "category": "math",
+            "kind": "module"
+          },
+          {
+            "module_type": "解卷绕器",
+            "display_name": "解卷绕器",
+            "category": "conditioning",
+            "kind": "module"
+          },
+          {
+            "module_type": "PDH状态机",
+            "display_name": "PDH状态机",
+            "category": "control",
+            "kind": "module"
+          },
+          {
+            "module_type": "LO自动校准状态机",
+            "display_name": "LO自动校准状态机",
+            "category": "control",
+            "kind": "module"
+          },
+          {
+            "module_type": "通用状态机",
+            "display_name": "通用状态机",
+            "category": "control",
+            "kind": "module"
+          },
+          {
+            "module_type": "布尔值：是",
+            "display_name": "布尔值：是",
+            "category": "constant",
+            "kind": "special"
+          },
+          {
+            "module_type": "布尔值：否",
+            "display_name": "布尔值：否",
+            "category": "constant",
+            "kind": "special"
+          },
+          {
+            "module_type": "正弦波发生器",
+            "display_name": "正弦波发生器",
+            "category": "composite",
+            "kind": "composite"
+          },
+          {
+            "module_type": "数字控制振荡器",
+            "display_name": "数字控制振荡器",
+            "category": "composite",
+            "kind": "composite"
+          }
+        ],
+        "errors": []
+      },
+      "expected_accept": true,
+      "matched_expectation": true
+    },
+    {
+      "tool": "get_module_spec",
+      "arguments": {
+        "module_type": "通用状态机"
+      },
+      "is_error": false,
+      "response": {
+        "ok": true,
+        "module": {
+          "display_name": "通用状态机",
+          "internal_names": [
+            "GFSM"
+          ],
+          "max_instances": 1,
+          "purpose": "Run-time configurable 8-state machine. Each state drives four physical outputs (fixed value or a routed input) and four boolean outputs; up to four prioritized transitions per state compare inputs with constants/other inputs or wait for a dwell time. The state graph is NOT set through set_parameter: tell the user to double-click the node and configure it in the general state machine editor window.",
+          "category": "control",
+          "inputs": [
+            {
+              "index": 0,
+              "name": "IN_0",
+              "display": "输入0",
+              "signal": [
+                "level",
+                "phase",
+                "differential"
+              ],
+              "description": "Physical input 0: compared by transition conditions (signed) and routable to outputs."
+            },
+            {
+              "index": 1,
+              "name": "IN_1",
+              "display": "输入1",
+              "signal": [
+                "level",
+                "phase",
+                "differential"
+              ],
+              "description": "Physical input 1: compared by transition conditions (signed) and routable to outputs."
+            },
+            {
+              "index": 2,
+              "name": "IN_2",
+              "display": "输入2",
+              "signal": [
+                "level",
+                "phase",
+                "differential"
+              ],
+              "description": "Physical input 2: compared by transition conditions (signed) and routable to outputs."
+            },
+            {
+              "index": 3,
+              "name": "IN_3",
+              "display": "输入3",
+              "signal": [
+                "level",
+                "phase",
+                "differential"
+              ],
+              "description": "Physical input 3: compared by transition conditions (signed) and routable to outputs."
+            }
+          ],
+          "outputs": [
+            {
+              "index": 0,
+              "name": "OUT_0",
+              "display": "输出0",
+              "signal": [
+                "level",
+                "phase",
+                "differential"
+              ],
+              "description": "Physical output 0: per-state fixed value or a routed input."
+            },
+            {
+              "index": 1,
+              "name": "OUT_1",
+              "display": "输出1",
+              "signal": [
+                "level",
+                "phase",
+                "differential"
+              ],
+              "description": "Physical output 1: per-state fixed value or a routed input."
+            },
+            {
+              "index": 2,
+              "name": "OUT_2",
+              "display": "输出2",
+              "signal": [
+                "level",
+                "phase",
+                "differential"
+              ],
+              "description": "Physical output 2: per-state fixed value or a routed input."
+            },
+            {
+              "index": 3,
+              "name": "OUT_3",
+              "display": "输出3",
+              "signal": [
+                "level",
+                "phase",
+                "differential"
+              ],
+              "description": "Physical output 3: per-state fixed value or a routed input."
+            },
+            {
+              "index": 4,
+              "name": "BOOL_OUT_0",
+              "display": "布尔0",
+              "signal": [
+                "bool"
+              ],
+              "description": "Boolean output 0: per-state fixed value, e.g. to drive a PID or accumulator RESET."
+            },
+            {
+              "index": 5,
+              "name": "BOOL_OUT_1",
+              "display": "布尔1",
+              "signal": [
+                "bool"
+              ],
+              "description": "Boolean output 1: per-state fixed value, e.g. to drive a PID or accumulator RESET."
+            },
+            {
+              "index": 6,
+              "name": "BOOL_OUT_2",
+              "display": "布尔2",
+              "signal": [
+                "bool"
+              ],
+              "description": "Boolean output 2: per-state fixed value, e.g. to drive a PID or accumulator RESET."
+            },
+            {
+              "index": 7,
+              "name": "BOOL_OUT_3",
+              "display": "布尔3",
+              "signal": [
+                "bool"
+              ],
+              "description": "Boolean output 3: per-state fixed value, e.g. to drive a PID or accumulator RESET."
+            }
+          ],
+          "direct_params": [],
+          "indirect_params": [],
+          "readback": [
+            {
+              "address": 0,
+              "name": "current_state",
+              "bits": 3,
+              "signed": false,
+              "description": "State the machine is executing right now (0-7), read with get_live_value('GFSM', 0)."
+            }
+          ],
+          "typical_connections": [
+            "G.IN_0 <— monitored signal (e.g. transmitted power)",
+            "G.BOOL_OUT_0 —> PID.RESET",
+            "G.OUT_0 —> accumulator BIAS_IN or a DAC output channel"
+          ],
+          "connections_with": [
+            "PID控制器",
+            "累加器",
+            "线性缩放器"
+          ],
+          "module_type": "通用状态机",
+          "kind": "module",
+          "design_validation_supported": true
+        },
+        "errors": []
+      },
+      "expected_accept": true,
+      "matched_expectation": true
+    },
+    {
+      "tool": "validate_parameters",
+      "arguments": {
+        "module_type": "累加器",
+        "parameters": {
+          "freq": 10000000
+        }
+      },
+      "is_error": false,
+      "response": {
+        "ok": true,
+        "module_type": "累加器",
+        "normalized_parameters": {
+          "freq": 10000000.0
+        },
+        "errors": []
+      },
+      "expected_accept": true,
+      "matched_expectation": true
+    },
+    {
+      "tool": "validate_parameters",
+      "arguments": {
+        "module_type": "累加器",
+        "parameters": {
+          "freq": -1
+        }
+      },
+      "is_error": false,
+      "response": {
+        "ok": false,
+        "errors": [
+          {
+            "code": "out_of_range",
+            "field": "parameters.freq",
+            "message": "Parameter is below its declared minimum."
+          }
+        ]
+      },
+      "expected_accept": false,
+      "matched_expectation": true
+    },
+    {
+      "tool": "validate_connection",
+      "arguments": {
+        "source_module": "三角函数运算器",
+        "source_port": "SIN",
+        "destination_module": "PID控制器",
+        "destination_port": "IN"
+      },
+      "is_error": false,
+      "response": {
+        "ok": true,
+        "compatible": true,
+        "developer_mode": false,
+        "source_module": "三角函数运算器",
+        "source_port": {
+          "index": 0,
+          "name": "SIN",
+          "display": "正弦信号输出",
+          "signal": [
+            "level"
+          ],
+          "description": "Sine amplitude output."
+        },
+        "destination_module": "PID控制器",
+        "destination_port": {
+          "index": 1,
+          "name": "IN",
+          "display": "误差信号",
+          "signal": [
+            "level",
+            "phase"
+          ],
+          "description": "Error signal input (setpoint - measurement)."
+        },
+        "errors": []
+      },
+      "expected_accept": true,
+      "matched_expectation": true
+    },
+    {
+      "tool": "validate_connection",
+      "arguments": {
+        "source_module": "布尔值：是",
+        "source_port": 0,
+        "destination_module": "PID控制器",
+        "destination_port": "IN"
+      },
+      "is_error": false,
+      "response": {
+        "ok": true,
+        "compatible": false,
+        "developer_mode": false,
+        "source_module": "布尔值：是",
+        "source_port": {
+          "index": 0,
+          "name": "OUT",
+          "display": "输出",
+          "signal": [
+            "bool"
+          ],
+          "description": "Constant HIGH."
+        },
+        "destination_module": "PID控制器",
+        "destination_port": {
+          "index": 1,
+          "name": "IN",
+          "display": "误差信号",
+          "signal": [
+            "level",
+            "phase"
+          ],
+          "description": "Error signal input (setpoint - measurement)."
+        },
+        "errors": []
+      },
+      "expected_accept": false,
+      "matched_expectation": false
+    },
+    {
+      "tool": "validate_design",
+      "arguments": {
+        "design": {
+          "nodes": [
+            {
+              "id": "acc",
+              "module_type": "累加器",
+              "parameters": {}
+            },
+            {
+              "id": "trig",
+              "module_type": "三角函数运算器",
+              "parameters": {}
+            }
+          ],
+          "connections": [
+            {
+              "source": {
+                "node": "acc",
+                "port": "SLOW_OUT"
+              },
+              "destination": {
+                "node": "trig",
+                "port": "IN"
+              }
+            }
+          ]
+        }
+      },
+      "is_error": false,
+      "response": {
+        "ok": true,
+        "schema": "dclocking.mcp.proposed-graph.v1",
+        "summary": {
+          "node_count": 2,
+          "connection_count": 1
+        },
+        "errors": []
+      },
+      "expected_accept": true,
+      "matched_expectation": true
+    },
+    {
+      "tool": "validate_design",
+      "arguments": {
+        "design": {
+          "nodes": [
+            {
+              "id": "acc",
+              "module_type": "累加器",
+              "parameters": {}
+            },
+            {
+              "id": "trig",
+              "module_type": "三角函数运算器",
+              "parameters": {}
+            }
+          ],
+          "connections": [
+            {
+              "source": {
+                "node": "acc",
+                "port": "SLOW_OUT"
+              },
+              "destination": {
+                "node": "trig",
+                "port": "IN"
+              }
+            },
+            {
+              "source": {
+                "node": "acc",
+                "port": "FAST_OUT"
+              },
+              "destination": {
+                "node": "trig",
+                "port": "IN"
+              }
+            }
+          ]
+        }
+      },
+      "is_error": false,
+      "response": {
+        "ok": false,
+        "schema": "dclocking.mcp.proposed-graph.v1",
+        "summary": {
+          "node_count": 2,
+          "connection_count": 2
+        },
+        "errors": [
+          {
+            "code": "input_port_already_connected",
+            "field": "design.connections[1].destination.port",
+            "message": "Each input port can have only one incoming connection."
+          }
+        ]
+      },
+      "expected_accept": false,
+      "matched_expectation": true
+    }
+  ],
+  "passed": false,
+  "scope": "Offline semantic validation through actual MCP transport; not GUI mutation, model accuracy, device submission or hardware readback."
+}

@@ -177,3 +177,11 @@
 [PNG](system_architecture.png) · [SVG](system_architecture.svg) · [PDF](system_architecture.pdf)
 
 对应依据：[system_architecture](../reports/system_architecture.json)、[system_architecture_layout](../reports/system_architecture_layout.json)
+
+## 双引擎智能体、工具网关与只读 MCP
+
+![双引擎智能体、工具网关与只读 MCP](agent_gateway.png)
+
+[PNG](agent_gateway.png) · [SVG](agent_gateway.svg) · [PDF](agent_gateway.pdf)
+
+对应依据：[agent_gateway_layout](../reports/agent_gateway_layout.json)

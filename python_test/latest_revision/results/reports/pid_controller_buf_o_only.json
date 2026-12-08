@@ -1,0 +1,23 @@
+{
+  "name": "pid_controller_buf_o_only",
+  "core": "pid_controller",
+  "buffer_mode": "buf_o_only",
+  "cycles": 768,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "标准 IO 缓冲模式及边界输入回归",
+  "metadata": {},
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "error_in",
+    "auto_reset_in"
+  ],
+  "passed": true,
+  "compared_port_samples": 608,
+  "compared_internal_samples": 1824,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {},
+  "data_sha256": "229dbdc74ea1cef03bb06b33c7df8acab7f5ac9ceaec77d95c62997667e169c6"
+}

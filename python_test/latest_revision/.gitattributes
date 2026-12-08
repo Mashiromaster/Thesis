@@ -1,0 +1,3 @@
+# Preserve upstream source and raw capture bytes without whitespace rewriting.
+sources/** -whitespace
+results/** -whitespace

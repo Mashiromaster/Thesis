@@ -30,7 +30,7 @@
         43,
         15
       ],
-      "text": "Agent：查询与规划\n受限工具与错误反馈"
+      "text": "Agent 双引擎运行时\n网关校验与单次批准"
     },
     "extension": {
       "bounds": [
@@ -48,7 +48,7 @@
         45,
         15
       ],
-      "text": "Qt 上位机\n画布编辑与物理量映射\n配置状态与结果管理"
+      "text": "Qt 集成工作台\n画布、参数与实验记录\n示波及 PDH 配置"
     },
     "registers": {
       "bounds": [
@@ -57,7 +57,7 @@
         47,
         15
       ],
-      "text": "配置 RAM 与状态寄存器\n影子写入、统一提交与回读"
+      "text": "参数 RAM／状态回读 RAM\n影子提交／独立只读状态"
     },
     "adc": {
       "bounds": [
@@ -165,7 +165,7 @@
           101.5
         ]
       ],
-      "dashed": false,
+      "dashed": true,
       "both_directions": false
     },
     {

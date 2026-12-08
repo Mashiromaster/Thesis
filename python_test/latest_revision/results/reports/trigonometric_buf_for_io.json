@@ -1,0 +1,21 @@
+{
+  "name": "trigonometric_buf_for_io",
+  "core": "trigonometric",
+  "buffer_mode": "buf_for_io",
+  "cycles": 768,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "标准 IO 缓冲模式及边界输入回归",
+  "metadata": {},
+  "stimulus_columns": [
+    "rst",
+    "phase_in"
+  ],
+  "passed": true,
+  "compared_port_samples": 1216,
+  "compared_internal_samples": 0,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {},
+  "data_sha256": "e8a84b9fb7facf8c2b529564220ec7d71e514294044e96729702d90d14be93df"
+}

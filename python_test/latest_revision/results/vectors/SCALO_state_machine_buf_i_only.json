@@ -1,0 +1,15 @@
+{
+  "name": "SCALO_state_machine_buf_i_only",
+  "core": "SCALO_state_machine",
+  "buffer_mode": "buf_i_only",
+  "cycles": 768,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "标准 IO 缓冲模式及边界输入回归",
+  "metadata": {},
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "phase_in"
+  ]
+}

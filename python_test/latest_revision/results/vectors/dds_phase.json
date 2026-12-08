@@ -1,0 +1,22 @@
+{
+  "name": "dds_phase",
+  "core": "accumulator",
+  "buffer_mode": "buf_none",
+  "cycles": 2304,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "64 位 DDS 相位、四倍频输出、暂停和自动复位",
+  "metadata": {
+    "frequency_hz": 976562.5,
+    "divisor": 4
+  },
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "error_in",
+    "bias_in",
+    "pause_in",
+    "lf_reset_in",
+    "auto_reset_in"
+  ]
+}

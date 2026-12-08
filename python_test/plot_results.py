@@ -15,6 +15,8 @@ from scipy import signal
 from waveform_layout import arrange, note
 
 ROOT=Path(__file__).resolve().parent
+LATEST=ROOT/"latest_revision/results"
+LATEST_CASES={"router_switch", "parameter_ram256_atomic", "runtime_aba"}
 COLORS=["#17659A","#D36A2C","#368062","#9B477E"]
 CATALOG=[]
 WAVEFORM_LAYOUTS={}
@@ -27,7 +29,8 @@ def configure():
 
 
 def load(name):
-    with (ROOT/"data"/(name+".csv")).open() as f:
+    data_root=LATEST if name in LATEST_CASES else ROOT
+    with (data_root/"data"/(name+".csv")).open() as f:
         rr=list(csv.DictReader(f))
     result={}
     for k in rr[0]:
@@ -59,6 +62,9 @@ def save(fig,name,title,cases,layout=True):
             svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines())+"\n")
     plt.close(fig)
     CATALOG.append({"id":name,"title":title,"cases":cases,"png_sha256":hashlib.sha256((ROOT/"figures"/(name+".png")).read_bytes()).hexdigest()})
+    if any(c in LATEST_CASES for c in cases):
+        CATALOG[-1].update({"source_commit":"f2116d4d99a91e940784ed300508ca394c7a79ab",
+                           "evidence_root":"latest_revision/results"})
 
 
 def spectrum(x,fs=250.0):
@@ -284,7 +290,7 @@ def router():
     axes[0].legend(ncol=2)
     style(axes[0],"(a) 路由源切换、保持与禁用",ylabel="无符号数据码")
     stages=[]
-    for start,end,label in ((512,768,"切换源 1"),(768,1024,"保持"),(1024,1280,"禁用"),(1280,1500,"源 63")):
+    for start,end,label in ((514,770,"切换源 1"),(770,1026,"保持"),(1026,1282,"禁用"),(1282,1500,"源 63")):
         if label in ("保持","禁用"): axes[0].axvspan((start-160)*.004,(end-160)*.004,color="0.8",alpha=.3)
         stages.append(f"{label}：{(start-160)*.004:.3f}–{(end-160)*.004:.3f} μs")
     note(axes[0],"；".join(stages))
@@ -352,7 +358,8 @@ def pdh():
 
 
 def runtime_reconfiguration():
-    d=load("runtime_aba");r=json.loads((ROOT/"reports/runtime_aba.json").read_text())
+    d=load("runtime_aba");r=json.loads((LATEST/"reports/runtime_aba.json").read_text())
+    event=json.loads((LATEST/"reports/runtime_propagation.json").read_text())["events"][0]
     t=d["time_ns"]/1000;q=slice(300,1700)
     fig,axes=plt.subplots(5,1,figsize=(8.5,11.5),gridspec_kw={"height_ratios":[2,1,1,1.6,2]})
     axes[0].plot(t[q],d["rtl_fir"][q],label="持续运行的 FIR 分支",color=".7",linewidth=.8)
@@ -366,18 +373,19 @@ def runtime_reconfiguration():
     axes[0].set_xlim(t[q.start],t[q.stop-1]);axes[0].set_ylim(-13000,13000)
     z=slice(594,640)
     sel=np.array([(int(x)>>16)&63 for x in d["rtl_route_word"]])
-    axes[1].step(t[z],sel[z],where="post",label="有效配置字：1=FIR，2=IIR（622）")
+    axes[1].step(t[z],sel[z],where="post",label="有效配置字：1=FIR，2=IIR（623）")
     axes[1].set_yticks([1,2]);axes[1].set_ylim(.8,2.4)
     axes[1].legend(loc="upper left",fontsize=8)
-    style(axes[1],"(b1) 提交后 8 ns：配置字生效",xlabel="仿真采样时间 / μs",ylabel="源编号")
+    style(axes[1],"(b1) 提交后 12 ns：配置字生效",xlabel="仿真采样时间 / μs",ylabel="源编号")
     axes[2].step(t[z],d["wval_in"][z],where="post",label="提交（620）",color=COLORS[1])
-    axes[2].step(t[z],d["rtl_control_marker"][z],where="post",label="布尔路由标记（624）",color=COLORS[2])
+    axes[2].step(t[z],d["rtl_control_marker"][z],where="post",label="布尔路由标记（626）",color=COLORS[2])
     axes[2].set_ylim(-.1,1.55);axes[2].set_yticks([0,1]);axes[2].legend(ncol=2,fontsize=8,loc="upper left")
-    style(axes[2],"(b2) 提交后 16 ns：独立标记到达控制端口",xlabel="仿真采样时间 / μs",ylabel="逻辑电平")
-    axes[3].step(t[z],np.roll(d["rtl_fir"],1)[z],where="post",label="FIR 源（对齐路由一级）",color=".6",alpha=.7)
-    axes[3].step(t[z],np.roll(d["rtl_iir"],1)[z],where="post",label="IIR 源（对齐路由一级）",color=COLORS[2],alpha=.7)
-    axes[3].step(t[z],d["rtl_pid_input"][z],where="post",label="实际 PID 输入（624）",color=COLORS[0])
-    for cycle,label,color in ((624,"输入 16 ns",COLORS[1]),(628,"PID 输出 32 ns",COLORS[2]),(629,"监测口 36 ns",COLORS[3])):
+    style(axes[2],"(b2) 提交后 24 ns：独立标记到达控制端口",xlabel="仿真采样时间 / μs",ylabel="逻辑电平")
+    axes[3].step(t[z],np.roll(d["rtl_fir"],2)[z],where="post",label="FIR 源（对齐两级寄存）",color=".6",alpha=.7)
+    axes[3].step(t[z],np.roll(d["rtl_iir"],2)[z],where="post",label="IIR 源（对齐两级寄存）",color=COLORS[2],alpha=.7)
+    axes[3].step(t[z],d["rtl_pid_input"][z],where="post",label="实际 PID 输入（626）",color=COLORS[0])
+    for key,label,color in (("pid_input","输入",COLORS[1]),("pid","PID 输出",COLORS[2]),("monitor","监测口",COLORS[3])):
+        cycle=event[key]["first_new_cycle"];label+=f" {event[key]['delay_ns']} ns"
         axes[3].axvline(t[cycle],linestyle=":",color=color,linewidth=.7,label=f"周期 {cycle}：{label}")
     axes[3].legend(ncol=1,fontsize=8,loc="lower left")
     style(axes[3],"(b3) 实际数据与寄存传播",xlabel="仿真采样时间 / μs")
@@ -457,11 +465,21 @@ def system_architecture():
     report={"type":"source-based architecture diagram","realtime":"ADC -> FPGA route/compute/state -> DAC -> optical plant",
             "configuration":"Qt -> protocol -> parameter RAM; reply/readback -> Qt",
             "agent":"Constrained canvas tools, outside the real-time feedback loop",
-            "sources":["paper_audit/sources/env.py","paper_audit/sources/qt_ui_mainwindow.py","paper_audit/sources/code_generator.py"]}
+            "source_commit":"f2116d4d99a91e940784ed300508ca394c7a79ab",
+            "sources":["latest_revision/sources/FPGA_Agent/main.py","latest_revision/sources/FPGA_Agent/tool_gateway.py","latest_revision/sources/docs/readback-registers.md"]}
     (ROOT/"reports/system_architecture.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     (ROOT/"reports/system_architecture_layout.json").write_text(json.dumps(layout,ensure_ascii=False,indent=2)+"\n")
     save(fig,"system_architecture","系统实时反馈、上位机配置回读与智能体工具调用",
          ["system_architecture","system_architecture_layout"],layout=False)
+
+
+def agent_gateway():
+    from academic_diagrams import agent_figure
+    fig,report=agent_figure()
+    report["source_commit"]="f2116d4d99a91e940784ed300508ca394c7a79ab"
+    (ROOT/"reports/agent_gateway_layout.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
+    save(fig,"agent_gateway","双引擎智能体、工具网关与只读 MCP",
+         ["agent_gateway_layout"],layout=False)
 
 
 def pdh_wiring():
@@ -513,7 +531,9 @@ def parameter_ram():
     axes[2].step(times(d)[q],word0[q] >> 16,where="post",label="参数字 0 的高 16 位")
     axes[2].legend(ncol=1)
     style(axes[2],"(c) 第二次提交仅更新掩码覆盖的低 16 位",ylabel="16 位字段数值")
-    for ax in axes: ax.axvline((302-160)*.004,color="0.5",linestyle=":")
+    raw_changes=np.flatnonzero(np.diff(word0)!=0)+1
+    first_change=next(n for n in raw_changes if n>=300)
+    for ax in axes: ax.axvline((first_change-160)*.004,color="0.5",linestyle=":")
     save(fig,"parameter_atomic","参数影子写入、原子提交与掩码更新",["parameter_ram256_atomic"])
 
 
@@ -521,7 +541,7 @@ def make_all(selected=None):
     configure()
     CATALOG.clear()
     WAVEFORM_LAYOUTS.clear()
-    functions=(generators,cordics,dds_control,fir,iir,mixer_and_linear,scaler_unwrap,pid,router,pdh,scalo,parameter_ram,runtime_reconfiguration,pdh_wiring,boundary_figures,system_architecture)
+    functions=(generators,cordics,dds_control,fir,iir,mixer_and_linear,scaler_unwrap,pid,router,pdh,scalo,parameter_ram,runtime_reconfiguration,pdh_wiring,boundary_figures,system_architecture,agent_gateway)
     previous=json.loads((ROOT/"figures/catalog.json").read_text()) if selected else []
     for fn in functions:
         if not selected or fn.__name__ in selected: fn()

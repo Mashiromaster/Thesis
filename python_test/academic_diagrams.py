@@ -116,12 +116,12 @@ class Diagram:
 def system_figure():
     d = Diagram(115)
     d.box("task", 3, 94, 27, 15, "用户意图\n实验任务", PALE_ORANGE)
-    d.box("agent", 42, 94, 43, 15, "Agent：查询与规划\n受限工具与错误反馈", PALE_ORANGE)
+    d.box("agent", 42, 94, 43, 15, "Agent 双引擎运行时\n网关校验与单次批准", PALE_ORANGE)
     d.box("extension", 99, 94, 28, 15, "模块扩展设计\n生成、验证与封装", PALE_ORANGE, size=8.0)
     d.edge(("task", "right"), ("agent", "left"))
-    d.edge(("agent", "right"), ("extension", "left"))
-    d.box("qt", 3, 61, 45, 15, "Qt 上位机\n画布编辑与物理量映射\n配置状态与结果管理", PALE_BLUE, size=8.2)
-    d.box("registers", 80, 61, 47, 15, "配置 RAM 与状态寄存器\n影子写入、统一提交与回读", PALE_BLUE, size=8.2)
+    d.edge(("agent", "right"), ("extension", "left"), dashed=True)
+    d.box("qt", 3, 61, 45, 15, "Qt 集成工作台\n画布、参数与实验记录\n示波及 PDH 配置", PALE_BLUE, size=8.2)
+    d.box("registers", 80, 61, 47, 15, "参数 RAM／状态回读 RAM\n影子提交／独立只读状态", PALE_BLUE, size=8.2)
     d.edge(("agent", "bottom"), ("qt", "top"), via=((63.5, 84), (25.5, 84)),
            color=ORANGE, dashed=True, label="工具调用与结果反馈", label_at=(45, 87.2), both=True)
     d.edge(("qt", "right", .72), ("registers", "left", .72), color=BLUE, dashed=True,
@@ -142,6 +142,31 @@ def system_figure():
     d.layer("planning_layer", 92, 19, "智能规划层\n（非实时）", PALE_ORANGE, ORANGE)
     d.layer("configuration_layer", 59, 19, "配置与交互层\n（非实时）", PALE_BLUE, BLUE)
     d.layer("realtime_layer", 6, 41, "硬件实时\n反馈闭环\n（确定性延迟）", PALE_GREEN, GREEN)
+    return d.fig, d.check()
+
+
+def agent_figure():
+    d = Diagram(112)
+    d.box("request", 3, 94, 32, 13, "用户任务\n聊天与停止", PALE_ORANGE)
+    d.box("runtime", 49, 94, 58, 13, "智能体运行时\nHarness／Native", PALE_ORANGE)
+    d.box("model", 122, 94, 35, 13, "模型服务\n响应与工具请求", PALE_ORANGE, size=8.2)
+    d.edge(("request", "right"), ("runtime", "left"))
+    d.edge(("runtime", "right"), ("model", "left"), both=True)
+    d.box("approval", 3, 61, 29, 18, "操作员\n单次批准", PALE_BLUE)
+    d.box("gateway", 49, 61, 58, 18, "工具网关\n结构／参数／上下文检查\n取消、去重与分级回执", PALE_BLUE, size=8.2)
+    d.box("schema", 122, 61, 35, 18, "目录与参数规范\n类型、范围与资源", PALE_BLUE, size=8.0)
+    d.edge(("runtime", "bottom"), ("gateway", "top"), both=True,
+           label="工具请求／观察", label_at=(99, 87), color=BLUE)
+    d.edge(("approval", "right"), ("gateway", "left"), both=True, color=BLUE)
+    d.edge(("schema", "left"), ("gateway", "right"), color=BLUE)
+    d.box("executor", 49, 34, 58, 14, "执行器与画布桥接\nQt 主线程操作", PALE_GREEN)
+    d.box("host", 49, 7, 58, 14, "Qt 画布／设备接口\n本地配置、提交与回读", PALE_GREEN, size=8.2)
+    d.edge(("gateway", "bottom"), ("executor", "top"), both=True, color=GREEN)
+    d.edge(("executor", "bottom"), ("host", "top"), both=True, color=GREEN)
+    d.box("mcp", 122, 34, 35, 14, "独立只读 MCP\n候选设计检查", PALE_BLUE, size=8.2)
+    d.edge(("mcp", "top"), ("schema", "bottom"), both=True, color=BLUE)
+    d.text(139.5, 21, "stdio／回环 HTTP", size=8.0, color=BLUE)
+    d.text(25, 13, "配置与智能体路径\n均在实时反馈环外", size=8.0)
     return d.fig, d.check()
 
 

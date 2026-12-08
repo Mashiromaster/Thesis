@@ -1,0 +1,54 @@
+{
+  "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+  "environment": {
+    "python": "3.14",
+    "platform": "macOS",
+    "QT_QPA_PLATFORM": "offscreen",
+    "NO_PROXY": "127.0.0.1,localhost,::1",
+    "DCLOCKING_TEST_HARNESS_RUNTIME": "1"
+  },
+  "total": 536,
+  "passed": 524,
+  "skipped": 11,
+  "failures": 1,
+  "errors": 0,
+  "elapsed_seconds": 50.428,
+  "failure": {
+    "test": "test_mcp_launchers.MCPLauncherTests.test_mcp_dependency_is_pinned_consistently",
+    "cause": "Assertion expects inline mcp==2.2.0 in requirements.txt; actual requirements.txt includes -r requirements-mcp.txt, whose pin is mcp==2.2.0. Upstream files were not modified."
+  },
+  "skip_groups": {
+    "Windows_pipe_backend": 9,
+    "opt_in_dependency_bootstrap": 1,
+    "disabled_generate_module": 1
+  },
+  "harness_real_runtime": {
+    "tests": 19,
+    "passed": 19,
+    "test_ids": [
+      "test_actual_runtime_canvas_approval_cancel_and_next_turn (test_harness_qt_e2e.HarnessQtEndToEndTests.test_actual_runtime_canvas_approval_cancel_and_next_turn)",
+      "test_budget_settings_save_reaches_actual_next_provider_request (test_harness_qt_e2e.HarnessQtEndToEndTests.test_budget_settings_save_reaches_actual_next_provider_request)",
+      "test_deadline_cancels_pending_approval_and_is_not_user_cancellation (test_harness_qt_e2e.HarnessQtEndToEndTests.test_deadline_cancels_pending_approval_and_is_not_user_cancellation)",
+      "test_partial_answer_limit_keeps_one_bubble_and_actual_canvas_receipt (test_harness_qt_e2e.HarnessQtEndToEndTests.test_partial_answer_limit_keeps_one_bubble_and_actual_canvas_receipt)",
+      "test_reasoning_only_limit_is_visible_without_traceback_or_hidden_text (test_harness_qt_e2e.HarnessQtEndToEndTests.test_reasoning_only_limit_is_visible_without_traceback_or_hidden_text)",
+      "test_shutdown_wakes_approval_wait_without_gui_event_pump (test_harness_qt_e2e.HarnessQtEndToEndTests.test_shutdown_wakes_approval_wait_without_gui_event_pump)",
+      "test_cancel_after_first_atomic_tool_preserves_receipt_and_skips_sibling (test_harness_runtime_integration.HarnessRealRuntimeTests.test_cancel_after_first_atomic_tool_preserves_receipt_and_skips_sibling)",
+      "test_cancel_during_atomic_result_settlement_allows_twenty_next_turns (test_harness_runtime_integration.HarnessRealRuntimeTests.test_cancel_during_atomic_result_settlement_allows_twenty_next_turns)",
+      "test_cancel_pending_tool_then_immediately_send_again (test_harness_runtime_integration.HarnessRealRuntimeTests.test_cancel_pending_tool_then_immediately_send_again)",
+      "test_length_terminated_tool_call_is_not_executed (test_harness_runtime_integration.HarnessRealRuntimeTests.test_length_terminated_tool_call_is_not_executed)",
+      "test_output_limit_preserves_tool_receipt_and_manual_next_turn_does_not_replay (test_harness_runtime_integration.HarnessRealRuntimeTests.test_output_limit_preserves_tool_receipt_and_manual_next_turn_does_not_replay)",
+      "test_partial_output_limit_preserves_public_text_without_duplicate_stream (test_harness_runtime_integration.HarnessRealRuntimeTests.test_partial_output_limit_preserves_public_text_without_duplicate_stream)",
+      "test_provider_reused_call_id_in_different_model_rounds_executes_both (test_harness_runtime_integration.HarnessRealRuntimeTests.test_provider_reused_call_id_in_different_model_rounds_executes_both)",
+      "test_real_cancel_reaps_request_and_allows_next_turn (test_harness_runtime_integration.HarnessRealRuntimeTests.test_real_cancel_reaps_request_and_allows_next_turn)",
+      "test_real_model_iteration_budget_stops_before_next_request (test_harness_runtime_integration.HarnessRealRuntimeTests.test_real_model_iteration_budget_stops_before_next_request)",
+      "test_real_sdk_tools_history_and_openai_compatibility (test_harness_runtime_integration.HarnessRealRuntimeTests.test_real_sdk_tools_history_and_openai_compatibility)",
+      "test_real_stream_deltas_and_timeout (test_harness_runtime_integration.HarnessRealRuntimeTests.test_real_stream_deltas_and_timeout)",
+      "test_reasoning_only_output_limit_is_incomplete_without_automatic_retry (test_harness_runtime_integration.HarnessRealRuntimeTests.test_reasoning_only_output_limit_is_incomplete_without_automatic_retry)",
+      "test_timeout_cancels_pending_host_approval_wait (test_harness_runtime_integration.HarnessRealRuntimeTests.test_timeout_cancels_pending_host_approval_wait)"
+    ],
+    "scope": "Real SDK/runtime processes with controlled local HTTP model fixtures; not independent live LLM sampling or hardware tasks."
+  },
+  "command": "NO_PROXY=127.0.0.1,localhost,::1 no_proxy=127.0.0.1,localhost,::1 DCLOCKING_TEST_HARNESS_RUNTIME=1 QT_QPA_PLATFORM=offscreen PATH=<thesis>/python_test/.tools/ghdl/bin:$PATH .venv/bin/python -m unittest discover -s tests -v",
+  "log_sha256": "d9a12b2a62925e372a5a695486a0e38865c8f7e8f0dc8173d0ce246ac8ceab3b",
+  "scope": "Upstream automated software tests, including real-runtime integration. Counts are test cases, not model-driven task success rates."
+}

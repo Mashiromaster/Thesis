@@ -1,0 +1,51 @@
+{
+  "name": "runtime_aba",
+  "evidence_type": "supplementary_rtl_simulation",
+  "passed": true,
+  "cycles": 1792,
+  "compare_from_cycle": 160,
+  "compared_port_samples": 16320,
+  "mismatched_signal_samples": 0,
+  "checks": {
+    "all_compared_ports_match": true,
+    "shadow_writes_isolated_620": true,
+    "data_control_atomic_620": true,
+    "data_readback_620": true,
+    "control_readback_620": true,
+    "selected_filter_to_pid_620": true,
+    "shadow_writes_isolated_1180": true,
+    "data_control_atomic_1180": true,
+    "data_readback_1180": true,
+    "control_readback_1180": true,
+    "selected_filter_to_pid_1180": true,
+    "exactly_two_runtime_topology_changes": true,
+    "periodic_A_return_matches": true
+  },
+  "events": [
+    {
+      "commit_cycle": 620,
+      "parameter_effective_cycle": 623,
+      "router_effective_cycle": 626,
+      "commit_to_parameter_ns": 12,
+      "commit_to_routed_input_ns": 24,
+      "route_word": "0x43424040"
+    },
+    {
+      "commit_cycle": 1180,
+      "parameter_effective_cycle": 1183,
+      "router_effective_cycle": 1186,
+      "commit_to_parameter_ns": 12,
+      "commit_to_routed_input_ns": 24,
+      "route_word": "0x43414040"
+    }
+  ],
+  "A_return_max_error_lsb": 0,
+  "repeat_window_cycles": [
+    384,
+    512
+  ],
+  "repeat_offset_cycles": 1024,
+  "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+  "data_sha256": "1cb1eb375eb6dfd3897f90cb726106d52fed87684415f22592a11e09e23ace49",
+  "scope": "Fixed RTL design; not a physical bitstream, UART timing or optical measurement."
+}

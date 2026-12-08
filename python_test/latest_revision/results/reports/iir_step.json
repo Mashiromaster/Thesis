@@ -1,0 +1,31 @@
+{
+  "name": "iir_step",
+  "core": "iir_filter",
+  "buffer_mode": "buf_none",
+  "cycles": 4096,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "双并行四阶散布 IIR 的step响应",
+  "metadata": {
+    "branch_feedforward": 0.125,
+    "feedback_delay": 4,
+    "feedback_coefficient": 0.75
+  },
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_in"
+  ],
+  "passed": true,
+  "compared_port_samples": 3936,
+  "compared_internal_samples": 0,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {
+    "step_dc_gain": {
+      "gain": 0.9999166666666667,
+      "passed": true
+    }
+  },
+  "data_sha256": "296d85088d1bc002eb9d6c60a79ecdceeb35029a34b8eac54ac68e35dc59e63d"
+}

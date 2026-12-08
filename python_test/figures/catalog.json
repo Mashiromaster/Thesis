@@ -117,7 +117,9 @@
     "cases": [
       "router_switch"
     ],
-    "png_sha256": "3be1b7167704c67e0560bc27075af3974c579356ece1a8c50b925e18029a3a5c"
+    "png_sha256": "a3b4b900ea924d5d5bfd5b85e129457874a46f61b9963d52c475a4e5b10f61d2",
+    "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+    "evidence_root": "latest_revision/results"
   },
   {
     "id": "pdh_manual",
@@ -151,7 +153,9 @@
     "cases": [
       "parameter_ram256_atomic"
     ],
-    "png_sha256": "0f7cacefce24a2c1bb09d119527ccfbc5c35c80b729c0f94da573e48ef56ff88"
+    "png_sha256": "f5caf90ac7505e5d53a5977f70957bd8afdfa8204ee625576f778f18d1dae85d",
+    "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+    "evidence_root": "latest_revision/results"
   },
   {
     "id": "runtime_aba",
@@ -160,7 +164,9 @@
       "runtime_aba",
       "runtime_propagation"
     ],
-    "png_sha256": "4f946174d7d1d455fcbfb596b625967eabc9897a45326263f76a43e730cb718e"
+    "png_sha256": "a256f44cbfa7c316dc99b1f7d1922ce4f4d2aa1ee335d8cbe5c690b9c86fdf3e",
+    "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+    "evidence_root": "latest_revision/results"
   },
   {
     "id": "pdh_wiring",
@@ -209,6 +215,14 @@
       "system_architecture",
       "system_architecture_layout"
     ],
-    "png_sha256": "c8921ec6326f5e598639bb041cf143de7969ec0b279ac55a9c52d3f444db598a"
+    "png_sha256": "9d33fc6234f162215b2021c15e1b878de83bd51aab84a11a4711add402020b70"
+  },
+  {
+    "id": "agent_gateway",
+    "title": "双引擎智能体、工具网关与只读 MCP",
+    "cases": [
+      "agent_gateway_layout"
+    ],
+    "png_sha256": "4150bd3cbdca5384d88474d125f6c123ce82a876688a0057e357871368defa0b"
   }
 ]

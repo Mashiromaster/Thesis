@@ -1,0 +1,179 @@
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/rtl/packages/mypak.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/rtl/modules/accumulator/accumulator.vhdl /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_accumulator.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_accumulator
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_accumulator.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_accumulator.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/accumulator.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/rtl/modules/trigonometric/trigonometric.vhdl /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_trigonometric.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_trigonometric
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_trigonometric.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_trigonometric.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/trigonometric.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/rtl/modules/scaler/scaler.vhdl /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_scaler.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_scaler
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_scaler.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_scaler.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/scaler.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/rtl/modules/inv_trigonometric/inv_trigonometric.vhdl /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_inv_trigonometric.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_inv_trigonometric
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_inv_trigonometric.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_inv_trigonometric.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/inv_trigonometric.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_generator_chain.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_generator_chain
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_generator_chain.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_generator_chain.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/accumulator.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/trigonometric.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/scaler.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/rtl/modules/mixer/mixer.vhdl /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_mixer.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_mixer
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_mixer.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_mixer.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mixer.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/rtl/modules/linear_transformer/linear_transformer.vhdl /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_linear_transformer.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_linear_transformer
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_linear_transformer.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_linear_transformer.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/linear_transformer.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/rtl/modules/unwrapper/unwrapper.vhdl /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_unwrapper.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_unwrapper
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_unwrapper.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_unwrapper.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/unwrapper.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/rtl/modules/fir_filter/fir_filter.vhdl /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_fir_filter.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_fir_filter
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_fir_filter.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_fir_filter.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/fir_filter.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/rtl/modules/iir_filter/iir_filter.vhdl /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_iir_filter.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_iir_filter
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_iir_filter.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_iir_filter.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/iir_filter.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/rtl/modules/pid_controller/pid_controller.vhdl /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_pid_controller.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_pid_controller
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_pid_controller.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_pid_controller.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/pid_controller.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/rtl/modules/signal_router/signal_router.vhdl /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_signal_router.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_signal_router
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_signal_router.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_signal_router.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/signal_router.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/rtl/modules/SCALO_state_machine/SCALO_state_machine.vhdl /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_SCALO_state_machine.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_SCALO_state_machine
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_scalo_state_machine.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_SCALO_state_machine.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/SCALO_state_machine.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/rtl/modules/pdh_state_machine/pdh_state_machine.vhdl /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_pdh_state_machine.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_pdh_state_machine
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_pdh_state_machine.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_pdh_state_machine.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/pdh_state_machine.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/rtl/parameter_ram.vhdl /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_parameter_ram_0.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_parameter_ram_0
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_parameter_ram_0.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_parameter_ram_0.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/parameter_ram.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_parameter_ram_64.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_parameter_ram_64
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_parameter_ram_64.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_parameter_ram_64.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/parameter_ram.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_parameter_ram_128.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_parameter_ram_128
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_parameter_ram_128.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_parameter_ram_128.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/parameter_ram.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_parameter_ram_256.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_parameter_ram_256
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_parameter_ram_256.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_parameter_ram_256.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/parameter_ram.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_parameter_ram_512.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_parameter_ram_512
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_parameter_ram_512.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_parameter_ram_512.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/parameter_ram.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_parameter_ram_1024.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_parameter_ram_1024
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_parameter_ram_1024.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_parameter_ram_1024.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/parameter_ram.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_parameter_ram_2048.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_parameter_ram_2048
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_parameter_ram_2048.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_parameter_ram_2048.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/parameter_ram.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -a --std=08 /private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/testbenches/tb_parameter_ram_4096.vhdl
+
+$ /Users/mashiro/Project/Thies/Thesis/python_test/.tools/ghdl/bin/ghdl -e --std=08 tb_parameter_ram_4096
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/e~tb_parameter_ram_4096.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/mypak.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/tb_parameter_ram_4096.o) was built for newer 'macOS' version (28.0) than being linked (27.2)
+ld: warning: object file (/private/var/folders/jg/r2xqzrd92p7f18wcp_61hnc80000gn/T/thesis-latest-rtl-jc2e1fiw/build/parameter_ram.o) was built for newer 'macOS' version (28.0) than being linked (27.2)

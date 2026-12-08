@@ -1,7 +1,7 @@
 {
   "passed": true,
   "chapters": 6,
-  "sections": 170,
+  "sections": 177,
   "figures": [
     {
       "number": "1-1",
@@ -69,6 +69,11 @@
       "file": "第三章_上位机软件设计.md"
     },
     {
+      "number": "4-1",
+      "path": "../python_test/figures/agent_gateway.png",
+      "file": "第四章_Agent辅助设计系统.md"
+    },
+    {
       "number": "5-1",
       "path": "../python_test/figures/dds_control.png",
       "file": "第五章_实验设计与验证.md"
@@ -114,7 +119,7 @@
       "file": "第五章_实验设计与验证.md"
     }
   ],
-  "figure_count": 22,
+  "figure_count": 23,
   "bibliography_entries": 61,
   "cited_references": [
     1,
@@ -179,6 +184,6 @@
     60,
     61
   ],
-  "explicit_section_references": 46,
+  "explicit_section_references": 40,
   "errors": []
 }

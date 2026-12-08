@@ -483,7 +483,7 @@
             "目标通道 0"
           ],
           "notes": [
-            "切换源 1：1.408–2.432 μs；保持：2.432–3.456 μs；禁用：3.456–4.480 μs；源 63：4.480–5.360 μs"
+            "切换源 1：1.416–2.440 μs；保持：2.440–3.464 μs；禁用：3.464–4.488 μs；源 63：4.488–5.360 μs"
           ],
           "legend_columns": 3,
           "information_strip": true
@@ -705,7 +705,7 @@
             "路由后的 PID 输出"
           ],
           "notes": [
-            "A→B→A：高亮区间 2.499–4.739 μs 为 B（IIR→PID），其余时段为 A（FIR→PID）。"
+            "A→B→A：高亮区间 2.507–4.747 μs 为 B（IIR→PID），其余时段为 A（FIR→PID）。"
           ],
           "legend_columns": 3,
           "information_strip": true
@@ -714,7 +714,7 @@
           "row": 2,
           "column": 1,
           "legend_labels": [
-            "有效配置字：1=FIR，2=IIR（622）"
+            "有效配置字：1=FIR，2=IIR（623）"
           ],
           "notes": [],
           "legend_columns": 1,
@@ -725,7 +725,7 @@
           "column": 1,
           "legend_labels": [
             "提交（620）",
-            "布尔路由标记（624）"
+            "布尔路由标记（626）"
           ],
           "notes": [],
           "legend_columns": 2,
@@ -735,12 +735,12 @@
           "row": 4,
           "column": 1,
           "legend_labels": [
-            "FIR 源（对齐路由一级）",
-            "IIR 源（对齐路由一级）",
-            "实际 PID 输入（624）",
-            "周期 624：输入 16 ns",
-            "周期 628：PID 输出 32 ns",
-            "周期 629：监测口 36 ns"
+            "FIR 源（对齐两级寄存）",
+            "IIR 源（对齐两级寄存）",
+            "实际 PID 输入（626）",
+            "周期 626：输入 24 ns",
+            "周期 630：PID 输出 40 ns",
+            "周期 632：监测口 48 ns"
           ],
           "notes": [],
           "legend_columns": 3,
@@ -762,7 +762,7 @@
       ],
       "figure_size_inches": [
         8.5,
-        15.132
+        15.112
       ]
     },
     "pdh_restart_boundary": {

@@ -2,9 +2,9 @@
   "results": [
     {
       "file": "全文.md",
-      "math_expressions": 383,
-      "rendered": 383,
-      "images": 22
+      "math_expressions": 375,
+      "rendered": 375,
+      "images": 23
     },
     {
       "file": "摘要.md",
@@ -26,8 +26,8 @@
     },
     {
       "file": "第二章_硬件架构与数字控制实现.md",
-      "math_expressions": 199,
-      "rendered": 199,
+      "math_expressions": 196,
+      "rendered": 196,
       "images": 11
     },
     {
@@ -44,9 +44,9 @@
     },
     {
       "file": "第四章_Agent辅助设计系统.md",
-      "math_expressions": 5,
-      "rendered": 5,
-      "images": 0
+      "math_expressions": 0,
+      "rendered": 0,
+      "images": 1
     }
   ],
   "errors": []

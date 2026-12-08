@@ -1,0 +1,39 @@
+{
+  "name": "parameter_ram256_atomic",
+  "core": "parameter_ram_256",
+  "buffer_mode": "buf_none",
+  "cycles": 768,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "影子写入、多字原子提交、掩码写入和同步读回",
+  "metadata": {
+    "capacity_bits": 256
+  },
+  "stimulus_columns": [
+    "rst",
+    "wdata_in",
+    "waddr_in",
+    "wmask_in",
+    "wval_in",
+    "wen_in",
+    "raddr_in",
+    "ren_in"
+  ],
+  "passed": true,
+  "compared_port_samples": 1824,
+  "compared_internal_samples": 0,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {
+    "atomic_commit": {
+      "before": "0x0",
+      "after": "0x2468ace012345678",
+      "passed": true
+    },
+    "masked_write": {
+      "word_zero": "0x1234abcd",
+      "passed": true
+    }
+  },
+  "data_sha256": "20c533696c4fe7a0d9860804973b338b88c5d9d4c2251e229db7ae37d984968c"
+}

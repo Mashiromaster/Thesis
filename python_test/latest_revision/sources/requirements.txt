@@ -1,0 +1,7 @@
+PySide6>=6.7,<7
+numpy>=1.26,<3
+scipy>=1.12,<2
+pyserial>=3.5,<4
+keyring>=25.6,<27
+-r requirements-mcp.txt
+-r requirements-harness.txt

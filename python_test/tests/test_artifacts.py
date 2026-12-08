@@ -94,7 +94,7 @@ class SimulationEvidence(unittest.TestCase):
 
     def test_figures_have_sources_and_export_formats(self):
         catalog=json.loads((ROOT/"figures/catalog.json").read_text())
-        self.assertEqual(len(catalog),22)
+        self.assertEqual(len(catalog),23)
         for entry in catalog:
             for ext in ("png","svg","pdf"):
                 self.assertGreater((ROOT/"figures"/(entry["id"]+"."+ext)).stat().st_size,1000)

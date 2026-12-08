@@ -1,0 +1,278 @@
+{
+  "passed": true,
+  "print_width_mm": 156,
+  "print_height_mm": 109.2,
+  "minimum_font_pt": 8.0,
+  "caption_location": "Numbered caption in manuscript below image; no global title inside artwork.",
+  "chapter_labels": "omitted consistently",
+  "checks": {
+    "text_within_node_boxes": true,
+    "node_boxes_disjoint": true,
+    "connector_lines_clear_of_text": true,
+    "connectors_outside_box_interiors": true,
+    "named_ports_on_exact_box_boundaries": true,
+    "orthogonal_connectors": true
+  },
+  "nodes": {
+    "request": {
+      "bounds": [
+        3,
+        94,
+        32,
+        13
+      ],
+      "text": "用户任务\n聊天与停止"
+    },
+    "runtime": {
+      "bounds": [
+        49,
+        94,
+        58,
+        13
+      ],
+      "text": "智能体运行时\nHarness／Native"
+    },
+    "model": {
+      "bounds": [
+        122,
+        94,
+        35,
+        13
+      ],
+      "text": "模型服务\n响应与工具请求"
+    },
+    "approval": {
+      "bounds": [
+        3,
+        61,
+        29,
+        18
+      ],
+      "text": "操作员\n单次批准"
+    },
+    "gateway": {
+      "bounds": [
+        49,
+        61,
+        58,
+        18
+      ],
+      "text": "工具网关\n结构／参数／上下文检查\n取消、去重与分级回执"
+    },
+    "schema": {
+      "bounds": [
+        122,
+        61,
+        35,
+        18
+      ],
+      "text": "目录与参数规范\n类型、范围与资源"
+    },
+    "executor": {
+      "bounds": [
+        49,
+        34,
+        58,
+        14
+      ],
+      "text": "执行器与画布桥接\nQt 主线程操作"
+    },
+    "host": {
+      "bounds": [
+        49,
+        7,
+        58,
+        14
+      ],
+      "text": "Qt 画布／设备接口\n本地配置、提交与回读"
+    },
+    "mcp": {
+      "bounds": [
+        122,
+        34,
+        35,
+        14
+      ],
+      "text": "独立只读 MCP\n候选设计检查"
+    }
+  },
+  "connections": [
+    {
+      "source": [
+        "request",
+        "right"
+      ],
+      "target": [
+        "runtime",
+        "left"
+      ],
+      "points": [
+        [
+          35,
+          100.5
+        ],
+        [
+          49,
+          100.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "runtime",
+        "right"
+      ],
+      "target": [
+        "model",
+        "left"
+      ],
+      "points": [
+        [
+          107,
+          100.5
+        ],
+        [
+          122,
+          100.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": true
+    },
+    {
+      "source": [
+        "runtime",
+        "bottom"
+      ],
+      "target": [
+        "gateway",
+        "top"
+      ],
+      "points": [
+        [
+          78.0,
+          94
+        ],
+        [
+          78.0,
+          79
+        ]
+      ],
+      "dashed": false,
+      "both_directions": true
+    },
+    {
+      "source": [
+        "approval",
+        "right"
+      ],
+      "target": [
+        "gateway",
+        "left"
+      ],
+      "points": [
+        [
+          32,
+          70.0
+        ],
+        [
+          49,
+          70.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": true
+    },
+    {
+      "source": [
+        "schema",
+        "left"
+      ],
+      "target": [
+        "gateway",
+        "right"
+      ],
+      "points": [
+        [
+          122,
+          70.0
+        ],
+        [
+          107,
+          70.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "gateway",
+        "bottom"
+      ],
+      "target": [
+        "executor",
+        "top"
+      ],
+      "points": [
+        [
+          78.0,
+          61
+        ],
+        [
+          78.0,
+          48
+        ]
+      ],
+      "dashed": false,
+      "both_directions": true
+    },
+    {
+      "source": [
+        "executor",
+        "bottom"
+      ],
+      "target": [
+        "host",
+        "top"
+      ],
+      "points": [
+        [
+          78.0,
+          34
+        ],
+        [
+          78.0,
+          21
+        ]
+      ],
+      "dashed": false,
+      "both_directions": true
+    },
+    {
+      "source": [
+        "mcp",
+        "top"
+      ],
+      "target": [
+        "schema",
+        "bottom"
+      ],
+      "points": [
+        [
+          139.5,
+          48
+        ],
+        [
+          139.5,
+          61
+        ]
+      ],
+      "dashed": false,
+      "both_directions": true
+    }
+  ],
+  "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab"
+}

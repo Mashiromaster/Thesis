@@ -20,6 +20,12 @@
 
 共 13 类信号处理及应用内核、8 档参数存储器和 1 条组合信号发生链路。标准内核分别覆盖 `buf_none`、`buf_i_only`、`buf_o_only`、`buf_for_io`，合计 82 个确定性场景。固定随机种子为 `20261203`。范围围绕论文的数字信号处理和控制逻辑；板卡顶层、厂商时钟/DDR/ADC/DAC 原语属于器件级集成工程。
 
+## 新版 f2116d4 与历史基准
+
+新版原始源码、流水参考、82 场景重跑、A→B→A、运行时及 MCP 记录单列在 [latest_revision](latest_revision/README.md)。旧 rtl、models、data、vectors 和 reports 保留 273b291 的基准；下列旧入口用于复现历史记录。当前路由、参数提交和往返切换图读取新版数据，源码与图件目录标明来源。
+
+新版延迟依次为配置 12 ns、PID 输入 24 ns、PID 输出 40 ns、监测口 48 ns；原 8/16/32/36 ns 仅对应旧版。软件全集 536 项包含 524 通过、11 跳过和一项旧依赖文件断言失败，19 项实际 Harness 集成和八组只读 MCP 请求分别统计。
+
 ## 运行
 
 已有 NumPy、SciPy、Matplotlib 与 GHDL 时，从仓库根目录运行：
@@ -66,7 +72,7 @@ python3 python_test/plot_results.py
 | `data/*.vcd.gz` | 仿真器直接生成的原始 VCD，gzip 无损压缩，可供 GTKWave 打开 |
 | `reports/*.json` | 比较样本数、差异、独立数学检查和原始数据校验和 |
 | `reports/*.log.gz` | 原始仿真命令和仿真器日志 |
-| `figures/` | 22 组 PNG、SVG、PDF 图件及来源清单（20 组波形/数值图、2 张架构或配置图） |
+| `figures/` | 23 组 PNG、SVG、PDF 图件及来源清单（20 组波形/数值图、3 张架构或配置图） |
 
 CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大于 64 位的总线为完整十六进制字符串，64 位控制总线使用精确整数。参数总线以 `parameter_id` 关联同名 `*_parameters.json`。`X` 原样保留初始化期间的不定值。
 
@@ -78,7 +84,7 @@ CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大
 
 波形与数值图由 `waveform_layout.py` 为每个子图单独预留图例和说明区域。图例、暂停/复位说明、标定时刻与误差统计放在横轴标题下方；绘图区只保留数据曲线、阴影和事件标线。导出时按实际字体边界检查说明与绘图区、标题、坐标轴标签及其他说明是否重叠，20 幅图的结果保存在 [波形排版检查](reports/waveform_layout.json)。PNG、SVG 与 PDF 共用布局，重新运行 `plot_results.py` 即可从归档数据复现。
 
-系统总图与 PDH 接线图由 `academic_diagrams.py` 统一排版，采用 156 mm 原始印刷宽度、至少 8 pt 图内文字、正交连线和按方框边界计算的端点。全图图题保留在正文图片下方；图内仅保留功能标签、分层标记及必要子图说明。导出前检查真实字体边界、连线穿字和方框重叠，结果见 `reports/system_architecture_layout.json` 与 `reports/pdh_wiring_layout.json`。PNG、SVG、PDF 使用同一布局，PDF 以其原始宽度插入论文。
+系统总图、智能体网关图与 PDH 接线图由 `academic_diagrams.py` 统一排版，采用 156 mm 原始印刷宽度、至少 8 pt 图内文字、正交连线和按方框边界计算的端点。全图图题保留在正文图片下方；图内仅保留功能标签、分层标记及必要子图说明。导出前检查真实字体边界、连线穿字和方框重叠，结果见 `reports/system_architecture_layout.json` 与 `reports/pdh_wiring_layout.json`。PNG、SVG、PDF 使用同一布局，PDF 以其原始宽度插入论文。
 
 第二章引用路由、信号发生、CORDIC、混频、FIR/IIR、PID 和辅助运算图；第三章引用参数原子提交图；第五章引用 DDS 控制、A→B→A 切换、PDH 手动/自动过程、实际接线与 SCALO 图。全部引用采用仓库内相对路径，分章与 `全文.md` 使用相同图片。
 

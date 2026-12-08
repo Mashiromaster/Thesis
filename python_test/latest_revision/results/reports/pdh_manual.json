@@ -1,0 +1,27 @@
+{
+  "name": "pdh_manual",
+  "core": "pdh_state_machine",
+  "buffer_mode": "buf_none",
+  "cycles": 2304,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "PDH 手动扫描、过阈持续判定、锁定与失锁退出",
+  "metadata": {},
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_in",
+    "saw_input"
+  ],
+  "passed": true,
+  "compared_port_samples": 6432,
+  "compared_internal_samples": 12864,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {
+    "lock_then_unlock": {
+      "passed": true
+    }
+  },
+  "data_sha256": "6f797fea0a624971d45be6f6692a9365aa4752547a74f40fc043c8b0afa804a8"
+}

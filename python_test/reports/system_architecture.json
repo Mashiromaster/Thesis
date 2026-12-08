@@ -3,9 +3,10 @@
   "realtime": "ADC -> FPGA route/compute/state -> DAC -> optical plant",
   "configuration": "Qt -> protocol -> parameter RAM; reply/readback -> Qt",
   "agent": "Constrained canvas tools, outside the real-time feedback loop",
+  "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
   "sources": [
-    "paper_audit/sources/env.py",
-    "paper_audit/sources/qt_ui_mainwindow.py",
-    "paper_audit/sources/code_generator.py"
+    "latest_revision/sources/FPGA_Agent/main.py",
+    "latest_revision/sources/FPGA_Agent/tool_gateway.py",
+    "latest_revision/sources/docs/readback-registers.md"
   ]
 }

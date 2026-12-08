@@ -1,0 +1,15 @@
+{
+  "name": "sawtooth_scaler",
+  "core": "scaler",
+  "buffer_mode": "buf_none",
+  "cycles": 2304,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "相位斜坡经定点缩放与偏置形成锯齿波",
+  "metadata": {},
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_in"
+  ]
+}

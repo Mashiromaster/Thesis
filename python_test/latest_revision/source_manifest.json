@@ -1,0 +1,297 @@
+{
+  "source_repository": "https://github.com/hosinonisiki/DClocking",
+  "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+  "files": [
+    {
+      "path": "FPGA_Agent/main.py",
+      "sha256": "7310dd07d2343d6924779bdea8efe3170843cc3b8949bef53217f5cd9f649754"
+    },
+    {
+      "path": "FPGA_Agent/runtime_agent_core.py",
+      "sha256": "efed26202d66a5aaf4dc6740871f98952c9301bbe04c09ec5149e4ed62853c67"
+    },
+    {
+      "path": "FPGA_Agent/harness_runtime.py",
+      "sha256": "4a8a67fa16d3bac88c2c7b8aaa52e61b8e7e06f29e957b9137678a4fcaa23ca6"
+    },
+    {
+      "path": "FPGA_Agent/tool_gateway.py",
+      "sha256": "e4955c9d4371f2b84676711fa2dd6936b5de618f55d5f8e4870341f142ea2ca0"
+    },
+    {
+      "path": "FPGA_Agent/tool_definitions.py",
+      "sha256": "e07d4e0664b58757a48addcf8c4e963879b6377f2c9b8b066b7c045742b31a24"
+    },
+    {
+      "path": "FPGA_Agent/tool_executor.py",
+      "sha256": "b6e0a8c86aebb545f57449c7b73687e0cf7bbc24c2004bf76d691fe9fc33d414"
+    },
+    {
+      "path": "FPGA_Agent/canvas_bridge.py",
+      "sha256": "58ae730da606f95e241e69e7b6f9fecb5b2b070febb125c153ec282f629824e3"
+    },
+    {
+      "path": "FPGA_Agent/module_registry.py",
+      "sha256": "ef55b0868994d940b0ef8090f7c98082e81968795f28f5e266a5fb94e8a47346"
+    },
+    {
+      "path": "FPGA_Agent/mcp_server.py",
+      "sha256": "b3fb6215dd022b0d7529204c3f413c8de602acf181038109ac6a7444a28bf460"
+    },
+    {
+      "path": "FPGA_Agent/mcp_catalog_service.py",
+      "sha256": "1bbeb12ba0a3af136bffdcee0a18afb63d5142667aa2426109ad2e4371556aca"
+    },
+    {
+      "path": "FPGA_Agent/secret_store.py",
+      "sha256": "2dd577ef2eeaae1634474092eca1882767bfd1acc40fd626946e77a5a24f76b0"
+    },
+    {
+      "path": "FPGA_Agent/pdh_experiment.py",
+      "sha256": "19fb8644390fd7f08fc3debae77f5e20d06b80433e179d8c201bf02c1e23ed3f"
+    },
+    {
+      "path": "FPGA_Agent/llm_limits.py",
+      "sha256": "ec8135291d8e1010ae2b472fa43cdf5ff06c3c9f04e1968e713ebb2ec2b0ea2c"
+    },
+    {
+      "path": "python control/qt_ui_mainwindow.py",
+      "sha256": "ef671a679cd7ee5fbbbcc065eb9c53a86b106b7f5c6826468b9137f612ab4a89"
+    },
+    {
+      "path": "python control/qt_module_schema.py",
+      "sha256": "03df89850da90b9688ac3464cf5ca01d23b9d3da6c35bcada0747166e8bbc211"
+    },
+    {
+      "path": "python control/qt_module.py",
+      "sha256": "3b14a51b1f664df845d6c10cd107f2669624c865e3c27657e93f352e66df70b0"
+    },
+    {
+      "path": "python control/qt_custom_composite.py",
+      "sha256": "4540757a88532bccb13b0a80b5d88ef8a49eaaeba296e2a847e84e2e1797c68b"
+    },
+    {
+      "path": "python control/qt_experiment_storage.py",
+      "sha256": "a3102d4d772ba47f50eb6337ca94f795863e50ff262dae32d7216afc2f8c79c2"
+    },
+    {
+      "path": "python control/qt_oscilloscope_workbench.py",
+      "sha256": "d1530da9b009ed2c287cb3950c8f4557be7624b275cc8783da96c1969713e57b"
+    },
+    {
+      "path": "python control/oscilloscope_model.py",
+      "sha256": "0569d78fc787fa0b8a53d097796d73a6e2e88adeb0b991b35f8fd1a5a013cbb2"
+    },
+    {
+      "path": "python control/oscilloscope_protocol.py",
+      "sha256": "4c47b3b21b2b284a5d4493b064f4348ea53410a5930fed6b3def467bece00fa7"
+    },
+    {
+      "path": "python control/qt_pdh_experiment.py",
+      "sha256": "29d05649eb5ac52513fda23986c7e4833a50f8a26fc5d40d627f60c6d7177051"
+    },
+    {
+      "path": "python control/qt_pdh_designer.py",
+      "sha256": "47968734584d4433b0b0586abc605377736dcd615006b95822007de438e71806"
+    },
+    {
+      "path": "python control/qt_general_state_machine.py",
+      "sha256": "586e630259b3d6748f12da567be0e89d5b99f1da66eb9b40ef660c8b2efcef18"
+    },
+    {
+      "path": "python control/module_general_state_machine.py",
+      "sha256": "b67fcfd5bedbc6cfdfbe7c10f6f19062e56924cf3d942871b27c2a9fb1cf5b7b"
+    },
+    {
+      "path": "python control/module.py",
+      "sha256": "26f4960dcb9e8bda1e2b1029e779ac7b7a891fc72bed75500b00bc8a9bc6b8c5"
+    },
+    {
+      "path": "python control/qt_bus.py",
+      "sha256": "0e0aef73c871dbd2f930439d48047e576ca7b24ef312d0d4106ba1e14cfbcc5c"
+    },
+    {
+      "path": "python control/qt_uart.py",
+      "sha256": "6423972d3b54d54482737c246d63df354083fc7df8e5dba9fdd04d4fdbd5313c"
+    },
+    {
+      "path": "docs/agent-harness.md",
+      "sha256": "3f19788ce56e6aca262b94f32bf4a02bcf1254449def0f9b9149d85de84eab15"
+    },
+    {
+      "path": "docs/local-mcp-server.md",
+      "sha256": "edd687d6cca895c472db93d4453b5a9e813ca9499f090fe5a0a178a0b1a084fe"
+    },
+    {
+      "path": "docs/readback-registers.md",
+      "sha256": "72c4b944eb57502cbd92668ec7e0ac47a5a2c7367973258981fedd31a83524c0"
+    },
+    {
+      "path": "docs/pdh-experiment-workbench.md",
+      "sha256": "66eff2883e1752d5f07ec81c24423c1671940e6b98fa0a3f9bbafb3d293d9272"
+    },
+    {
+      "path": "docs/oscilloscope-pc-framework.md",
+      "sha256": "ae5eb2f06952125c081e2d22e3d15f785b042810f00113387c23413038882eb5"
+    },
+    {
+      "path": "readback_ram.vhdl",
+      "sha256": "312cfd40950c4891b8b1c3820c8b7b774d1e087e54343f286e1025852c2bf6e3"
+    },
+    {
+      "path": "bus_handler.vhdl",
+      "sha256": "bac23b540c639e6be0f52a3be98d484c5229308fb291c481fd0ce9eeff372d06"
+    },
+    {
+      "path": "packages/bus_protocol.vhdl",
+      "sha256": "5e04a4d3825bb3fc0eac1e040d15bbdb0cf15debc469061d2c5accb1d254763a"
+    },
+    {
+      "path": "modules/general_state_machine/general_state_machine.vhdl",
+      "sha256": "226f01496e92cfc0d69416f4508171497a71433f167ef1a298be2c3f553d9c3b"
+    },
+    {
+      "path": "Top.vhdl",
+      "sha256": "e8d4366e3e2eaca8cf75deae34877c6cad7a5d49bd0e9a8edcf93ed2eea46903"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "a89f47deb79ad7152c99e0af1c196e1ab0902074b005ff783ba429ba2f45b70a"
+    },
+    {
+      "path": "requirements-mcp.txt",
+      "sha256": "01c771571873832ab0a9b1814fe45ca6d3b8cae24425c2c60102663ea5e11b70"
+    },
+    {
+      "path": "requirements-harness.txt",
+      "sha256": "7fbe723b4d96b272e25fb9a8329c997413a59f3e8c0ae1c099ce82c2991dba85"
+    },
+    {
+      "path": "parameter_ram.vhdl",
+      "sha256": "bc520bdf4c09a2720b5dc5d31ce001d9f552f7e4f647c364142530e9476bf1f1"
+    },
+    {
+      "path": "modules/signal_router/signal_router.vhdl",
+      "sha256": "83ba6caa0d4b9e383619317d4304badd503b1621daeca394cd5a58e84decbc5c"
+    },
+    {
+      "path": "tests/test_mcp_launchers.py",
+      "sha256": "2d75e1825ce15312d466ee58f67c3eea4229b0d54b22caa34ace01298eb237af"
+    },
+    {
+      "path": "tests/test_harness_runtime_integration.py",
+      "sha256": "bd953d0e4463429e2508b9363bffdb004ad4bdfa50b1a311ce2f14988a85a66d"
+    },
+    {
+      "path": "tests/test_harness_qt_e2e.py",
+      "sha256": "14c9d427f750377a38874801ae7665cd0a2c2ee98e436552d2452df918d70b78"
+    },
+    {
+      "path": "packages/mypak.vhdl",
+      "sha256": "019b8fc72ee8c870f44d9919e6b8f38b3dde827411405af936b595184d5a92a9"
+    },
+    {
+      "path": "modules/accumulator/accumulator.vhdl",
+      "sha256": "a9fc6861f64c027fa41b67c8c1e8068b93e8dc46fa95565dc013e3767200b53f"
+    },
+    {
+      "path": "modules/trigonometric/trigonometric.vhdl",
+      "sha256": "031c7c73784a43990adfb14511217cb768c92858ccdb0fc0648848e3e11aaebc"
+    },
+    {
+      "path": "modules/inv_trigonometric/inv_trigonometric.vhdl",
+      "sha256": "068893d10967f64e4b622f0f31aeea9ac5206ee016c3e66cf0af225eb0aeda34"
+    },
+    {
+      "path": "modules/mixer/mixer.vhdl",
+      "sha256": "9c7218d2d728e49537387b8b381720a73e66abb4ddd7b988ca325131c3dccd95"
+    },
+    {
+      "path": "modules/scaler/scaler.vhdl",
+      "sha256": "74a0b5c94820f2ebf6c0821aa27b1d88c34ec1558ada384dfad6cb2bcb2d388a"
+    },
+    {
+      "path": "modules/linear_transformer/linear_transformer.vhdl",
+      "sha256": "22e1c15a99bbaa953262d8ae3241a0931876fd13b5a9a041cd461e08cca77879"
+    },
+    {
+      "path": "modules/unwrapper/unwrapper.vhdl",
+      "sha256": "3f24daec01eb6761d7a166beeaadb2624e3f6e7efd12d40bef640a802c3cbcd1"
+    },
+    {
+      "path": "modules/fir_filter/fir_filter.vhdl",
+      "sha256": "c6f36046e8b8c25508e783f655303501cc89d0a2f7393a294aee758e1c818d02"
+    },
+    {
+      "path": "modules/iir_filter/iir_filter.vhdl",
+      "sha256": "6d451fc422923ee682925f45f29cff7be6122cff524c7033afd6db79a273490a"
+    },
+    {
+      "path": "modules/pid_controller/pid_controller.vhdl",
+      "sha256": "4c4c70bef438eeeae9054620130806f16801d5c51f2446e73aa3d2d3a84ddf2c"
+    },
+    {
+      "path": "modules/pdh_state_machine/pdh_state_machine.vhdl",
+      "sha256": "fba5d4175e58efd796992720abba35a30e697a730b4970a8f2412c203bb12519"
+    },
+    {
+      "path": "modules/SCALO_state_machine/SCALO_state_machine.vhdl",
+      "sha256": "4574f9836e0f08fb21189158d8b351c6dd6667feb8a5f3ac84a0305851da1b32"
+    },
+    {
+      "path": "python control/IIR.py",
+      "sha256": "1fea3d11181a89c2396aca4d00358880bff2f68865dee95777ba8bd7eec4172f"
+    },
+    {
+      "path": "python control/fixed.py",
+      "sha256": "06c6dd820d3a93792c0ef4104227ca096a2f3523652ecfc929cbc260d58812b0"
+    },
+    {
+      "path": "modules/general_state_machine/README.md",
+      "sha256": "b25513fd0998865e515e07661546f79579f553f243d4e57a7d216573156cffb6"
+    }
+  ],
+  "scope": "Public source and architecture documents only; no API configuration, credentials, OS settings or device data.",
+  "verification_files": [
+    {
+      "path": "latest_revision/replay_rtl.py",
+      "sha256": "4d1c6aaf01e4edd9408c3e216b0377da17bb894213881b3ea1921a7fc7355216"
+    },
+    {
+      "path": "latest_revision/reference_models.py",
+      "sha256": "72af15f0b2f9ef12587488c1301c5cd24b5eb207b14b8f97465c8d84e49d9a56"
+    },
+    {
+      "path": "latest_revision/probe_mcp.py",
+      "sha256": "a8c42f0934f42e9f56dad21e8a2eaa2e0d808176f0d77552db9694a570463155"
+    },
+    {
+      "path": "latest_revision/audit.py",
+      "sha256": "be912e5838e7f6c5daf6fbf9b9a64853d11087f6c3077b88c9bb9f867468190a"
+    },
+    {
+      "path": "run.py",
+      "sha256": "cd21008e48b52b1bdb717ea8a110f8c27eaa6ba7ae6b18d23aa97c91f59ef18b"
+    },
+    {
+      "path": "cases.py",
+      "sha256": "a141120b88d5871f3fb6f4b7f048824fca8bd0cb03fb6624e5b6ef63093fc143"
+    },
+    {
+      "path": "runtime_aba.py",
+      "sha256": "747e7b3f3adedfa9ace37ec795f267be39a7eb6a2a4524e2b095b51989c5aa4f"
+    },
+    {
+      "path": "models/cores.py",
+      "sha256": "409526e83a5643a371a0ed9794319f555212896ace7871c537098e07a3f8a026"
+    },
+    {
+      "path": "models/fixed.py",
+      "sha256": "0d49263c6f0fd2ad26ee4732ccea16a4a332be21d89762fb117b8c1010025287"
+    },
+    {
+      "path": "vcd_utils.py",
+      "sha256": "8a4411a78f9b8f2950b234fee50453c34b10fefb2f216d4491e9ae2334c227b1"
+    }
+  ]
+}

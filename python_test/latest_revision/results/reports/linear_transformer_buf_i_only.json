@@ -1,0 +1,23 @@
+{
+  "name": "linear_transformer_buf_i_only",
+  "core": "linear_transformer",
+  "buffer_mode": "buf_i_only",
+  "cycles": 768,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "标准 IO 缓冲模式及边界输入回归",
+  "metadata": {},
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_a_in",
+    "sig_b_in"
+  ],
+  "passed": true,
+  "compared_port_samples": 1216,
+  "compared_internal_samples": 0,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {},
+  "data_sha256": "82b2c847857804f567b295cf8a15adbfb19a203a17e8f48f675d4bc02c0fa804"
+}

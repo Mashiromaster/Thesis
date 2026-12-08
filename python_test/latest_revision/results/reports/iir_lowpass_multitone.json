@@ -1,0 +1,80 @@
+{
+  "name": "iir_lowpass_multitone",
+  "core": "iir_filter",
+  "buffer_mode": "buf_none",
+  "cycles": 4096,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "四阶 Butterworth 低通滤波器的multitone响应",
+  "metadata": {
+    "branches": [
+      {
+        "b": [
+          0.22980159521102905,
+          0.22511446475982666,
+          0.21083104610443115,
+          0.19111257791519165,
+          0.002357959747314453,
+          -0.016729414463043213,
+          -0.027941644191741943,
+          -0.03353661298751831,
+          3.790855407714844e-05
+        ],
+        "a": [
+          1,
+          0,
+          0,
+          0,
+          -0.7251451313495636,
+          0,
+          0,
+          0,
+          0.1538950502872467
+        ]
+      },
+      {
+        "b": [
+          -0.22961843013763428,
+          -0.22376888990402222,
+          -0.20600873231887817,
+          -0.17951583862304688,
+          0.03967100381851196,
+          0.06995368003845215,
+          0.09088730812072754,
+          0.10296827554702759,
+          5.0127506256103516e-05
+        ],
+        "a": [
+          1,
+          0,
+          0,
+          0,
+          -0.8143900632858276,
+          0,
+          0,
+          0,
+          0.46595457196235657
+        ]
+      }
+    ],
+    "cutoff_normalized": 0.04
+  },
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_in"
+  ],
+  "passed": true,
+  "compared_port_samples": 3936,
+  "compared_internal_samples": 0,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {
+    "parallel_transfer_function": {
+      "max_error_lsb": 1.0092821302596349,
+      "limit_lsb": 6.0,
+      "passed": true
+    }
+  },
+  "data_sha256": "bb1c51cd2bed95d525a2aa737b49d309a4a509c4259330d5d69bb725a8a33a17"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "scaler_limit",
+  "core": "scaler",
+  "buffer_mode": "buf_none",
+  "cycles": 2304,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "线性缩放和正负限幅",
+  "metadata": {},
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_in"
+  ]
+}

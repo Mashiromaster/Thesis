@@ -1,0 +1,61 @@
+{
+  "name": "fir16_multitone",
+  "core": "fir_filter",
+  "buffer_mode": "buf_none",
+  "cycles": 2304,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "16 抽头 FIR 的multitone响应",
+  "metadata": {
+    "taps": 16,
+    "coefficient_q23": [
+      74530,
+      265571,
+      836521,
+      1983318,
+      3679839,
+      5634165,
+      7367491,
+      8388607,
+      8388607,
+      7367491,
+      5634165,
+      3679839,
+      1983318,
+      836521,
+      265571,
+      74530
+    ],
+    "ideal_coefficients": [
+      0.0013200512462224598,
+      0.004703698749658536,
+      0.014816144479068892,
+      0.03512778936965376,
+      0.06517593466264689,
+      0.09979023947687159,
+      0.13049025970844205,
+      0.14857588230743585,
+      0.14857588230743585,
+      0.13049025970844205,
+      0.0997902394768716,
+      0.0651759346626469,
+      0.03512778936965376,
+      0.014816144479068902,
+      0.0047036987496585385,
+      0.0013200512462224598
+    ],
+    "cutoff_normalized": 0.06
+  },
+  "stimulus_columns": [
+    "rst",
+    "param",
+    "sig_in"
+  ],
+  "passed": true,
+  "compared_port_samples": 2144,
+  "compared_internal_samples": 0,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {},
+  "data_sha256": "4aa7f1f6400067c74c184a335e6341bd8280152fd8a5a21b40b3faa6e141561a"
+}

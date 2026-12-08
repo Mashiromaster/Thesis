@@ -1,0 +1,30 @@
+{
+  "name": "cordic_full_scale",
+  "core": "trigonometric",
+  "buffer_mode": "buf_none",
+  "cycles": 65728,
+  "clock_period_ns": 4,
+  "compare_from_cycle": 160,
+  "description": "穷举全部 65536 个相位输入码",
+  "metadata": {
+    "phase_step": 1,
+    "exhaustive_codes": 65536
+  },
+  "stimulus_columns": [
+    "rst",
+    "phase_in"
+  ],
+  "passed": true,
+  "compared_port_samples": 131136,
+  "compared_internal_samples": 0,
+  "mismatched_signal_samples": 0,
+  "mismatch_examples": [],
+  "analytic_checks": {
+    "sine_cosine_math": {
+      "max_error_lsb": 0.6277609690132522,
+      "limit_lsb": 2.0,
+      "passed": true
+    }
+  },
+  "data_sha256": "52bb1c8e93c04907316a6c6577400eb34644748cb8133491d415ae50ee8dbb8d"
+}

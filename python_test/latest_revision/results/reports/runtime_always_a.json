@@ -1,0 +1,8 @@
+{
+  "name": "runtime_always_a",
+  "passed": true,
+  "mismatched_signal_samples": 0,
+  "compared_port_samples": 16320,
+  "data_sha256": "a178299d97dfce218353afe3f53802c66d4d7784cfc5a05e435bbd39bbc984b1",
+  "scope": "Always-selected branch RTL control experiment, same input and parameters as runtime_aba."
+}
