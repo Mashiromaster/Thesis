@@ -768,16 +768,18 @@
     "pdh_restart_boundary": {
       "passed": true,
       "legend_and_notes_outside_plot": true,
-      "information_items_checked": 3,
+      "information_items_checked": 4,
       "panels": [
         {
           "row": 1,
           "column": 1,
           "legend_labels": [
-            "自动命令：10 / 撤销：00",
-            "本轮时间标定完成"
+            "命令值：2（自动）/ 0（撤销）",
+            "标定完成位 measurement_done"
           ],
-          "notes": [],
+          "notes": [
+            "虚线：第 11000 周期重启。完成位沿用上一轮高电平，第 13473 周期清零后未再置位。"
+          ],
           "legend_columns": 2,
           "information_strip": true
         },
@@ -786,7 +788,7 @@
           "column": 1,
           "legend_labels": [
             "保留参数：400 周期",
-            "复位后重新标定"
+            "复位后未获得新门限"
           ],
           "notes": [],
           "legend_columns": 2,
@@ -807,7 +809,7 @@
       ],
       "figure_size_inches": [
         8.5,
-        9.263
+        9.478
       ]
     },
     "scalo_cancel_boundary": {
