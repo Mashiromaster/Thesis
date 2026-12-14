@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Audit the design-to-result ledger of Chapter 5, without claiming new measurements."""
+
+import argparse
+import ast
+import hashlib
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+EVIDENCE = ROOT / "python_test"
+REPORT = EVIDENCE / "reports/chapter5_evidence.json"
+PINNED = "f2116d4d99a91e940784ed300508ca394c7a79ab"
+LEGACY = "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c"
+LATEST = "latest_revision/results/"
+CHAPTER = ROOT / "毕业论文初稿/第五章_实验设计与验证.md"
+
+
+def read(path):
+    return json.loads((EVIDENCE / path).read_text())
+
+
+def require(mark, condition, message):
+    if not condition:
+        raise ValueError(f"{mark}: {message}")
+
+
+def parse_routes(source, name):
+    function = next(node for node in source.body if isinstance(node, ast.FunctionDef) and node.name == name)
+    routes = {}
+    for stmt in function.body:
+        if not isinstance(stmt, ast.Expr) or not isinstance(stmt.value, ast.Call):
+            continue
+        call = stmt.value
+        if ast.unparse(call.func) == "router.set_routing":
+            target, origin = map(ast.unparse, call.args)
+            routes[target] = origin
+    return routes
+
+
+def audit():
+    entries = []
+
+    def add(mark, question, design, verification, evidence, observations, limitation):
+        entries.append({"id": mark, "research_question": question, "design_sections": design,
+                        "verification_sections": verification, "evidence": evidence,
+                        "observations": observations, "limitation": limitation})
+
+    replay_path = LATEST+"rtl_replay.json"
+    replay = read(replay_path)
+    base = replay["baseline"]
+    require("F1", replay["source_commit"] == PINNED and replay["passed"] and
+            base["cases"] == base["passed"] == 82, "Pinned 82-scenario baseline no longer matches")
+    add("F1", "RQ1", ["2.4", "2.6"], ["5.2.1", "5.2.2", "5.2.3"], [replay_path],
+        {"scenarios": base["cases"], "output_samples": base["compared_port_samples"],
+         "register_samples": base["compared_internal_samples"]}, "仅归档 RTL 的功能与定点实现。")
+
+    iir_path, border_path = "reports/iir_fixed_point.json", "reports/boundary_validation.json"
+    iir, border = read(iir_path), read(border_path)
+    points, runs = iir["coefficient_points"], iir["runtime"]
+    require("F2", iir["source_commit"] == PINNED and iir["passed"] and border["source_commit"] == LEGACY and
+            border["checks"]["iir_1khz_exact_unit_root"] and not points["1000"]["zpk"]["eligible"] and
+            not points["50000"]["archived"]["eligible"] and points["50000"]["zpk"]["eligible"] and
+            runs["archived_50k"]["rtl_fundamental_lsb"] == 0 and
+            runs["zpk_50k_high"]["rtl_fundamental_lsb"] > 0 and
+            runs["zpk_50k_low"]["arithmetic_relative_rms"] > runs["zpk_50k_high"]["arithmetic_relative_rms"],
+            "IIR coefficient guard or fixed-point contrast no longer reproduces")
+    add("F2", "RQ1", ["2.6.5", "3.3.4"], ["5.2.4", "5.2.5"], [iir_path, border_path],
+        {"rtl_cases": len(runs), "rtl_output_samples": sum(r["rtl_samples"] for r in runs.values()),
+         "relative_arithmetic_rms_50k_high": runs["zpk_50k_high"]["arithmetic_relative_rms"],
+         "relative_arithmetic_rms_50k_low": runs["zpk_50k_low"]["arithmetic_relative_rms"]},
+        "数学候选准入和有限字长波形须分别评价；不定义通用截止频率下限。")
+
+    aba_path, propagation_path = (LATEST+"reports/"+n+".json" for n in ("runtime_aba", "runtime_propagation"))
+    aba, propagation = read(aba_path), read(propagation_path)
+    delays = [[e[k]["delay_ns"] for k in ("route_word", "pid_input", "pid", "monitor")]
+              for e in propagation["events"]]
+    require("R1", aba["source_commit"] == PINNED and aba["passed"] and propagation["passed"] and
+            delays == [[12,24,40,48]]*2 and aba["A_return_max_error_lsb"] == 0,
+            "Commit propagation or periodic P-only return no longer matches")
+    add("R1", "RQ1", ["2.4.9", "2.5"], ["5.3.1", "5.3.2", "5.3.3"], [aba_path, propagation_path],
+        {"port_samples": aba["compared_port_samples"], "delay_ns": delays,
+         "p_only_return_peak_lsb": aba["A_return_max_error_lsb"]}, "片内、持续运行支路；不含串口或转换链。")
+
+    pi_path = "reports/runtime_pi.json"
+    pi = read(pi_path)
+    window = pi["return_to_a"]
+    require("R2", pi["source_commit"] == PINNED and pi["passed"] and
+            window["pid_input_peak_delta_lsb"] == 0 and
+            all(window[k]["memory_only_mismatches"] == 0 for k in ("retain", "reset")) and
+            window["reset"]["monitor_peak_delta_lsb"] > window["retain"]["monitor_peak_delta_lsb"] > 0,
+            "PI-state memory contrast did not reproduce")
+    add("R2", "RQ1", ["2.5.2", "2.6.6"], ["5.3.4"], [pi_path],
+        {"port_samples": pi["comparison"]["port_samples"], "state_samples": pi["comparison"]["integral_samples"],
+         "retain_peak_lsb": window["retain"]["monitor_peak_delta_lsb"],
+         "reset_peak_lsb": window["reset"]["monitor_peak_delta_lsb"]}, "外部给定激励，不是无扰闭环试验。")
+
+    pdh_path, commands_path = "reports/pdh_events.json", "reports/pdh_configuration.json"
+    pdh, routes = read(pdh_path), read(commands_path)
+    choice = {r["destination"]: r["source"] for r in routes["routes"]}
+    require("A1", pdh["passed"] and routes["source_commit"] == LEGACY and routes["passed"] and
+            choice["PDHFSM_IN_POWER"] == "FIR2_OUT" and choice["PID_IN"] == "FIR_OUT" and
+            pdh["events"]["time_calibration_done"]["cycle"] < pdh["events"]["pid_takeover"]["cycle"] and
+            border["checks"]["pdh_retained_old_threshold"], "PDH paths, timing, or restart controls failed")
+    add("A1", "RQ2", ["2.4.6", "3.5.2"], ["5.4.1", "5.4.5", "5.4.6"],
+        [pdh_path, commands_path, border_path],
+        {"data_routes": routes["data_routes"], "control_routes": routes["control_routes"],
+         "handoff_cycle": pdh["events"]["pid_takeover"]["cycle"],
+         "restart_measurement_done": border["findings"]["pdh_retained"]["measurement_done_at_enable"]},
+        "PDH 归档配置、端口时序和边界行为，不是板卡或光路记录。")
+
+    scalo_path = "reports/scalo_calibration.json"
+    scalo = read(scalo_path)
+    bias = scalo["analytic_checks"]["calibration_bias"]
+    f = border["findings"]
+    require("A2", scalo["passed"] and bias["observed_code"] == bias["expected_code"] and
+            scalo["analytic_checks"]["pid_handoff"]["passed"] and
+            f["scalo_early"]["final_pid_reset"] == 0 and f["scalo_locking"]["final_pid_reset"] == 1,
+            "SCALO bias, handoff or cancellation contrast failed")
+    add("A2", "RQ2", ["1.3.6", "2.4.6"], ["5.5.3", "5.5.4"], [scalo_path, border_path],
+        {"bias_correction_code": bias["observed_code"],
+         "bias_to_release_cycles": f["scalo_early"]["bias_to_release_cycles"]}, "指定相位输入及命令边沿。")
+
+    env = "paper_audit/sources/env.py"
+    source = ast.parse((EVIDENCE / env).read_text())
+    p, s = (parse_routes(source, n) for n in ("setup_pdh", "setup_sclo"))
+    shared = sorted(k for k in p.keys() & s.keys() if p[k] == s[k])
+    require("A3", {"PID_IN", "FIR_IN"} <= set(shared) and
+            p["FIR2_IN"] == "INPUT_C" and s["FIR2_IN"] == "MIXER2_OUT" and
+            p["PID_RESET"] != s["PID_RESET"], "Archived source does not show the stated reuse")
+    add("A3", "RQ2", ["2.1", "2.5"], ["5.6.1", "5.6.2"], [env, pdh_path, scalo_path],
+        {"same_source_destinations": shared, "fir2_sources": [p["FIR2_IN"], s["FIR2_IN"]]},
+        "对照 A1、A2 和源码，不是第三项应用实验。")
+
+    software_path = LATEST+"software_suite.json"
+    software = read(software_path)
+    suite = software["harness_real_runtime"]
+    require("S1", software["source_commit"] == PINNED and suite["passed"] == suite["tests"] == 19 and
+            software["total"] == sum(software[k] for k in ("passed", "failures", "skipped", "errors")),
+            "Controlled-runtime integration evidence/counts failed")
+    add("S1", "RQ3", ["3.4.4", "4.3", "4.7"], ["5.7.1", "5.7.2"], [software_path],
+        {"integration_passed": suite["passed"], "upstream_total": software["total"],
+         "upstream_failures": software["failures"]}, "受控模型响应；不得统计独立模型任务成功率。")
+
+    mcp_path = LATEST+"mcp_stdio.json"
+    mcp = read(mcp_path)
+    require("S2", mcp["source_commit"] == PINNED and len(mcp["tools"]) == 5 and
+            all(t["read_only"] for t in mcp["tools"]) and len(mcp["calls"]) == 8 and
+            all(c["matched_expectation"] for c in mcp["calls"]), "Read-only MCP inventory/outcomes failed")
+    add("S2", "RQ3", ["4.4.2"], ["5.7.3"], [mcp_path],
+        {"tools": len(mcp["tools"]), "requests": len(mcp["calls"])}, "真实 stdio 传输；没有设备写入或光学证据。")
+
+    text = CHAPTER.read_text()
+    table_ids = re.findall(r"^\| ([FRA][1-3]|S[12]) \|", text, re.M)
+    require("chapter5", table_ids == [row["id"] for row in entries], "Table 5-1 must cover the nine chains in order")
+    headings = set(re.findall(r"^#{2,3} (5\.\d+(?:\.\d+)?) ", text, re.M))
+    documents = tuple(CHAPTER.parent.glob("第*章*.md"))
+    all_sections = set(re.findall(r"^#{2,3} (\d+\.\d+(?:\.\d+)?) ",
+                                  "\n".join(p.read_text() for p in documents), re.M))
+    for row in entries:
+        require(row["id"], set(row["verification_sections"]) <= headings and
+                set(row["design_sections"]) <= all_sections, "Broken design/verification section link")
+
+    missing = [("实现时序及资源", ["5.8.2"]), ("板级", ["5.8.1", "5.8.3"]),
+               ("光学闭环", ["5.4.7", "5.5.5"]), ("人机任务与新 RTL", ["5.7.4"])]
+    for name, sections in missing:
+        require("chapter5", set(sections) <= headings, f"Missing protocol sections: {name}")
+    artifacts = sorted({path for row in entries for path in row["evidence"]})
+    return {"passed": True, "chains": entries,
+            "evidence_sha256": {path: hashlib.sha256((EVIDENCE/path).read_bytes()).hexdigest()
+                                for path in artifacts},
+            "unmeasured": [{"domain": domain, "protocol_sections": sections, "status": "not_measured_here"}
+                           for domain, sections in missing]}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Verify the ledger without writing")
+    args = parser.parse_args()
+    result = audit()
+    if args.check:
+        require("chapter5", json.loads(REPORT.read_text()) == result, "Saved ledger is stale")
+    else:
+        REPORT.write_text(json.dumps(result, indent=2, ensure_ascii=False)+"\n")
+    print(f"Chapter 5: {len(result['chains'])} evidence chains; {len(result['unmeasured'])} evaluation domains remain unmeasured.")
+
+
+if __name__ == "__main__":
+    main()

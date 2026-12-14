@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 
 from sync_thesis import CHAPTERS, THESIS, generated
+from chapter5_evidence import REPORT as EVIDENCE_REPORT, audit as audit_evidence
 
 
 def audit():
@@ -108,10 +109,19 @@ def audit():
     catalog=json.loads((THESIS.parent/"python_test/figures/catalog.json").read_text())
     if {Path(x["path"]).stem for x in figures}!={x["id"] for x in catalog}:
         errors.append("Manuscript figure paths differ from the figure catalog")
+    evidence_chains=0
+    try:
+        evidence=audit_evidence()
+        evidence_chains=len(evidence["chains"])
+        if evidence!=json.loads(EVIDENCE_REPORT.read_text()):
+            errors.append("Chapter 5 evidence ledger is out of sync")
+    except (OSError, ValueError, KeyError) as exc:
+        errors.append(f"Chapter 5 evidence: {exc}")
     report={"passed":not errors,"chapters":len(CHAPTERS),"sections":len(sections),
       "figures":figures,"figure_count":len(figures),"numbered_tables":len(tables),
       "visual_references":len(visual_references),"research_traceability":traceability,"bibliography_entries":len(numbers),
-      "cited_references":sorted(citations),"explicit_section_references":cross_references,"errors":errors}
+      "cited_references":sorted(citations),"explicit_section_references":cross_references,
+      "chapter5_evidence_chains":evidence_chains,"errors":errors}
     return report
 
 

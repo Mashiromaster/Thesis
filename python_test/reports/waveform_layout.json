@@ -1,7 +1,7 @@
 {
   "passed": true,
   "scope": "Waveform legends and explanatory text are placed in separate strips outside data axes; diagram artwork is handled separately.",
-  "figure_count": 21,
+  "figure_count": 22,
   "figures": {
     "generator_chain": {
       "passed": true,
@@ -965,6 +965,58 @@
       "figure_size_inches": [
         8.2,
         11.687
+      ]
+    },
+    "iir_fixed_point": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 6,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "Butterworth 原型",
+            "归档浮点并联",
+            "共轭极点构造并量化"
+          ],
+          "notes": [
+            "归档量化响应的前馈字全零，不绘制其对数幅度；虚线处为设计截止频率。"
+          ],
+          "legend_columns": 3,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [
+            "量化系数·实数运算",
+            "实际 RTL 输出"
+          ],
+          "notes": [
+            "基波仍在，而直流偏移接近 -194 码（橙色虚线）；二者不能用同一个幅度误差概括。"
+          ],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "legend_labels": [
+            "系数舍入",
+            "内部乘加与递归",
+            "输出取位"
+          ],
+          "notes": [
+            "浮点构造误差在这三个工况均小于 10⁻⁶ LSB，未画入对数轴。"
+          ],
+          "legend_columns": 3,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        9.761
       ]
     }
   }

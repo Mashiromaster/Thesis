@@ -206,6 +206,71 @@ def iir():
     save(fig,"iir_responses","四阶 IIR 低通的时域、频域及浮点参考比较",["iir_lowpass_impulse","iir_lowpass_step","iir_lowpass_multitone"])
 
 
+def iir_fixed_point_study():
+    from iir_design import FS, build_design, responses
+    from iir_experiment import ARCHIVE, CASES, REPORT, VALID, signals, trace_samples
+
+    report = json.loads(REPORT.read_text())
+    f = np.geomspace(5_000, 500_000, 501)
+    modern = build_design(50_000, FS, "zpk")
+    legacy = build_design(50_000, FS, "archived")
+    ideal, _, fixed = responses(modern, f, FS)
+    _, old, _ = responses(legacy, f, FS)
+    fig, axes = plt.subplots(3, 1, figsize=(8, 7.3))
+    for h, label, color, line in (
+            (ideal, "Butterworth 原型", ".28", "-"),
+            (old, "归档浮点并联", COLORS[1], "-"),
+            (fixed, "共轭极点构造并量化", COLORS[0], "--")):
+        axes[0].semilogx(f/50_000, 20*np.log10(np.maximum(abs(h), 1e-6)),
+                        label=label, color=color, linestyle=line)
+    axes[0].axvline(1, color=".5", linestyle=":", linewidth=.8)
+    axes[0].set_ylim(-115, 5)
+    axes[0].legend(ncol=3)
+    style(axes[0], "(a) 50 kHz 配置的原型、归档浮点与新量化响应",
+          xlabel="相对截止频率", ylabel="幅度 / dB")
+    note(axes[0], "归档量化响应的前馈字全零，不绘制其对数幅度；虚线处为设计截止频率。")
+
+    name = "zpk_50k_low"
+    case = CASES[name]
+    trace = trace_samples(ARCHIVE/(name+".vcd.gz"), case.length)
+    s = signals(case, trace, modern)
+    end = case.window[1]-VALID
+    view = slice(end-case.period, end)
+    relative_us = np.arange(case.period)*.004
+    axes[1].plot(relative_us, s["fixed"][view], label="量化系数·实数运算", color=COLORS[0])
+    axes[1].plot(relative_us, s["rtl"][view], label="实际 RTL 输出", color=COLORS[1])
+    mean = report["runtime"][name]["errors_lsb"]["arithmetic_total"]["mean"]
+    axes[1].axhline(mean, linestyle=":", color=COLORS[1], linewidth=.9)
+    axes[1].axhline(0, color=".55", linestyle=":", linewidth=.8)
+    axes[1].set_xlim(0, 20)
+    axes[1].legend(ncol=2)
+    style(axes[1], "(b) 新参数在 128 码峰值输入下的波形",
+          xlabel="评价窗口最后一个周期内时间 / μs", ylabel="输出 / 码")
+    note(axes[1], f"基波仍在，而直流偏移接近 {mean:.0f} 码（橙色虚线）；二者不能用同一个幅度误差概括。")
+
+    names = ("common_10m", "zpk_50k_high", "zpk_50k_low")
+    labels = ("10 MHz · 8192 码", "50 kHz · 8192 码", "50 kHz · 128 码")
+    cases = [(key, label, marker) for key, label, marker in
+             (("coefficient_rounding", "系数舍入", "D"),
+              ("internal_arithmetic", "内部乘加与递归", "o"),
+              ("output_conversion", "输出取位", "s"))]
+    for index, (key, label, marker) in enumerate(cases):
+        values = [report["runtime"][case]["errors_lsb"][key]["rms"] for case in names]
+        axes[2].scatter(np.arange(len(names))+(index-1)*.14, values,
+                        label=label, color=COLORS[index], marker=marker, zorder=3)
+    axes[2].set_yscale("log")
+    axes[2].set_xlim(-.55, 2.55)
+    axes[2].set_ylim(.0005, 400)
+    axes[2].set_xticks(np.arange(len(names)), labels)
+    axes[2].legend(ncol=3)
+    style(axes[2], "(c) 通过系数筛查的三个 RTL 试验的分项 RMS",
+          xlabel="截止频率与输入峰值", ylabel="误差 RMS / LSB")
+    note(axes[2], "浮点构造误差在这三个工况均小于 10⁻⁶ LSB，未画入对数轴。")
+    save(fig, "iir_fixed_point", "IIR 生成对照、递归截断与小信号偏差", ["iir_fixed_point"])
+    CATALOG[-1].update({"source_commit": report["source_commit"],
+                        "evidence_root": "experiments/iir_fixed_point"})
+
+
 def mixer_and_linear():
     d=load("mixer_tones");q=slice(300,600)
     fig,axes=plt.subplots(2,1,figsize=(8,5.8))
@@ -644,7 +709,7 @@ def make_all(selected=None):
     configure()
     CATALOG.clear()
     WAVEFORM_LAYOUTS.clear()
-    functions=(generators,cordics,dds_control,fir,iir,mixer_and_linear,scaler_unwrap,pid,router,pdh,scalo,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,agent_gateway,research_overview)
+    functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,scalo,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,agent_gateway,research_overview)
     previous=json.loads((ROOT/"figures/catalog.json").read_text()) if selected else []
     for fn in functions:
         if not selected or fn.__name__ in selected: fn()

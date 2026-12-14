@@ -1,0 +1,267 @@
+{
+  "passed": true,
+  "chains": [
+    {
+      "id": "F1",
+      "research_question": "RQ1",
+      "design_sections": [
+        "2.4",
+        "2.6"
+      ],
+      "verification_sections": [
+        "5.2.1",
+        "5.2.2",
+        "5.2.3"
+      ],
+      "evidence": [
+        "latest_revision/results/rtl_replay.json"
+      ],
+      "observations": {
+        "scenarios": 82,
+        "output_samples": 324352,
+        "register_samples": 144384
+      },
+      "limitation": "仅归档 RTL 的功能与定点实现。"
+    },
+    {
+      "id": "F2",
+      "research_question": "RQ1",
+      "design_sections": [
+        "2.6.5",
+        "3.3.4"
+      ],
+      "verification_sections": [
+        "5.2.4",
+        "5.2.5"
+      ],
+      "evidence": [
+        "reports/iir_fixed_point.json",
+        "reports/boundary_validation.json"
+      ],
+      "observations": {
+        "rtl_cases": 4,
+        "rtl_output_samples": 132000,
+        "relative_arithmetic_rms_50k_high": 0.04715027463285031,
+        "relative_arithmetic_rms_50k_low": 3.031560875020922
+      },
+      "limitation": "数学候选准入和有限字长波形须分别评价；不定义通用截止频率下限。"
+    },
+    {
+      "id": "R1",
+      "research_question": "RQ1",
+      "design_sections": [
+        "2.4.9",
+        "2.5"
+      ],
+      "verification_sections": [
+        "5.3.1",
+        "5.3.2",
+        "5.3.3"
+      ],
+      "evidence": [
+        "latest_revision/results/reports/runtime_aba.json",
+        "latest_revision/results/reports/runtime_propagation.json"
+      ],
+      "observations": {
+        "port_samples": 16320,
+        "delay_ns": [
+          [
+            12,
+            24,
+            40,
+            48
+          ],
+          [
+            12,
+            24,
+            40,
+            48
+          ]
+        ],
+        "p_only_return_peak_lsb": 0
+      },
+      "limitation": "片内、持续运行支路；不含串口或转换链。"
+    },
+    {
+      "id": "R2",
+      "research_question": "RQ1",
+      "design_sections": [
+        "2.5.2",
+        "2.6.6"
+      ],
+      "verification_sections": [
+        "5.3.4"
+      ],
+      "evidence": [
+        "reports/runtime_pi.json"
+      ],
+      "observations": {
+        "port_samples": 53856,
+        "state_samples": 4896,
+        "retain_peak_lsb": 13,
+        "reset_peak_lsb": 5035
+      },
+      "limitation": "外部给定激励，不是无扰闭环试验。"
+    },
+    {
+      "id": "A1",
+      "research_question": "RQ2",
+      "design_sections": [
+        "2.4.6",
+        "3.5.2"
+      ],
+      "verification_sections": [
+        "5.4.1",
+        "5.4.5",
+        "5.4.6"
+      ],
+      "evidence": [
+        "reports/pdh_events.json",
+        "reports/pdh_configuration.json",
+        "reports/boundary_validation.json"
+      ],
+      "observations": {
+        "data_routes": 13,
+        "control_routes": 2,
+        "handoff_cycle": 9253,
+        "restart_measurement_done": 0
+      },
+      "limitation": "PDH 归档配置、端口时序和边界行为，不是板卡或光路记录。"
+    },
+    {
+      "id": "A2",
+      "research_question": "RQ2",
+      "design_sections": [
+        "1.3.6",
+        "2.4.6"
+      ],
+      "verification_sections": [
+        "5.5.3",
+        "5.5.4"
+      ],
+      "evidence": [
+        "reports/scalo_calibration.json",
+        "reports/boundary_validation.json"
+      ],
+      "observations": {
+        "bias_correction_code": -192,
+        "bias_to_release_cycles": 129
+      },
+      "limitation": "指定相位输入及命令边沿。"
+    },
+    {
+      "id": "A3",
+      "research_question": "RQ2",
+      "design_sections": [
+        "2.1",
+        "2.5"
+      ],
+      "verification_sections": [
+        "5.6.1",
+        "5.6.2"
+      ],
+      "evidence": [
+        "paper_audit/sources/env.py",
+        "reports/pdh_events.json",
+        "reports/scalo_calibration.json"
+      ],
+      "observations": {
+        "same_source_destinations": [
+          "FIR_IN",
+          "PID_IN"
+        ],
+        "fir2_sources": [
+          "INPUT_C",
+          "MIXER2_OUT"
+        ]
+      },
+      "limitation": "对照 A1、A2 和源码，不是第三项应用实验。"
+    },
+    {
+      "id": "S1",
+      "research_question": "RQ3",
+      "design_sections": [
+        "3.4.4",
+        "4.3",
+        "4.7"
+      ],
+      "verification_sections": [
+        "5.7.1",
+        "5.7.2"
+      ],
+      "evidence": [
+        "latest_revision/results/software_suite.json"
+      ],
+      "observations": {
+        "integration_passed": 19,
+        "upstream_total": 536,
+        "upstream_failures": 1
+      },
+      "limitation": "受控模型响应；不得统计独立模型任务成功率。"
+    },
+    {
+      "id": "S2",
+      "research_question": "RQ3",
+      "design_sections": [
+        "4.4.2"
+      ],
+      "verification_sections": [
+        "5.7.3"
+      ],
+      "evidence": [
+        "latest_revision/results/mcp_stdio.json"
+      ],
+      "observations": {
+        "tools": 5,
+        "requests": 8
+      },
+      "limitation": "真实 stdio 传输；没有设备写入或光学证据。"
+    }
+  ],
+  "evidence_sha256": {
+    "latest_revision/results/mcp_stdio.json": "5490f63e7ae5ce97f13080991544bc909ae9dc75819a1d3d76139b9abb6f500c",
+    "latest_revision/results/reports/runtime_aba.json": "3e6c6de5afd5dd55655a9de5b3d4c6241e93d2bdb080122b6ae87ce53346b0a8",
+    "latest_revision/results/reports/runtime_propagation.json": "10172e8d08f33d751c5648eff5c229245e2a3b7bc0637ab1f2bf2b84b9865d9b",
+    "latest_revision/results/rtl_replay.json": "1d6586030d794ca2f663faa99cc6d43247656fde3587b4061f9c42a1a90db5f8",
+    "latest_revision/results/software_suite.json": "6ff6b4418d629a7c60e1e62d2882566b09cdd26c3232ade87985a1f2f447e310",
+    "paper_audit/sources/env.py": "968c05405ba7bcae1520d536a9fb8b4736527d32bb73131aa475bc55ec9e38f2",
+    "reports/boundary_validation.json": "75ed470d7ec1f3eab7b257268abca15235aea269686d7a36d852782c8193fc9d",
+    "reports/iir_fixed_point.json": "d402baf8a7f56a2d8fd9485353544e99c0bfea4b47ebbd805fa64f523eecd93c",
+    "reports/pdh_configuration.json": "27e7ac2ca19a9feb4645d5b9df19192f0092b02bfe5c14420e1efdac081b8b12",
+    "reports/pdh_events.json": "ad72c8f2b581efe2737de51a6ba8876a91f1d71237faf00c68095332b6705596",
+    "reports/runtime_pi.json": "d659572b8c5b777aa18ef3dbfb89ecfbc84ea8fc4a1d842c5ef10eb70c178b1b",
+    "reports/scalo_calibration.json": "0ec8b1a7260a391d4e06b57b5d90d111d763e599fdbece1a4d4d938ec8121e2b"
+  },
+  "unmeasured": [
+    {
+      "domain": "实现时序及资源",
+      "protocol_sections": [
+        "5.8.2"
+      ],
+      "status": "not_measured_here"
+    },
+    {
+      "domain": "板级",
+      "protocol_sections": [
+        "5.8.1",
+        "5.8.3"
+      ],
+      "status": "not_measured_here"
+    },
+    {
+      "domain": "光学闭环",
+      "protocol_sections": [
+        "5.4.7",
+        "5.5.5"
+      ],
+      "status": "not_measured_here"
+    },
+    {
+      "domain": "人机任务与新 RTL",
+      "protocol_sections": [
+        "5.7.4"
+      ],
+      "status": "not_measured_here"
+    }
+  ]
+}

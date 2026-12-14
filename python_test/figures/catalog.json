@@ -252,5 +252,15 @@
     "png_sha256": "b1c38f87ae2ad19010a08e53c5dad6031cf6039662a91d0b7bae1a8b3f8cdbf0",
     "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
     "evidence_root": "experiments/runtime_pi"
+  },
+  {
+    "id": "iir_fixed_point",
+    "title": "IIR 生成对照、递归截断与小信号偏差",
+    "cases": [
+      "iir_fixed_point"
+    ],
+    "png_sha256": "01b26b8134a46c2cbfa6de943ce0e404435cad5351c7cfa74e3e60b11d3b1e3d",
+    "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+    "evidence_root": "experiments/iir_fixed_point"
   }
 ]

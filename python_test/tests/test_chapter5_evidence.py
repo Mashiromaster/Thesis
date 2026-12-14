@@ -1,0 +1,39 @@
+"""The chapter's traceability rows distinguish results from measurement plans."""
+import json
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+import chapter5_evidence as ledger
+
+
+class Chapter5Evidence(unittest.TestCase):
+    def test_chapter_matrix_matches_archived_evidence(self):
+        report = ledger.audit()
+        self.assertEqual(report, json.loads(ledger.REPORT.read_text()))
+        self.assertEqual([e["id"] for e in report["chains"]],
+                         ["F1", "F2", "R1", "R2", "A1", "A2", "A3", "S1", "S2"])
+        self.assertEqual(report["chains"][7]["observations"]["upstream_failures"], 1)
+        self.assertEqual({row["domain"] for row in report["unmeasured"]},
+                         {"实现时序及资源", "板级", "光学闭环", "人机任务与新 RTL"})
+        self.assertTrue(all(row["status"] == "not_measured_here" for row in report["unmeasured"]))
+
+    def test_a_changed_integration_result_cannot_keep_the_same_conclusion(self):
+        read = ledger.read
+
+        def changed(path):
+            content = read(path)
+            if path.endswith("/software_suite.json"):
+                content["harness_real_runtime"]["passed"] -= 1
+            return content
+
+        with patch.object(ledger, "read", side_effect=changed):
+            with self.assertRaisesRegex(ValueError, "S1"):
+                ledger.audit()
+
+
+if __name__ == "__main__":
+    unittest.main()

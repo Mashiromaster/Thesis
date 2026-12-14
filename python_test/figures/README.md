@@ -209,3 +209,11 @@
 [PNG](runtime_pi.png) · [SVG](runtime_pi.svg) · [PDF](runtime_pi.pdf)
 
 对应依据：[runtime_pi](../reports/runtime_pi.json)
+
+## IIR 生成对照、递归截断与小信号偏差
+
+![IIR 生成对照、递归截断与小信号偏差](iir_fixed_point.png)
+
+[PNG](iir_fixed_point.png) · [SVG](iir_fixed_point.svg) · [PDF](iir_fixed_point.pdf)
+
+对应依据：[iir_fixed_point](../reports/iir_fixed_point.json)
