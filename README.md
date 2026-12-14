@@ -21,7 +21,9 @@
 
 ## 模块仿真与论文插图
 
-[`python_test/`](python_test/README.md) 保存原始 RTL 快照、Python 定点模型、VHDL 测试平台、逐周期激励、CSV 数据、VCD 波形和 25 组 PNG/SVG/PDF 图件。技术路线图和 PDH／双光梳模块复用图可用 `python3 python_test/plot_results.py --only research_overview` 单独再生成。82 个场景覆盖 13 类核心模块、8 档参数存储器及信号发生链路；新版运行结果见 [RTL 复跑结果](python_test/latest_revision/results/rtl_replay.json)。
+[`python_test/`](python_test/README.md) 保存原始 RTL 快照、Python 定点模型、VHDL 测试平台、逐周期激励、CSV 数据、VCD 波形和 26 组 PNG/SVG/PDF 图件。82 个基准场景覆盖 13 类核心模块、8 档参数存储器及信号发生链路，结果见 [RTL 复跑结果](python_test/latest_revision/results/rtl_replay.json)。
+
+[带积分的运行时重配](python_test/experiments/runtime_pi/README.md) 单列三组同版 RTL 对照：恒 FIR、切换并保留积分、切换且显式复位。用 `python3 python_test/runtime_pi.py --check` 从归档波形复核数据与报告；这组三个工况不并入 82 个基准场景。
 
 ```sh
 python3 python_test/run.py --no-plots

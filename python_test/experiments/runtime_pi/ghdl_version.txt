@@ -1,0 +1,8 @@
+GHDL 6.0.0 (6.0.0.r0.ge589c698c) [Dunoon edition]
+ Compiled with GNAT Version: 14.2.0
+ llvm 22.1.0 code generator
+Written by Tristan Gingold.
+
+Copyright (C) 2003 - 2026 Tristan Gingold.
+GHDL is free software, covered by the GNU General Public License.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.

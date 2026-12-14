@@ -1,0 +1,167 @@
+{
+  "name": "runtime_pi",
+  "passed": true,
+  "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+  "evidence_type": "supplementary_functional_rtl",
+  "clock_ns": 4,
+  "sample_offset_ns": 3,
+  "cycles_per_case": 1792,
+  "case_policies": {
+    "retain": "FIR -> IIR -> FIR, preserve PI integral",
+    "reset": "FIR -> IIR -> FIR, routed auto-reset at each switch",
+    "always_a": "FIR throughout, no auto-reset"
+  },
+  "input": {
+    "dc_offset_codes": 1024,
+    "period_cycles": 64,
+    "tones_hz": [
+      3906250,
+      46875000
+    ],
+    "tone_peak_codes": [
+      9000,
+      4000
+    ]
+  },
+  "pi": {
+    "p_code": 65536,
+    "i_code": 33554432,
+    "d_code": 0,
+    "leak": 0,
+    "setpoint": 0,
+    "integral_limit_lsb": 20000,
+    "output_limit_lsb": 20000,
+    "auto_reset_enabled": true
+  },
+  "source_sha256": {
+    "packages/mypak.vhdl": "019b8fc72ee8c870f44d9919e6b8f38b3dde827411405af936b595184d5a92a9",
+    "parameter_ram.vhdl": "bc520bdf4c09a2720b5dc5d31ce001d9f552f7e4f647c364142530e9476bf1f1",
+    "modules/signal_router/signal_router.vhdl": "83ba6caa0d4b9e383619317d4304badd503b1621daeca394cd5a58e84decbc5c",
+    "modules/fir_filter/fir_filter.vhdl": "c6f36046e8b8c25508e783f655303501cc89d0a2f7393a294aee758e1c818d02",
+    "modules/iir_filter/iir_filter.vhdl": "6d451fc422923ee682925f45f29cff7be6122cff524c7033afd6db79a273490a",
+    "modules/pid_controller/pid_controller.vhdl": "4c4c70bef438eeeae9054620130806f16801d5c51f2446e73aa3d2d3a84ddf2c"
+  },
+  "testbench_sha256": "9d50737032ca50f63abfbaa871103128b0675e63de001309a2f114277cb5cb4a",
+  "filter_parameter_source_sha256": "cd2f5a58c44ee27a816a58b900b821807bafa657f2f58d016d0370fcebe1d76e",
+  "artifact_sha256": {
+    "parameters.txt": "1be6f17d7ef8131afe7a743244aa7bb32690677c98da149c18bca3379561833b",
+    "ghdl_version.txt": "9a1b0cfc536e0dde1d79785d466c2253650dee6339f0ab46c7e550745f8667f1",
+    "retain.txt.gz": "510462fb73feaf4a6bda892936d8e0379acef52fc7757a8aa26be769746ab1f4",
+    "retain.vcd.gz": "eb2f6ddd8c11ecc2aa14c80c99bf29bdab6dcaf34b080ae86ad2f002acf9a848",
+    "retain.csv.gz": "4d26cdd3ad08ec4ee12d51ea4d95199e73ecd4036a3731f212fab0e59649ab63",
+    "reset.txt.gz": "0aeab04381f8e9f82b24e533f2d83b77163f91e5f31ad5772498a153e762abd5",
+    "reset.vcd.gz": "287d524083f13d82600c1b2ebcb8493415a47fd776bcb1aef272c298d947b274",
+    "reset.csv.gz": "0d9dc314cbe16e29332e82c996c0acd48469227057a1618a5788be2e3dc30128",
+    "always_a.txt.gz": "6ad08a6a99fb5e8a96b1b78d8f85fc34e914ac0ad999453079eb6c48453b102d",
+    "always_a.vcd.gz": "67ae55c9c2b184a63abc4fe6c5b64d1b0b097c3c4d6252dee003326d66369c58",
+    "always_a.csv.gz": "c242102f011f38a1f651cd1bb846c641b6d7d0c2420335c725b219c34d0e5382"
+  },
+  "comparison": {
+    "from_cycle": 160,
+    "ports": [
+      "fir",
+      "iir",
+      "pid",
+      "pid_input",
+      "monitor",
+      "route_word",
+      "control_word",
+      "read_data",
+      "read_valid",
+      "marker",
+      "pid_reset"
+    ],
+    "integral_probes": [
+      "pid.integral"
+    ],
+    "port_samples": 53856,
+    "integral_samples": 4896,
+    "port_mismatches": 0,
+    "integral_mismatches": 0
+  },
+  "transitions": [
+    {
+      "transition": "A_to_B",
+      "commit_cycle": 620,
+      "config_cycle": 623,
+      "pid_input_cycle": 626,
+      "commit_to_config_ns": 12,
+      "commit_to_pid_input_ns": 24,
+      "reset_assert_cycle": 626,
+      "reset_clear_cycle": 627,
+      "reset_release_cycle": 642,
+      "retain_integral_before_route": 45454196736,
+      "retain_integral_at_reset_clear": 45758414848,
+      "reset_integral_at_assertion": 45758414848,
+      "reset_integral_at_clear": 0,
+      "monitor_gate_cycles": [
+        628,
+        644
+      ],
+      "monitor_first_nonzero_after_gate_cycle": 648,
+      "gate_end_to_first_nonzero_ns": 16,
+      "entry_step_lsb": {
+        "retain": -795,
+        "reset": -5825
+      },
+      "monitor_peak_policy_delta_lsb": 5114
+    },
+    {
+      "transition": "B_to_A",
+      "commit_cycle": 1180,
+      "config_cycle": 1183,
+      "pid_input_cycle": 1186,
+      "commit_to_config_ns": 12,
+      "commit_to_pid_input_ns": 24,
+      "reset_assert_cycle": 1186,
+      "reset_clear_cycle": 1187,
+      "reset_release_cycle": 1202,
+      "retain_integral_before_route": 75656069120,
+      "retain_integral_at_reset_clear": 76954599424,
+      "reset_integral_at_assertion": 36834377728,
+      "reset_integral_at_clear": 0,
+      "monitor_gate_cycles": [
+        1188,
+        1204
+      ],
+      "monitor_first_nonzero_after_gate_cycle": 1208,
+      "gate_end_to_first_nonzero_ns": 16,
+      "entry_step_lsb": {
+        "retain": 252,
+        "reset": -11773
+      },
+      "monitor_peak_policy_delta_lsb": 14604
+    }
+  ],
+  "return_to_a": {
+    "cycles": [
+      1280,
+      1408
+    ],
+    "baseline": "always_a",
+    "pid_input_peak_delta_lsb": 0,
+    "retain": {
+      "integral_delta_raw": -215351296,
+      "memory_only_mismatches": 0,
+      "monitor_min_delta_lsb": -13,
+      "monitor_max_delta_lsb": -12,
+      "monitor_peak_delta_lsb": 13
+    },
+    "reset": {
+      "integral_delta_raw": -84472233984,
+      "memory_only_mismatches": 0,
+      "monitor_min_delta_lsb": -5035,
+      "monitor_max_delta_lsb": -5034,
+      "monitor_peak_delta_lsb": 5035
+    }
+  },
+  "checks": {
+    "same_filter_histories_and_pre_switch_states": true,
+    "two_atomic_commits_and_correct_routed_data": true,
+    "nonzero_integral_and_explicit_reset": true,
+    "retained_difference_matches_error_history": true,
+    "no_integrator_or_output_saturation": true,
+    "returned_monitor_difference_is_memory_only": true
+  },
+  "scope": "Three clocked fixed-RTL runs with exogenous input, no plant or UART; no claim of bumpless closed-loop switching."
+}

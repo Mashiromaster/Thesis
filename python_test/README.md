@@ -72,7 +72,7 @@ python3 python_test/plot_results.py
 | `data/*.vcd.gz` | 仿真器直接生成的原始 VCD，gzip 无损压缩，可供 GTKWave 打开 |
 | `reports/*.json` | 比较样本数、差异、独立数学检查和原始数据校验和 |
 | `reports/*.log.gz` | 原始仿真命令和仿真器日志 |
-| `figures/` | 25 组 PNG、SVG、PDF 图件及来源清单（20 组波形／数值图、5 张架构、接线或流程图） |
+| `figures/` | 26 组 PNG、SVG、PDF 图件及来源清单（21 组波形／数值图、5 张架构、接线或流程图） |
 
 CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大于 64 位的总线为完整十六进制字符串，64 位控制总线使用精确整数。参数总线以 `parameter_id` 关联同名 `*_parameters.json`。`X` 原样保留初始化期间的不定值。
 
@@ -82,7 +82,7 @@ CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大
 
 ## 论文插图
 
-波形与数值图由 `waveform_layout.py` 为每个子图单独预留图例和说明区域。图例、暂停/复位说明、标定时刻与误差统计放在横轴标题下方；绘图区只保留数据曲线、阴影和事件标线。导出时按实际字体边界检查说明与绘图区、标题、坐标轴标签及其他说明是否重叠，20 幅图的结果保存在 [波形排版检查](reports/waveform_layout.json)。PNG、SVG 与 PDF 共用布局，重新运行 `plot_results.py` 即可从归档数据复现。
+波形与数值图由 `waveform_layout.py` 为每个子图单独预留图例和说明区域。图例、暂停/复位说明、标定时刻与误差统计放在横轴标题下方；绘图区只保留数据曲线、阴影和事件标线。导出时按实际字体边界检查说明与绘图区、标题、坐标轴标签及其他说明是否重叠，21 幅图的结果保存在 [波形排版检查](reports/waveform_layout.json)。PNG、SVG 与 PDF 共用布局，重新运行 `plot_results.py` 即可从归档数据复现。
 
 系统总图、智能体网关图与 PDH 接线图由 `academic_diagrams.py` 统一排版，采用 156 mm 原始印刷宽度、至少 8 pt 图内文字、正交连线和按方框边界计算的端点。全图图题保留在正文图片下方；图内仅保留功能标签、分层标记及必要子图说明。导出前检查真实字体边界、连线穿字和方框重叠，结果见 `reports/system_architecture_layout.json` 与 `reports/pdh_wiring_layout.json`。PNG、SVG、PDF 使用同一布局，PDF 以其原始宽度插入论文。
 
@@ -112,6 +112,10 @@ python3 tools/audit_thesis.py
 
 公式渲染检查另采用 Node.js 22.12 及以上版本和锁定的 KaTeX/Markdown 依赖：运行 `npm ci --prefix tools --ignore-scripts` 后执行 `npm --prefix tools run check:math`。结构检查与渲染报告分别保存为 `reports/paper_structure.json` 和 `reports/thesis_math.json`。运行 `python3 python_test/replay_validation.py` 可在临时目录复跑并核对归档数据，保持原有基准数据不变。
 
+## 带积分的运行时重配
+
+图 5-4 采用归档 f2116d4 RTL，比较「恒 FIR」「切换保留积分」「切换显式复位」。重新选中 FIR 后按同一时刻与恒 FIR 比较，并用积分轨迹解释残差。运行 `python3 python_test/runtime_pi.py --check` 可不启动 GHDL 复核三组 VCD、CSV 与指标；[复现说明](experiments/runtime_pi/README.md) 给出了隔离重跑方法。此实验不与纯比例往返、82 场景基准或九个历史边界场景合并计数。
+
 ## 状态与数值边界复核
 
 Agent 的真实 Qt 画布执行另见 [MCP 实测记录](agent_live/README.md) 和 [独立验收报告](reports/agent_live.json)。报告分别统计原版布局失败、修正后的两项 MCP 任务、四次精确回放与原应用模型的鉴权失败，保存真实图对象、工具返回和渲染图。人机成对协议、外部智能体执行与原样回放各有独立统计口径。
@@ -133,6 +137,6 @@ python3 -m unittest discover -s python_test/tests -v
 - `boundary_validation.json` 汇总 584720 次端口、1241224 次内部状态比对（其中 719936 次为 IIR 递归状态）。CSV、VCD、激励、参数和仿真日志均按场景原名保存。
 - `agent_contracts.json` 为执行归档 Python 方法的隔离源码合约检查，覆盖 5 项调用路径。它使用替身对象，不是模型效果、手动 GUI 用时或实际设备试验。
 
-三类补充测试均保留原始设计提交与数据哈希。运行 `boundary_validation.py --audit-only` 从已有数据重算报告；该步骤不重跑 RTL。图 1-2 为源码架构图，图 5-2、图 5-7 和图 5-9 分别对应 IIR 数值边界、PDH 重启与 SCALO 撤销。图 1-1 和图 5-10 由 `plot_results.py --only research_overview` 生成，分别说明研究路线与两类应用对照。
+三类补充测试均保留原始设计提交与数据哈希。运行 `boundary_validation.py --audit-only` 从已有数据重算报告；该步骤不重跑 RTL。图 1-2 为源码架构图，图 5-2、图 5-8 和图 5-10 分别对应 IIR 数值边界、PDH 重启与 SCALO 撤销。图 1-1 和图 5-11 由 `plot_results.py --only research_overview` 生成，分别说明研究路线与两类应用对照。
 
 手动 GUI 与 Agent 的共同任务、成功等级和记录字段见 [对照协议](experiments/agent_gui_protocol.json)。论文第 5.7 节将协议和已经完成的运行时集成／MCP 测试分开。板级测量条件见第 5.8 节，光学评价见第 5.4.7 节和第 5.5.5 节。

@@ -1,7 +1,7 @@
 {
   "passed": true,
   "chapters": 6,
-  "sections": 178,
+  "sections": 179,
   "figures": [
     {
       "number": "1-1",
@@ -95,43 +95,48 @@
     },
     {
       "number": "5-4",
-      "path": "../python_test/figures/pdh_wiring.png",
+      "path": "../python_test/figures/runtime_pi.png",
       "file": "第五章_实验设计与验证.md"
     },
     {
       "number": "5-5",
-      "path": "../python_test/figures/pdh_manual.png",
+      "path": "../python_test/figures/pdh_wiring.png",
       "file": "第五章_实验设计与验证.md"
     },
     {
       "number": "5-6",
-      "path": "../python_test/figures/pdh_auto.png",
+      "path": "../python_test/figures/pdh_manual.png",
       "file": "第五章_实验设计与验证.md"
     },
     {
       "number": "5-7",
-      "path": "../python_test/figures/pdh_restart_boundary.png",
+      "path": "../python_test/figures/pdh_auto.png",
       "file": "第五章_实验设计与验证.md"
     },
     {
       "number": "5-8",
-      "path": "../python_test/figures/scalo_calibration.png",
+      "path": "../python_test/figures/pdh_restart_boundary.png",
       "file": "第五章_实验设计与验证.md"
     },
     {
       "number": "5-9",
-      "path": "../python_test/figures/scalo_cancel_boundary.png",
+      "path": "../python_test/figures/scalo_calibration.png",
       "file": "第五章_实验设计与验证.md"
     },
     {
       "number": "5-10",
+      "path": "../python_test/figures/scalo_cancel_boundary.png",
+      "file": "第五章_实验设计与验证.md"
+    },
+    {
+      "number": "5-11",
       "path": "../python_test/figures/optical_workflow_reuse.png",
       "file": "第五章_实验设计与验证.md"
     }
   ],
-  "figure_count": 25,
-  "numbered_tables": 13,
-  "visual_references": 85,
+  "figure_count": 26,
+  "numbered_tables": 14,
+  "visual_references": 89,
   "research_traceability": {
     "RQ1": {
       "question": "1.4.1",
@@ -224,6 +229,6 @@
     60,
     61
   ],
-  "explicit_section_references": 76,
+  "explicit_section_references": 79,
   "errors": []
 }

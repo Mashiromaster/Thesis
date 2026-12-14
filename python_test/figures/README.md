@@ -201,3 +201,11 @@
 [PNG](optical_workflow_reuse.png) · [SVG](optical_workflow_reuse.svg) · [PDF](optical_workflow_reuse.pdf)
 
 对应依据：[optical_workflow_reuse_layout](../reports/optical_workflow_reuse_layout.json)
+
+## 带积分状态的运行时重配与自动复位对照
+
+![带积分状态的运行时重配与自动复位对照](runtime_pi.png)
+
+[PNG](runtime_pi.png) · [SVG](runtime_pi.svg) · [PDF](runtime_pi.pdf)
+
+对应依据：[runtime_pi](../reports/runtime_pi.json)

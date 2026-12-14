@@ -400,6 +400,80 @@ def runtime_reconfiguration():
     save(fig,"runtime_aba","固定 RTL 中 A→B→A 拓扑切换与配置回读",["runtime_aba","runtime_propagation"])
 
 
+def runtime_pi_reconfiguration():
+    from runtime_pi import ARCHIVE, CASES, CLOCK_NS, REPORT, SAMPLE_OFFSET_NS, load_trace
+
+    traces = {name: load_trace(ARCHIVE / f"{name}.csv.gz") for name in CASES}
+    report = json.loads(REPORT.read_text())
+    transitions, result = report["transitions"], report["return_to_a"]
+    lo, hi = result["cycles"]
+    t = (np.arange(len(traces["retain"])) * CLOCK_NS + SAMPLE_OFFSET_NS) / 1000
+    labels = {"retain": "切换：保留积分", "reset": "切换：显式复位", "always_a": "始终选中 FIR"}
+    colors = {"retain": COLORS[0], "reset": COLORS[1], "always_a": ".42"}
+
+    def values(name, field, window):
+        return np.array([r[field] for r in traces[name][window]])
+
+    fig, axes = plt.subplots(4, 1, figsize=(8.2, 8.4),
+                             gridspec_kw={"height_ratios": [1, 2, 2, 1.55]})
+    view = slice(320, 1480)
+    axes[0].step(t[view], values("retain", "marker", view), where="post", color=COLORS[0])
+    axes[0].set_yticks([0, 1], ["A · FIR", "B · IIR"])
+    axes[0].set_ylim(-.23, 1.23)
+    style(axes[0], "(a) 路由切换与自动复位窗口", ylabel="PI 输入源")
+    for axis in axes[:2]:
+        for event in transitions:
+            axis.axvspan(t[event["reset_assert_cycle"]], t[event["reset_release_cycle"]],
+                         color=COLORS[1], alpha=.15)
+            axis.axvline(t[event["pid_input_cycle"]], linestyle=":", color=".46", linewidth=.8)
+        axis.set_xlim(t[view.start], t[view.stop-1])
+    note(axes[0], "虚线为 PID 输入源切换；阴影只表示复位组的 16 周期自动复位。")
+
+    for name in ("always_a", "retain", "reset"):
+        axes[1].step(t[view], values(name, "integral", view)/2**24, where="post",
+                     label=labels[name], color=colors[name],
+                     linestyle="--" if name == "always_a" else "-",
+                     linewidth=.8 if name == "always_a" else 1.4,
+                     zorder=3 if name == "always_a" else 2)
+    axes[1].legend(ncol=3)
+    style(axes[1], "(b) 48 位积分寄存器的时序演化", ylabel="积分状态 / 输出码等效值")
+    note(axes[1], "积分寄存器除以 2²⁴ 显示为输出码等效值。三组在首次切换前重合，复位组随后从零重新积分。")
+
+    event = transitions[0]
+    c = event["commit_cycle"]
+    start, end = event["monitor_gate_cycles"]
+    window = slice(c-8, c+46)
+    sample_cycles = np.arange(window.start, window.stop)
+    after_commit = (sample_cycles-c)*CLOCK_NS
+    axes[2].axvspan((start-c)*CLOCK_NS, (end-c)*CLOCK_NS, color=COLORS[1], alpha=.15)
+    for name in ("retain", "reset"):
+        axes[2].step(after_commit, values(name, "monitor", window), where="post",
+                     label=labels[name], color=colors[name])
+    axes[2].axvline((start-c)*CLOCK_NS, linestyle=":", color=".46", linewidth=.8)
+    axes[2].axvline(0, linestyle=":", color=".46", linewidth=.8)
+    resumes = event["monitor_first_nonzero_after_gate_cycle"]
+    axes[2].axvline((resumes-c)*CLOCK_NS, linestyle=":", color=COLORS[1], linewidth=.8)
+    axes[2].legend(ncol=2)
+    style(axes[2], "(c) 首次切换的监测输出", xlabel="相对提交周期的时间 / ns", ylabel="监测输出 / 码")
+    retain_step, reset_step = (str(event["entry_step_lsb"][name]).replace("-", "−")
+                               for name in ("retain", "reset"))
+    note(axes[2], f"阴影为监测口的复位门控区间，橙色虚线为首个非零样本（提交后 {(resumes-c)*CLOCK_NS} ns）。")
+    note(axes[2], f"门控开始时，保留组与复位组同一时标的相邻变化为 {retain_step} 和 {reset_step} 码。")
+
+    returned = slice(lo, hi)
+    delta = values("retain", "monitor", returned) - values("always_a", "monitor", returned)
+    axes[3].step(t[returned], delta, where="post", color=COLORS[0])
+    if delta.max()-delta.min() < 4:
+        axes[3].set_yticks(np.unique(delta))
+        axes[3].set_ylim(delta.min()-.45, delta.max()+.45)
+    axes[3].set_xlim(t[lo], t[hi-1])
+    style(axes[3], "(d) 返回 FIR 后保留组相对始终选 FIR 的输出差", ylabel="输出差 / LSB")
+    note(axes[3], "128 点窗口内 PID 输入完全一致，保留组的偏差由积分历史产生；纵轴放大显示。")
+    save(fig, "runtime_pi", "带积分状态的运行时重配与自动复位对照", ["runtime_pi"])
+    CATALOG[-1].update({"source_commit": report["source_commit"],
+                        "evidence_root": "experiments/runtime_pi"})
+
+
 def boundary_figures():
     d=load("pdh_restart_retained");fresh=load("pdh_restart_fresh");reset=load("pdh_restart_reset")
     t=d["time_ns"]/1000;q=slice(9000,23000)
@@ -570,7 +644,7 @@ def make_all(selected=None):
     configure()
     CATALOG.clear()
     WAVEFORM_LAYOUTS.clear()
-    functions=(generators,cordics,dds_control,fir,iir,mixer_and_linear,scaler_unwrap,pid,router,pdh,scalo,parameter_ram,runtime_reconfiguration,pdh_wiring,boundary_figures,system_architecture,agent_gateway,research_overview)
+    functions=(generators,cordics,dds_control,fir,iir,mixer_and_linear,scaler_unwrap,pid,router,pdh,scalo,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,agent_gateway,research_overview)
     previous=json.loads((ROOT/"figures/catalog.json").read_text()) if selected else []
     for fn in functions:
         if not selected or fn.__name__ in selected: fn()
