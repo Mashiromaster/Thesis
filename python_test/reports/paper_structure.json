@@ -1,10 +1,15 @@
 {
   "passed": true,
   "chapters": 6,
-  "sections": 177,
+  "sections": 178,
   "figures": [
     {
       "number": "1-1",
+      "path": "../python_test/figures/research_roadmap.png",
+      "file": "第一章_绪论.md"
+    },
+    {
+      "number": "1-2",
       "path": "../python_test/figures/system_architecture.png",
       "file": "第一章_绪论.md"
     },
@@ -80,12 +85,12 @@
     },
     {
       "number": "5-2",
-      "path": "../python_test/figures/runtime_aba.png",
+      "path": "../python_test/figures/iir_stability_boundary.png",
       "file": "第五章_实验设计与验证.md"
     },
     {
       "number": "5-3",
-      "path": "../python_test/figures/pdh_manual.png",
+      "path": "../python_test/figures/runtime_aba.png",
       "file": "第五章_实验设计与验证.md"
     },
     {
@@ -95,12 +100,12 @@
     },
     {
       "number": "5-5",
-      "path": "../python_test/figures/pdh_auto.png",
+      "path": "../python_test/figures/pdh_manual.png",
       "file": "第五章_实验设计与验证.md"
     },
     {
       "number": "5-6",
-      "path": "../python_test/figures/scalo_calibration.png",
+      "path": "../python_test/figures/pdh_auto.png",
       "file": "第五章_实验设计与验证.md"
     },
     {
@@ -110,16 +115,51 @@
     },
     {
       "number": "5-8",
-      "path": "../python_test/figures/scalo_cancel_boundary.png",
+      "path": "../python_test/figures/scalo_calibration.png",
       "file": "第五章_实验设计与验证.md"
     },
     {
       "number": "5-9",
-      "path": "../python_test/figures/iir_stability_boundary.png",
+      "path": "../python_test/figures/scalo_cancel_boundary.png",
+      "file": "第五章_实验设计与验证.md"
+    },
+    {
+      "number": "5-10",
+      "path": "../python_test/figures/optical_workflow_reuse.png",
       "file": "第五章_实验设计与验证.md"
     }
   ],
-  "figure_count": 23,
+  "figure_count": 25,
+  "numbered_tables": 13,
+  "visual_references": 85,
+  "research_traceability": {
+    "RQ1": {
+      "question": "1.4.1",
+      "contribution": "1.5.1",
+      "validation": [
+        "5.3"
+      ],
+      "conclusion": "6.2.1"
+    },
+    "RQ2": {
+      "question": "1.4.2",
+      "contribution": "1.5.2",
+      "validation": [
+        "5.4",
+        "5.5",
+        "5.6"
+      ],
+      "conclusion": "6.2.2"
+    },
+    "RQ3": {
+      "question": "1.4.3",
+      "contribution": "1.5.3",
+      "validation": [
+        "5.7"
+      ],
+      "conclusion": "6.2.3"
+    }
+  },
   "bibliography_entries": 61,
   "cited_references": [
     1,
@@ -184,6 +224,6 @@
     60,
     61
   ],
-  "explicit_section_references": 54,
+  "explicit_section_references": 76,
   "errors": []
 }

@@ -224,5 +224,23 @@
       "agent_gateway_layout"
     ],
     "png_sha256": "4150bd3cbdca5384d88474d125f6c123ce82a876688a0057e357871368defa0b"
+  },
+  {
+    "id": "research_roadmap",
+    "title": "研究问题、技术路线与验证依据",
+    "cases": [
+      "research_roadmap_layout"
+    ],
+    "png_sha256": "7865d536e838e72b2a652074a3766643d253501e43f5f2bcbe4494050a13cd40",
+    "evidence_type": "research_framework"
+  },
+  {
+    "id": "optical_workflow_reuse",
+    "title": "PDH 与双光梳本振校准的资源复用与控制交接",
+    "cases": [
+      "optical_workflow_reuse_layout"
+    ],
+    "png_sha256": "5c09985d71f25e66d218de977ba39bdfad6a36dd1e9cc24ee5c5aaf5e6dcc7b4",
+    "evidence_type": "archived_workflow_comparison"
   }
 ]

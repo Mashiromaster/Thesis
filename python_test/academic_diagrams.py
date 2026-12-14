@@ -113,6 +113,59 @@ class Diagram:
                       for k, v in self.nodes.items()}, "connections": self.edges}
 
 
+def research_roadmap_figure():
+    d = Diagram(103)
+    d.box("aim", 3, 89, 154, 10, "在既有 FPGA 资源上重组光学控制流程", "#F4F4F4")
+    columns = (
+        ("rq1", 3, PALE_BLUE, BLUE, "RQ1　拓扑重配\n何时切换信号源？",
+         "数据与布尔控制互联\n影子提交与传播",
+         "82 场景功能基准\n固定 RTL 往返切换"),
+        ("rq2", 55.5, PALE_GREEN, GREEN, "RQ2　流程复用\n如何完成反馈交接？",
+         "共享运算与路由\n专用状态机",
+         "PDH 与 SCALO\n接线、波形与状态对照"),
+        ("rq3", 108, PALE_ORANGE, ORANGE, "RQ3　辅助配置\n如何核对执行结果？",
+         "物理量映射与工具约束\n批准、执行与分级回执",
+         "受控模型响应测试\n独立只读 MCP 请求"),
+    )
+    for key, x, fill, color, question, method, evidence in columns:
+        d.box(key, x, 66, 49, 15, question, fill, border=color)
+        d.box(key+"_method", x, 38, 49, 17, method, fill, border=color)
+        d.box(key+"_evidence", x, 9, 49, 18, evidence, border=color)
+        d.edge(("aim", "bottom", (x+24.5-3)/154), (key, "top"), color=color)
+        d.edge((key, "bottom"), (key+"_method", "top"), color=color)
+        d.edge((key+"_method", "bottom"), (key+"_evidence", "top"), color=color)
+    return d.fig, d.check()
+
+
+def optical_reuse_figure():
+    d = Diagram(119)
+    columns = (
+        ("pdh", 5, PALE_BLUE, BLUE, "PDH 扫描捕获",
+         "功率支路供捕获判定\n同步解调误差供 PID",
+         "幅度、时间门限标定\n扫描识别共振区间",
+         "暂停扫描相位累加器\n解除 PID 复位"),
+        ("scalo", 86, PALE_GREEN, GREEN, "双光梳本振校准",
+         "反 CORDIC 相位供频偏估计\n指定 FIR 输出供 PID",
+         "相位差分与窗口累加\n更新本振偏置",
+         "等待校正在链路中传播\n解除指定反馈复位"),
+    )
+    for key, x, fill, color, title, observe, decide, handoff in columns:
+        d.box(key, x, 104, 69, 10, title, fill, border=color)
+        d.box(key+"_observe", x, 80, 69, 15, observe, border=color)
+        d.box(key+"_decide", x, 56, 69, 15, decide, fill, border=color)
+        d.box(key+"_handoff", x, 32, 69, 15, handoff, fill, border=color)
+        d.edge((key, "bottom"), (key+"_observe", "top"), color=color)
+        d.edge((key+"_observe", "bottom"), (key+"_decide", "top"), color=color)
+        d.edge((key+"_decide", "bottom"), (key+"_handoff", "top"), color=color)
+    d.box("common", 5, 5, 150, 13,
+          "共享既有资源：相位累加、混频、FIR、PID 等运算模块\n以及数据／布尔控制互联与寄存器接口", "#F4F4F4")
+    for key, x, _, color, *_ in columns:
+        d.edge(("common", "top", (x+34.5-5)/150), (key+"_handoff", "bottom"),
+               color=color, dashed=True)
+    d.text(80, 24, "虚线表示复用，不是物理连线", size=8.1)
+    return d.fig, d.check()
+
+
 def system_figure():
     d = Diagram(115)
     d.box("task", 3, 94, 27, 15, "用户意图\n实验任务", PALE_ORANGE)

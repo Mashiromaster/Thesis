@@ -1,6 +1,6 @@
 # 论文图件与数据索引
 
-波形来自归档 RTL 数据；PDH 接线图来自归档配置。各图提供可用于论文排版的矢量版本。
+波形来自归档 RTL 数据；接线、流程对照和技术路线图的依据见各自说明。各图提供可用于论文排版的矢量版本。
 
 ## DDS 正弦、余弦与扫描锯齿波的 RTL 仿真
 
@@ -185,3 +185,19 @@
 [PNG](agent_gateway.png) · [SVG](agent_gateway.svg) · [PDF](agent_gateway.pdf)
 
 对应依据：[agent_gateway_layout](../reports/agent_gateway_layout.json)
+
+## 研究问题、技术路线与验证依据
+
+![研究问题、技术路线与验证依据](research_roadmap.png)
+
+[PNG](research_roadmap.png) · [SVG](research_roadmap.svg) · [PDF](research_roadmap.pdf)
+
+对应依据：[research_roadmap_layout](../reports/research_roadmap_layout.json)
+
+## PDH 与双光梳本振校准的资源复用与控制交接
+
+![PDH 与双光梳本振校准的资源复用与控制交接](optical_workflow_reuse.png)
+
+[PNG](optical_workflow_reuse.png) · [SVG](optical_workflow_reuse.svg) · [PDF](optical_workflow_reuse.pdf)
+
+对应依据：[optical_workflow_reuse_layout](../reports/optical_workflow_reuse_layout.json)

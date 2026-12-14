@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check chapter references, numbered figures, bibliography and generated text."""
+"""Check the research thread, numbered references, bibliography and generated text."""
 
 import json
 from pathlib import Path
@@ -20,13 +20,15 @@ def audit():
                 if key in sections: errors.append(f"Duplicate section {key}")
                 sections[key]={"file":name,"line":n}
     figures=[]
+    tables=[]
+    visual_references=[]
     cross_references=0
     citations=set()
     for name,text in chapter_text.items():
         lines=text.splitlines()
         for n,line in enumerate(lines):
             # Count explicit section references, not numbers within equations.
-            for ref in re.findall(r"(?:第\s*|见\s*)(\d+\.\d+(?:\.\d+)?)\s*节",line):
+            for ref in re.findall(r"(?:第\s*|(?:见|按|如)\s*)(\d+\.\d+(?:\.\d+)?)\s*节",line):
                 cross_references+=1
                 if ref not in sections: errors.append(f"{name}:{n+1}: missing section {ref}")
             image=re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)",line)
@@ -37,6 +39,11 @@ def audit():
                 caption=re.match(r"图 (\d+-\d+)\s",following)
                 if not caption: errors.append(f"{name}:{n+1}: image needs numbered caption")
                 else: figures.append({"number":caption[1],"path":image[2],"file":name})
+            table_caption=re.match(r"表 (\d+-\d+)\s",line)
+            if table_caption and next((x for x in lines[n+1:] if x.strip()),"").startswith("|"):
+                tables.append({"number":table_caption[1],"file":name,"line":n+1})
+            visual_references.extend((kind,number,name,n+1) for kind,number in
+                                     re.findall(r"([图表])\s*(\d+-\d+)",line))
         prose=re.sub(r"`[^`]*`","",text)
         for group in re.findall(r"\[(\d+(?:\s*[,，–-]\s*\d+)*)\]",prose):
             for part in re.split("[,，]", group):
@@ -66,18 +73,44 @@ def audit():
         errors.append("Bibliography must contain 61 distinct DOI records")
     if sum(r["type"]=="journal-article" for r in records)!=60 or sum(r["type"]=="proceedings-article" for r in records)!=1:
         errors.append("Bibliography must retain 60 journal articles and the original ReAct conference paper")
-    figure_ids=[x["number"] for x in figures]
-    if len(set(figure_ids))!=len(figure_ids): errors.append("Duplicate figure numbers")
-    for chapter in range(1,7):
-        actual=[int(x.split("-")[1]) for x in figure_ids if x.startswith(str(chapter)+"-")]
-        if actual!=list(range(1,len(actual)+1)): errors.append(f"Nonconsecutive figures in chapter {chapter}")
+    known={}
+    for kind,entries in (("图",figures),("表",tables)):
+        ids=[x["number"] for x in entries]
+        known[kind]=set(ids)
+        if len(known[kind])!=len(ids): errors.append(f"Duplicate {kind} numbers")
+        for chapter,filename in enumerate(CHAPTERS,1):
+            actual=[x["number"] for x in entries if x["file"]==filename]
+            expected=[f"{chapter}-{n}" for n in range(1,len(actual)+1)]
+            if actual!=expected: errors.append(f"Nonconsecutive {kind} in chapter {chapter}: {actual}")
+    for kind,number,name,line in visual_references:
+        if number not in known[kind]: errors.append(f"{name}:{line}: missing {kind} {number}")
+
+    # The same three questions should appear in the introduction, validation and conclusion.
+    intro,validation,conclusion=(chapter_text[CHAPTERS[i]] for i in (0,4,5))
+    table_questions=re.findall(r"^\|\s*(RQ[123])\b",intro,re.M)
+    if table_questions!=["RQ1","RQ2","RQ3"]: errors.append("The contribution table must list RQ1, RQ2 and RQ3 in order")
+    traceability={}
+    for q in range(1,4):
+        label=f"RQ{q}"
+        question=f"1.4.{q}"
+        contribution=f"1.5.{q}"
+        answer=f"6.2.{q}"
+        evidence=re.findall(rf"^## (5\.\d+) [^\n]*（{label}）$",validation,re.M)
+        if not re.search(rf"^### {re.escape(question)} {label}[：:]",intro,re.M):
+            errors.append(f"Missing research-question heading: {label}")
+        if contribution not in sections or not evidence:
+            errors.append(f"Missing contribution or validation section: {label}")
+        if not re.search(rf"^### {re.escape(answer)} {label}[：:]",conclusion,re.M):
+            errors.append(f"Missing conclusion heading: {label}")
+        traceability[label]={"question":question,"contribution":contribution,"validation":evidence,"conclusion":answer}
     for name,text in generated().items():
         if (THESIS/name).read_text()!=text: errors.append(f"Generated manuscript is stale: {name}")
     catalog=json.loads((THESIS.parent/"python_test/figures/catalog.json").read_text())
     if {Path(x["path"]).stem for x in figures}!={x["id"] for x in catalog}:
         errors.append("Manuscript figure paths differ from the figure catalog")
     report={"passed":not errors,"chapters":len(CHAPTERS),"sections":len(sections),
-      "figures":figures,"figure_count":len(figures),"bibliography_entries":len(numbers),
+      "figures":figures,"figure_count":len(figures),"numbered_tables":len(tables),
+      "visual_references":len(visual_references),"research_traceability":traceability,"bibliography_entries":len(numbers),
       "cited_references":sorted(citations),"explicit_section_references":cross_references,"errors":errors}
     return report
 

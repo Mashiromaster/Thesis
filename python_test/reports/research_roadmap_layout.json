@@ -1,0 +1,320 @@
+{
+  "passed": true,
+  "print_width_mm": 156,
+  "print_height_mm": 100.425,
+  "minimum_font_pt": 8.6,
+  "caption_location": "Numbered caption in manuscript below image; no global title inside artwork.",
+  "chapter_labels": "omitted consistently",
+  "checks": {
+    "text_within_node_boxes": true,
+    "node_boxes_disjoint": true,
+    "connector_lines_clear_of_text": true,
+    "connectors_outside_box_interiors": true,
+    "named_ports_on_exact_box_boundaries": true,
+    "orthogonal_connectors": true
+  },
+  "nodes": {
+    "aim": {
+      "bounds": [
+        3,
+        89,
+        154,
+        10
+      ],
+      "text": "在既有 FPGA 资源上重组光学控制流程"
+    },
+    "rq1": {
+      "bounds": [
+        3,
+        66,
+        49,
+        15
+      ],
+      "text": "RQ1　拓扑重配\n何时切换信号源？"
+    },
+    "rq1_method": {
+      "bounds": [
+        3,
+        38,
+        49,
+        17
+      ],
+      "text": "数据与布尔控制互联\n影子提交与传播"
+    },
+    "rq1_evidence": {
+      "bounds": [
+        3,
+        9,
+        49,
+        18
+      ],
+      "text": "82 场景功能基准\n固定 RTL 往返切换"
+    },
+    "rq2": {
+      "bounds": [
+        55.5,
+        66,
+        49,
+        15
+      ],
+      "text": "RQ2　流程复用\n如何完成反馈交接？"
+    },
+    "rq2_method": {
+      "bounds": [
+        55.5,
+        38,
+        49,
+        17
+      ],
+      "text": "共享运算与路由\n专用状态机"
+    },
+    "rq2_evidence": {
+      "bounds": [
+        55.5,
+        9,
+        49,
+        18
+      ],
+      "text": "PDH 与 SCALO\n接线、波形与状态对照"
+    },
+    "rq3": {
+      "bounds": [
+        108,
+        66,
+        49,
+        15
+      ],
+      "text": "RQ3　辅助配置\n如何核对执行结果？"
+    },
+    "rq3_method": {
+      "bounds": [
+        108,
+        38,
+        49,
+        17
+      ],
+      "text": "物理量映射与工具约束\n批准、执行与分级回执"
+    },
+    "rq3_evidence": {
+      "bounds": [
+        108,
+        9,
+        49,
+        18
+      ],
+      "text": "受控模型响应测试\n独立只读 MCP 请求"
+    }
+  },
+  "connections": [
+    {
+      "source": [
+        "aim",
+        "bottom",
+        0.1590909090909091
+      ],
+      "target": [
+        "rq1",
+        "top"
+      ],
+      "points": [
+        [
+          27.5,
+          89
+        ],
+        [
+          27.5,
+          81
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "rq1",
+        "bottom"
+      ],
+      "target": [
+        "rq1_method",
+        "top"
+      ],
+      "points": [
+        [
+          27.5,
+          66
+        ],
+        [
+          27.5,
+          55
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "rq1_method",
+        "bottom"
+      ],
+      "target": [
+        "rq1_evidence",
+        "top"
+      ],
+      "points": [
+        [
+          27.5,
+          38
+        ],
+        [
+          27.5,
+          27
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "aim",
+        "bottom",
+        0.5
+      ],
+      "target": [
+        "rq2",
+        "top"
+      ],
+      "points": [
+        [
+          80.0,
+          89
+        ],
+        [
+          80.0,
+          81
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "rq2",
+        "bottom"
+      ],
+      "target": [
+        "rq2_method",
+        "top"
+      ],
+      "points": [
+        [
+          80.0,
+          66
+        ],
+        [
+          80.0,
+          55
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "rq2_method",
+        "bottom"
+      ],
+      "target": [
+        "rq2_evidence",
+        "top"
+      ],
+      "points": [
+        [
+          80.0,
+          38
+        ],
+        [
+          80.0,
+          27
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "aim",
+        "bottom",
+        0.8409090909090909
+      ],
+      "target": [
+        "rq3",
+        "top"
+      ],
+      "points": [
+        [
+          132.5,
+          89
+        ],
+        [
+          132.5,
+          81
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "rq3",
+        "bottom"
+      ],
+      "target": [
+        "rq3_method",
+        "top"
+      ],
+      "points": [
+        [
+          132.5,
+          66
+        ],
+        [
+          132.5,
+          55
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "rq3_method",
+        "bottom"
+      ],
+      "target": [
+        "rq3_evidence",
+        "top"
+      ],
+      "points": [
+        [
+          132.5,
+          38
+        ],
+        [
+          132.5,
+          27
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    }
+  ],
+  "evidence_type": "research_framework",
+  "evidence": [
+    "latest_revision/results/rtl_replay.json",
+    "latest_revision/results/reports/runtime_aba.json",
+    "reports/pdh_auto.json",
+    "reports/scalo_calibration.json",
+    "latest_revision/results/software_suite.json",
+    "latest_revision/results/mcp_stdio.json"
+  ]
+}

@@ -462,6 +462,32 @@ def boundary_figures():
     save(fig,"iir_stability_boundary","IIR 量化极点与长阶跃、零输入状态",["iir_pole_sweep","iir_long_1000","iir_long_10000000","iir_unitroot_seeded"])
 
 
+def research_overview():
+    from academic_diagrams import optical_reuse_figure, research_roadmap_figure
+
+    diagrams = (
+        (research_roadmap_figure, "research_roadmap", "研究问题、技术路线与验证依据",
+         {"evidence_type": "research_framework",
+          "evidence": ["latest_revision/results/rtl_replay.json",
+                       "latest_revision/results/reports/runtime_aba.json",
+                       "reports/pdh_auto.json", "reports/scalo_calibration.json",
+                       "latest_revision/results/software_suite.json", "latest_revision/results/mcp_stdio.json"]}),
+        (optical_reuse_figure, "optical_workflow_reuse", "PDH 与双光梳本振校准的资源复用与控制交接",
+         {"evidence_type": "archived_workflow_comparison",
+          "source_commit": "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c",
+          "source": "paper_audit/sources/env.py",
+          "configurations": ["setup_pdh", "setup_sclo"],
+          "evidence": ["reports/pdh_configuration.json", "reports/pdh_auto.json", "reports/scalo_calibration.json"]}),
+    )
+    for builder, name, title, provenance in diagrams:
+        fig, layout = builder()
+        report = name+"_layout"
+        (ROOT/"reports"/(report+".json")).write_text(
+            json.dumps({**layout, **provenance}, ensure_ascii=False, indent=2)+"\n")
+        save(fig, name, title, [report], layout=False)
+        CATALOG[-1]["evidence_type"] = provenance["evidence_type"]
+
+
 def system_architecture():
     from academic_diagrams import system_figure
     fig,layout=system_figure()
@@ -544,7 +570,7 @@ def make_all(selected=None):
     configure()
     CATALOG.clear()
     WAVEFORM_LAYOUTS.clear()
-    functions=(generators,cordics,dds_control,fir,iir,mixer_and_linear,scaler_unwrap,pid,router,pdh,scalo,parameter_ram,runtime_reconfiguration,pdh_wiring,boundary_figures,system_architecture,agent_gateway)
+    functions=(generators,cordics,dds_control,fir,iir,mixer_and_linear,scaler_unwrap,pid,router,pdh,scalo,parameter_ram,runtime_reconfiguration,pdh_wiring,boundary_figures,system_architecture,agent_gateway,research_overview)
     previous=json.loads((ROOT/"figures/catalog.json").read_text()) if selected else []
     for fn in functions:
         if not selected or fn.__name__ in selected: fn()
@@ -553,7 +579,7 @@ def make_all(selected=None):
         merged=[changed.pop(entry["id"],entry) for entry in previous]
         merged.extend(changed.values());CATALOG[:]=merged
     (ROOT/"figures/catalog.json").write_text(json.dumps(CATALOG,ensure_ascii=False,indent=2)+"\n")
-    gallery=["# 论文图件与数据索引","","波形来自归档 RTL 数据；PDH 接线图来自归档配置。各图提供可用于论文排版的矢量版本。",""]
+    gallery=["# 论文图件与数据索引","","波形来自归档 RTL 数据；接线、流程对照和技术路线图的依据见各自说明。各图提供可用于论文排版的矢量版本。",""]
     for entry in CATALOG:
         name=entry["id"]
         gallery += ["## "+entry["title"],"",f"![{entry['title']}]({name}.png)","",f"[PNG]({name}.png) · [SVG]({name}.svg) · [PDF]({name}.pdf)","","对应依据："+"、".join(f"[{c}](../reports/{c}.json)" for c in entry["cases"]),""]

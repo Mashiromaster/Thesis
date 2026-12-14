@@ -1,0 +1,291 @@
+{
+  "passed": true,
+  "print_width_mm": 156,
+  "print_height_mm": 116.025,
+  "minimum_font_pt": 8.1,
+  "caption_location": "Numbered caption in manuscript below image; no global title inside artwork.",
+  "chapter_labels": "omitted consistently",
+  "checks": {
+    "text_within_node_boxes": true,
+    "node_boxes_disjoint": true,
+    "connector_lines_clear_of_text": true,
+    "connectors_outside_box_interiors": true,
+    "named_ports_on_exact_box_boundaries": true,
+    "orthogonal_connectors": true
+  },
+  "nodes": {
+    "pdh": {
+      "bounds": [
+        5,
+        104,
+        69,
+        10
+      ],
+      "text": "PDH 扫描捕获"
+    },
+    "pdh_observe": {
+      "bounds": [
+        5,
+        80,
+        69,
+        15
+      ],
+      "text": "功率支路供捕获判定\n同步解调误差供 PID"
+    },
+    "pdh_decide": {
+      "bounds": [
+        5,
+        56,
+        69,
+        15
+      ],
+      "text": "幅度、时间门限标定\n扫描识别共振区间"
+    },
+    "pdh_handoff": {
+      "bounds": [
+        5,
+        32,
+        69,
+        15
+      ],
+      "text": "暂停扫描相位累加器\n解除 PID 复位"
+    },
+    "scalo": {
+      "bounds": [
+        86,
+        104,
+        69,
+        10
+      ],
+      "text": "双光梳本振校准"
+    },
+    "scalo_observe": {
+      "bounds": [
+        86,
+        80,
+        69,
+        15
+      ],
+      "text": "反 CORDIC 相位供频偏估计\n指定 FIR 输出供 PID"
+    },
+    "scalo_decide": {
+      "bounds": [
+        86,
+        56,
+        69,
+        15
+      ],
+      "text": "相位差分与窗口累加\n更新本振偏置"
+    },
+    "scalo_handoff": {
+      "bounds": [
+        86,
+        32,
+        69,
+        15
+      ],
+      "text": "等待校正在链路中传播\n解除指定反馈复位"
+    },
+    "common": {
+      "bounds": [
+        5,
+        5,
+        150,
+        13
+      ],
+      "text": "共享既有资源：相位累加、混频、FIR、PID 等运算模块\n以及数据／布尔控制互联与寄存器接口"
+    }
+  },
+  "connections": [
+    {
+      "source": [
+        "pdh",
+        "bottom"
+      ],
+      "target": [
+        "pdh_observe",
+        "top"
+      ],
+      "points": [
+        [
+          39.5,
+          104
+        ],
+        [
+          39.5,
+          95
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "pdh_observe",
+        "bottom"
+      ],
+      "target": [
+        "pdh_decide",
+        "top"
+      ],
+      "points": [
+        [
+          39.5,
+          80
+        ],
+        [
+          39.5,
+          71
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "pdh_decide",
+        "bottom"
+      ],
+      "target": [
+        "pdh_handoff",
+        "top"
+      ],
+      "points": [
+        [
+          39.5,
+          56
+        ],
+        [
+          39.5,
+          47
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "scalo",
+        "bottom"
+      ],
+      "target": [
+        "scalo_observe",
+        "top"
+      ],
+      "points": [
+        [
+          120.5,
+          104
+        ],
+        [
+          120.5,
+          95
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "scalo_observe",
+        "bottom"
+      ],
+      "target": [
+        "scalo_decide",
+        "top"
+      ],
+      "points": [
+        [
+          120.5,
+          80
+        ],
+        [
+          120.5,
+          71
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "scalo_decide",
+        "bottom"
+      ],
+      "target": [
+        "scalo_handoff",
+        "top"
+      ],
+      "points": [
+        [
+          120.5,
+          56
+        ],
+        [
+          120.5,
+          47
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "common",
+        "top",
+        0.23
+      ],
+      "target": [
+        "pdh_handoff",
+        "bottom"
+      ],
+      "points": [
+        [
+          39.5,
+          18
+        ],
+        [
+          39.5,
+          32
+        ]
+      ],
+      "dashed": true,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "common",
+        "top",
+        0.77
+      ],
+      "target": [
+        "scalo_handoff",
+        "bottom"
+      ],
+      "points": [
+        [
+          120.5,
+          18
+        ],
+        [
+          120.5,
+          32
+        ]
+      ],
+      "dashed": true,
+      "both_directions": false
+    }
+  ],
+  "evidence_type": "archived_workflow_comparison",
+  "source_commit": "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c",
+  "source": "paper_audit/sources/env.py",
+  "configurations": [
+    "setup_pdh",
+    "setup_sclo"
+  ],
+  "evidence": [
+    "reports/pdh_configuration.json",
+    "reports/pdh_auto.json",
+    "reports/scalo_calibration.json"
+  ]
+}

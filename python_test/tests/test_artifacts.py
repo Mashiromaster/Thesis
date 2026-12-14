@@ -10,6 +10,8 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
+sys.path.insert(0,str(ROOT.parent/"tools"))
+from audit_thesis import audit as audit_manuscript
 from cases import SPECS,all_cases
 from models import MODELS
 from models.fixed import signed,unsigned
@@ -94,7 +96,7 @@ class SimulationEvidence(unittest.TestCase):
 
     def test_figures_have_sources_and_export_formats(self):
         catalog=json.loads((ROOT/"figures/catalog.json").read_text())
-        self.assertEqual(len(catalog),23)
+        self.assertEqual(len(catalog),25)
         for entry in catalog:
             for ext in ("png","svg","pdf"):
                 self.assertGreater((ROOT/"figures"/(entry["id"]+"."+ext)).stat().st_size,1000)
@@ -111,6 +113,21 @@ class SimulationEvidence(unittest.TestCase):
         parts=["摘要.md","目录.md","第一章_绪论.md","第二章_硬件架构与数字控制实现.md","第三章_上位机软件设计.md","第四章_Agent辅助设计系统.md","第五章_实验设计与验证.md","第六章_总结与展望.md","参考文献.md"]
         expected="# 基于 FPGA的智能微纳光学控制系统\n\n"+"\n\n".join((thesis/f).read_text().strip() for f in parts)+"\n"
         self.assertEqual((thesis/"全文.md").read_text(),expected)
+
+    def test_core_questions_link_methods_validation_and_conclusion(self):
+        report=audit_manuscript()
+        self.assertTrue(report["passed"],report["errors"])
+        self.assertEqual({q:record["validation"] for q,record in report["research_traceability"].items()},
+                         {"RQ1":["5.3"],"RQ2":["5.4","5.5","5.6"],"RQ3":["5.7"]})
+
+    def test_new_diagrams_are_layout_checked_and_traceable(self):
+        for name in ("research_roadmap","optical_workflow_reuse"):
+            with self.subTest(diagram=name):
+                report=json.loads((ROOT/"reports"/(name+"_layout.json")).read_text())
+                self.assertTrue(report["passed"])
+                self.assertTrue(all(report["checks"].values()))
+                for source in report["evidence"]+([report["source"]] if "source" in report else []):
+                    self.assertTrue((ROOT/source).is_file(),source)
 
 
 if __name__=="__main__": unittest.main()
