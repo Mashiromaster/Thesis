@@ -1,0 +1,289 @@
+{
+  "passed": true,
+  "evidence_type": "numerical_plant_and_separate_rtl_replay",
+  "physical_measurement": false,
+  "toolchain": {
+    "ghdl": "GHDL 6.0.0 (6.0.0.r0.ge589c698c) [Dunoon edition]",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0"
+  },
+  "artifact_sha256": {
+    "toolchain.json": "c9b8de0def50b1d1f5a028c129f465a2b58d158458b375d52782acfecaedbed6",
+    "traces.csv.gz": "5126f0635288477f704b5518a36ee7018a6ac5134a0ae6d86314c1f38dd09161",
+    "handoff_stimulus.txt.gz": "ae41b6790a84c9cb6dda604e154c921a95692d13ba39c82f49bfe849e274e98d",
+    "handoff_rtl.csv.gz": "8fd3654b8fb7c8ac68b1c80f234099f254a3d94d3eb4832396be9fd4f15bd75c"
+  },
+  "plant_model_sha256": "2ca37b4422e8b67d8e7f44704ce7feb9fb2814cc2498e0935e87407fccea3af8",
+  "model_parameters": {
+    "cavity": {
+      "fsr_hz": 1500000000.0,
+      "hwhm_hz": 100000,
+      "modulation_hz": 5000000,
+      "modulation_index": 0.25,
+      "incident_watts": 0.001
+    },
+    "dt": 4e-07,
+    "end_s": 0.004,
+    "control_filter_hz": 40000,
+    "power_filter_hz": 25000,
+    "actuator_pole_hz": 6000,
+    "actuator_hz_per_v": 1000000.0,
+    "dac_volts_per_code": 5e-05,
+    "baseband_code_per_watt": 20000000.0,
+    "power_zero_watts": 0.0005,
+    "capture_watts": 0.00016,
+    "loss_watts": 0.00055,
+    "enter_cycles": 3749,
+    "loss_cycles": 14999,
+    "scan_amplitude_code": 6000,
+    "scan_period_s": 0.001,
+    "p_word": 32768,
+    "i_word": 310000,
+    "pi_limit_code": 16000,
+    "true_lock_hz": 5000,
+    "true_lock_hold_s": 6e-05
+  },
+  "case_settings": {
+    "nominal": {
+      "use_pi": true,
+      "phase_deg": 90,
+      "delay_s": 3.2e-06,
+      "ram_watts": 0,
+      "dac_limit_code": 10000
+    },
+    "open_loop": {
+      "use_pi": false,
+      "phase_deg": 90,
+      "delay_s": 3.2e-06,
+      "ram_watts": 0,
+      "dac_limit_code": 10000
+    },
+    "wrong_phase": {
+      "use_pi": true,
+      "phase_deg": 270,
+      "delay_s": 3.2e-06,
+      "ram_watts": 0,
+      "dac_limit_code": 10000
+    },
+    "long_delay": {
+      "use_pi": true,
+      "phase_deg": 90,
+      "delay_s": 0.00025,
+      "ram_watts": 0,
+      "dac_limit_code": 10000
+    },
+    "ram_bias": {
+      "use_pi": true,
+      "phase_deg": 90,
+      "delay_s": 3.2e-06,
+      "ram_watts": 4.5e-05,
+      "dac_limit_code": 10000
+    },
+    "range_limit": {
+      "use_pi": true,
+      "phase_deg": 90,
+      "delay_s": 3.2e-06,
+      "ram_watts": 0,
+      "dac_limit_code": 550
+    }
+  },
+  "register_word_mapping": {
+    "kp_code_per_code": 0.5,
+    "ki_code_per_code_per_second": 9022.187441587448,
+    "fpga_clock_hz": 250000000,
+    "integrator_update_hz": 125000000.0,
+    "manual_enter_code": -6800,
+    "manual_loss_code": 1000
+  },
+  "analysis": {
+    "tail_window_s": [
+      0.0024,
+      0.004
+    ],
+    "disturbance_step_time_s": 0.00125,
+    "disturbance_step_hz": 28000,
+    "scenario_rms_reduction_db": 15.86819029983687,
+    "half_time_step_s": 2e-07,
+    "half_time_step_nominal": {
+      "first_enable_s": 0.00034879999999999997,
+      "feedback_release_events": [
+        0.00034879999999999997
+      ],
+      "feedback_loss_events": [],
+      "first_qualified_s": 0.000534,
+      "step_to_qualified_s": 0.0002183999999999999,
+      "step_peak_abs_hz": 27319.450514287913,
+      "final_enable": true,
+      "qualified_at_end": true,
+      "tail_qualified_fraction": 1.0,
+      "tail_mean_hz": -530.8691047992844,
+      "tail_rms_hz": 890.0909321314915,
+      "tail_mean_err_code": 26.053375,
+      "tail_dac_clipped_fraction": 0.0
+    },
+    "scope": "Deterministic residual, not a noise PSD, linewidth or capture-probability measurement."
+  },
+  "optics": {
+    "max_field_difference_local_vs_roundtrip": 0.00019557337112646882,
+    "max_rf_demodulation_difference_w": 6.776263578034403e-20,
+    "max_rf_dc_difference_w": 3.2526065174565133e-19,
+    "three_tone_slope_error_percent": 0.00023679246965446765,
+    "discriminator_w_per_hz": -2.440936225848828e-09,
+    "discriminator_code_per_hz": -0.04881872451697656,
+    "local_discriminator_code_per_hz": -0.0487982789459583,
+    "symmetric_linear_range_hz_at_5_percent": 22900.0
+  },
+  "linear": {
+    "nominal": {
+      "crossover_hz": 2031.9230990073358,
+      "phase_margin_deg": 100.10106981775306,
+      "searched_band_hz": [
+        5.0,
+        500000.00000000006
+      ],
+      "single_pole_approx_at_crossover_error_percent": 9.996015126750125e-09,
+      "additional_delay_margin_s": 0.0001368450053091957,
+      "sensitivity_db_at_200_hz": -18.945703544022127
+    },
+    "long_delay": {
+      "crossover_hz": 2031.9230990074227,
+      "phase_margin_deg": -80.43123368285836,
+      "searched_band_hz": [
+        5.0,
+        500000.00000000006
+      ],
+      "single_pole_approx_at_crossover_error_percent": 9.99598182005558e-09,
+      "additional_delay_margin_s": -0.00010995499469080998,
+      "sensitivity_db_at_200_hz": -18.63741078491348
+    }
+  },
+  "cases": {
+    "nominal": {
+      "first_enable_s": 0.0003492,
+      "feedback_release_events": [
+        0.0003492
+      ],
+      "feedback_loss_events": [],
+      "first_qualified_s": 0.0005336,
+      "step_to_qualified_s": 0.00021799999999999988,
+      "step_peak_abs_hz": 27320.176212751354,
+      "final_enable": true,
+      "qualified_at_end": true,
+      "tail_qualified_fraction": 1.0,
+      "tail_mean_hz": -531.0012889739887,
+      "tail_rms_hz": 890.1164383873091,
+      "tail_mean_err_code": 26.056,
+      "tail_dac_clipped_fraction": 0.0
+    },
+    "open_loop": {
+      "first_enable_s": 0.0003492,
+      "feedback_release_events": [
+        0.0003492
+      ],
+      "feedback_loss_events": [],
+      "first_qualified_s": 0.0020315999999999997,
+      "step_to_qualified_s": 0.0007815999999999997,
+      "step_peak_abs_hz": 7589.339828219832,
+      "final_enable": true,
+      "qualified_at_end": false,
+      "tail_qualified_fraction": 0.5845,
+      "tail_mean_hz": -4477.812006803966,
+      "tail_rms_hz": 5531.670927109763,
+      "tail_mean_err_code": 216.10925,
+      "tail_dac_clipped_fraction": 0.0
+    },
+    "wrong_phase": {
+      "first_enable_s": 0.0003492,
+      "feedback_release_events": [
+        0.0003492
+      ],
+      "feedback_loss_events": [
+        0.0005648
+      ],
+      "first_qualified_s": null,
+      "step_to_qualified_s": null,
+      "step_peak_abs_hz": 7589.339827393218,
+      "final_enable": false,
+      "qualified_at_end": false,
+      "tail_qualified_fraction": 0.0,
+      "tail_mean_hz": -4477.812006803966,
+      "tail_rms_hz": 5531.670927109763,
+      "tail_mean_err_code": -216.10925,
+      "tail_dac_clipped_fraction": 0.0
+    },
+    "long_delay": {
+      "first_enable_s": 0.0005964,
+      "feedback_release_events": [
+        0.0005964
+      ],
+      "feedback_loss_events": [],
+      "first_qualified_s": null,
+      "step_to_qualified_s": null,
+      "step_peak_abs_hz": 72218.36273083928,
+      "final_enable": true,
+      "qualified_at_end": false,
+      "tail_qualified_fraction": 0.04475,
+      "tail_mean_hz": 9190.05717158196,
+      "tail_rms_hz": 63726.259070700115,
+      "tail_mean_err_code": -275.795,
+      "tail_dac_clipped_fraction": 0.0
+    },
+    "ram_bias": {
+      "first_enable_s": 0.0003492,
+      "feedback_release_events": [
+        0.0003492
+      ],
+      "feedback_loss_events": [],
+      "first_qualified_s": null,
+      "step_to_qualified_s": null,
+      "step_peak_abs_hz": 46385.887569916595,
+      "final_enable": true,
+      "qualified_at_end": false,
+      "tail_qualified_fraction": 0.0,
+      "tail_mean_hz": 18523.069529264318,
+      "tail_rms_hz": 18538.854817153915,
+      "tail_mean_err_code": 26.36575,
+      "tail_dac_clipped_fraction": 0.0
+    },
+    "range_limit": {
+      "first_enable_s": 1.52e-05,
+      "feedback_release_events": [
+        1.52e-05
+      ],
+      "feedback_loss_events": [],
+      "first_qualified_s": 0.0007032,
+      "step_to_qualified_s": null,
+      "step_peak_abs_hz": 25439.33982822018,
+      "final_enable": true,
+      "qualified_at_end": false,
+      "tail_qualified_fraction": 0.0,
+      "tail_mean_hz": 13372.187993196383,
+      "tail_rms_hz": 13760.959072787737,
+      "tail_mean_err_code": -640.29775,
+      "tail_dac_clipped_fraction": 1.0
+    }
+  },
+  "rtl_replay": {
+    "source_macro_slice": [
+      827,
+      885
+    ],
+    "start_s": 0.00033079999999999996,
+    "macro_handoff_s": 0.0003492,
+    "first_below_cycle": 800,
+    "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+    "source_sha256": {
+      "packages/mypak.vhdl": "019b8fc72ee8c870f44d9919e6b8f38b3dde827411405af936b595184d5a92a9",
+      "modules/pdh_state_machine/pdh_state_machine.vhdl": "fba5d4175e58efd796992720abba35a30e697a730b4970a8f2412c203bb12519",
+      "modules/pid_controller/pid_controller.vhdl": "4c4c70bef438eeeae9054620130806f16801d5c51f2446e73aa3d2d3a84ddf2c"
+    },
+    "testbench_sha256": "9551a778ea6f871972d2cc6862aa8ed5188b670515513c9bcc4827e0b6a0494b",
+    "first_release_cycle": 4550,
+    "first_below_to_release_cycles": 3750,
+    "macro_minus_rtl_release_s": 2.0000000000000486e-07,
+    "clock_s": 4e-09,
+    "compared_port_samples": 17400,
+    "mismatch_samples": 0,
+    "scope": "Off-line manual mode RTL port replay using held power/scan codes; no feedback into optical solver."
+  }
+}

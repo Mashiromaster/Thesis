@@ -103,12 +103,28 @@ def audit():
             choice["PDHFSM_IN_POWER"] == "FIR2_OUT" and choice["PID_IN"] == "FIR_OUT" and
             pdh["events"]["time_calibration_done"]["cycle"] < pdh["events"]["pid_takeover"]["cycle"] and
             border["checks"]["pdh_retained_old_threshold"], "PDH paths, timing, or restart controls failed")
-    add("A1", "RQ2", ["2.4.6", "3.5.2"], ["5.4.1", "5.4.5", "5.4.6"],
-        [pdh_path, commands_path, border_path],
+    optical_loop_path = "reports/pdh_closed_loop.json"
+    optical = read(optical_loop_path)
+    scenarios = optical["cases"]
+    replay = optical["rtl_replay"]
+    nominal, opened, ram = (scenarios[n] for n in ("nominal", "open_loop", "ram_bias"))
+    require("A1", optical["evidence_type"] == "numerical_plant_and_separate_rtl_replay" and
+            not optical["physical_measurement"] and optical["passed"] and
+            replay["source_commit"] == PINNED and replay["mismatch_samples"] == 0 and
+            replay["first_below_to_release_cycles"] == optical["model_parameters"]["enter_cycles"]+1 and
+            nominal["first_enable_s"] == opened["first_enable_s"] and nominal["qualified_at_end"] and
+            not any(c["qualified_at_end"] for n, c in scenarios.items() if n != "nominal") and
+            ram["final_enable"] and optical["linear"]["nominal"]["phase_margin_deg"] > 0 >
+            optical["linear"]["long_delay"]["phase_margin_deg"],
+            "PDH numerical and RTL evidence (not a physical measurement) no longer supports the stated contrast")
+    add("A1", "RQ2", ["1.3.3", "2.4.6", "3.5.2"], ["5.4.1", "5.4.5", "5.4.6", "5.4.7"],
+        [pdh_path, commands_path, border_path, optical_loop_path],
         {"data_routes": routes["data_routes"], "control_routes": routes["control_routes"],
          "handoff_cycle": pdh["events"]["pid_takeover"]["cycle"],
-         "restart_measurement_done": border["findings"]["pdh_retained"]["measurement_done_at_enable"]},
-        "PDH 归档配置、端口时序和边界行为，不是板卡或光路记录。")
+         "restart_measurement_done": border["findings"]["pdh_retained"]["measurement_done_at_enable"],
+         "model_cases": len(scenarios), "model_rms_closed_hz": nominal["tail_rms_hz"],
+         "model_rms_open_hz": opened["tail_rms_hz"], "rtl_replayed_port_samples": replay["compared_port_samples"]},
+        "PDH 归档路由、RTL 回放及假定参数的光学对象；不是板卡或光路实测。")
 
     scalo_path, study_path = "reports/scalo_calibration.json", "reports/scalo_study.json"
     scalo = read(scalo_path)
@@ -184,7 +200,7 @@ def audit():
                 set(row["design_sections"]) <= all_sections, "Broken design/verification section link")
 
     missing = [("实现时序及资源", ["5.8.2"]), ("板级", ["5.8.1", "5.8.3"]),
-               ("光学闭环", ["5.4.7", "5.5.5"]), ("人机任务与新 RTL", ["5.7.4"])]
+               ("光学闭环", ["5.4.8", "5.5.5"]), ("人机任务与新 RTL", ["5.7.4"])]
     for name, sections in missing:
         require("chapter5", set(sections) <= headings, f"Missing protocol sections: {name}")
     artifacts = sorted({path for row in entries for path in row["evidence"]})

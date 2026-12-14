@@ -1,7 +1,7 @@
 {
   "passed": true,
   "scope": "Waveform legends and explanatory text are placed in separate strips outside data axes; diagram artwork is handled separately.",
-  "figure_count": 23,
+  "figure_count": 25,
   "figures": {
     "generator_chain": {
       "passed": true,
@@ -1069,6 +1069,113 @@
       "figure_size_inches": [
         8.0,
         9.819
+      ]
+    },
+    "pdh_optical_loop": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 6,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "5% 线性误差范围",
+            "反射直流功率",
+            "捕获功率门限",
+            "同步解调误差"
+          ],
+          "notes": [
+            "灰区仅为近零点斜率的适用范围，不等于功率捕获区间。"
+          ],
+          "legend_columns": 3,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [
+            "失谐容差",
+            "保持扫描偏置，不反馈",
+            "保持扫描偏置，PI 闭环",
+            "PID 解除复位",
+            "首次满足锁定判据"
+          ],
+          "notes": [
+            "两组解除复位的时刻相同；锁定按真实失谐进入容差并持续至少 60 μs 判定。"
+          ],
+          "legend_columns": 3,
+          "information_strip": true
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "legend_labels": [
+            "失谐容差",
+            "保持扫描偏置，不反馈",
+            "保持扫描偏置，PI 闭环",
+            "频率阶跃"
+          ],
+          "notes": [
+            "对照组仍保留扫描偏置；图中不是实验测得的频率噪声。"
+          ],
+          "legend_columns": 3,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        10.72
+      ]
+    },
+    "pdh_loop_boundaries": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 6,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "两组幅值重合"
+          ],
+          "notes": [
+            "竖虚线：离散小信号模型的交越约 2.03 kHz。"
+          ],
+          "legend_columns": 1,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [
+            "3.2 μs 延迟",
+            "250 μs 延迟"
+          ],
+          "notes": [
+            "相位裕度属于假设执行器与链路；不用于报告板级带宽。"
+          ],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "legend_labels": [
+            "标称闭环",
+            "长延迟",
+            "等效 RAM 偏置"
+          ],
+          "notes": [
+            "长延迟组持续振荡；RAM 组的误差均值与标称组相近，但真实失谐不同。"
+          ],
+          "legend_columns": 3,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        10.1
       ]
     }
   }

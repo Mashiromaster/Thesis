@@ -2,9 +2,9 @@
   "results": [
     {
       "file": "全文.md",
-      "math_expressions": 481,
-      "rendered": 481,
-      "images": 28
+      "math_expressions": 506,
+      "rendered": 506,
+      "images": 30
     },
     {
       "file": "摘要.md",
@@ -14,8 +14,8 @@
     },
     {
       "file": "第一章_绪论.md",
-      "math_expressions": 114,
-      "rendered": 114,
+      "math_expressions": 115,
+      "rendered": 115,
       "images": 2
     },
     {
@@ -32,9 +32,9 @@
     },
     {
       "file": "第五章_实验设计与验证.md",
-      "math_expressions": 121,
-      "rendered": 121,
-      "images": 13
+      "math_expressions": 145,
+      "rendered": 145,
+      "images": 15
     },
     {
       "file": "第六章_总结与展望.md",

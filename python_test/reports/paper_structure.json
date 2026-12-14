@@ -1,7 +1,7 @@
 {
   "passed": true,
   "chapters": 6,
-  "sections": 180,
+  "sections": 181,
   "figures": [
     {
       "number": "1-1",
@@ -125,28 +125,38 @@
     },
     {
       "number": "5-10",
-      "path": "../python_test/figures/scalo_calibration.png",
+      "path": "../python_test/figures/pdh_optical_loop.png",
       "file": "第五章_实验设计与验证.md"
     },
     {
       "number": "5-11",
-      "path": "../python_test/figures/scalo_cancel_boundary.png",
+      "path": "../python_test/figures/pdh_loop_boundaries.png",
       "file": "第五章_实验设计与验证.md"
     },
     {
       "number": "5-12",
-      "path": "../python_test/figures/scalo_accuracy_convergence.png",
+      "path": "../python_test/figures/scalo_calibration.png",
       "file": "第五章_实验设计与验证.md"
     },
     {
       "number": "5-13",
+      "path": "../python_test/figures/scalo_cancel_boundary.png",
+      "file": "第五章_实验设计与验证.md"
+    },
+    {
+      "number": "5-14",
+      "path": "../python_test/figures/scalo_accuracy_convergence.png",
+      "file": "第五章_实验设计与验证.md"
+    },
+    {
+      "number": "5-15",
       "path": "../python_test/figures/optical_workflow_reuse.png",
       "file": "第五章_实验设计与验证.md"
     }
   ],
-  "figure_count": 28,
-  "numbered_tables": 17,
-  "visual_references": 98,
+  "figure_count": 30,
+  "numbered_tables": 18,
+  "visual_references": 102,
   "research_traceability": {
     "RQ1": {
       "question": "1.4.1",
@@ -239,7 +249,7 @@
     60,
     61
   ],
-  "explicit_section_references": 113,
+  "explicit_section_references": 116,
   "chapter5_evidence_chains": 9,
   "errors": []
 }

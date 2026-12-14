@@ -272,5 +272,25 @@
     "png_sha256": "dd1165da47e17932c9018e498175e4e586bdb01360f89d7161e6536532f2005c",
     "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
     "evidence_root": "experiments/scalo_study"
+  },
+  {
+    "id": "pdh_optical_loop",
+    "title": "PDH 光学鉴频、扫描交接与反馈对照",
+    "cases": [
+      "pdh_closed_loop"
+    ],
+    "png_sha256": "6d8731bc85a439edfaece846d768916ffa2ad1c8ce271a109ea8f67cdf27bbf4",
+    "evidence_type": "nonlinear_numerical_plant",
+    "evidence_root": "experiments/pdh_closed_loop"
+  },
+  {
+    "id": "pdh_loop_boundaries",
+    "title": "PDH 环路相位裕度与反例",
+    "cases": [
+      "pdh_closed_loop"
+    ],
+    "png_sha256": "e6af119e0428ddaa28c42d635f705718beed072396a6b07c401088faac4a12a4",
+    "evidence_type": "linearized_and_nonlinear_numerical_plant",
+    "evidence_root": "experiments/pdh_closed_loop"
   }
 ]

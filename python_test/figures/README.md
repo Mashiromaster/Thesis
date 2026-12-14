@@ -225,3 +225,19 @@
 [PNG](scalo_accuracy_convergence.png) · [SVG](scalo_accuracy_convergence.svg) · [PDF](scalo_accuracy_convergence.pdf)
 
 对应依据：[scalo_study](../reports/scalo_study.json)
+
+## PDH 光学鉴频、扫描交接与反馈对照
+
+![PDH 光学鉴频、扫描交接与反馈对照](pdh_optical_loop.png)
+
+[PNG](pdh_optical_loop.png) · [SVG](pdh_optical_loop.svg) · [PDF](pdh_optical_loop.pdf)
+
+对应依据：[pdh_closed_loop](../reports/pdh_closed_loop.json)
+
+## PDH 环路相位裕度与反例
+
+![PDH 环路相位裕度与反例](pdh_loop_boundaries.png)
+
+[PNG](pdh_loop_boundaries.png) · [SVG](pdh_loop_boundaries.svg) · [PDF](pdh_loop_boundaries.pdf)
+
+对应依据：[pdh_closed_loop](../reports/pdh_closed_loop.json)

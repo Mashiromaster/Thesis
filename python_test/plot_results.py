@@ -663,6 +663,94 @@ def pdh_wiring():
     CATALOG[-1]["evidence_type"]="archived_source_configuration"
 
 
+def pdh_optical_loop():
+    from pdh_closed_loop import REPORT, read_trace_cases
+    from pdh_plant import DEFAULTS, PRESETS, STEP_S, detector_readings, loop_gain
+
+    report = json.loads(REPORT.read_text())
+    traces = read_trace_cases()
+    p = DEFAULTS
+    c = p.cavity
+    fig, axes = plt.subplots(3, 1, figsize=(8, 7.9))
+    x = np.linspace(-300e3, 300e3, 601)
+    dc, error = detector_readings(c.reflected_tones(x), c.incident_watts, np.pi/2)
+    span = report["optics"]["symmetric_linear_range_hz_at_5_percent"]/1000
+    ax = axes[0]
+    right = ax.twinx()
+    ax.axvspan(-span, span, color=".83", alpha=.48, label="5% 线性误差范围")
+    ax.plot(x/1000, dc*1e6, color=COLORS[0], label="反射直流功率")
+    ax.axhline(p.capture_watts*1e6, color=COLORS[0], linestyle=":", label="捕获功率门限")
+    right.plot(x/1000, error*1e6, color=COLORS[1], label="同步解调误差")
+    right.set_ylabel("解调误差 / μW")
+    proxies, labels = ax.get_legend_handles_labels()
+    extra, extra_labels = right.get_legend_handles_labels()
+    ax.legend(proxies+extra, labels+extra_labels, ncol=2)
+    style(ax, "(a) 反射功率判区间，解调误差辨方向", "真实失谐 / kHz", "反射功率 / μW")
+    note(ax, "灰区仅为近零点斜率的适用范围，不等于功率捕获区间。")
+
+    picked = (("open_loop", "保持扫描偏置，不反馈", COLORS[1], "--"),
+              ("nominal", "保持扫描偏置，PI 闭环", COLORS[0], "-"))
+    gate = report["cases"]["nominal"]["first_enable_s"]
+    qualified = report["cases"]["nominal"]["first_qualified_s"]
+    for ax, interval, title in (
+            (axes[1], (0, 1.15), "(b) 相同扫描触发，失谐演化不同"),
+            (axes[2], (1.16, 4), "(c) 注入 +28 kHz 阶跃后，闭环重新满足判据")):
+        tol = p.true_lock_hz/1000
+        ax.axhspan(-tol, tol, color=".83", alpha=.48, label="失谐容差")
+        for name, label, color, line in picked:
+            trace = traces[name]
+            ax.plot(1000*trace["time_s"], trace["detuning_hz"]/1000, color=color,
+                    linestyle=line, label=label)
+        if ax is axes[1]:
+            ax.axvline(1000*gate, linestyle=":", color=".43", label="PID 解除复位")
+            ax.axvline(1000*qualified, linestyle="-.", color=COLORS[2], label="首次满足锁定判据")
+            ax.set_ylim(-145, 12)
+        else:
+            ax.axvline(1000*STEP_S, linestyle=":", color=".43", label="频率阶跃")
+            ax.set_ylim(-24, 34)
+        ax.set_xlim(*interval)
+        ax.legend(ncol=3)
+        style(ax, title, "距扫描起点 / ms", "真实失谐 / kHz")
+    note(axes[1], "两组解除复位的时刻相同；锁定按真实失谐进入容差并持续至少 60 μs 判定。")
+    note(axes[2], "对照组仍保留扫描偏置；图中不是实验测得的频率噪声。")
+    save(fig, "pdh_optical_loop", "PDH 光学鉴频、扫描交接与反馈对照", ["pdh_closed_loop"])
+    CATALOG[-1].update({"evidence_type":"nonlinear_numerical_plant", "evidence_root":"experiments/pdh_closed_loop"})
+
+    fig, axes = plt.subplots(3, 1, figsize=(8, 7.8))
+    f = np.geomspace(120., 6500., 500)
+    nom, late = [loop_gain(f, PRESETS[name]) for name in ("nominal", "long_delay")]
+    crossing = report["linear"]["nominal"]["crossover_hz"]/1000
+    axes[0].semilogx(f/1000, 20*np.log10(np.abs(nom)),
+                     color=COLORS[0], label="两组幅值重合")
+    axes[0].axhline(0, color=".5", linestyle=":")
+    for ax in axes[:2]:
+        ax.axvline(crossing, linestyle=":", color=".42")
+    axes[0].legend()
+    style(axes[0], "(a) 改变纯延迟，不改变单位增益交越频率", "频率 / kHz", "环路增益 / dB")
+    note(axes[0], f"竖虚线：离散小信号模型的交越约 {crossing:.2f} kHz。")
+    axes[1].semilogx(f/1000, np.unwrap(np.angle(nom))*180/np.pi, color=COLORS[0], label="3.2 μs 延迟")
+    axes[1].semilogx(f/1000, np.unwrap(np.angle(late))*180/np.pi, color=COLORS[1], label="250 μs 延迟")
+    axes[1].axhline(-180, color=".5", linestyle=":")
+    axes[1].legend(ncol=2)
+    style(axes[1], "(b) 延迟增加使交越处的相位裕度由正变负", "频率 / kHz", "展开相位 / °")
+    note(axes[1], "相位裕度属于假设执行器与链路；不用于报告板级带宽。")
+
+    ax = axes[2]
+    for name, label, color, line in (("nominal", "标称闭环", COLORS[0], "-"),
+                                     ("long_delay", "长延迟", COLORS[1], "--"),
+                                     ("ram_bias", "等效 RAM 偏置", COLORS[3], "-.")):
+        trace = traces[name]
+        ax.plot(1000*trace["time_s"], trace["detuning_hz"]/1000, color=color, linestyle=line, label=label)
+    ax.set_xlim(.7, 4)
+    ax.set_ylim(-105, 130)
+    ax.legend(ncol=3)
+    style(ax, "(c) 振荡和鉴频零点偏移是两类不同的失锁风险", "距扫描起点 / ms", "真实失谐 / kHz")
+    note(ax, "长延迟组持续振荡；RAM 组的误差均值与标称组相近，但真实失谐不同。")
+    save(fig, "pdh_loop_boundaries", "PDH 环路相位裕度与反例", ["pdh_closed_loop"])
+    CATALOG[-1].update({"evidence_type":"linearized_and_nonlinear_numerical_plant",
+                        "evidence_root":"experiments/pdh_closed_loop"})
+
+
 def scalo():
     d=load("scalo_calibration");q=slice(160,2200)
     fig,axes=plt.subplots(3,1,figsize=(8,7.8))
@@ -782,7 +870,7 @@ def make_all(selected=None):
     configure()
     CATALOG.clear()
     WAVEFORM_LAYOUTS.clear()
-    functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,scalo,scalo_accuracy_convergence,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,agent_gateway,research_overview)
+    functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,pdh_optical_loop,scalo,scalo_accuracy_convergence,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,agent_gateway,research_overview)
     previous=json.loads((ROOT/"figures/catalog.json").read_text()) if selected else []
     for fn in functions:
         if not selected or fn.__name__ in selected: fn()

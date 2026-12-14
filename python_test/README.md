@@ -72,7 +72,7 @@ python3 python_test/plot_results.py
 | `data/*.vcd.gz` | 仿真器直接生成的原始 VCD，gzip 无损压缩，可供 GTKWave 打开 |
 | `reports/*.json` | 比较样本数、差异、独立数学检查和原始数据校验和 |
 | `reports/*.log.gz` | 原始仿真命令和仿真器日志 |
-| `figures/` | 28 组 PNG、SVG、PDF 图件及来源清单（23 组波形／数值图、5 张架构、接线或流程图） |
+| `figures/` | 30 组 PNG、SVG、PDF 图件及来源清单（25 组波形／数值图、5 张架构、接线或流程图） |
 
 CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大于 64 位的总线为完整十六进制字符串，64 位控制总线使用精确整数。参数总线以 `parameter_id` 关联同名 `*_parameters.json`。`X` 原样保留初始化期间的不定值。
 
@@ -82,7 +82,7 @@ CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大
 
 ## 论文插图
 
-波形与数值图由 `waveform_layout.py` 为每个子图单独预留图例和说明区域。图例、暂停/复位说明、标定时刻与误差统计放在横轴标题下方；绘图区只保留数据曲线、阴影和事件标线。导出时按实际字体边界检查说明与绘图区、标题、坐标轴标签及其他说明是否重叠，23 幅图的结果保存在 [波形排版检查](reports/waveform_layout.json)。PNG、SVG 与 PDF 共用布局，重新运行 `plot_results.py` 即可从归档数据复现。
+波形与数值图由 `waveform_layout.py` 为每个子图单独预留图例和说明区域。图例、暂停/复位说明、标定时刻与误差统计放在横轴标题下方；绘图区只保留数据曲线、阴影和事件标线。导出时按实际字体边界检查说明与绘图区、标题、坐标轴标签及其他说明是否重叠，25 幅图的结果保存在 [波形排版检查](reports/waveform_layout.json)。PNG、SVG 与 PDF 共用布局，重新运行 `plot_results.py` 即可从归档数据复现。
 
 系统总图、智能体网关图与 PDH 接线图由 `academic_diagrams.py` 统一排版，采用 156 mm 原始印刷宽度、至少 8 pt 图内文字、正交连线和按方框边界计算的端点。全图图题保留在正文图片下方；图内仅保留功能标签、分层标记及必要子图说明。导出前检查真实字体边界、连线穿字和方框重叠，结果见 `reports/system_architecture_layout.json` 与 `reports/pdh_wiring_layout.json`。PNG、SVG、PDF 使用同一布局，PDF 以其原始宽度插入论文。
 
@@ -118,9 +118,13 @@ python3 tools/audit_thesis.py
 
 图 5-3 对比归档与共轭极点构造的离线 IIR 生成方法，用四组独立 RTL 仿真区分浮点分解、系数舍入、递归运算与输出取位误差。[报告](reports/iir_fixed_point.json) · [原始数据与复现步骤](experiments/iir_fixed_point/README.md)。运行 `python3 python_test/iir_experiment.py --check` 可从保留的波形重算指标；该补充组不计入 82 个基准场景。生成和筛查不改变上位机或 FPGA 行为。
 
+## PDH 数学对象与 FPGA 交接
+
+图 5-10、5-11 来自 [PDH 数学闭环与独立 RTL 回放](experiments/pdh_closed_loop/README.md)。[调研](experiments/pdh_closed_loop/PDH_理论与实验调研.md)给出光学鉴频与实验流程；[报告](reports/pdh_closed_loop.json)区分六组数学对象、基带定标、相位裕度与原版手动捕获门控的 4 ns 回放。运行 `python3 python_test/pdh_closed_loop.py --check` 可复核。没有上板、光学闭环实测或自动模式的数学整链试验。
+
 ## SCALO 数值精度与交接条件
 
-图 5-12 来自 [12 组 SCALO 补充对照](experiments/scalo_study/README.md)，使用 f2116d4 的原始状态机与累加器。[报告](reports/scalo_study.json) 区分直接相位输入与数字本振耦合、窗口建立与反馈释放，并记录量化、相位歧义、重触发和偏置回绕。运行 `python3 python_test/scalo_study.py --check` 可从归档激励和 VCD 重算；该组不并入 82 场景或旧边界场景。
+图 5-14 来自 [12 组 SCALO 补充对照](experiments/scalo_study/README.md)，使用 f2116d4 的原始状态机与累加器。[报告](reports/scalo_study.json) 区分直接相位输入与数字本振耦合、窗口建立与反馈释放，并记录量化、相位歧义、重触发和偏置回绕。运行 `python3 python_test/scalo_study.py --check` 可从归档激励和 VCD 重算；该组不并入 82 场景或旧边界场景。
 
 ## 带积分的运行时重配
 
@@ -147,6 +151,6 @@ python3 -m unittest discover -s python_test/tests -v
 - `boundary_validation.json` 汇总 584720 次端口、1241224 次内部状态比对（其中 719936 次为 IIR 递归状态）。CSV、VCD、激励、参数和仿真日志均按场景原名保存。
 - `agent_contracts.json` 为执行归档 Python 方法的隔离源码合约检查，覆盖 5 项调用路径。它使用替身对象，不是模型效果、手动 GUI 用时或实际设备试验。
 
-三类补充测试均保留原始设计提交与数据哈希。运行 `boundary_validation.py --audit-only` 从已有数据重算报告；该步骤不重跑 RTL。图 1-2 为源码架构图，图 5-2、图 5-9 和图 5-11 分别对应 IIR 数值边界、PDH 重启与 SCALO 撤销。图 1-1 和图 5-13 由 `plot_results.py --only research_overview` 生成，分别说明研究路线与两类应用对照。
+三类补充测试均保留原始设计提交与数据哈希。运行 `boundary_validation.py --audit-only` 从已有数据重算报告；该步骤不重跑 RTL。图 1-2 为源码架构图，图 5-2、图 5-9 和图 5-13 分别对应 IIR 数值边界、PDH 重启与 SCALO 撤销。图 1-1 和图 5-15 由 `plot_results.py --only research_overview` 生成，分别说明研究路线与两类应用对照。
 
-手动 GUI 与 Agent 的共同任务、成功等级和记录字段见 [对照协议](experiments/agent_gui_protocol.json)。论文第 5.7 节将协议和已经完成的运行时集成／MCP 测试分开。板级测量条件见第 5.8 节，光学评价见第 5.4.7 节和第 5.5.5 节。
+手动 GUI 与 Agent 的共同任务、成功等级和记录字段见 [对照协议](experiments/agent_gui_protocol.json)。论文第 5.7 节将协议和已经完成的运行时集成／MCP 测试分开。板级测量条件见第 5.8 节，实际光学评价见第 5.4.8 节和第 5.5.5 节。
