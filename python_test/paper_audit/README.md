@@ -23,7 +23,8 @@
 | Qt 串口 | §3.1.1 | 主窗口 QSerialPort→QtSerial；旧 env.py→uart.MySerial/pyserial |
 | PDH 归档接线与交接 | 图 5-6、§5.4.1 | [15 条路由核对](../reports/pdh_configuration.json)，功率、误差与执行器路径分开 |
 | PDH 波形解释力 | 图 5-7、图 5-8，§5.4.5–5.4.6 | 修正 sig_in 标签，增加 saw_input、扫描边界及[标定/接管事件](../reports/pdh_events.json) |
-| 两类光学流程复用 | 图 5-12，§5.6 | 对照归档脚本的端口连接、共享运算和专用状态规则 |
+| SCALO 精度、收敛与边界 | 图 5-12，§5.5.2–5.5.4 | [12 组 RTL 对照](../reports/scalo_study.json)；偏置缩放、观察窗、负向残差、半周歧义与重触发 |
+| 两类光学流程复用 | 图 5-13，§5.6 | 对照归档脚本的端口连接、共享运算和专用状态规则 |
 
 ## 材料类型
 

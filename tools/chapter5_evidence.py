@@ -110,7 +110,7 @@ def audit():
          "restart_measurement_done": border["findings"]["pdh_retained"]["measurement_done_at_enable"]},
         "PDH 归档配置、端口时序和边界行为，不是板卡或光路记录。")
 
-    scalo_path = "reports/scalo_calibration.json"
+    scalo_path, study_path = "reports/scalo_calibration.json", "reports/scalo_study.json"
     scalo = read(scalo_path)
     bias = scalo["analytic_checks"]["calibration_bias"]
     f = border["findings"]
@@ -118,9 +118,30 @@ def audit():
             scalo["analytic_checks"]["pid_handoff"]["passed"] and
             f["scalo_early"]["final_pid_reset"] == 0 and f["scalo_locking"]["final_pid_reset"] == 1,
             "SCALO bias, handoff or cancellation contrast failed")
-    add("A2", "RQ2", ["1.3.6", "2.4.6"], ["5.5.3", "5.5.4"], [scalo_path, border_path],
+    scalo_study = read(study_path)
+    c = scalo_study["cases"]
+    early, again = c["early_window"], c["retrigger"]
+    pos = c["ideal_lo_pos"]["measured_residual_slopes"]
+    neg = c["ideal_lo_neg"]["measured_residual_slopes"]
+    require("A2", scalo_study["source_commit"] == PINNED and scalo_study["passed"] and
+            len(c) == 12 and all(x["mismatches"] == 0 for x in c.values()) and
+            (scalo_study["difference_window"], scalo_study["fixed_divisor"]) == (255, 256) and
+            early["feedback_release_cycles"][0] < early["first_full_request_cycle"] and
+            early["requests"][0]["bias_code"] == -89 and early["final_bias_code"] == -89 and
+            pos == [2048, 8, 0, 0] and neg == [-2048, -8, -1, -1] and
+            c["half_pos"]["input_sha256"] == c["half_neg"]["input_sha256"] and
+            again["released_after_last_request_cycles"] == [79] and
+            c["bias_wrap"]["requests"][1]["bias_wrapped"], "SCALO quantization or timing evidence differs")
+    add("A2", "RQ2", ["1.3.6", "2.4.6"], ["5.5.2", "5.5.3", "5.5.4"],
+        [scalo_path, border_path, study_path],
         {"bias_correction_code": bias["observed_code"],
-         "bias_to_release_cycles": f["scalo_early"]["bias_to_release_cycles"]}, "指定相位输入及命令边沿。")
+         "bias_to_release_cycles": f["scalo_early"]["bias_to_release_cycles"],
+         "supplement_cases": len(c), "supplement_port_samples": sum(x["compared_port_samples"] for x in c.values()),
+         "supplement_internal_samples": sum(x["compared_internal_samples"] for x in c.values()),
+         "digital_residue_slopes": {"positive": pos, "negative": neg},
+         "early_gate_cycle": early["feedback_release_cycles"][0],
+         "full_window_command_cycle": early["first_full_request_cycle"]},
+        "指定数字相位与单位增益本振，固定等待不表示 PID 或光学闭环收敛。")
 
     env = "paper_audit/sources/env.py"
     source = ast.parse((EVIDENCE / env).read_text())

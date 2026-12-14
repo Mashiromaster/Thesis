@@ -135,13 +135,18 @@
     },
     {
       "number": "5-12",
+      "path": "../python_test/figures/scalo_accuracy_convergence.png",
+      "file": "第五章_实验设计与验证.md"
+    },
+    {
+      "number": "5-13",
       "path": "../python_test/figures/optical_workflow_reuse.png",
       "file": "第五章_实验设计与验证.md"
     }
   ],
-  "figure_count": 27,
-  "numbered_tables": 16,
-  "visual_references": 95,
+  "figure_count": 28,
+  "numbered_tables": 17,
+  "visual_references": 98,
   "research_traceability": {
     "RQ1": {
       "question": "1.4.1",
@@ -234,7 +239,7 @@
     60,
     61
   ],
-  "explicit_section_references": 114,
+  "explicit_section_references": 113,
   "chapter5_evidence_chains": 9,
   "errors": []
 }

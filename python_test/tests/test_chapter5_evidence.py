@@ -34,6 +34,19 @@ class Chapter5Evidence(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "S1"):
                 ledger.audit()
 
+    def test_scalo_audit_rejects_a_claim_of_exact_negative_convergence(self):
+        read = ledger.read
+
+        def changed(path):
+            content = read(path)
+            if path == "reports/scalo_study.json":
+                content["cases"]["ideal_lo_neg"]["measured_residual_slopes"][-1] = 0
+            return content
+
+        with patch.object(ledger, "read", side_effect=changed):
+            with self.assertRaisesRegex(ValueError, "A2"):
+                ledger.audit()
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,7 +1,7 @@
 {
   "passed": true,
   "scope": "Waveform legends and explanatory text are placed in separate strips outside data axes; diagram artwork is handled separately.",
-  "figure_count": 22,
+  "figure_count": 23,
   "figures": {
     "generator_chain": {
       "passed": true,
@@ -1017,6 +1017,58 @@
       "figure_size_inches": [
         8.0,
         9.761
+      ]
+    },
+    "scalo_accuracy_convergence": {
+      "passed": true,
+      "legend_and_notes_outside_plot": true,
+      "information_items_checked": 6,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "legend_labels": [
+            "本拍若触发可写入的校正码",
+            "提前触发",
+            "窗填满后触发"
+          ],
+          "notes": [
+            "竖虚线：第 417 拍，首次可用满窗。提前触发仅写入 −89 码，满窗后不会自动补偿。"
+          ],
+          "legend_columns": 3,
+          "information_strip": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "legend_labels": [
+            "初始 +2048 码/拍",
+            "初始 −2048 码/拍"
+          ],
+          "notes": [
+            "三条虚线为三次触发；正向残差到 0，负向停在 −1 码/拍。纵轴在 ±1 外为对数刻度。"
+          ],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "legend_labels": [
+            "仅触发一次",
+            "校准中重触发",
+            "两组均解除反馈复位"
+          ],
+          "notes": [
+            "第二次写入后只剩 79 拍；从首次触发至解除复位仍是 129 拍。"
+          ],
+          "legend_columns": 3,
+          "information_strip": true
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        9.819
       ]
     }
   }

@@ -2,6 +2,7 @@
 """Publication plots and diagrams built from retained traces and source records."""
 
 import csv
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -680,6 +681,78 @@ def scalo():
     save(fig,"scalo_calibration","SCALO 相位差分、滑动窗估计与本振校准",["scalo_calibration"])
 
 
+def scalo_accuracy_convergence():
+    from scalo_study import ARCHIVE, CLOCK_NS, REPORT, START
+
+    report = json.loads(REPORT.read_text())
+    cases = report["cases"]
+
+    def read_trace(name):
+        with gzip.open(ARCHIVE/f"{name}.csv.gz", "rt") as f:
+            rows = list(csv.DictReader(f))
+        return {key: np.array([int(row[key]) if row[key] else np.nan for row in rows])
+                for key in ("cycle", "diff", "sum", "bias")}
+
+    def time(cycles, origin):
+        return (cycles-origin)*CLOCK_NS/1000
+
+    fig, axes = plt.subplots(3, 1, figsize=(8, 7.4))
+    reference = read_trace("steady_pos")
+    view = slice(START, 744)
+    candidates = np.r_[0, reference["sum"][:-1]]//report["fixed_divisor"]
+    ax = axes[0]
+    ax.step(time(reference["cycle"][view], START), candidates[view], where="post",
+            label="本拍若触发可写入的校正码", color=COLORS[0])
+    first = cases["steady_pos"]["first_full_request_cycle"]
+    ax.axvline(time(first, START), linestyle=":", color=".45")
+    for name, label, marker, color in (("early_window", "提前触发", "s", COLORS[1]),
+                                        ("steady_pos", "窗填满后触发", "o", COLORS[2])):
+        req = cases[name]["requests"][0]
+        ax.plot(time(req["cycle"], START), req["bias_code"], marker=marker, color=color,
+                linestyle="None", label=label)
+    ax.set_ylim(-210, 16)
+    ax.legend(ncol=3)
+    style(ax, "(a) 同一频偏下，触发时刻决定校正量",
+          xlabel="距频偏阶跃 / μs", ylabel="校正量 / 码")
+    note(ax, "竖虚线：第 417 拍，首次可用满窗。提前触发仅写入 −89 码，满窗后不会自动补偿。")
+
+    ax = axes[1]
+    origin = cases["ideal_lo_pos"]["requests"][0]["cycle"]
+    view = slice(625, 1815)
+    for name, label, color in (("ideal_lo_pos", "初始 +2048 码/拍", COLORS[0]),
+                               ("ideal_lo_neg", "初始 −2048 码/拍", COLORS[1])):
+        trace = read_trace(name)
+        ax.step(time(trace["cycle"][view], origin), -trace["diff"][view], where="post",
+                color=color, label=label)
+    for req in cases["ideal_lo_pos"]["requests"]:
+        ax.axvline(time(req["cycle"], origin), linestyle=":", linewidth=.9, color=".54")
+    ax.set_yscale("symlog", linthresh=1)
+    ticks = [-2048, -8, -1, 0, 1, 8, 2048]
+    ax.set_yticks(ticks, labels=[f"{value:,}".replace("-", "−") for value in ticks])
+    ax.set_ylim(-4100, 4100)
+    ax.legend(ncol=2)
+    style(ax, "(b) SCALO 与累加器耦合后的残差平台",
+          xlabel="距首次触发 / μs", ylabel="残余步进 /（码/拍）")
+    note(ax, "三条虚线为三次触发；正向残差到 0，负向停在 −1 码/拍。纵轴在 ±1 外为对数刻度。")
+
+    ax = axes[2]
+    view = slice(680, 900)
+    repeat = read_trace("retrigger")
+    ax.step(time(reference["cycle"][view], origin), reference["bias"][view], where="post",
+            color=COLORS[0], label="仅触发一次")
+    ax.step(time(repeat["cycle"][view], origin), repeat["bias"][view], where="post",
+            color=COLORS[1], linestyle="--", label="校准中重触发")
+    ax.axvline(time(cases["retrigger"]["feedback_release_cycles"][0], origin), linestyle=":",
+               color=".45", label="两组均解除反馈复位")
+    ax.set_yticks([-384, -192, 0])
+    ax.legend(ncol=3)
+    style(ax, "(c) 重触发改变偏置，不重置释放计数",
+          xlabel="距首次触发 / μs", ylabel="本振偏置 / 码")
+    note(ax, "第二次写入后只剩 79 拍；从首次触发至解除复位仍是 129 拍。")
+    save(fig, "scalo_accuracy_convergence", "SCALO 窗口建立、重复校准与重触发边界", ["scalo_study"])
+    CATALOG[-1].update({"source_commit": report["source_commit"], "evidence_root": "experiments/scalo_study"})
+
+
 def parameter_ram():
     d=load("parameter_ram256_atomic");q=slice(180,520)
     raw=[int(x,16) for x in d["rtl_ram_data_out"]]
@@ -709,7 +782,7 @@ def make_all(selected=None):
     configure()
     CATALOG.clear()
     WAVEFORM_LAYOUTS.clear()
-    functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,scalo,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,agent_gateway,research_overview)
+    functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,scalo,scalo_accuracy_convergence,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,agent_gateway,research_overview)
     previous=json.loads((ROOT/"figures/catalog.json").read_text()) if selected else []
     for fn in functions:
         if not selected or fn.__name__ in selected: fn()

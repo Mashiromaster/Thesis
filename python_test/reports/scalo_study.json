@@ -1,0 +1,568 @@
+{
+  "passed": true,
+  "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+  "source_sha256": {
+    "packages/mypak.vhdl": "019b8fc72ee8c870f44d9919e6b8f38b3dde827411405af936b595184d5a92a9",
+    "modules/SCALO_state_machine/SCALO_state_machine.vhdl": "4574f9836e0f08fb21189158d8b351c6dd6667feb8a5f3ac84a0305851da1b32",
+    "modules/accumulator/accumulator.vhdl": "a9fc6861f64c027fa41b67c8c1e8068b93e8dc46fa95565dc013e3767200b53f"
+  },
+  "testbench_sha256": "e2931c8af055d2b8db341b117c66fa76077692603019224864a2f136df636545",
+  "toolchain": {
+    "ghdl": "GHDL 6.0.0 (6.0.0.r0.ge589c698c) [Dunoon edition]"
+  },
+  "artifact_sha256": {
+    "toolchain.json": "38c9f3c51feaa2ae036cd983b7eaf1db0d141fb6d58f1fa1cde7631d5babf237",
+    "steady_pos.txt.gz": "194d9c303f69ca2621d3b206123df811956d0c5a9c663ed50454a1a2d594dbed",
+    "steady_pos.vcd.gz": "02416dddce45cf9ecfad48522fbdb4625bf55ed4838b5b624dfb4adee47c6b21",
+    "steady_pos.csv.gz": "e6feece3976f35a09dd4ee4c6d1b09d3fa1e9e789d43e17716e2a44e965d99f2",
+    "steady_neg.txt.gz": "151422d365b742621b95d9a28bd676c5a5fe699af35f1afeb241c2f46e2ab255",
+    "steady_neg.vcd.gz": "86d9e673aa53c8fb636feec08dc5bf4d3bbd8c2f48f92d906b0e90eb4922d4c8",
+    "steady_neg.csv.gz": "ad31c9405f38f2d3e4a65e5b14abc6af3797f2b783c04001962687b9128e3409",
+    "early_window.txt.gz": "cfce5a4c6aa7f2bf0cd8bdfa25c4d5b361f096690b7ff87e052031d49f247a51",
+    "early_window.vcd.gz": "722a190856655424e2ac562d2782dd836bea491889c8a68faf1c6a53f2ebb97c",
+    "early_window.csv.gz": "83ebdbe484a3158d48d47f94ec6c16ece88c922abe97395bdb9d2af0b7583260",
+    "jitter.txt.gz": "796e1ce46c901b9c6d5401587df0739af779bcdf9848a60d049a058afac19368",
+    "jitter.vcd.gz": "55d4fc846a281855669b820c5b70d62db9dd9c429e89558632193586cc3915df",
+    "jitter.csv.gz": "24a1d1c7ddf613e38bc39a3d385bef5148e8880d478698b33550ab026f9bc382",
+    "phase_jump.txt.gz": "34b9f824f48503a7516be9509994728984631ad13bd05b1411d1f212d381816a",
+    "phase_jump.vcd.gz": "2a55f38a89c676cc60c14b39d032dc11cbe523bd65124a08454b841b84bda4a2",
+    "phase_jump.csv.gz": "10d469ba7d40cbfde50d2c3c06a6f205779f807eeb63040c8e4015abb58210b9",
+    "just_inside.txt.gz": "0d714535a044cc86d5291ce7c16812859c779ebf2186d3486b51b043efcd650e",
+    "just_inside.vcd.gz": "c1bd3c87f6f1b3bec5e59f8876acc2f62fe609cc52ff2a8cb44fc01234087e44",
+    "just_inside.csv.gz": "5583511ba73372c83d44c052393cf1baa84483cc33a3bf4e7219661be11c767c",
+    "half_pos.txt.gz": "387e0afc5f99ea45a1650182d55fcc6f91e018e96c68abc96c075f5d1b84f7b5",
+    "half_pos.vcd.gz": "2376e1c80f1c91d5f1f9f95e1b956610801704ef052dede038e985519661b786",
+    "half_pos.csv.gz": "e6c52abfb91d834ddefd7561b5cbc8b3b6ba36b5508e2c7291d8b26d04d07e8c",
+    "half_neg.txt.gz": "387e0afc5f99ea45a1650182d55fcc6f91e018e96c68abc96c075f5d1b84f7b5",
+    "half_neg.vcd.gz": "2376e1c80f1c91d5f1f9f95e1b956610801704ef052dede038e985519661b786",
+    "half_neg.csv.gz": "e6c52abfb91d834ddefd7561b5cbc8b3b6ba36b5508e2c7291d8b26d04d07e8c",
+    "retrigger.txt.gz": "8ed9d18d108025687cffa1d8b8401a6aa054d28fb4fec96272495272872b7fbe",
+    "retrigger.vcd.gz": "23e00b0240dcaec0d09ebe3c3769a74988760780d3d4a4087746989b2adc0c2a",
+    "retrigger.csv.gz": "52487829a0eeae257838a4fedf8807ee0764488297eadcd9333fdb751ace7309",
+    "bias_wrap.txt.gz": "6f83a7c61b3347f102c723b5bb25873267a36df0620b0d4bd45c327f2c04099a",
+    "bias_wrap.vcd.gz": "17b73e7d6e1f055e922f3acced6f817ed19c29b02356e942aab511d0e99abf98",
+    "bias_wrap.csv.gz": "4e7b18b644d4cd879fe14ff1cb9a59fd54202f5b35117e844d19ff80969f5167",
+    "ideal_lo_pos.txt.gz": "e8bb42e86e78474789719e16bd8309c030e72759c140fd2c5f4d63311a13e8e0",
+    "ideal_lo_pos.vcd.gz": "f58b3d1c1cd0a82ba68eae6b1ffb42553b6feccd3a658ab573158b5008e6b085",
+    "ideal_lo_pos.csv.gz": "64fa44683f965fbc4403806313e5fdd64d2d9c140c2d5ff7579227f40e0d8d83",
+    "ideal_lo_neg.txt.gz": "9972176b01e319cf79d164fd35014194db621ebcaad612b54ea15cd9cc1efcdb",
+    "ideal_lo_neg.vcd.gz": "a596e09e5f6807d41fedcfb03a8717369e33d3a64e509e5412b3bf6f02c82ff0",
+    "ideal_lo_neg.csv.gz": "7488b4ac679a278e917fe461bb2460228ece8463787d9c7278b2355f0e983f85"
+  },
+  "clock_ns": 4,
+  "sample_ns_within_cycle": 3,
+  "slope_starts_cycle": 160,
+  "difference_window": 255,
+  "fixed_divisor": 256,
+  "fast_lo_ratio": 8,
+  "hz_per_code_at_fast_lo": 3814.697265625,
+  "cases": {
+    "steady_pos": {
+      "mode": "forced_phase",
+      "true_initial_step": 192,
+      "stimulus_cycles": 1000,
+      "compared_port_samples": 1904,
+      "compared_internal_samples": 2856,
+      "mismatches": 0,
+      "requests": [
+        {
+          "cycle": 700,
+          "sampled_sum": -48960,
+          "bias_code": -192,
+          "unwrapped_bias_code": -192,
+          "bias_wrapped": false,
+          "fresh_differences": 255,
+          "raw_residual_codes": 0,
+          "raw_residual_hz": 0.0
+        }
+      ],
+      "feedback_release_cycles": [
+        829
+      ],
+      "feedback_reset_cycles": [
+        920
+      ],
+      "released_after_last_request_cycles": [
+        129
+      ],
+      "final_bias_code": -192,
+      "final_gate": 1,
+      "full_window_correction_code": -192,
+      "first_full_estimate_cycle": 416,
+      "first_full_request_cycle": 417,
+      "input_sha256": "194d9c303f69ca2621d3b206123df811956d0c5a9c663ed50454a1a2d594dbed"
+    },
+    "steady_neg": {
+      "mode": "forced_phase",
+      "true_initial_step": -192,
+      "stimulus_cycles": 1000,
+      "compared_port_samples": 1904,
+      "compared_internal_samples": 2856,
+      "mismatches": 0,
+      "requests": [
+        {
+          "cycle": 700,
+          "sampled_sum": 48960,
+          "bias_code": 191,
+          "unwrapped_bias_code": 191,
+          "bias_wrapped": false,
+          "fresh_differences": 255,
+          "raw_residual_codes": -1,
+          "raw_residual_hz": -3814.697265625
+        }
+      ],
+      "feedback_release_cycles": [
+        829
+      ],
+      "feedback_reset_cycles": [
+        920
+      ],
+      "released_after_last_request_cycles": [
+        129
+      ],
+      "final_bias_code": 191,
+      "final_gate": 1,
+      "full_window_correction_code": 191,
+      "input_sha256": "151422d365b742621b95d9a28bd676c5a5fe699af35f1afeb241c2f46e2ab255"
+    },
+    "early_window": {
+      "mode": "forced_phase",
+      "true_initial_step": 192,
+      "stimulus_cycles": 1000,
+      "compared_port_samples": 1904,
+      "compared_internal_samples": 2856,
+      "mismatches": 0,
+      "requests": [
+        {
+          "cycle": 280,
+          "sampled_sum": -22656,
+          "bias_code": -89,
+          "unwrapped_bias_code": -89,
+          "bias_wrapped": false,
+          "fresh_differences": 118,
+          "raw_residual_codes": 103,
+          "raw_residual_hz": 392913.818359375
+        }
+      ],
+      "feedback_release_cycles": [
+        409
+      ],
+      "feedback_reset_cycles": [
+        520
+      ],
+      "released_after_last_request_cycles": [
+        129
+      ],
+      "final_bias_code": -89,
+      "final_gate": 1,
+      "full_window_correction_code": -192,
+      "first_full_estimate_cycle": 416,
+      "first_full_request_cycle": 417,
+      "input_sha256": "cfce5a4c6aa7f2bf0cd8bdfa25c4d5b361f096690b7ff87e052031d49f247a51"
+    },
+    "jitter": {
+      "mode": "forced_phase",
+      "true_initial_step": 256,
+      "stimulus_cycles": 1700,
+      "compared_port_samples": 3304,
+      "compared_internal_samples": 4956,
+      "mismatches": 0,
+      "requests": [
+        {
+          "cycle": 700,
+          "sampled_sum": -65263,
+          "bias_code": -255,
+          "unwrapped_bias_code": -255,
+          "bias_wrapped": false,
+          "fresh_differences": 255,
+          "raw_residual_codes": 1,
+          "raw_residual_hz": 3814.697265625
+        }
+      ],
+      "feedback_release_cycles": [
+        829
+      ],
+      "feedback_reset_cycles": [
+        920
+      ],
+      "released_after_last_request_cycles": [
+        129
+      ],
+      "final_bias_code": -255,
+      "final_gate": 1,
+      "full_window_correction_code": -255,
+      "jitter": {
+        "cycles": [
+          500,
+          1500
+        ],
+        "phase_jitter_amplitude_codes": 32,
+        "seed": 20261206,
+        "endpoint_identity_max_error_codes": 0,
+        "raw_noise_rms_codes": 27.061873549331356,
+        "window_noise_rms_codes": 0.10513024381243724,
+        "window_noise_peak_codes": 0.23828125,
+        "candidate_codes": [
+          -256,
+          -255
+        ],
+        "candidate_counts": {
+          "-256": 493,
+          "-255": 507
+        }
+      },
+      "input_sha256": "796e1ce46c901b9c6d5401587df0739af779bcdf9848a60d049a058afac19368"
+    },
+    "phase_jump": {
+      "mode": "forced_phase",
+      "true_initial_step": 192,
+      "stimulus_cycles": 1000,
+      "compared_port_samples": 1904,
+      "compared_internal_samples": 2856,
+      "mismatches": 0,
+      "requests": [
+        {
+          "cycle": 700,
+          "sampled_sum": -16192,
+          "bias_code": -64,
+          "unwrapped_bias_code": -64,
+          "bias_wrapped": false,
+          "fresh_differences": 255,
+          "raw_residual_codes": 128,
+          "raw_residual_hz": 488281.25
+        }
+      ],
+      "feedback_release_cycles": [
+        829
+      ],
+      "feedback_reset_cycles": [
+        920
+      ],
+      "released_after_last_request_cycles": [
+        129
+      ],
+      "final_bias_code": -64,
+      "final_gate": 1,
+      "full_window_correction_code": -192,
+      "contaminated_sum_cycles": 255,
+      "contaminated_range": [
+        652,
+        907
+      ],
+      "input_sha256": "34b9f824f48503a7516be9509994728984631ad13bd05b1411d1f212d381816a"
+    },
+    "just_inside": {
+      "mode": "forced_phase",
+      "true_initial_step": 32767,
+      "stimulus_cycles": 1000,
+      "compared_port_samples": 1904,
+      "compared_internal_samples": 2856,
+      "mismatches": 0,
+      "requests": [
+        {
+          "cycle": 700,
+          "sampled_sum": -8355585,
+          "bias_code": -32640,
+          "unwrapped_bias_code": -32640,
+          "bias_wrapped": false,
+          "fresh_differences": 255,
+          "raw_residual_codes": 127,
+          "raw_residual_hz": 484466.552734375
+        }
+      ],
+      "feedback_release_cycles": [
+        829
+      ],
+      "feedback_reset_cycles": [
+        920
+      ],
+      "released_after_last_request_cycles": [
+        129
+      ],
+      "final_bias_code": -32640,
+      "final_gate": 1,
+      "full_window_correction_code": -32640,
+      "input_sha256": "0d714535a044cc86d5291ce7c16812859c779ebf2186d3486b51b043efcd650e"
+    },
+    "half_pos": {
+      "mode": "forced_phase",
+      "true_initial_step": 32768,
+      "stimulus_cycles": 1000,
+      "compared_port_samples": 1904,
+      "compared_internal_samples": 2856,
+      "mismatches": 0,
+      "requests": [
+        {
+          "cycle": 700,
+          "sampled_sum": -8355840,
+          "bias_code": -32640,
+          "unwrapped_bias_code": -32640,
+          "bias_wrapped": false,
+          "fresh_differences": 255,
+          "raw_residual_codes": 128,
+          "raw_residual_hz": 488281.25
+        }
+      ],
+      "feedback_release_cycles": [
+        829
+      ],
+      "feedback_reset_cycles": [
+        920
+      ],
+      "released_after_last_request_cycles": [
+        129
+      ],
+      "final_bias_code": -32640,
+      "final_gate": 1,
+      "full_window_correction_code": -32640,
+      "input_sha256": "387e0afc5f99ea45a1650182d55fcc6f91e018e96c68abc96c075f5d1b84f7b5"
+    },
+    "half_neg": {
+      "mode": "forced_phase",
+      "true_initial_step": -32768,
+      "stimulus_cycles": 1000,
+      "compared_port_samples": 1904,
+      "compared_internal_samples": 2856,
+      "mismatches": 0,
+      "requests": [
+        {
+          "cycle": 700,
+          "sampled_sum": -8355840,
+          "bias_code": -32640,
+          "unwrapped_bias_code": -32640,
+          "bias_wrapped": false,
+          "fresh_differences": 255,
+          "raw_residual_codes": -65408,
+          "raw_residual_hz": -249511718.75
+        }
+      ],
+      "feedback_release_cycles": [
+        829
+      ],
+      "feedback_reset_cycles": [
+        920
+      ],
+      "released_after_last_request_cycles": [
+        129
+      ],
+      "final_bias_code": -32640,
+      "final_gate": 1,
+      "full_window_correction_code": -32640,
+      "input_sha256": "387e0afc5f99ea45a1650182d55fcc6f91e018e96c68abc96c075f5d1b84f7b5"
+    },
+    "retrigger": {
+      "mode": "forced_phase",
+      "true_initial_step": 192,
+      "stimulus_cycles": 1000,
+      "compared_port_samples": 1904,
+      "compared_internal_samples": 2856,
+      "mismatches": 0,
+      "requests": [
+        {
+          "cycle": 700,
+          "sampled_sum": -48960,
+          "bias_code": -192,
+          "unwrapped_bias_code": -192,
+          "bias_wrapped": false,
+          "fresh_differences": 255,
+          "raw_residual_codes": 0,
+          "raw_residual_hz": 0.0
+        },
+        {
+          "cycle": 750,
+          "sampled_sum": -48960,
+          "bias_code": -384,
+          "unwrapped_bias_code": -384,
+          "bias_wrapped": false,
+          "fresh_differences": 255,
+          "raw_residual_codes": -192,
+          "raw_residual_hz": -732421.875
+        }
+      ],
+      "feedback_release_cycles": [
+        829
+      ],
+      "feedback_reset_cycles": [
+        920
+      ],
+      "released_after_last_request_cycles": [
+        79
+      ],
+      "final_bias_code": -384,
+      "final_gate": 1,
+      "full_window_correction_code": -192,
+      "input_sha256": "8ed9d18d108025687cffa1d8b8401a6aa054d28fb4fec96272495272872b7fbe"
+    },
+    "bias_wrap": {
+      "mode": "forced_phase",
+      "true_initial_step": -20000,
+      "stimulus_cycles": 1390,
+      "compared_port_samples": 2684,
+      "compared_internal_samples": 4026,
+      "mismatches": 0,
+      "requests": [
+        {
+          "cycle": 700,
+          "sampled_sum": 5100000,
+          "bias_code": 19921,
+          "unwrapped_bias_code": 19921,
+          "bias_wrapped": false,
+          "fresh_differences": 255,
+          "raw_residual_codes": -79,
+          "raw_residual_hz": -301361.083984375
+        },
+        {
+          "cycle": 1050,
+          "sampled_sum": 5100000,
+          "bias_code": -25694,
+          "unwrapped_bias_code": 39842,
+          "bias_wrapped": true,
+          "fresh_differences": 255,
+          "raw_residual_codes": -45694,
+          "raw_residual_hz": -174308776.85546875
+        }
+      ],
+      "feedback_release_cycles": [
+        829,
+        1179
+      ],
+      "feedback_reset_cycles": [
+        900,
+        1280
+      ],
+      "released_after_last_request_cycles": [
+        129,
+        129
+      ],
+      "final_bias_code": -25694,
+      "final_gate": 1,
+      "full_window_correction_code": 19921,
+      "input_sha256": "6f83a7c61b3347f102c723b5bb25873267a36df0620b0d4bd45c327f2c04099a"
+    },
+    "ideal_lo_pos": {
+      "mode": "scalo_accm_digital",
+      "true_initial_step": 2048,
+      "stimulus_cycles": 2050,
+      "compared_port_samples": 4004,
+      "compared_internal_samples": 6006,
+      "mismatches": 0,
+      "requests": [
+        {
+          "cycle": 700,
+          "sampled_sum": -522240,
+          "bias_code": -2040,
+          "unwrapped_bias_code": -2040,
+          "bias_wrapped": false
+        },
+        {
+          "cycle": 1150,
+          "sampled_sum": -2040,
+          "bias_code": -2048,
+          "unwrapped_bias_code": -2048,
+          "bias_wrapped": false
+        },
+        {
+          "cycle": 1600,
+          "sampled_sum": 0,
+          "bias_code": -2048,
+          "unwrapped_bias_code": -2048,
+          "bias_wrapped": false
+        }
+      ],
+      "feedback_release_cycles": [
+        829,
+        1279,
+        1729
+      ],
+      "feedback_reset_cycles": [
+        860,
+        1310,
+        1760
+      ],
+      "released_after_last_request_cycles": [
+        129,
+        129,
+        129
+      ],
+      "final_bias_code": -2048,
+      "final_gate": 1,
+      "measured_residual_slopes": [
+        2048,
+        8,
+        0,
+        0
+      ],
+      "residual_hz": [
+        7812500.0,
+        30517.578125,
+        0.0,
+        0.0
+      ],
+      "fast_lo_scale_matches_bias": true,
+      "input_sha256": "e8bb42e86e78474789719e16bd8309c030e72759c140fd2c5f4d63311a13e8e0"
+    },
+    "ideal_lo_neg": {
+      "mode": "scalo_accm_digital",
+      "true_initial_step": -2048,
+      "stimulus_cycles": 2050,
+      "compared_port_samples": 4004,
+      "compared_internal_samples": 6006,
+      "mismatches": 0,
+      "requests": [
+        {
+          "cycle": 700,
+          "sampled_sum": 522240,
+          "bias_code": 2040,
+          "unwrapped_bias_code": 2040,
+          "bias_wrapped": false
+        },
+        {
+          "cycle": 1150,
+          "sampled_sum": 2040,
+          "bias_code": 2047,
+          "unwrapped_bias_code": 2047,
+          "bias_wrapped": false
+        },
+        {
+          "cycle": 1600,
+          "sampled_sum": 255,
+          "bias_code": 2047,
+          "unwrapped_bias_code": 2047,
+          "bias_wrapped": false
+        }
+      ],
+      "feedback_release_cycles": [
+        829,
+        1279,
+        1729
+      ],
+      "feedback_reset_cycles": [
+        860,
+        1310,
+        1760
+      ],
+      "released_after_last_request_cycles": [
+        129,
+        129,
+        129
+      ],
+      "final_bias_code": 2047,
+      "final_gate": 1,
+      "measured_residual_slopes": [
+        -2048,
+        -8,
+        -1,
+        -1
+      ],
+      "residual_hz": [
+        -7812500.0,
+        -30517.578125,
+        -3814.697265625,
+        -3814.697265625
+      ],
+      "fast_lo_scale_matches_bias": true,
+      "input_sha256": "9972176b01e319cf79d164fd35014194db621ebcaad612b54ea15cd9cc1efcdb"
+    }
+  },
+  "scope": "Unmodified SCALO/ACCM RTL; direct phase and ideal digital beat only, no detector or physical loop."
+}

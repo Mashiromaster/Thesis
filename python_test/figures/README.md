@@ -217,3 +217,11 @@
 [PNG](iir_fixed_point.png) · [SVG](iir_fixed_point.svg) · [PDF](iir_fixed_point.pdf)
 
 对应依据：[iir_fixed_point](../reports/iir_fixed_point.json)
+
+## SCALO 窗口建立、重复校准与重触发边界
+
+![SCALO 窗口建立、重复校准与重触发边界](scalo_accuracy_convergence.png)
+
+[PNG](scalo_accuracy_convergence.png) · [SVG](scalo_accuracy_convergence.svg) · [PDF](scalo_accuracy_convergence.pdf)
+
+对应依据：[scalo_study](../reports/scalo_study.json)

@@ -136,18 +136,39 @@
         "2.4.6"
       ],
       "verification_sections": [
+        "5.5.2",
         "5.5.3",
         "5.5.4"
       ],
       "evidence": [
         "reports/scalo_calibration.json",
-        "reports/boundary_validation.json"
+        "reports/boundary_validation.json",
+        "reports/scalo_study.json"
       ],
       "observations": {
         "bias_correction_code": -192,
-        "bias_to_release_cycles": 129
+        "bias_to_release_cycles": 129,
+        "supplement_cases": 12,
+        "supplement_port_samples": 29228,
+        "supplement_internal_samples": 43842,
+        "digital_residue_slopes": {
+          "positive": [
+            2048,
+            8,
+            0,
+            0
+          ],
+          "negative": [
+            -2048,
+            -8,
+            -1,
+            -1
+          ]
+        },
+        "early_gate_cycle": 409,
+        "full_window_command_cycle": 417
       },
-      "limitation": "指定相位输入及命令边沿。"
+      "limitation": "指定数字相位与单位增益本振，固定等待不表示 PID 或光学闭环收敛。"
     },
     {
       "id": "A3",
@@ -230,7 +251,8 @@
     "reports/pdh_configuration.json": "27e7ac2ca19a9feb4645d5b9df19192f0092b02bfe5c14420e1efdac081b8b12",
     "reports/pdh_events.json": "ad72c8f2b581efe2737de51a6ba8876a91f1d71237faf00c68095332b6705596",
     "reports/runtime_pi.json": "d659572b8c5b777aa18ef3dbfb89ecfbc84ea8fc4a1d842c5ef10eb70c178b1b",
-    "reports/scalo_calibration.json": "0ec8b1a7260a391d4e06b57b5d90d111d763e599fdbece1a4d4d938ec8121e2b"
+    "reports/scalo_calibration.json": "0ec8b1a7260a391d4e06b57b5d90d111d763e599fdbece1a4d4d938ec8121e2b",
+    "reports/scalo_study.json": "520925a9a4203d498147e78ee56370b09771b571e03c5fb5a1ab773c9c3e6de8"
   },
   "unmeasured": [
     {
