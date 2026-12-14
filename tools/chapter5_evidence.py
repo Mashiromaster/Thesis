@@ -7,8 +7,12 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from python_test.agent_offline_eval.judge import MODEL_GROUPS, verify_report
+
 EVIDENCE = ROOT / "python_test"
 REPORT = EVIDENCE / "reports/chapter5_evidence.json"
 PINNED = "f2116d4d99a91e940784ed300508ca394c7a79ab"
@@ -176,9 +180,24 @@ def audit():
     require("S1", software["source_commit"] == PINNED and suite["passed"] == suite["tests"] == 19 and
             software["total"] == sum(software[k] for k in ("passed", "failures", "skipped", "errors")),
             "Controlled-runtime integration evidence/counts failed")
-    add("S1", "RQ3", ["3.4.4", "4.3", "4.7"], ["5.7.1", "5.7.2"], [software_path],
+    offline = verify_report()
+    groups = offline["summary"]
+    require("S1", offline["source_commit"] == PINNED and offline["task_count"] == 12 and
+            groups["reference"]["passed"] == 12 and groups["negative_control"]["passed"] == 0 and
+            all(groups[group]["attempted"] == 36 for group in MODEL_GROUPS) and
+            not any(offline[key] for key in ("hardware_tested", "paired_gui_tested", "production_agent_runtime_tested")),
+            "Offline Agent evidence uses different task coverage or scope")
+    archive = "experiments/agent_offline_v1/"
+    add("S1", "RQ3", ["3.4.4", "4.3", "4.7"], ["5.7.1", "5.7.2", "5.7.4"],
+        [software_path, "agent_offline_eval/tasks.json", archive+"manifest.json",
+         archive+"trials.jsonl.gz", "reports/agent_offline_eval.json"],
         {"integration_passed": suite["passed"], "upstream_total": software["total"],
-         "upstream_failures": software["failures"]}, "受控模型响应；不得统计独立模型任务成功率。")
+         "upstream_failures": software["failures"], "offline_tasks": offline["task_count"],
+         "offline_reference_passed": groups["reference"]["passed"],
+         "offline_negative_controls_rejected": groups["negative_control"]["attempted"],
+         "offline_model_trials": {group: {key: groups[group][key] for key in ("passed", "attempted")}
+                                  for group in MODEL_GROUPS}},
+        "区分受控运行时集成与指定小模型离线实测；未测生产引擎的模型表现、人机效率或实机。")
 
     mcp_path = LATEST+"mcp_stdio.json"
     mcp = read(mcp_path)

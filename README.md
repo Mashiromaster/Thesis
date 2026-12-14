@@ -31,6 +31,8 @@
 
 [PDH 理论调研和数学闭环](python_test/experiments/pdh_closed_loop/README.md) 包含光腔复包络、分离的功率／误差支路、执行器，以及原版采样门控的独立 RTL 回放。仿真结果不作为物理光路实测。
 
+[Agent 离线配置评价](python_test/experiments/agent_offline_v1/README.md) 固定 12 项任务，以真实 Qt 画布和网关回执评分，分别归档参考执行、反例和两种本地模型适配器的试次；不计为生产运行时或板级结果。
+
 ```sh
 python3 python_test/run.py --no-plots
 python3 python_test/runtime_aba.py

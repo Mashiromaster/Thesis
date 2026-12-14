@@ -215,17 +215,35 @@
       ],
       "verification_sections": [
         "5.7.1",
-        "5.7.2"
+        "5.7.2",
+        "5.7.4"
       ],
       "evidence": [
-        "latest_revision/results/software_suite.json"
+        "latest_revision/results/software_suite.json",
+        "agent_offline_eval/tasks.json",
+        "experiments/agent_offline_v1/manifest.json",
+        "experiments/agent_offline_v1/trials.jsonl.gz",
+        "reports/agent_offline_eval.json"
       ],
       "observations": {
         "integration_passed": 19,
         "upstream_total": 536,
-        "upstream_failures": 1
+        "upstream_failures": 1,
+        "offline_tasks": 12,
+        "offline_reference_passed": 12,
+        "offline_negative_controls_rejected": 6,
+        "offline_model_trials": {
+          "local_model": {
+            "passed": 6,
+            "attempted": 36
+          },
+          "local_model_named": {
+            "passed": 3,
+            "attempted": 36
+          }
+        }
       },
-      "limitation": "受控模型响应；不得统计独立模型任务成功率。"
+      "limitation": "区分受控运行时集成与指定小模型离线实测；未测生产引擎的模型表现、人机效率或实机。"
     },
     {
       "id": "S2",
@@ -247,12 +265,16 @@
     }
   ],
   "evidence_sha256": {
+    "agent_offline_eval/tasks.json": "359847425cf0c3bfa053f3f1ebf123278aa7f31c1b4324bdb39ffc9bcba13bd8",
+    "experiments/agent_offline_v1/manifest.json": "4f81234a3d7a9956647960bc1e79d17ac91f8f102e1807d783a96b047ad0cbc5",
+    "experiments/agent_offline_v1/trials.jsonl.gz": "6857b71c5f7e6dbf395e9a48ff03cf0029296c264756c09407a2d6184d8ef180",
     "latest_revision/results/mcp_stdio.json": "5490f63e7ae5ce97f13080991544bc909ae9dc75819a1d3d76139b9abb6f500c",
     "latest_revision/results/reports/runtime_aba.json": "3e6c6de5afd5dd55655a9de5b3d4c6241e93d2bdb080122b6ae87ce53346b0a8",
     "latest_revision/results/reports/runtime_propagation.json": "10172e8d08f33d751c5648eff5c229245e2a3b7bc0637ab1f2bf2b84b9865d9b",
     "latest_revision/results/rtl_replay.json": "1d6586030d794ca2f663faa99cc6d43247656fde3587b4061f9c42a1a90db5f8",
     "latest_revision/results/software_suite.json": "6ff6b4418d629a7c60e1e62d2882566b09cdd26c3232ade87985a1f2f447e310",
     "paper_audit/sources/env.py": "968c05405ba7bcae1520d536a9fb8b4736527d32bb73131aa475bc55ec9e38f2",
+    "reports/agent_offline_eval.json": "94707c7386b5dce7a5f264e9bf94754ed2bcf152ab36883a6bff4a954377e349",
     "reports/boundary_validation.json": "75ed470d7ec1f3eab7b257268abca15235aea269686d7a36d852782c8193fc9d",
     "reports/iir_fixed_point.json": "d402baf8a7f56a2d8fd9485353544e99c0bfea4b47ebbd805fa64f523eecd93c",
     "reports/pdh_closed_loop.json": "bbf9a34e76bdf7429633a73805ddd4aa4ff64556418f897eb3aa822d524c271f",

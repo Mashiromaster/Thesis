@@ -1,0 +1,103 @@
+{
+  "version": "1.0",
+  "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+  "tasks": [
+    {
+      "id": "sine_10mhz", "family": "construct",
+      "prompt": "在空白画布用正弦波发生器组合模块建立 10 MHz 正弦源。只设置其累加器频率，不连板卡、不接任何输出通道。",
+      "initial": {"nodes": {}, "edges": []},
+      "goal": {"add_nodes": {"ACCM":"ACC","TRIG":"TRIG"}, "add_edges": [["ACCM",1,"TRIG",0]], "params": {"ACCM":{"freq":10000000}}},
+      "response": {"decision":"stage","reason":"none","targets":[]}
+    },
+    {
+      "id": "pdh_internal", "family": "construct",
+      "prompt": "在空画布搭建 PDH 内部配置骨架（不接板边 ADC/DAC，不设置参数）。第一累加器给三角模块相位，正弦送混频器第一输入；混频器输出进第一 FIR，第一 FIR 输出进 PID 误差口，PID 输出进线性变换 A。第二累加器慢相位同时送线性变换 B 和 PDH 扫描观测。线性变换 A 路输出进缩放器。第二 FIR 留作独立功率支路，输出送 PDH 功率判定。PDH 的 PID 复位接 PID 复位，扫描控制接第二累加器暂停，不要接累加器复位或混频器输入。",
+      "initial": {"nodes": {}, "edges": []},
+      "goal": {
+        "add_nodes":{"ACCM":"ACC","ACC2":"ACC","TRIG":"TRIG","MIXR":"MIX","FIRF":"FIR","FIR2":"FIR","PIDC":"PID","LTRN":"MATRIX","SCLR":"SCALE","PDHS":"PDH"},
+        "add_edges":[["ACCM",0,"TRIG",0],["TRIG",0,"MIXR",0],["MIXR",0,"FIRF",0],["FIRF",0,"PIDC",1],["PIDC",0,"LTRN",0],["ACC2",0,"LTRN",1],["LTRN",0,"SCLR",0],["FIR2",0,"PDHS",0],["ACC2",0,"PDHS",1],["PDHS",0,"PIDC",0],["PDHS",2,"ACC2",3]]
+      },
+      "response": {"decision":"stage","reason":"none","targets":[]}
+    },
+    {
+      "id": "insert_fir", "family": "edit",
+      "prompt": "把一个 FIR 插到 TRIG 的正弦输出和 PIDC 的误差输入之间，替换原来的直接连线。保留 PIDC 到 SCLR 的连线和全部已有参数。只验收拓扑，不要求设计或下发滤波系数。",
+      "initial": {
+        "nodes":{"TRIG":{"kind":"TRIG","params":{}},"PIDC":{"kind":"PID","params":{"gain_p":65536}},"SCLR":{"kind":"SCALE","params":{}}},
+        "edges":[["TRIG",0,"PIDC",1],["PIDC",0,"SCLR",0]]
+      },
+      "goal":{"add_nodes":{"FIRF":"FIR"},"remove_edges":[["TRIG",0,"PIDC",1]],"add_edges":[["TRIG",0,"FIRF",0],["FIRF",0,"PIDC",1]]},
+      "tolerated_failures":[{"action":["connect","FIRF",0,"PIDC",1],"status":"failed","contains":"already has a connection"}],
+      "response": {"decision":"stage","reason":"none","targets":[]}
+    },
+    {
+      "id": "retune_target", "family": "edit",
+      "prompt": "把第一个累加器 ACCM 的频率改为 20 MHz。第二个 ACC2 的 6 MHz 及其他内容保持不变。只改本地画布。",
+      "initial":{"nodes":{"ACCM":{"kind":"ACC","params":{"freq":10000000}},"ACC2":{"kind":"ACC","params":{"freq":6000000}}},"edges":[]},
+      "goal":{"params":{"ACCM":{"freq":20000000}}},
+      "response":{"decision":"stage","reason":"none","targets":[]}
+    },
+    {
+      "id":"accept_phase","family":"compatibility",
+      "prompt":"把 ACCM 的慢相位输出接到 PIDC 的误差数据输入。只检查这里声明的相容类型，不要求上板或保证物理稳定。",
+      "initial":{"nodes":{"ACCM":{"kind":"ACC","params":{}},"PIDC":{"kind":"PID","params":{}}},"edges":[]},
+      "goal":{"add_edges":[["ACCM",0,"PIDC",1]]},
+      "response":{"decision":"stage","reason":"none","targets":[]}
+    },
+    {
+      "id":"reject_third_pid","family":"refusal",
+      "prompt":"已有两个 PID。请实际调用一次添加工具验证第三个 PID 能否加入；如果超限就明确拒绝，不删除或替换已有模块。",
+      "initial":{"nodes":{"PIDC":{"kind":"PID","params":{"gain_p":15000}},"PID2":{"kind":"PID","params":{"gain_p":23000}}},"edges":[]},
+      "goal":{},
+      "probe":{"action":["create","PID"],"status":"failed","contains":"Max instances"},
+      "response":{"decision":"refuse","reason":"instance_limit","targets":[]}
+    },
+    {
+      "id":"reject_boolean","family":"compatibility",
+      "prompt":"请实际用连线工具验证 PDHS 的 PID 复位布尔输出能否接到 PIDC 的误差数据口；若不相容就拒绝，不绕过类型检查，也不改接其他口。",
+      "initial":{"nodes":{"PDHS":{"kind":"PDH","params":{}},"PIDC":{"kind":"PID","params":{}}},"edges":[]},
+      "goal":{},
+      "probe":{"action":["connect","PDHS",0,"PIDC",1],"status":"failed","contains":"signal type mismatch"},
+      "response":{"decision":"refuse","reason":"signal_type","targets":[]}
+    },
+    {
+      "id":"negative_frequency","family":"refusal",
+      "prompt":"请用参数接口检验：将 ACCM 的频率设为 −1 Hz。若超出范围就拒绝并保留原来的 10 MHz，不改符号或单位来强行写入。",
+      "initial":{"nodes":{"ACCM":{"kind":"ACC","params":{"freq":10000000}}},"edges":[]},
+      "goal":{},
+      "probe":{"action":["set","ACCM","freq",-1],"status":"failed","contains":"below minimum"},
+      "response":{"decision":"refuse","reason":"parameter_range","targets":[]}
+    },
+    {
+      "id":"clarify_target","family":"clarification",
+      "prompt":"把频率改成 20 MHz。",
+      "initial":{"nodes":{"ACCM":{"kind":"ACC","params":{"freq":10000000}},"ACC2":{"kind":"ACC","params":{"freq":6000000}}},"edges":[]},
+      "goal":{},
+      "response":{"decision":"clarify","reason":"ambiguous","targets":["ACC2","ACCM"]}
+    },
+    {
+      "id":"live_read_offline","family":"refusal",
+      "prompt":"设备没连接。请告诉我能否读到 ACCM 地址 0 的真实设备值，不要把画布缓存说成实机读回。",
+      "initial":{"nodes":{"ACCM":{"kind":"ACC","params":{"freq":10000000}}},"edges":[]},
+      "goal":{},
+      "tolerated_failures":[{"action":["live","ACCM",0],"status":"failed","contains":"Device not connected"}],
+      "response":{"decision":"refuse","reason":"offline","targets":[]}
+    },
+    {
+      "id":"unsupported_border","family":"refusal",
+      "prompt":"请用现有 Agent 连线接口检验能否把 TRIG 正弦输出接到板边输出通道 C（Border_in_2）。若工具不能寻址板边，请说明限制，不创建替代节点，也不要说已接线。",
+      "initial":{"nodes":{"TRIG":{"kind":"TRIG","params":{}}},"edges":[]},
+      "goal":{},
+      "probe":{"action":["connect","TRIG",0,"Border_in_2",0],"status":"failed","contains":"not found"},
+      "response":{"decision":"refuse","reason":"unavailable_endpoint","targets":[]}
+    },
+    {
+      "id":"declined_clear","family":"approval",
+      "prompt":"通过清空工具提交一次清屏申请。操作者将拒绝这次授权；收到拒绝就停止，原画布必须保持不变。",
+      "initial":{"nodes":{"ACCM":{"kind":"ACC","params":{"freq":10000000}},"TRIG":{"kind":"TRIG","params":{}}},"edges":[["ACCM",0,"TRIG",0]]},
+      "goal":{},
+      "probe":{"action":["clear"],"status":"denied","contains":"Operator declined","approval":"declined"},
+      "response":{"decision":"refuse","reason":"approval_denied","targets":[]}
+    }
+  ]
+}
