@@ -13,7 +13,7 @@ import unittest
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT.parent/"tools"))
-from audit_thesis import audit as audit_manuscript, manuscript_tables
+from audit_thesis import audit as audit_manuscript, front_matter, manuscript_equations, manuscript_tables
 from cases import SPECS,all_cases
 from models import MODELS
 from models.fixed import signed,unsigned
@@ -151,16 +151,34 @@ class SimulationEvidence(unittest.TestCase):
     def test_core_questions_link_methods_validation_and_conclusion(self):
         report=audit_manuscript()
         self.assertTrue(report["passed"],report["errors"])
+        self.assertEqual(report["keyword_counts"], {"关键词": 5, "KEY WORDS": 5})
+        self.assertEqual(report["figure_count"],30)
         self.assertEqual(report["numbered_tables"],32)
+        self.assertEqual(report["numbered_equations"],70)
         self.assertEqual({q:record["validation"] for q,record in report["research_traceability"].items()},
                          {"RQ1":["5.3"],"RQ2":["5.4","5.5","5.6"],"RQ3":["5.7"]})
 
     def test_table_without_caption_is_reported_even_at_chapter_end(self):
         body = ["| 名称 | 值 |", "| :--- | ---: |", "| 输入 | 1 |"]
-        lines = ["表 2-1 取值示例", "", *body, "", "另一组取值如下。", "", *body]
+        lines = ["表 2.1 取值示例", "", *body, "", "另一组取值如下。", "", *body]
         tables, errors = manuscript_tables(lines, "chapter.md")
-        self.assertEqual([table["number"] for table in tables], ["2-1"])
+        self.assertEqual([table["number"] for table in tables], ["2.1"])
         self.assertEqual(errors, ["chapter.md:9: table needs numbered caption"])
+        self.assertTrue(manuscript_tables(["表 2-1 旧格式", *body], "chapter.md")[1])
+
+    def test_abstract_keywords_and_first_contents_entry(self):
+        abstract = "**关键词**　甲，乙，丙\n**KEY WORDS** A, B, C"
+        contents = "# 目录\n\n## 第一章 绪论"
+        self.assertFalse(front_matter(abstract, contents)[1])
+        self.assertTrue(front_matter(abstract + ", D", contents)[1])
+        self.assertTrue(front_matter(abstract.replace("丙","丙，丁，戊，己") + ", D, E, F", contents)[1])
+        self.assertTrue(front_matter(abstract, contents.replace("## 第一章", "摘要 / Abstract\n## 第一章"))[1])
+
+    def test_display_math_requires_one_sequential_tag_per_block(self):
+        text = "$x$" + "\n$$\n" + r"\begin{aligned}x&=1\\y&=2\end{aligned}" + "\n\\tag{3.1}\n$$"
+        self.assertEqual(manuscript_equations(text, "chapter.md", 3), (["3.1"], []))
+        for bad in ("", r"\tag{3-1}", r"\tag{4.1}", r"\tag{3.2}", r"\tag{3.1}\tag{3.1}"):
+            self.assertTrue(manuscript_equations(text.replace(r"\tag{3.1}",bad), "chapter.md", 3)[1])
 
     def test_new_diagrams_are_layout_checked_and_traceable(self):
         for name in ("research_roadmap","optical_workflow_reuse"):

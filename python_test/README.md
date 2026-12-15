@@ -90,7 +90,7 @@ CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大
 
 仿真时钟用于定义离散时间轴。图中的数字码、逻辑状态与定点误差来自 RTL 功能仿真；板级相位噪声、模拟转换器噪声和光学稳频性能按论文相应的实验测量条件评价。
 
-图 5-1（`dds_control`）直接使用 CSV 中的原始采样时间 `time_ns / 1000`，两路相位按有符号码以阶梯线显示；（a）、（b）来自同一暂停/复位场景，（c）来自独立反馈场景。运行 `python3 python_test/audit_dds.py` 可复核相位增量、模关系、周期、暂停、复位以及 CSV 与 VCD 的一致性，结果保存在 `reports/dds_figure_audit.json`。
+图 5.1（`dds_control`）直接使用 CSV 中的原始采样时间 `time_ns / 1000`，两路相位按有符号码以阶梯线显示；（a）、（b）来自同一暂停/复位场景，（c）来自独立反馈场景。运行 `python3 python_test/audit_dds.py` 可复核相位增量、模关系、周期、暂停、复位以及 CSV 与 VCD 的一致性，结果保存在 `reports/dds_figure_audit.json`。
 
 ## 本轮补充验证与论文核对
 
@@ -114,21 +114,21 @@ python3 tools/audit_thesis.py
 
 ## 第五章验证索引与 IIR 定点对照
 
-正文表 5-1 为验证入口。[机器可读证据索引](reports/chapter5_evidence.json)逐项绑定设计章节、第五章结果位置、数据来源、指标和结论边界，并把实现后时序、板级、光学及人机/新 RTL 的待测项目单列。运行 `python3 tools/chapter5_evidence.py --check` 可检查正文和归档是否一致。
+正文表 5.1 为验证入口。[机器可读证据索引](reports/chapter5_evidence.json)逐项绑定设计章节、第五章结果位置、数据来源、指标和结论边界，并把实现后时序、板级、光学及人机/新 RTL 的待测项目单列。运行 `python3 tools/chapter5_evidence.py --check` 可检查正文和归档是否一致。
 
-图 5-3 对比归档与共轭极点构造的离线 IIR 生成方法，用四组独立 RTL 仿真区分浮点分解、系数舍入、递归运算与输出取位误差。[报告](reports/iir_fixed_point.json) · [原始数据与复现步骤](experiments/iir_fixed_point/README.md)。运行 `python3 python_test/iir_experiment.py --check` 可从保留的波形重算指标；该补充组不计入 82 个基准场景。生成和筛查不改变上位机或 FPGA 行为。
+图 5.3 对比归档与共轭极点构造的离线 IIR 生成方法，用四组独立 RTL 仿真区分浮点分解、系数舍入、递归运算与输出取位误差。[报告](reports/iir_fixed_point.json) · [原始数据与复现步骤](experiments/iir_fixed_point/README.md)。运行 `python3 python_test/iir_experiment.py --check` 可从保留的波形重算指标；该补充组不计入 82 个基准场景。生成和筛查不改变上位机或 FPGA 行为。
 
 ## PDH 数学对象与 FPGA 交接
 
-图 5-10、5-11 来自 [PDH 数学闭环与独立 RTL 回放](experiments/pdh_closed_loop/README.md)。[调研](experiments/pdh_closed_loop/PDH_理论与实验调研.md)给出光学鉴频与实验流程；[报告](reports/pdh_closed_loop.json)区分六组数学对象、基带定标、相位裕度与原版手动捕获门控的 4 ns 回放。运行 `python3 python_test/pdh_closed_loop.py --check` 可复核。没有上板、光学闭环实测或自动模式的数学整链试验。
+图 5.10、图 5.11 来自 [PDH 数学闭环与独立 RTL 回放](experiments/pdh_closed_loop/README.md)。[调研](experiments/pdh_closed_loop/PDH_理论与实验调研.md)给出光学鉴频与实验流程；[报告](reports/pdh_closed_loop.json)区分六组数学对象、基带定标、相位裕度与原版手动捕获门控的 4 ns 回放。运行 `python3 python_test/pdh_closed_loop.py --check` 可复核。没有上板、光学闭环实测或自动模式的数学整链试验。
 
 ## SCALO 数值精度与交接条件
 
-图 5-14 来自 [12 组 SCALO 补充对照](experiments/scalo_study/README.md)，使用 f2116d4 的原始状态机与累加器。[报告](reports/scalo_study.json) 区分直接相位输入与数字本振耦合、窗口建立与反馈释放，并记录量化、相位歧义、重触发和偏置回绕。运行 `python3 python_test/scalo_study.py --check` 可从归档激励和 VCD 重算；该组不并入 82 场景或旧边界场景。
+图 5.14 来自 [12 组 SCALO 补充对照](experiments/scalo_study/README.md)，使用 f2116d4 的原始状态机与累加器。[报告](reports/scalo_study.json) 区分直接相位输入与数字本振耦合、窗口建立与反馈释放，并记录量化、相位歧义、重触发和偏置回绕。运行 `python3 python_test/scalo_study.py --check` 可从归档激励和 VCD 重算；该组不并入 82 场景或旧边界场景。
 
 ## 带积分的运行时重配
 
-图 5-5 采用归档 f2116d4 RTL，比较「恒 FIR」「切换保留积分」「切换显式复位」。重新选中 FIR 后按同一时刻与恒 FIR 比较，并用积分轨迹解释残差。运行 `python3 python_test/runtime_pi.py --check` 可不启动 GHDL 复核三组 VCD、CSV 与指标；[复现说明](experiments/runtime_pi/README.md) 给出了隔离重跑方法。此实验不与纯比例往返、82 场景基准或九个历史边界场景合并计数。
+图 5.5 采用归档 f2116d4 RTL，比较「恒 FIR」「切换保留积分」「切换显式复位」。重新选中 FIR 后按同一时刻与恒 FIR 比较，并用积分轨迹解释残差。运行 `python3 python_test/runtime_pi.py --check` 可不启动 GHDL 复核三组 VCD、CSV 与指标；[复现说明](experiments/runtime_pi/README.md) 给出了隔离重跑方法。此实验不与纯比例往返、82 场景基准或九个历史边界场景合并计数。
 
 ## 状态与数值边界复核
 
@@ -151,6 +151,6 @@ python3 -m unittest discover -s python_test/tests -v
 - `boundary_validation.json` 汇总 584720 次端口、1241224 次内部状态比对（其中 719936 次为 IIR 递归状态）。CSV、VCD、激励、参数和仿真日志均按场景原名保存。
 - `agent_contracts.json` 为执行归档 Python 方法的隔离源码合约检查，覆盖 5 项调用路径。它使用替身对象，不是模型效果、手动 GUI 用时或实际设备试验。
 
-三类补充测试均保留原始设计提交与数据哈希。运行 `boundary_validation.py --audit-only` 从已有数据重算报告；该步骤不重跑 RTL。图 1-2 为源码架构图，图 5-2、图 5-9 和图 5-13 分别对应 IIR 数值边界、PDH 重启与 SCALO 撤销。图 1-1 和图 5-15 由 `plot_results.py --only research_overview` 生成，分别说明研究路线与两类应用对照。
+三类补充测试均保留原始设计提交与数据哈希。运行 `boundary_validation.py --audit-only` 从已有数据重算报告；该步骤不重跑 RTL。图 1.2 为源码架构图，图 5.2、图 5.9 和图 5.13 分别对应 IIR 数值边界、PDH 重启与 SCALO 撤销。图 1.1 和图 5.15 由 `plot_results.py --only research_overview` 生成，分别说明研究路线与两类应用对照。
 
 手动 GUI 与 Agent 的共同任务、成功等级和记录字段见 [对照协议](experiments/agent_gui_protocol.json)，尚无成对数据。[离线配置任务 v1](experiments/agent_offline_v1/README.md) 已完成 12 项网关参考和两个各 36 轮的本地模型条件，与受控运行时集成、MCP 测试分别统计。板级测量条件见第 5.8 节，实际光学评价见第 5.4.8 节和第 5.5.5 节。

@@ -9,6 +9,39 @@ from sync_thesis import CHAPTERS, THESIS, generated
 from chapter5_evidence import REPORT as EVIDENCE_REPORT, audit as audit_evidence
 
 
+def front_matter(abstract, contents):
+    errors, counts = [], {}
+    for label, separator in (("关键词", "，"), ("KEY WORDS", ",")):
+        lines = re.findall(rf"^\*\*{label}\*\*[ \t　]+(.+)$", abstract, re.M)
+        words = [s.strip() for s in lines[0].split(separator)] if len(lines) == 1 else []
+        counts[label] = len(words)
+        if not 3 <= len(words) <= 5 or not all(words) or len(set(words)) != len(words):
+            errors.append(f"摘要.md: {label} requires 3–5 distinct keywords")
+    if counts["关键词"] != counts["KEY WORDS"]:
+        errors.append("摘要.md: Chinese and English keyword counts differ")
+    entries = [line.strip() for line in contents.splitlines() if line.strip()]
+    if (len(entries) < 2 or entries[0] != "# 目录" or not entries[1].startswith("## 第一章 ")
+            or any(re.match(r"^[#*\- ]*(摘要|abstract)\b", line, re.I) for line in entries)):
+        errors.append("目录.md: start with chapter 1 and exclude both abstracts")
+    return counts, errors
+
+
+def manuscript_equations(text, name, chapter):
+    """Number display blocks as units, including multi-line aligned expressions."""
+    numbers, errors = [], []
+    for index, block in enumerate(re.finditer(r"\$\$(.*?)\$\$", text, re.S), 1):
+        expected = f"{chapter}.{index}"
+        body = block[1].rstrip()
+        if body.count(r"\tag") != 1 or not body.endswith(r"\tag{" + expected + "}"):
+            line = text.count("\n", 0, block.start()) + 1
+            errors.append(f"{name}:{line}: expected one equation tag ({expected})")
+        else:
+            numbers.append(expected)
+    if text.count("$$") % 2:
+        errors.append(f"{name}: unpaired display math delimiter")
+    return numbers, errors
+
+
 def manuscript_tables(lines, name):
     """Find tables by their header rows, so omitting a caption cannot hide a table."""
     tables, errors = [], []
@@ -17,7 +50,7 @@ def manuscript_tables(lines, name):
                 r"\s*\|(?:\s*:?-+:?\s*\|)+\s*", lines[n+1]):
             continue
         previous = next((i for i in range(n-1, -1, -1) if lines[i].strip()), None)
-        caption = re.fullmatch(r"表 (\d+-\d+)\s+\S.*", lines[previous]) if previous is not None else None
+        caption = re.fullmatch(r"表 (\d+\.\d+)\s+\S.*", lines[previous]) if previous is not None else None
         if caption:
             tables.append({"number": caption[1], "file": name, "line": previous+1})
         else:
@@ -26,7 +59,7 @@ def manuscript_tables(lines, name):
 
 
 def audit():
-    errors=[]
+    counts, errors = front_matter((THESIS/"摘要.md").read_text(), (THESIS/"目录.md").read_text())
     chapter_text={name:(THESIS/name).read_text() for name in CHAPTERS}
     sections={}
     for name,text in chapter_text.items():
@@ -39,10 +72,15 @@ def audit():
     figures=[]
     tables=[]
     visual_references=[]
+    equations=[]
+    equation_references=[]
     cross_references=0
     citations=set()
-    for name,text in chapter_text.items():
+    for chapter,(name,text) in enumerate(chapter_text.items(),1):
         lines=text.splitlines()
+        numbers, equation_errors = manuscript_equations(text, name, chapter)
+        equations.extend(numbers)
+        errors.extend(equation_errors)
         chapter_tables, table_errors = manuscript_tables(lines, name)
         tables.extend(chapter_tables)
         errors.extend(table_errors)
@@ -56,11 +94,14 @@ def audit():
                 path=THESIS/image[2]
                 if not path.is_file(): errors.append(f"{name}:{n+1}: missing image {image[2]}")
                 following=next((x for x in lines[n+1:] if x.strip()),"")
-                caption=re.match(r"图 (\d+-\d+)\s",following)
+                caption=re.match(r"图 (\d+\.\d+)\s",following)
                 if not caption: errors.append(f"{name}:{n+1}: image needs numbered caption")
                 else: figures.append({"number":caption[1],"path":image[2],"file":name})
+            # Also collect old separators so a stale prose reference cannot disappear.
             visual_references.extend((kind,number,name,n+1) for kind,number in
-                                     re.findall(r"([图表])\s*(\d+-\d+)",line))
+                                     re.findall(r"(图|(?<!代)表)\s*(\d+[.．–—－-]\d+)",line))
+            equation_references.extend((number,name,n+1) for number in
+                                       re.findall(r"式\s*（(\d+[.．–—－-]\d+)）",line))
         prose=re.sub(r"`[^`]*`","",text)
         for group in re.findall(r"\[(\d+(?:\s*[,，–-]\s*\d+)*)\]",prose):
             for part in re.split("[,，]", group):
@@ -97,10 +138,12 @@ def audit():
         if len(known[kind])!=len(ids): errors.append(f"Duplicate {kind} numbers")
         for chapter,filename in enumerate(CHAPTERS,1):
             actual=[x["number"] for x in entries if x["file"]==filename]
-            expected=[f"{chapter}-{n}" for n in range(1,len(actual)+1)]
+            expected=[f"{chapter}.{n}" for n in range(1,len(actual)+1)]
             if actual!=expected: errors.append(f"Nonconsecutive {kind} in chapter {chapter}: {actual}")
     for kind,number,name,line in visual_references:
         if number not in known[kind]: errors.append(f"{name}:{line}: missing {kind} {number}")
+    for number,name,line in equation_references:
+        if number not in equations: errors.append(f"{name}:{line}: missing equation {number}")
 
     # The same three questions should appear in the introduction, validation and conclusion.
     intro,validation,conclusion=(chapter_text[CHAPTERS[i]] for i in (0,4,5))
@@ -134,6 +177,7 @@ def audit():
     except (OSError, ValueError, KeyError) as exc:
         errors.append(f"Chapter 5 evidence: {exc}")
     report={"passed":not errors,"chapters":len(CHAPTERS),"sections":len(sections),
+      "keyword_counts":counts,"numbered_equations":len(equations),"equation_references":len(equation_references),
       "figures":figures,"figure_count":len(figures),"numbered_tables":len(tables),
       "visual_references":len(visual_references),"research_traceability":traceability,"bibliography_entries":len(numbers),
       "cited_references":sorted(citations),"explicit_section_references":cross_references,

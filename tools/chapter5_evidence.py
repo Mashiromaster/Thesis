@@ -209,7 +209,7 @@ def audit():
 
     text = CHAPTER.read_text()
     table_ids = re.findall(r"^\| ([FRA][1-3]|S[12]) \|", text, re.M)
-    require("chapter5", table_ids == [row["id"] for row in entries], "Table 5-1 must cover the nine chains in order")
+    require("chapter5", table_ids == [row["id"] for row in entries], "Table 5.1 must cover the nine chains in order")
     headings = set(re.findall(r"^#{2,3} (5\.\d+(?:\.\d+)?) ", text, re.M))
     documents = tuple(CHAPTER.parent.glob("第*章*.md"))
     all_sections = set(re.findall(r"^#{2,3} (\d+\.\d+(?:\.\d+)?) ",

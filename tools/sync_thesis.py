@@ -10,7 +10,7 @@ CHAPTERS=["第一章_绪论.md","第二章_硬件架构与数字控制实现.md"
 
 
 def generated():
-    toc=["# 目录","","摘要 / Abstract",""]
+    toc=["# 目录",""]
     for file in CHAPTERS:
         for line in (THESIS/file).read_text().splitlines():
             if line.startswith("# "):
