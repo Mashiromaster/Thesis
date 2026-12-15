@@ -3,8 +3,8 @@ const katex=require('katex');
 const md=require('markdown-it')({html:true}).use(require('markdown-it-texmath'),{engine:katex,delimiters:'dollars'});
 const path=require('path');
 const root=path.join(__dirname,'..','毕业论文初稿')+path.sep;
-// KaTeX accepts these sequences, but GitHub's Markdown pass may alter or reject them.
-const unsafeTeX=/\\operatorname\b|(?<!\\)\\[,;!{}]|\*|\\\\[ \t]+\S/;
+// GitHub turns \tag into mlabeledtr, which can stack individual symbols in Chromium.
+const unsafeTeX=/\\(?:operatorname|tag)\b|(?<!\\)\\[,;!{}]|\*|\\\\[ \t]+\S/;
 const cjkPunctuation=/[，。；：、（）／]/;
 let results=[],errors=[];
 for(const file of fs.readdirSync(root).filter(x=>x.endsWith('.md')&&(x.startsWith('第')||x==='全文.md'||x==='摘要.md'))){
@@ -22,11 +22,13 @@ for(const file of fs.readdirSync(root).filter(x=>x.endsWith('.md')&&(x.startsWit
  const html=md.render(src);
  const rendered=(html.match(/class="katex"/g)||[]).length;
  const displays=formulas.filter(match=>match[1]!==undefined).length;
- const tags=(html.match(/class="katex-tag"/g)||[]).length;
- if(tags!==displays)errors.push({file,displays,tags,error:'Display equation tag rendering mismatch'});
+ const labels=[...html.matchAll(/<mtext>\((\d+\.\d+)\)<\/mtext>/g)].map(m=>m[1]);
+ const expectedLabels=[...src.matchAll(/^\\qquad\\text\{\((\d+\.\d+)\)\}$/gm)].map(m=>m[1]);
+ if(labels.length!==displays||labels.join()!==expectedLabels.join()||html.includes('<mlabeledtr'))
+  errors.push({file,displays,numbers:labels.length,error:'Display equation number rendering mismatch'});
  const expected=formulas.length;
  if(rendered!==expected||html.includes('katex-error'))errors.push({file,expected,rendered,error:'Markdown math rendering mismatch'});
- results.push({file,math_expressions:expected,rendered,numbered_displays:tags,images:(html.match(/<img /g)||[]).length});
+ results.push({file,math_expressions:expected,rendered,numbered_displays:labels.length,images:(html.match(/<img /g)||[]).length});
 }
 const report={results,errors};
 fs.writeFileSync(path.join(__dirname,'..','python_test','reports','thesis_math.json'),JSON.stringify(report,null,2)+'\n');

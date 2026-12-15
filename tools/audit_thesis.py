@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-from sync_thesis import CHAPTERS, THESIS, generated
+from sync_thesis import CHAPTERS, DISPLAY_MATH, THESIS, generated, split_equation
 from chapter5_evidence import REPORT as EVIDENCE_REPORT, audit as audit_evidence
 
 
@@ -29,12 +29,15 @@ def front_matter(abstract, contents):
 def manuscript_equations(text, name, chapter):
     """Number display blocks as units, including multi-line aligned expressions."""
     numbers, errors = [], []
-    for index, block in enumerate(re.finditer(r"\$\$(.*?)\$\$", text, re.S), 1):
+    for index, block in enumerate(DISPLAY_MATH.finditer(text), 1):
         expected = f"{chapter}.{index}"
-        body = block[1].rstrip()
-        if body.count(r"\tag") != 1 or not body.endswith(r"\tag{" + expected + "}"):
+        try:
+            _, number = split_equation(block[1])
+        except ValueError:
+            number = None
+        if number != expected:
             line = text.count("\n", 0, block.start()) + 1
-            errors.append(f"{name}:{line}: expected one equation tag ({expected})")
+            errors.append(f"{name}:{line}: expected one equation number ({expected})")
         else:
             numbers.append(expected)
     if text.count("$$") % 2:

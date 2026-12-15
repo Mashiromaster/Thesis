@@ -5,7 +5,6 @@ import argparse
 from io import BytesIO
 import json
 from pathlib import Path
-import re
 import shutil
 import subprocess
 
@@ -15,17 +14,21 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Emu, Pt
 
-from sync_thesis import ROOT, THESIS, generated
+from sync_thesis import DISPLAY_MATH, ROOT, THESIS, generated, split_equation
 
 
 def render(source):
-    # Pandoc may discard \tag or print an entire expression as raw TeX. Extract
-    # just the trailing tags, and translate spacing commands for its TeX reader.
-    tag = re.compile(r"\n\\tag\{(\d+\.\d+)\}(?=\n\$\$)", re.M)
-    numbers = tag.findall(source)
+    # Keep the preview number out of OMML. Word positions it at the right tab stop.
+    numbers = []
+
+    def unnumbered(block):
+        body, number = split_equation(block[1])
+        numbers.append(number)
+        return "$$" + body + "\n$$"
+
+    text = DISPLAY_MATH.sub(unnumbered, source)
     if len(numbers) * 2 != source.count("$$") or len(numbers) != len(set(numbers)):
         raise ValueError("Missing or duplicate display equation numbers")
-    text = tag.sub("", source)
     for command, alias in ((r"\thinspace", r"\,"), (r"\negthinspace", r"\!"), (r"\thickspace", r"\;")):
         text = text.replace(command, alias)
     pandoc = shutil.which("pandoc")

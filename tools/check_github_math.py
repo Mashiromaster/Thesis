@@ -16,7 +16,7 @@ MANUSCRIPT = Path("毕业论文初稿")
 REPO = "Mashiromaster/Thesis"
 MATH = re.compile(r"\$\$([\s\S]*?)\$\$|(?<!\$)\$(?!\$)([^$\n]+?)\$(?!\$)")
 RENDERER = re.compile(r"<math-renderer\b[^>]*>(.*?)</math-renderer>", re.S)
-BLOCKED = re.compile(r"\\operatorname(?![a-zA-Z])")
+BLOCKED = re.compile(r"\\(?:operatorname|tag)(?![a-zA-Z])")
 
 
 def normalize(tex):
@@ -34,8 +34,10 @@ def compare(source, html):
     actual = [normalize(unescape(unescape(match[1]))) for match in RENDERER.finditer(html)]
     errors = []
     for index, match in enumerate(locations):
-        if BLOCKED.search(wanted[index]):
-            errors.append(f"line {source.count(chr(10), 0, match.start()) + 1}: GitHub disallows \\operatorname")
+        unsafe = BLOCKED.search(wanted[index])
+        if unsafe:
+            errors.append(f"line {source.count(chr(10), 0, match.start()) + 1}: "
+                          f"unsafe for GitHub math layout: {unsafe[0]}")
     for op, first, end, actual_first, actual_end in SequenceMatcher(
         a=wanted, b=actual, autojunk=False
     ).get_opcodes():

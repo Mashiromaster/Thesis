@@ -14,6 +14,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT.parent/"tools"))
 from audit_thesis import audit as audit_manuscript, front_matter, manuscript_equations, manuscript_tables
+from check_github_math import compare as compare_github_math
 from cases import SPECS,all_cases
 from models import MODELS
 from models.fixed import signed,unsigned
@@ -174,11 +175,21 @@ class SimulationEvidence(unittest.TestCase):
         self.assertTrue(front_matter(abstract.replace("丙","丙，丁，戊，己") + ", D, E, F", contents)[1])
         self.assertTrue(front_matter(abstract, contents.replace("## 第一章", "摘要 / Abstract\n## 第一章"))[1])
 
-    def test_display_math_requires_one_sequential_tag_per_block(self):
-        text = "$x$" + "\n$$\n" + r"\begin{aligned}x&=1\\y&=2\end{aligned}" + "\n\\tag{3.1}\n$$"
+    def test_display_math_requires_one_sequential_number_per_block(self):
+        label = r"\qquad\text{(3.1)}"
+        text = "\n".join(["$x$", "$$", r"\begin{aligned}x&=1\\y&=2\end{aligned}", label, "$$"])
         self.assertEqual(manuscript_equations(text, "chapter.md", 3), (["3.1"], []))
-        for bad in ("", r"\tag{3-1}", r"\tag{4.1}", r"\tag{3.2}", r"\tag{3.1}\tag{3.1}"):
-            self.assertTrue(manuscript_equations(text.replace(r"\tag{3.1}",bad), "chapter.md", 3)[1])
+        for bad in ("", r"\tag{3.1}", r"\qquad\text{(3-1)}", r"\qquad\text{(4.1)}",
+                    r"\qquad\text{(3.2)}", label + "\n" + label, "\\tag{3.1}\n" + label):
+            self.assertTrue(manuscript_equations(text.replace(label, bad), "chapter.md", 3)[1])
+
+    def test_github_payload_match_does_not_make_a_labeled_row_safe(self):
+        for label, valid in ((r"\qquad\text{(1.2)}", True), (r"\tag{1.2}", False)):
+            source = "\n".join(["$$", r"\phi(\omega)=\frac{2L\omega}{c}", label, "$$"])
+            preview = f"<math-renderer>{source}</math-renderer>"
+            wanted, actual, errors = compare_github_math(source, preview)
+            self.assertEqual((wanted, actual), (1, 1))
+            self.assertEqual(not errors, valid)
 
     def test_new_diagrams_are_layout_checked_and_traceable(self):
         for name in ("research_roadmap","optical_workflow_reuse"):
