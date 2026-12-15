@@ -61,6 +61,8 @@ npm ci --prefix tools --ignore-scripts
 npm --prefix tools run check:math
 ```
 
+本地公式检查同时筛查已知的 GitHub 预览不兼容写法。对于已推送的提交，可运行 `python3 -B tools/check_github_math.py --ref HEAD`，利用 GitHub CLI 逐项比较 GitHub 预览中的公式和源 Markdown；检查只读取已发布版本。
+
 ## 参考文献
 
 参考文献包含 60 篇英文期刊论文及 1 篇 ReAct 原始会议论文，正文采用按首次出现顺序编号的方括号上标，并按北京大学硕士论文规范著录。核验记录和学校格式来源见[文献调研说明](literature/README.md)，另附[Word 参考文献排版版](毕业论文初稿/参考文献_北大硕士格式.docx)和[BibTeX](literature/references.bib)。
