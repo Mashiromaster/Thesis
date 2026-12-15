@@ -9,6 +9,22 @@ from sync_thesis import CHAPTERS, THESIS, generated
 from chapter5_evidence import REPORT as EVIDENCE_REPORT, audit as audit_evidence
 
 
+def manuscript_tables(lines, name):
+    """Find tables by their header rows, so omitting a caption cannot hide a table."""
+    tables, errors = [], []
+    for n, line in enumerate(lines[:-1]):
+        if not line.lstrip().startswith("|") or not re.fullmatch(
+                r"\s*\|(?:\s*:?-+:?\s*\|)+\s*", lines[n+1]):
+            continue
+        previous = next((i for i in range(n-1, -1, -1) if lines[i].strip()), None)
+        caption = re.fullmatch(r"表 (\d+-\d+)\s+\S.*", lines[previous]) if previous is not None else None
+        if caption:
+            tables.append({"number": caption[1], "file": name, "line": previous+1})
+        else:
+            errors.append(f"{name}:{n+1}: table needs numbered caption")
+    return tables, errors
+
+
 def audit():
     errors=[]
     chapter_text={name:(THESIS/name).read_text() for name in CHAPTERS}
@@ -27,6 +43,9 @@ def audit():
     citations=set()
     for name,text in chapter_text.items():
         lines=text.splitlines()
+        chapter_tables, table_errors = manuscript_tables(lines, name)
+        tables.extend(chapter_tables)
+        errors.extend(table_errors)
         for n,line in enumerate(lines):
             # Count explicit section references, not numbers within equations.
             for ref in re.findall(r"(?:第\s*|(?:见|按|如)\s*)(\d+\.\d+(?:\.\d+)?)\s*节",line):
@@ -40,9 +59,6 @@ def audit():
                 caption=re.match(r"图 (\d+-\d+)\s",following)
                 if not caption: errors.append(f"{name}:{n+1}: image needs numbered caption")
                 else: figures.append({"number":caption[1],"path":image[2],"file":name})
-            table_caption=re.match(r"表 (\d+-\d+)\s",line)
-            if table_caption and next((x for x in lines[n+1:] if x.strip()),"").startswith("|"):
-                tables.append({"number":table_caption[1],"file":name,"line":n+1})
             visual_references.extend((kind,number,name,n+1) for kind,number in
                                      re.findall(r"([图表])\s*(\d+-\d+)",line))
         prose=re.sub(r"`[^`]*`","",text)

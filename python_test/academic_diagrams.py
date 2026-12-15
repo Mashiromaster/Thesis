@@ -119,13 +119,13 @@ def research_roadmap_figure():
     columns = (
         ("rq1", 3, PALE_BLUE, BLUE, "RQ1　拓扑重配\n何时切换信号源？",
          "数据与布尔控制互联\n影子提交与传播",
-         "82 场景功能基准\n固定 RTL 往返切换"),
+         "RTL 功能与往返切换\n积分保留与复位对照"),
         ("rq2", 55.5, PALE_GREEN, GREEN, "RQ2　流程复用\n如何完成反馈交接？",
          "共享运算与路由\n专用状态机",
-         "PDH 与 SCALO\n接线、波形与状态对照"),
+         "PDH 捕获与数学闭环\nSCALO 数字本振校准"),
         ("rq3", 108, PALE_ORANGE, ORANGE, "RQ3　辅助配置\n如何核对执行结果？",
          "物理量映射与工具约束\n批准、执行与分级回执",
-         "受控模型响应测试\n独立只读 MCP 请求"),
+         "受控集成与只读 MCP\n离线配置任务"),
     )
     for key, x, fill, color, question, method, evidence in columns:
         d.box(key, x, 66, 49, 15, question, fill, border=color)
@@ -170,7 +170,7 @@ def system_figure():
     d = Diagram(115)
     d.box("task", 3, 94, 27, 15, "用户意图\n实验任务", PALE_ORANGE)
     d.box("agent", 42, 94, 43, 15, "Agent 双引擎运行时\n网关校验与单次批准", PALE_ORANGE)
-    d.box("extension", 99, 94, 28, 15, "模块扩展设计\n生成、验证与封装", PALE_ORANGE, size=8.0)
+    d.box("extension", 99, 94, 28, 15, "新 RTL 扩展方案\n（未启用）", PALE_ORANGE, size=8.0)
     d.edge(("task", "right"), ("agent", "left"))
     d.edge(("agent", "right"), ("extension", "left"), dashed=True)
     d.box("qt", 3, 61, 45, 15, "Qt 集成工作台\n画布、参数与实验记录\n示波及 PDH 配置", PALE_BLUE, size=8.2)

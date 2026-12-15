@@ -3,15 +3,17 @@
 import csv
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
+from statistics import median
 import sys
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT.parent/"tools"))
-from audit_thesis import audit as audit_manuscript
+from audit_thesis import audit as audit_manuscript, manuscript_tables
 from cases import SPECS,all_cases
 from models import MODELS
 from models.fixed import signed,unsigned
@@ -80,6 +82,38 @@ class SimulationEvidence(unittest.TestCase):
         report=json.loads((ROOT/"reports/cordic_full_scale.json").read_text())
         self.assertLess(report["analytic_checks"]["sine_cosine_math"]["max_error_lsb"],2)
 
+    def test_cordic_sample_offsets_and_zero_vector_boundary(self):
+        data = ROOT / "latest_revision/results/data"
+        scale = 32768 / math.pi
+        cases = (("cordic_sine", 10), ("cordic_atan2", 11),
+                 ("trigonometric_buf_for_io", 12), ("inv_trigonometric_buf_for_io", 13))
+        for name, expected in cases:
+            with self.subTest(case=name):
+                with (data / (name + ".csv")).open() as f:
+                    rows = list(csv.DictReader(f))
+
+                def error(n, lag):
+                    src, out = rows[n-lag], rows[n]
+                    if "phase_in" in src:
+                        ref = (0x7586A5 / 256) * math.sin(int(src["phase_in"]) / scale)
+                        return abs(int(out["rtl_sin_out"]) - ref)
+                    x, y = int(src["cos_in"]), int(src["sin_in"])
+                    if x == y == 0:
+                        return None
+                    delta = int(out["rtl_phase_out"]) - scale * math.atan2(y, x)
+                    return abs((delta + 32768) % 65536 - 32768)
+
+                # The median estimates alignment even with near-zero boundary samples.
+                def score(lag):
+                    return median(e for n in range(180, len(rows)) if (e := error(n, lag)) is not None)
+
+                self.assertEqual(min(range(1, 21), key=score), expected)
+                if name == "inv_trigonometric_buf_for_io":
+                    self.assertEqual([(int(r["cos_in"]), int(r["sin_in"])) for r in rows[167:169]],
+                                     [(24202, 22486), (0, 0)])
+                    self.assertEqual(int(rows[180]["rtl_phase_out"]), 6273)
+                    self.assertAlmostEqual(error(180, expected), 1535.8, places=1)
+
     def test_dds_frequency_pause_reset_and_vcd_contract(self):
         result=audit()
         self.assertTrue(result["passed"],result["checks"])
@@ -117,8 +151,16 @@ class SimulationEvidence(unittest.TestCase):
     def test_core_questions_link_methods_validation_and_conclusion(self):
         report=audit_manuscript()
         self.assertTrue(report["passed"],report["errors"])
+        self.assertEqual(report["numbered_tables"],32)
         self.assertEqual({q:record["validation"] for q,record in report["research_traceability"].items()},
                          {"RQ1":["5.3"],"RQ2":["5.4","5.5","5.6"],"RQ3":["5.7"]})
+
+    def test_table_without_caption_is_reported_even_at_chapter_end(self):
+        body = ["| 名称 | 值 |", "| :--- | ---: |", "| 输入 | 1 |"]
+        lines = ["表 2-1 取值示例", "", *body, "", "另一组取值如下。", "", *body]
+        tables, errors = manuscript_tables(lines, "chapter.md")
+        self.assertEqual([table["number"] for table in tables], ["2-1"])
+        self.assertEqual(errors, ["chapter.md:9: table needs numbered caption"])
 
     def test_new_diagrams_are_layout_checked_and_traceable(self):
         for name in ("research_roadmap","optical_workflow_reuse"):

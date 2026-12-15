@@ -9,19 +9,19 @@
   },
   {
     "id": "cordic_precision",
-    "title": "CORDIC 正余弦输出与定点误差",
+    "title": "正向 CORDIC 正余弦输出与定点误差",
     "cases": [
       "cordic_sine"
     ],
-    "png_sha256": "4728ab8f304e8b7423ce52c4b93a17b82eb4c0918ebbd35809141e86a82617b9"
+    "png_sha256": "0514362cc0dcb88f863344b3c93d707d4f3c1bfb938fb339b73e5cab17ae4d23"
   },
   {
     "id": "atan2_precision",
-    "title": "反 CORDIC 相位解算与定点误差",
+    "title": "反向 CORDIC 相位解算与定点误差",
     "cases": [
       "cordic_atan2"
     ],
-    "png_sha256": "6872665e1d5231d1acbcaef28db7ae324f47513c463dc07dbf9ac4d4bc03bfa8"
+    "png_sha256": "692edb2ed121055862c46f0fc541e42ff94bab595ecf657313758df59ea54a84"
   },
   {
     "id": "dds_control",
@@ -145,7 +145,7 @@
     "cases": [
       "scalo_calibration"
     ],
-    "png_sha256": "8fcdf3e9c9e3914e86d5fc639fdb2292e91d7e42695b591ac11e32a72bb666eb"
+    "png_sha256": "c96335468095bfbdab7dbad9520b6afa1e95df6bfe69590830b8c8eff6ea7ea1"
   },
   {
     "id": "parameter_atomic",
@@ -215,7 +215,7 @@
       "system_architecture",
       "system_architecture_layout"
     ],
-    "png_sha256": "9d33fc6234f162215b2021c15e1b878de83bd51aab84a11a4711add402020b70"
+    "png_sha256": "9d7f95b82cedef11249437c07c74b8665eb44fd4c88f34e06de0dc55eca908c1"
   },
   {
     "id": "agent_gateway",
@@ -231,7 +231,7 @@
     "cases": [
       "research_roadmap_layout"
     ],
-    "png_sha256": "7865d536e838e72b2a652074a3766643d253501e43f5f2bcbe4494050a13cd40",
+    "png_sha256": "2c793a32625d8f080eba33b7e28a8177c4fae78d85ffb76f1f71f4a4588b2fe3",
     "evidence_type": "research_framework"
   },
   {
@@ -259,7 +259,7 @@
     "cases": [
       "iir_fixed_point"
     ],
-    "png_sha256": "01b26b8134a46c2cbfa6de943ce0e404435cad5351c7cfa74e3e60b11d3b1e3d",
+    "png_sha256": "b9f4cb70da44d3c25ab35ce4b330b6eb75c21f4d1d58ab5075155f071438001f",
     "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
     "evidence_root": "experiments/iir_fixed_point"
   },

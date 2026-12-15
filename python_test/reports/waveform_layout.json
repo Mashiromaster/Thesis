@@ -634,7 +634,7 @@
           "row": 3,
           "column": 1,
           "legend_labels": [
-            "校准传播计数",
+            "校准计数器",
             "PID 复位"
           ],
           "notes": [],
@@ -977,11 +977,11 @@
           "column": 1,
           "legend_labels": [
             "Butterworth 原型",
-            "归档浮点并联",
-            "共轭极点构造并量化"
+            "多项式分解法（浮点）",
+            "共轭极点法（量化）"
           ],
           "notes": [
-            "归档量化响应的前馈字全零，不绘制其对数幅度；虚线处为设计截止频率。"
+            "多项式分解法量化后前馈字全零，故略去其对数幅度曲线。竖虚线标出设计截止频率。"
           ],
           "legend_columns": 3,
           "information_strip": true
@@ -994,7 +994,7 @@
             "实际 RTL 输出"
           ],
           "notes": [
-            "基波仍在，而直流偏移接近 -194 码（橙色虚线）；二者不能用同一个幅度误差概括。"
+            "基波幅值接近参考值。橙色虚线标出定点运算引入的平均偏差，约为 -194 码。"
           ],
           "legend_columns": 2,
           "information_strip": true
@@ -1016,7 +1016,7 @@
       ],
       "figure_size_inches": [
         8.0,
-        9.761
+        9.751
       ]
     },
     "scalo_accuracy_convergence": {

@@ -106,13 +106,13 @@ def cordics():
     axes[0].plot(phase/np.pi,ys,label="RTL 正弦")
     axes[0].plot(phase/np.pi,yc,label="RTL 余弦")
     axes[0].legend(ncol=2)
-    style(axes[0],"(a) 全相位范围的正交幅度",xlabel="输入相位 / π")
+    style(axes[0],"(a) 正向 CORDIC 输出（等间隔 256 点，无 I/O 缓冲）",xlabel="输入相位 / π")
     amp=0x7586A5/256
     axes[1].plot(phase/np.pi,ys-amp*np.sin(phase),label="正弦误差")
     axes[1].plot(phase/np.pi,yc-amp*np.cos(phase),label="余弦误差")
     axes[1].legend(ncol=2)
-    style(axes[1],"(b) 对齐流水线后的数学误差",xlabel="输入相位 / π",ylabel="误差 / LSB")
-    save(fig,"cordic_precision","CORDIC 正余弦输出与定点误差",["cordic_sine"])
+    style(axes[1],"(b) 按 10 拍对齐的幅度误差",xlabel="输入相位 / π",ylabel="误差 / LSB")
+    save(fig,"cordic_precision","正向 CORDIC 正余弦输出与定点误差",["cordic_sine"])
     d=load("cordic_atan2");q=np.arange(200,1100)
     ideal=np.arctan2(d["sin_in"][q-11],d["cos_in"][q-11])*32768/np.pi
     error=(d["rtl_phase_out"][q]-ideal+32768)%65536-32768
@@ -120,10 +120,10 @@ def cordics():
     axes[0].plot(times(d)[q],ideal/32768,label="数学 atan2",color="0.6",linewidth=2.7)
     axes[0].plot(times(d)[q],d["rtl_phase_out"][q]/32768,label="RTL 相位",linestyle="--")
     axes[0].legend(ncol=2)
-    style(axes[0],"(a) 四象限相位重建",ylabel="输出相位 / π")
+    style(axes[0],"(a) 反向 CORDIC 四象限相位重建（无 I/O 缓冲）",ylabel="输出相位 / π")
     axes[1].plot(times(d)[q],error)
-    style(axes[1],"(b) 对齐流水线后的相位误差",ylabel="误差 / LSB")
-    save(fig,"atan2_precision","反 CORDIC 相位解算与定点误差",["cordic_atan2"])
+    style(axes[1],"(b) 按 11 拍对齐的模相位误差",ylabel="误差 / LSB")
+    save(fig,"atan2_precision","反向 CORDIC 相位解算与定点误差",["cordic_atan2"])
 
 
 def dds_control():
@@ -220,16 +220,16 @@ def iir_fixed_point_study():
     fig, axes = plt.subplots(3, 1, figsize=(8, 7.3))
     for h, label, color, line in (
             (ideal, "Butterworth 原型", ".28", "-"),
-            (old, "归档浮点并联", COLORS[1], "-"),
-            (fixed, "共轭极点构造并量化", COLORS[0], "--")):
+            (old, "多项式分解法（浮点）", COLORS[1], "-"),
+            (fixed, "共轭极点法（量化）", COLORS[0], "--")):
         axes[0].semilogx(f/50_000, 20*np.log10(np.maximum(abs(h), 1e-6)),
                         label=label, color=color, linestyle=line)
     axes[0].axvline(1, color=".5", linestyle=":", linewidth=.8)
     axes[0].set_ylim(-115, 5)
     axes[0].legend(ncol=3)
-    style(axes[0], "(a) 50 kHz 配置的原型、归档浮点与新量化响应",
+    style(axes[0], "(a) 50 kHz 低通的原型与两种系数构造方法",
           xlabel="相对截止频率", ylabel="幅度 / dB")
-    note(axes[0], "归档量化响应的前馈字全零，不绘制其对数幅度；虚线处为设计截止频率。")
+    note(axes[0], "多项式分解法量化后前馈字全零，故略去其对数幅度曲线。竖虚线标出设计截止频率。")
 
     name = "zpk_50k_low"
     case = CASES[name]
@@ -245,9 +245,9 @@ def iir_fixed_point_study():
     axes[1].axhline(0, color=".55", linestyle=":", linewidth=.8)
     axes[1].set_xlim(0, 20)
     axes[1].legend(ncol=2)
-    style(axes[1], "(b) 新参数在 128 码峰值输入下的波形",
+    style(axes[1], "(b) 共轭极点法在 128 码峰值输入下的响应",
           xlabel="评价窗口最后一个周期内时间 / μs", ylabel="输出 / 码")
-    note(axes[1], f"基波仍在，而直流偏移接近 {mean:.0f} 码（橙色虚线）；二者不能用同一个幅度误差概括。")
+    note(axes[1], f"基波幅值接近参考值。橙色虚线标出定点运算引入的平均偏差，约为 {mean:.0f} 码。")
 
     names = ("common_10m", "zpk_50k_high", "zpk_50k_low")
     labels = ("10 MHz · 8192 码", "50 kHz · 8192 码", "50 kHz · 128 码")
@@ -610,8 +610,10 @@ def research_overview():
          {"evidence_type": "research_framework",
           "evidence": ["latest_revision/results/rtl_replay.json",
                        "latest_revision/results/reports/runtime_aba.json",
-                       "reports/pdh_auto.json", "reports/scalo_calibration.json",
-                       "latest_revision/results/software_suite.json", "latest_revision/results/mcp_stdio.json"]}),
+                       "reports/runtime_pi.json", "reports/pdh_auto.json", "reports/pdh_closed_loop.json",
+                       "reports/scalo_calibration.json", "reports/scalo_study.json",
+                       "latest_revision/results/software_suite.json", "latest_revision/results/mcp_stdio.json",
+                       "reports/agent_offline_eval.json"]}),
         (optical_reuse_figure, "optical_workflow_reuse", "PDH 与双光梳本振校准的资源复用与控制交接",
          {"evidence_type": "archived_workflow_comparison",
           "source_commit": "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c",
@@ -760,12 +762,12 @@ def scalo():
     style(axes[0],"(a) 带确定性扰动的频差估计",ylabel="相位增量码")
     axes[1].step(times(d)[q],d["rtl_phase_out"][q],where="post")
     style(axes[1],"(b) 锁定触发后的偏置更新与清零",ylabel="本振修正码")
-    axes[2].plot(times(d)[q],d["vcd_calibrating_counter"][q],label="校准传播计数")
+    axes[2].step(times(d)[q],d["vcd_calibrating_counter"][q],where="post",label="校准计数器")
     twin=axes[2].twinx()
     twin.step(times(d)[q],d["rtl_pid_reset_out"][q],where="post",color=COLORS[1],label="PID 复位")
     twin.set_ylim(-.1,1.7);twin.set_ylabel("PID 复位电平")
     lines=axes[2].lines+twin.lines;axes[2].legend(lines,[x.get_label() for x in lines],ncol=2)
-    style(axes[2],"(c) 128 周期传播等待与 PID 使能交接",ylabel="时钟周期")
+    style(axes[2],"(c) 计数门限为 128，偏置更新至 PID 复位释放相隔 129 拍",ylabel="计数值")
     save(fig,"scalo_calibration","SCALO 相位差分、滑动窗估计与本振校准",["scalo_calibration"])
 
 

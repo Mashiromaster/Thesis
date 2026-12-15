@@ -48,7 +48,7 @@
         49,
         18
       ],
-      "text": "82 场景功能基准\n固定 RTL 往返切换"
+      "text": "RTL 功能与往返切换\n积分保留与复位对照"
     },
     "rq2": {
       "bounds": [
@@ -75,7 +75,7 @@
         49,
         18
       ],
-      "text": "PDH 与 SCALO\n接线、波形与状态对照"
+      "text": "PDH 捕获与数学闭环\nSCALO 数字本振校准"
     },
     "rq3": {
       "bounds": [
@@ -102,7 +102,7 @@
         49,
         18
       ],
-      "text": "受控模型响应测试\n独立只读 MCP 请求"
+      "text": "受控集成与只读 MCP\n离线配置任务"
     }
   },
   "connections": [
@@ -312,9 +312,13 @@
   "evidence": [
     "latest_revision/results/rtl_replay.json",
     "latest_revision/results/reports/runtime_aba.json",
+    "reports/runtime_pi.json",
     "reports/pdh_auto.json",
+    "reports/pdh_closed_loop.json",
     "reports/scalo_calibration.json",
+    "reports/scalo_study.json",
     "latest_revision/results/software_suite.json",
-    "latest_revision/results/mcp_stdio.json"
+    "latest_revision/results/mcp_stdio.json",
+    "reports/agent_offline_eval.json"
   ]
 }
