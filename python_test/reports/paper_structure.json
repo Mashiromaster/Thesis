@@ -1,13 +1,13 @@
 {
   "passed": true,
   "chapters": 6,
-  "sections": 109,
+  "sections": 87,
   "keyword_counts": {
     "关键词": 5,
     "KEY WORDS": 5
   },
   "numbered_equations": 70,
-  "equation_references": 43,
+  "equation_references": 51,
   "figures": [
     {
       "number": "1.1",
@@ -162,7 +162,7 @@
   ],
   "figure_count": 30,
   "numbered_tables": 31,
-  "visual_references": 147,
+  "visual_references": 150,
   "research_traceability": {
     "RQ1": {
       "question": "1.4",
@@ -255,7 +255,7 @@
     60,
     61
   ],
-  "explicit_section_references": 91,
+  "explicit_section_references": 103,
   "chapter5_evidence_chains": 9,
   "errors": []
 }

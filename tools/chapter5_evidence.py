@@ -70,7 +70,7 @@ def audit():
             runs["zpk_50k_high"]["rtl_fundamental_lsb"] > 0 and
             runs["zpk_50k_low"]["arithmetic_relative_rms"] > runs["zpk_50k_high"]["arithmetic_relative_rms"],
             "IIR coefficient guard or fixed-point contrast no longer reproduces")
-    add("F2", "RQ1", ["2.5.2", "3.3.4"], ["5.2.2", "5.2.3"], [iir_path, border_path],
+    add("F2", "RQ1", ["2.5.2", "3.3.2"], ["5.2.2", "5.2.3"], [iir_path, border_path],
         {"rtl_cases": len(runs), "rtl_output_samples": sum(r["rtl_samples"] for r in runs.values()),
          "relative_arithmetic_rms_50k_high": runs["zpk_50k_high"]["arithmetic_relative_rms"],
          "relative_arithmetic_rms_50k_low": runs["zpk_50k_low"]["arithmetic_relative_rms"]},
@@ -121,7 +121,7 @@ def audit():
             ram["final_enable"] and optical["linear"]["nominal"]["phase_margin_deg"] > 0 >
             optical["linear"]["long_delay"]["phase_margin_deg"],
             "PDH numerical and RTL evidence (not a physical measurement) no longer supports the stated contrast")
-    add("A1", "RQ2", ["1.3.1", "2.4.2", "3.5.2"], ["5.4.1", "5.4.2", "5.4.3"],
+    add("A1", "RQ2", ["1.3.1", "2.4.2", "3.5"], ["5.4.1", "5.4.2", "5.4.3"],
         [pdh_path, commands_path, border_path, optical_loop_path],
         {"data_routes": routes["data_routes"], "control_routes": routes["control_routes"],
          "handoff_cycle": pdh["events"]["pid_takeover"]["cycle"],
@@ -188,7 +188,7 @@ def audit():
             not any(offline[key] for key in ("hardware_tested", "paired_gui_tested", "production_agent_runtime_tested")),
             "Offline Agent evidence uses different task coverage or scope")
     archive = "experiments/agent_offline_v1/"
-    add("S1", "RQ3", ["3.4.4", "4.3", "4.7"], ["5.7.1", "5.7.2"],
+    add("S1", "RQ3", ["3.5", "4.3", "4.5"], ["5.7.1", "5.7.2"],
         [software_path, "agent_offline_eval/tasks.json", archive+"manifest.json",
          archive+"trials.jsonl.gz", "reports/agent_offline_eval.json"],
         {"integration_passed": suite["passed"], "upstream_total": software["total"],
@@ -204,7 +204,7 @@ def audit():
     require("S2", mcp["source_commit"] == PINNED and len(mcp["tools"]) == 5 and
             all(t["read_only"] for t in mcp["tools"]) and len(mcp["calls"]) == 8 and
             all(c["matched_expectation"] for c in mcp["calls"]), "Read-only MCP inventory/outcomes failed")
-    add("S2", "RQ3", ["4.4.2"], ["5.7.1"], [mcp_path],
+    add("S2", "RQ3", ["4.2.2"], ["5.7.1"], [mcp_path],
         {"tools": len(mcp["tools"]), "requests": len(mcp["calls"])}, "真实 stdio 传输；没有设备写入或光学证据。")
 
     text = CHAPTER.read_text()
