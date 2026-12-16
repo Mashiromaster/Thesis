@@ -603,7 +603,7 @@ def boundary_figures():
 
 
 def research_overview():
-    from academic_diagrams import optical_reuse_figure, research_roadmap_figure
+    from academic_diagrams import research_roadmap_figure
 
     diagrams = (
         (research_roadmap_figure, "research_roadmap", "研究问题、技术路线与验证依据",
@@ -616,12 +616,20 @@ def research_overview():
                        "latest_revision/results/software_suite.json", "latest_revision/results/software_suite.log",
                        "latest_revision/results/mcp_stdio.json",
                        "reports/agent_offline_eval.json"]}),
-        (optical_reuse_figure, "optical_workflow_reuse", "PDH 与双光梳本振校准的资源复用与控制交接",
-         {"evidence_type": "archived_workflow_comparison",
-          "source_commit": "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c",
-          "source": "paper_audit/sources/env.py",
+    )
+    save_diagrams(diagrams)
+
+
+def optical_workflows():
+    from academic_diagrams import optical_reuse_figure
+
+    diagrams = (
+        (optical_reuse_figure, "optical_workflow_reuse", "PDH 与双光梳本振校准中的支路复用与关键接线",
+         {"evidence_type": "offline_optical_routing",
+          "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
           "configurations": ["setup_pdh", "setup_sclo"],
-          "evidence": ["reports/pdh_configuration.json", "reports/pdh_auto.json", "reports/scalo_calibration.json"]}),
+          "evidence": ["reports/optical_routes.json", "reports/optical_completion.json",
+                       "paper_audit/sources/env.py", "paper_audit/sources/port_numbers.py"]}),
     )
     save_diagrams(diagrams)
 
@@ -938,7 +946,7 @@ def make_all(selected=None):
     configure()
     CATALOG.clear()
     WAVEFORM_LAYOUTS.clear()
-    functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,pdh_optical_loop,scalo,scalo_accuracy_convergence,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,hardware_architecture,agent_gateway,research_overview,frontend_figures,frontend_composite,agent_reuse)
+    functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,pdh_optical_loop,scalo,scalo_accuracy_convergence,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,hardware_architecture,agent_gateway,research_overview,optical_workflows,frontend_figures,frontend_composite,agent_reuse)
     previous=json.loads((ROOT/"figures/catalog.json").read_text()) if selected else []
     for fn in functions:
         if not selected or fn.__name__ in selected: fn()

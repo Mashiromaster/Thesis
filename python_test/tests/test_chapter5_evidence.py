@@ -45,14 +45,42 @@ class Chapter5Evidence(unittest.TestCase):
         text = ledger.CHAPTER.read_text().replace("（RQ2）", "（RQ3）")
         with patch.object(ledger, "CHAPTER", wraps=ledger.CHAPTER) as chapter:
             chapter.read_text.return_value = text
-            with self.assertRaisesRegex(ValueError, "Research questions"):
+            with self.assertRaisesRegex(ValueError, "Table 5.1"):
                 ledger.audit()
 
     def test_stale_frontend_section_in_matrix_is_detected(self):
-        text = ledger.CHAPTER.read_text().replace("第 3.3 节、第 3.4 节", "第 3.2 节、第 3.4 节")
+        text = ledger.CHAPTER.read_text().replace("第 5.2.2 节", "第 5.2.1 节")
         with patch.object(ledger, "CHAPTER", wraps=ledger.CHAPTER) as chapter:
             chapter.read_text.return_value = text
+            with self.assertRaisesRegex(ValueError, "RQ2"):
+                ledger.audit()
+
+    def test_optical_comparison_detects_duplicate_output_or_missing_source(self):
+        read = ledger.read
+
+        def changed(path):
+            content = read(path)
+            if path == "reports/optical_routes.json":
+                edges = content["applications"]["sclo"]["composite"]["routes"]
+                next(row for row in edges if row[1] == 18)[0] = 15
+            return content
+
+        with patch.object(ledger, "read", side_effect=changed):
             with self.assertRaisesRegex(ValueError, "U1"):
+                ledger.audit()
+
+    def test_changed_model_choice_cannot_keep_the_archived_score(self):
+        read = ledger.read
+
+        def changed(path):
+            content = read(path)
+            if path == "reports/optical_completion.json":
+                trial = content["tasks"]["pdh"]["trials"][0]
+                trial["matched"] = not trial["matched"]
+            return content
+
+        with patch.object(ledger, "read", side_effect=changed):
+            with self.assertRaisesRegex(ValueError, "S1"):
                 ledger.audit()
 
     def test_a_changed_integration_result_cannot_keep_the_same_conclusion(self):

@@ -71,6 +71,65 @@ def parameter_readback(report_path, data_path):
             "update_cycle": updates[0][0], "word_zero_readback_cycle": reads[0][0]}
 
 
+def optical_checks():
+    """Recalculate Tables 5.2 and 5.17 from recorded routes and raw model outputs."""
+    routes, completion = read("reports/optical_routes.json"), read("reports/optical_completion.json")
+    profile = read("experiments/agent_offline_v1/manifest.json")["model_profiles"]["local_model"]
+    require("A3", routes["commit"] == completion["commit"] == PINNED and
+            not routes["hardware_tested"] and not completion["hardware_tested"] and not routes["model_inference"],
+            "Unexpected replay provenance")
+    require("S1", all(completion["model"][k] == profile[k] for k in
+                      ("name", "weights_digest", "context", "temperature")) and completion["max_tokens"] == 96,
+            "Different model or decoding conditions")
+    reference = ast.parse((EVIDENCE/"paper_audit/sources/env.py").read_text())
+    counts, trials, devices = [], {}, []
+    for key, sources, destinations in (("pdh", ["UCMP1", "FIR2"], [10, 37]),
+                                        ("sclo", ["UCMP1", "UCMP2"], [17, 18])):
+        case = routes["applications"][key]
+        target = sorted(e[2:] for e in case["reference"])
+        require("A3", {d: s for s, d, *_ in case["reference"]} == parse_routes(reference, "setup_"+key)
+                and len(target) == len({d for s, d in target}) == 15, "Reference paths changed")
+        slots = set(case["flat"]["slots"])
+        devices.append(slots)
+        for mode in ("flat", "composite"):
+            saved = case[mode]
+            expanded = sorted(n for group in saved["slots"].values() for n in group)
+            calls, inner, border = saved["gateway_connections"], len(saved["internal"]), len(saved["border"])
+            require("U1", expanded == sorted(slots) and saved["routes"] == target
+                    and len(saved["edges"]) == calls + border == 15 - inner,
+                    "Offline Qt routing differs from the reference")
+            counts.append([len(saved["slots"]), inner, calls, border, len(target)])
+        task = completion["tasks"][key]
+        initial = [e for e in target if e[1] not in destinations]
+        require("S1", task["initial_routes"] == initial and len(initial) == 13, "Wrong starting graph")
+        outputs = dict(zip(sources, (15, 21)))
+        conditions, seen, by_order = [0]*4, set(), 0
+        for row in task["trials"]:
+            order, indices = row["source_order"], row["target_order"]
+            condition = 2*[sources, sources[::-1]].index(order)+[[0, 1], [1, 0]].index(indices)
+            seen.add((condition, row["seed"]))
+            raw = json.loads(row["raw"])
+            answer = [raw["first"], raw["second"]]
+            added = sorted([outputs[n], destinations[j]] for n, j in zip(answer, indices))
+            correct = sorted(initial + added) == target
+            require("S1", sorted(answer) == sorted(sources) and answer == row["answer"] and
+                    added == row["routes_added"] and row["matched"] == correct,
+                    "Model response, requested links and score disagree")
+            conditions[condition] += correct
+            by_order += answer == order
+        require("S1", len(task["trials"]) == 12 and
+                seen == {(i, s) for i in range(4) for s in (41, 42, 43)}, "Missing order or seed")
+        trials[key] = {"correct_by_order": conditions, "correct": sum(conditions), "followed_list": by_order}
+    shared = sorted(devices[0] & devices[1])
+    require("A3", len(shared) == 7 and all(len(d) == 10 for d in devices), "Different slot overlap")
+    require("U1", counts == [[10,0,11,4,15], [9,1,10,4,15], [10,0,12,3,15], [8,2,10,3,15]],
+            "Canvas or routing counts differ from Table 5.2")
+    require("S1", trials["pdh"]["correct_by_order"] == [0,1,0,3] and
+            trials["sclo"]["correct_by_order"] == [3,0,0,3] and trials["sclo"]["followed_list"] == 12,
+            "Order effect differs from Table 5.17")
+    return shared, counts, trials
+
+
 def audit():
     entries = []
 
@@ -84,7 +143,7 @@ def audit():
     base = replay["baseline"]
     require("F1", replay["source_commit"] == PINNED and replay["passed"] and
             base["cases"] == base["passed"] == 82, "Pinned 82-scenario baseline no longer matches")
-    add("F1", "RQ1", ["2.2.1", "2.5"], ["5.2.1"], [replay_path],
+    add("F1", "RQ1", ["2.2.1", "2.5"], ["5.3.1"], [replay_path],
         {"scenarios": base["cases"], "output_samples": base["compared_port_samples"],
          "register_samples": base["compared_internal_samples"]}, "仅归档 RTL 的功能与定点实现。")
 
@@ -98,7 +157,7 @@ def audit():
             runs["zpk_50k_high"]["rtl_fundamental_lsb"] > 0 and
             runs["zpk_50k_low"]["arithmetic_relative_rms"] > runs["zpk_50k_high"]["arithmetic_relative_rms"],
             "IIR coefficient guard or fixed-point contrast no longer reproduces")
-    add("F2", "RQ1", ["2.5.2", "3.3.3"], ["5.2.2", "5.2.3"], [iir_path, border_path],
+    add("F2", "RQ1", ["2.5.2", "3.3.3"], ["5.3.2"], [iir_path, border_path],
         {"rtl_cases": len(runs), "rtl_output_samples": sum(r["rtl_samples"] for r in runs.values()),
          "relative_arithmetic_rms_50k_high": runs["zpk_50k_high"]["arithmetic_relative_rms"],
          "relative_arithmetic_rms_50k_low": runs["zpk_50k_low"]["arithmetic_relative_rms"]},
@@ -111,7 +170,7 @@ def audit():
     require("R1", aba["source_commit"] == PINNED and aba["passed"] and propagation["passed"] and
             delays == [[12,24,40,48]]*2 and aba["A_return_max_error_lsb"] == 0,
             "Commit propagation or periodic P-only return no longer matches")
-    add("R1", "RQ1", ["2.2.2", "2.3.1", "3.1"], ["5.3.1"], [aba_path, propagation_path],
+    add("R1", "RQ1", ["2.2.2", "2.3.1", "3.1"], ["5.3.3"], [aba_path, propagation_path],
         {"port_samples": aba["compared_port_samples"], "delay_ns": delays,
          "p_only_return_peak_lsb": aba["A_return_max_error_lsb"]}, "片内、持续运行支路；不含串口或转换链。")
 
@@ -123,7 +182,7 @@ def audit():
             all(window[k]["memory_only_mismatches"] == 0 for k in ("retain", "reset")) and
             window["reset"]["monitor_peak_delta_lsb"] > window["retain"]["monitor_peak_delta_lsb"] > 0,
             "PI-state memory contrast did not reproduce")
-    add("R2", "RQ1", ["2.3.1", "2.5.3"], ["5.3.2"], [pi_path],
+    add("R2", "RQ1", ["2.3.1", "2.5.3"], ["5.3.4"], [pi_path],
         {"port_samples": pi["comparison"]["port_samples"], "state_samples": pi["comparison"]["integral_samples"],
          "retain_peak_lsb": window["retain"]["monitor_peak_delta_lsb"],
          "reset_peak_lsb": window["reset"]["monitor_peak_delta_lsb"]}, "外部给定激励，不是无扰闭环试验。")
@@ -195,11 +254,13 @@ def audit():
     source = ast.parse((EVIDENCE / env).read_text())
     p, s = (parse_routes(source, n) for n in ("setup_pdh", "setup_sclo"))
     shared = sorted(k for k in p.keys() & s.keys() if p[k] == s[k])
-    require("A3", {"PID_IN", "FIR_IN"} <= set(shared) and
+    slots, canvas_counts, completions = optical_checks()
+    route_files = ["reports/optical_routes.json", "optical_routes.py", "paper_audit/sources/port_numbers.py"]
+    require("A3", {"PID_IN", "FIR_IN"} == set(shared) and
             p["FIR2_IN"] == "INPUT_C" and s["FIR2_IN"] == "MIXER2_OUT" and
             p["PID_RESET"] != s["PID_RESET"], "Archived source does not show the stated reuse")
-    add("A3", "RQ1", ["2.1", "2.3.1"], ["5.6"], [env, pdh_path, scalo_path],
-        {"same_source_destinations": shared, "fir2_sources": [p["FIR2_IN"], s["FIR2_IN"]]},
+    add("A3", "RQ1", ["2.1", "2.3.1"], ["5.2.1"], [env, pdh_path, scalo_path, *route_files],
+        {"shared_instances": slots, "same_source_destinations": shared, "fir2_sources": [p["FIR2_IN"], s["FIR2_IN"]]},
         "对照 A1、A2 和源码，不是第三项应用实验。")
 
     software_path = LATEST+"software_suite.json"
@@ -230,12 +291,12 @@ def audit():
             edit["trace"] == [["read", "PIDC", 0, 65536], ["write", "PIDC", 1, 215889],
                               ["read", "PIDC", 0, 65536], ["read", "PIDC", 1, 215889]] and
             round(edit["readback_hz"], 5) == 1000.00184, "Unexpected offline PID replay")
-    add("U1", "RQ2", ["2.2.2", "3.2", "3.3", "3.4"], ["5.7.1"],
-        [ram_report, ram_trace, software_path, log_path, reuse_path, "frontend_reuse.py",
+    add("U1", "RQ2", ["2.2.2", "3.2", "3.3", "3.4"], ["5.2.2"],
+        [*route_files, ram_report, ram_trace, software_path, log_path, reuse_path, "frontend_reuse.py",
          "latest_revision/sources/python control/module_general_state_machine.py",
          "latest_revision/sources/python control/qt_ui_mainwindow.py",
          "latest_revision/sources/python control/qt_oscilloscope_workbench.py"],
-        {"baseline_parameter_ram": parameter_readback(ram_report, ram_trace),
+        {"optical_canvas_table": canvas_counts, "baseline_parameter_ram": parameter_readback(ram_report, ram_trace),
          "separate_offline_replay": {"pid_readback_hz": edit["readback_hz"],
                                      "third_call_rejected": reuse["third_call_rejected"]},
          "passed_by_module": groups_ui, "included_in_suite": sum(groups_ui.values())},
@@ -257,11 +318,12 @@ def audit():
             [round(value, 3) for value in edit["pi_hz"]] == [303.564, 1000] and
             edit["staged_routes"] == [[5, 20], [21, 24], [22, 19], [24, 21], [27, 15], [38, 23]] and
             edit["output_b_via_qt"] == [18, 57], "Scripted branch reuse differs from Chapter 4")
-    add("S1", "RQ3", ["3.2", "4.2", "4.3", "4.4"], ["5.7.2", "5.7.3"],
+    add("S1", "RQ3", ["3.2", "4.2", "4.3", "4.4"], ["5.6.1", "5.6.2", "5.6.3"],
         [software_path, "agent_offline_eval/tasks.json", archive+"manifest.json",
          archive+"trials.jsonl.gz", "reports/agent_offline_eval.json", "agent_reuse.py", "frontend_reuse.py",
-         "agent_offline_eval/host.py", reuse_trace],
-        {"integration_passed": suite["passed"], "upstream_total": software["total"],
+         "agent_offline_eval/host.py", reuse_trace, *route_files, "agent_offline_eval/local.py",
+         "optical_completion.py", "reports/optical_completion.json"],
+        {"two_input_selection": completions, "integration_passed": suite["passed"], "upstream_total": software["total"],
          "upstream_failures": software["failures"], "offline_tasks": offline["task_count"],
          "separate_native_replay": {k: edit[k] for k in ("model_inference", "hardware_tested", "new_edges",
                                                           "reference_hz", "pi_hz", "output_b_via_qt")},
@@ -276,28 +338,29 @@ def audit():
     require("S2", mcp["source_commit"] == PINNED and len(mcp["tools"]) == 5 and
             all(t["read_only"] for t in mcp["tools"]) and len(mcp["calls"]) == 8 and
             all(c["matched_expectation"] for c in mcp["calls"]), "Read-only MCP inventory/outcomes failed")
-    add("S2", "RQ3", ["4.3.1"], ["5.7.2"], [mcp_path],
+    add("S2", "RQ3", ["4.3.1"], ["5.6.1"], [mcp_path],
         {"tools": len(mcp["tools"]), "requests": len(mcp["calls"])}, "真实 stdio 传输；没有设备写入或光学证据。")
 
     text = CHAPTER.read_text()
-    plan = text.partition("## 5.1 ")[2].partition("\n|")[0]
-    grouped = [(mark, label) for label, body in re.findall(r"（(RQ\d+)）([^\n]+)", plan)
-               for mark in re.findall(r"\b[A-Z]\d+\b", body)]
-    require("chapter5", grouped == [(row["id"], row["research_question"]) for row in entries],
-            "Research questions in section 5.1 do not match the evidence index")
-    table = re.findall(r"^\| ([A-Z]\d+) \| ([^|\n]+) \| [^|\n]+ \| ([^|\n]+) \|$", text, re.M)
-    require("chapter5", [t[0] for t in table] == [row["id"] for row in entries],
-            "Table 5.1 must cover the evidence index in order")
-    for row, (mark, design, verification) in zip(entries, table):
-        require(mark, re.findall(r"第 ([\d.]+) 节", design) == row["design_sections"],
-                "Design sections in Table 5.1 differ from the evidence index")
-        listed = re.findall(r"第 ([\d.]+) 节", verification)
-        # A whole application section may cover several indexed subsections.
-        checked = row["verification_sections"]
-        def parent(ref):
-            return next((v for v in listed if ref == v or ref.startswith(v+".")), None)
-        require(mark, list(dict.fromkeys(map(parent, checked))) == listed,
-                "Verification sections in Table 5.1 differ from the evidence index")
+    # Table 5.1 groups the detailed evidence by the three research questions.
+    plan = text.partition("## 5.1 ")[2].partition("## 5.2 ")[0]
+    rows = re.findall(r"^\| [^|\n]+（(RQ\d+)） \| [^|\n]+ \| [^|\n]+ \| ([^|\n]+) \|$", plan, re.M)
+    require("chapter5", [q for q, _ in rows] == list(dict.fromkeys(r["research_question"] for r in entries)),
+            "Table 5.1 must cover the three questions in order")
+    for question, results in rows:
+        listed = re.findall(r"第 ([\d.]+) 节", results)
+        checked = {ref for row in entries if row["research_question"] == question
+                   for ref in row["verification_sections"]}
+        covered = {ref for ref in checked for v in listed if ref == v or ref.startswith(v+".")}
+        require(question, checked == covered and all(any(k == v or k.startswith(v+".") for k in checked)
+                                                      for v in listed), "Missing or extra section in Table 5.1")
+    for n, expected in (("5.2", [[*map(str, row[:4]), "15/15"] for row in canvas_counts]),
+                        ("5.17", [[f"{a}/3", f"{b}/3"] for a, b in zip(
+                            completions["pdh"]["correct_by_order"], completions["sclo"]["correct_by_order"])]
+                         + [["4/12", "6/12"]])):
+        cells = text.partition("\n表 "+n+" ")[2].split("\n\n")[1].splitlines()[2:]
+        require(n, [[c.strip() for c in line.split("|")[3:-1]] for line in cells] == expected,
+                "Optical comparison table does not match recordings")
     headings = set(re.findall(r"^#{2,3} (5\.\d+(?:\.\d+)?) ", text, re.M))
     documents = tuple(CHAPTER.parent.glob("第*章*.md"))
     all_sections = set(re.findall(r"^#{2,3} (\d+\.\d+(?:\.\d+)?) ",
@@ -306,8 +369,8 @@ def audit():
         require(row["id"], set(row["verification_sections"]) <= headings and
                 set(row["design_sections"]) <= all_sections, "Broken design/verification section link")
 
-    missing = [("实现时序及资源", ["5.8.1"]), ("板级", ["5.8.1"]),
-               ("光学闭环", ["5.8.2"]), ("人机任务与新 RTL", ["5.7.3"])]
+    missing = [("实现时序及资源", ["5.7.1"]), ("板级", ["5.7.1"]),
+               ("光学闭环", ["5.7.2"]), ("人机任务与新 RTL", ["5.6.2"])]
     for name, sections in missing:
         require("chapter5", set(sections) <= headings, f"Missing protocol sections: {name}")
     artifacts = sorted({path for row in entries for path in row["evidence"]})

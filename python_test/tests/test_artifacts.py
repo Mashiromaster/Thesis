@@ -241,6 +241,60 @@ class SimulationEvidence(unittest.TestCase):
                 self.assertIn("FIR2", event["action"])
                 self.assertEqual(event["status"], "failed")
 
+    def test_optical_routes_match_archived_ports_with_and_without_a_branch(self):
+        from optical_routes import reference
+        data = json.loads((ROOT/"reports/optical_routes.json").read_text())["applications"]
+        for key in ("pdh", "sclo"):
+            app = data[key]
+            expected = reference(ROOT/"paper_audit/sources", key)
+            self.assertEqual(app["reference"], expected)
+            for version in ("flat", "composite"):
+                case = app[version]
+                self.assertEqual(case["routes"], sorted(row[2:] for row in expected))
+                self.assertEqual(case["border"], sorted([s, d] for _, _, s, d in expected
+                                                        if 56 <= s < 64 or 56 <= d < 64))
+                self.assertEqual(case["gateway_connections"] + len(case["internal"]) + len(case["border"]), 15)
+            self.assertEqual(app["composite"]["slots"]["UCMP1"], ["MIXR", "FIRF"])
+        self.assertEqual(data["pdh"]["composite"]["slots"]["FIR2"], ["FIR2"])
+        self.assertEqual(data["sclo"]["composite"]["slots"]["UCMP2"], ["MIX2", "FIR2"])
+        shared = set(data["pdh"]["flat"]["slots"]) & set(data["sclo"]["flat"]["slots"])
+        self.assertEqual(shared, {"ACCM", "TRIG", "MIXR", "FIRF", "FIR2", "PIDC", "SCLR"})
+
+    def test_completion_inputs_and_paired_order_control(self):
+        from optical_completion import REQUESTS, prompt
+        chapter = (ROOT.parent/"毕业论文初稿/第五章_实验设计与验证.md").read_text()
+        data = json.loads((ROOT/"reports/optical_completion.json").read_text())
+        for app, task in data["tasks"].items():
+            self.assertEqual(task["request"], REQUESTS[app])
+            self.assertIn("> "+task["request"], chapter)
+            texts, positional, matched = set(), 0, 0
+            correct = ["UCMP1", "FIR2" if app == "pdh" else "UCMP2"]
+            for trial in task["trials"]:
+                order = trial["target_order"]
+                texts.add(prompt(task, trial["source_order"], order))
+                wanted = [correct[i] for i in order]
+                positional += trial["source_order"] == wanted
+                matched += trial["answer"] == wanted
+                self.assertEqual(trial["matched"], trial["answer"] == wanted)
+                self.assertEqual(len(trial["routes_added"]), 2)
+                self.assertEqual(len({d for s, d in task["initial_routes"] + trial["routes_added"]}), 15)
+            self.assertEqual((len(texts), positional, matched), (4, 6, 4 if app == "pdh" else 6))
+
+    def test_pdh_from_empty_canvas_in_archived_model_trials(self):
+        with gzip.open(ROOT/"experiments/agent_offline_v1/trials.jsonl.gz", "rt") as records:
+            runs = {r["trial_id"]: r for r in map(json.loads, records) if r["task_id"] == "pdh_internal"}
+        flat = json.loads((ROOT/"reports/optical_routes.json").read_text())["applications"]["pdh"]["flat"]
+        goal = [edge for edge in flat["edges"] if edge[0] != "border_out" and edge[2] != "border_in"]
+        self.assertEqual(runs["reference/pdh_internal"]["events"][-1]["state"]["edges"], goal)
+        for seed in (41, 42, 43):
+            events = runs[f"local_model/pdh_internal-{seed}"]["events"]
+            self.assertEqual(events[0]["action"], ["create", "ACCM"])
+            self.assertEqual(events[-1]["state"]["edges"], [])
+            self.assertEqual(list(events[-1]["state"]["nodes"]), ["TRIG"] if seed == 42 else [])
+            named = runs[f"local_model_named/pdh_internal-{seed}"]
+            self.assertEqual(named["events"], [])
+            self.assertEqual([o["finish"] for o in named["model_outputs"]], ["length", "length"])
+
     def test_figures_have_sources_and_export_formats(self):
         catalog=json.loads((ROOT/"figures/catalog.json").read_text())
         self.assertEqual(len(catalog),36)
@@ -266,7 +320,7 @@ class SimulationEvidence(unittest.TestCase):
         self.assertTrue(report["passed"],report["errors"])
         self.assertEqual(report["keyword_counts"], {"关键词": 5, "KEY WORDS": 5})
         self.assertEqual(report["figure_count"],36)
-        self.assertEqual(report["numbered_tables"],32)
+        self.assertEqual(report["numbered_tables"],34)
         self.assertEqual(report["chapter5_evidence_chains"],10)
         intro = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("1.")]
         self.assertEqual(intro, ["system_architecture", "research_roadmap"])
@@ -281,9 +335,9 @@ class SimulationEvidence(unittest.TestCase):
         self.assertEqual({record["contribution"] for record in report["research_traceability"].values()}, {"1.5"})
         roadmap = json.loads((ROOT/"reports/research_roadmap_layout.json").read_text())["nodes"]
         for label, title, design, validation, conclusion in (
-            ("RQ1", "统一接口的硬件模块", 2, ["5.2","5.3","5.4","5.5","5.6"], ["6.2.1","6.2.4"]),
-            ("RQ2", "可视化组合与封装复用", 3, ["5.7.1"], ["6.2.2"]),
-            ("RQ3", "智能体辅助复杂系统设计", 4, ["5.7.2","5.7.3"], ["6.2.3"]),
+            ("RQ1", "统一接口的硬件模块", 2, ["5.3","5.4","5.5","5.2.1"], ["6.2.1","6.2.4"]),
+            ("RQ2", "可视化组合与封装复用", 3, ["5.2.2"], ["6.2.2"]),
+            ("RQ3", "智能体辅助复杂系统设计", 4, ["5.6"], ["6.2.3"]),
         ):
             with self.subTest(question=label):
                 self.assertEqual(roadmap[label.lower()]["text"].split(), [label, title])

@@ -236,12 +236,12 @@
   },
   {
     "id": "optical_workflow_reuse",
-    "title": "PDH 与双光梳本振校准的资源复用与控制交接",
+    "title": "PDH 与双光梳本振校准中的支路复用与关键接线",
     "cases": [
       "optical_workflow_reuse_layout"
     ],
-    "png_sha256": "5c09985d71f25e66d218de977ba39bdfad6a36dd1e9cc24ee5c5aaf5e6dcc7b4",
-    "evidence_type": "archived_workflow_comparison"
+    "png_sha256": "d54aa1053021b1545681442316c37bb6dc7e7cc721f6f2ca14590adaf3720f28",
+    "evidence_type": "offline_optical_routing"
   },
   {
     "id": "runtime_pi",

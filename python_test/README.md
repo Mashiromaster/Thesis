@@ -92,7 +92,7 @@ CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大
 
 仿真时钟用于定义离散时间轴。图中的数字码、逻辑状态与定点误差来自 RTL 功能仿真；板级相位噪声、模拟转换器噪声和光学稳频性能按论文相应的实验测量条件评价。
 
-图 5.1（`dds_control`）直接使用 CSV 中的原始采样时间 `time_ns / 1000`，两路相位按有符号码以阶梯线显示；（a）、（b）来自同一暂停/复位场景，（c）来自独立反馈场景。运行 `python3 python_test/audit_dds.py` 可复核相位增量、模关系、周期、暂停、复位以及 CSV 与 VCD 的一致性，结果保存在 `reports/dds_figure_audit.json`。
+图 5.2（`dds_control`）直接使用 CSV 中的原始采样时间 `time_ns / 1000`，两路相位按有符号码以阶梯线显示；（a）、（b）来自同一暂停/复位场景，（c）来自独立反馈场景。运行 `python3 python_test/audit_dds.py` 可复核相位增量、模关系、周期、暂停、复位以及 CSV 与 VCD 的一致性，结果保存在 `reports/dds_figure_audit.json`。
 
 ## 本轮补充验证与论文核对
 
@@ -118,19 +118,19 @@ python3 tools/audit_thesis.py
 
 正文表 5.1 为验证入口。[机器可读证据索引](reports/chapter5_evidence.json)逐项绑定设计章节、第五章结果位置、数据来源、指标和结论边界，并把实现后时序、板级、光学及人机/新 RTL 的待测项目单列。运行 `python3 tools/chapter5_evidence.py --check` 可检查正文和归档是否一致。
 
-图 5.3 对比归档与共轭极点构造的离线 IIR 生成方法，用四组独立 RTL 仿真区分浮点分解、系数舍入、递归运算与输出取位误差。[报告](reports/iir_fixed_point.json) · [原始数据与复现步骤](experiments/iir_fixed_point/README.md)。运行 `python3 python_test/iir_experiment.py --check` 可从保留的波形重算指标；该补充组不计入 82 个基准场景。生成和筛查不改变上位机或 FPGA 行为。
+图 5.4 对比归档与共轭极点构造的离线 IIR 生成方法，用四组独立 RTL 仿真区分浮点分解、系数舍入、递归运算与输出取位误差。[报告](reports/iir_fixed_point.json) · [原始数据与复现步骤](experiments/iir_fixed_point/README.md)。运行 `python3 python_test/iir_experiment.py --check` 可从保留的波形重算指标；该补充组不计入 82 个基准场景。生成和筛查不改变上位机或 FPGA 行为。
 
 ## PDH 数学对象与 FPGA 交接
 
-图 5.10、图 5.11 来自 [PDH 数学闭环与独立 RTL 回放](experiments/pdh_closed_loop/README.md)。[调研](experiments/pdh_closed_loop/PDH_理论与实验调研.md)给出光学鉴频与实验流程；[报告](reports/pdh_closed_loop.json)区分六组数学对象、基带定标、相位裕度与原版手动捕获门控的 4 ns 回放。运行 `python3 python_test/pdh_closed_loop.py --check` 可复核。没有上板、光学闭环实测或自动模式的数学整链试验。
+图 5.11、图 5.12 来自 [PDH 数学闭环与独立 RTL 回放](experiments/pdh_closed_loop/README.md)。[调研](experiments/pdh_closed_loop/PDH_理论与实验调研.md)给出光学鉴频与实验流程；[报告](reports/pdh_closed_loop.json)区分六组数学对象、基带定标、相位裕度与原版手动捕获门控的 4 ns 回放。运行 `python3 python_test/pdh_closed_loop.py --check` 可复核。没有上板、光学闭环实测或自动模式的数学整链试验。
 
 ## SCALO 数值精度与交接条件
 
-图 5.14 来自 [12 组 SCALO 补充对照](experiments/scalo_study/README.md)，使用 f2116d4 的原始状态机与累加器。[报告](reports/scalo_study.json) 区分直接相位输入与数字本振耦合、窗口建立与反馈释放，并记录量化、相位歧义、重触发和偏置回绕。运行 `python3 python_test/scalo_study.py --check` 可从归档激励和 VCD 重算；该组不并入 82 场景或旧边界场景。
+图 5.15 来自 [12 组 SCALO 补充对照](experiments/scalo_study/README.md)，使用 f2116d4 的原始状态机与累加器。[报告](reports/scalo_study.json) 区分直接相位输入与数字本振耦合、窗口建立与反馈释放，并记录量化、相位歧义、重触发和偏置回绕。运行 `python3 python_test/scalo_study.py --check` 可从归档激励和 VCD 重算；该组不并入 82 场景或旧边界场景。
 
 ## 带积分的运行时重配
 
-图 5.5 采用归档 f2116d4 RTL，比较「恒 FIR」「切换保留积分」「切换显式复位」。重新选中 FIR 后按同一时刻与恒 FIR 比较，并用积分轨迹解释残差。运行 `python3 python_test/runtime_pi.py --check` 可不启动 GHDL 复核三组 VCD、CSV 与指标；[复现说明](experiments/runtime_pi/README.md) 给出了隔离重跑方法。此实验不与纯比例往返、82 场景基准或九个历史边界场景合并计数。
+图 5.6 采用归档 f2116d4 RTL，比较「恒 FIR」「切换保留积分」「切换显式复位」。重新选中 FIR 后按同一时刻与恒 FIR 比较，并用积分轨迹解释残差。运行 `python3 python_test/runtime_pi.py --check` 可不启动 GHDL 复核三组 VCD、CSV 与指标；[复现说明](experiments/runtime_pi/README.md) 给出了隔离重跑方法。此实验不与纯比例往返、82 场景基准或九个历史边界场景合并计数。
 
 ## 状态与数值边界复核
 
@@ -153,9 +153,26 @@ python3 -m unittest discover -s python_test/tests -v
 - `boundary_validation.json` 汇总 584720 次端口、1241224 次内部状态比对（其中 719936 次为 IIR 递归状态）。CSV、VCD、激励、参数和仿真日志均按场景原名保存。
 - `agent_contracts.json` 为执行归档 Python 方法的隔离源码合约检查，覆盖 5 项调用路径。它使用替身对象，不是模型效果、手动 GUI 用时或实际设备试验。
 
-三类补充测试均保留原始设计提交与数据哈希。运行 `boundary_validation.py --audit-only` 从已有数据重算报告；该步骤不重跑 RTL。图 1.1 为系统总体架构图，图 5.2、图 5.9 和图 5.13 分别对应 IIR 数值边界、PDH 重启与 SCALO 撤销。图 1.2 和图 5.15 由 `plot_results.py --only research_overview` 生成，分别说明研究路线与两类应用对照。
+三类补充测试均保留原始设计提交与数据哈希。运行 `boundary_validation.py --audit-only` 从已有数据重算报告；该步骤不重跑 RTL。图 1.1 为系统总体架构图，图 5.3、图 5.10 和图 5.14 分别对应 IIR 数值边界、PDH 重启与 SCALO 撤销。图 1.2 由 `plot_results.py --only research_overview` 生成，图 5.1 由 `plot_results.py --only optical_workflows` 生成。
 
-手动 GUI 与 Agent 的共同任务、成功等级和记录字段见 [对照协议](experiments/agent_gui_protocol.json)，尚无成对数据。[离线配置任务 v1](experiments/agent_offline_v1/README.md) 已完成 12 项网关参考和两个各 36 轮的本地模型条件，与受控运行时集成、MCP 测试分别统计。板级测量与光学性能评价方案分别见第 5.8.1 节和第 5.8.2 节。
+手动 GUI 与 Agent 的共同任务、成功等级和记录字段见 [对照协议](experiments/agent_gui_protocol.json)，尚无成对数据。[离线配置任务 v1](experiments/agent_offline_v1/README.md) 已完成 12 项网关参考和两个各 36 轮的本地模型条件，与受控运行时集成、MCP 测试分别统计。板级测量与光学性能评价方案分别见第 5.7.1 节和第 5.7.2 节。
+
+## 两类光学控制通路的复用与局部接线
+
+图 5.1 与表 5.2 对照[四套离线配置](reports/optical_routes.json)。脚本读取两个版本的端口定义与配置函数，在 Qt 工作台内保存同一“混频滤波”定义，在独立画布上通过工具网关搭建基础模块版和封装版。板边端口通过 Qt 模拟接入，路由记录按“源、目的”排列，上传前截取。核对范围为接线，未加载实验用滤波系数或接入光学对象。
+
+表 5.17 的[局部接线记录](reports/optical_completion.json)独立于原 12 项模型任务。以每个封装版的 13 条已有路由为起点，按实际入边概括候选支路，模型仅为两个待接输入各选一个来源。两个列表分别正排和倒排，回复字段的枚举顺序固定，允许重复选源。按原目的端顺序执行请求。每种次序使用种子 41、42、43，在两种应用上合计 24 轮。相同任务的顺序对照不能当作 24 种独立设计。
+
+在论文仓库根目录执行以下命令。`dc` 指向包含提交 `f2116d4` 与 PySide6 环境的 DClocking 仓库。前两条 Python 命令可直接复核存档和重绘图。后两条在临时目录生成单独记录，模型试验使用本机 Ollama 缓存中的 `qwen2.5:1.5b-instruct`，服务仅监听本机回环地址。不同模型权重、运行库和硬件可能影响回答。
+
+```sh
+dc=/path/to/DClocking
+out=$(mktemp -d)
+python3 -B tools/chapter5_evidence.py --check
+python3 -B python_test/plot_results.py --only optical_workflows
+"$dc/.venv/bin/python" -B python_test/optical_routes.py "$dc" --output "$out/routes.json"
+"$dc/.venv/bin/python" -B python_test/optical_completion.py "$dc" --output "$out/completion.json"
+```
 
 ## 智能体通过前端复用已有支路
 
@@ -167,7 +184,7 @@ dc=/path/to/DClocking
 python3 -B python_test/plot_results.py --only agent_reuse
 ```
 
-脚本向 Native 运行时发送第 4.1 节的指令。预设程序按既定顺序请求工具，根据前端返回的节点名、端口序号和参数字段调整调用参数。脚本核对原有节点及连线、复合模块的内部路由和两路 PID 的交点设定值，最后在 Qt 画布上模拟实验者补接输出 B。记录以 `<PI交点频率>` 代替每次封装时随机生成的参数标识，便于比较。运行中不访问串口，不调用语言模型。该记录独立于软件测试全集和第 5.7.3 节的离线模型评价。
+脚本向 Native 运行时发送第 4.1 节的指令。预设程序按既定顺序请求工具，根据前端返回的节点名、端口序号和参数字段调整调用参数。脚本核对原有节点及连线、复合模块的内部路由和两路 PID 的交点设定值，最后在 Qt 画布上模拟实验者补接输出 B。记录以 `<PI交点频率>` 代替每次封装时随机生成的参数标识，便于比较。运行中不访问串口，不调用语言模型。该记录独立于软件测试全集和第 5.6.2 节的离线模型评价。
 
 ## 前端图件与读写验证
 
@@ -185,7 +202,7 @@ python3 -B python_test/plot_results.py --only frontend_figures
 python3 -B python_test/plot_results.py --only frontend_composite
 ```
 
-第 5.7.1 节的片内参数更新与读回时序来自[参数存储器仿真](latest_revision/results/data/parameter_ram256_atomic.csv)，属于已有 RTL 基准集。该节的前端读写结果和表 5.11 取自[软件全集日志](latest_revision/results/software_suite.log)中的四组测试。使用上述提交的干净工作目录，从 DClocking 根目录复跑这 64 项软件测试。测试使用内存总线与模拟回调，既不连接板卡，也不测量串口延迟。
+第 5.2.2 节的片内参数更新与读回时序来自[参数存储器仿真](latest_revision/results/data/parameter_ram256_atomic.csv)，属于已有 RTL 基准集。该节的前端读写结果和表 5.3 取自[软件全集日志](latest_revision/results/software_suite.log)中的四组测试。使用上述提交的干净工作目录，从 DClocking 根目录复跑这 64 项软件测试。测试使用内存总线与模拟回调，既不连接板卡，也不测量串口延迟。
 
 ```sh
 cd "$dc"

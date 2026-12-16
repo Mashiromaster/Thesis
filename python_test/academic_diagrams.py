@@ -146,31 +146,45 @@ def research_roadmap_figure():
 
 
 def optical_reuse_figure():
-    d = Diagram(119)
-    columns = (
-        ("pdh", 5, PALE_BLUE, BLUE, "PDH 扫描捕获",
-         "功率支路供捕获判定\n同步解调误差供 PID",
-         "幅度、时间门限标定\n扫描识别共振区间",
-         "暂停扫描相位累加器\n解除 PID 复位"),
-        ("scalo", 86, PALE_GREEN, GREEN, "双光梳本振校准",
-         "反 CORDIC 相位供频偏估计\n指定 FIR 输出供 PID",
-         "相位差分与窗口累加\n更新本振偏置",
-         "等待校正在链路中传播\n解除指定反馈复位"),
-    )
-    for key, x, fill, color, title, observe, decide, handoff in columns:
-        d.box(key, x, 104, 69, 10, title, fill, border=color)
-        d.box(key+"_observe", x, 80, 69, 15, observe, border=color)
-        d.box(key+"_decide", x, 56, 69, 15, decide, fill, border=color)
-        d.box(key+"_handoff", x, 32, 69, 15, handoff, fill, border=color)
-        d.edge((key, "bottom"), (key+"_observe", "top"), color=color)
-        d.edge((key+"_observe", "bottom"), (key+"_decide", "top"), color=color)
-        d.edge((key+"_decide", "bottom"), (key+"_handoff", "top"), color=color)
-    d.box("common", 5, 5, 150, 13,
-          "共享既有资源：相位累加、混频、FIR、PID 等运算模块\n以及数据／布尔控制互联与寄存器接口", "#F4F4F4")
-    for key, x, _, color, *_ in columns:
-        d.edge(("common", "top", (x+34.5-5)/150), (key+"_handoff", "bottom"),
-               color=color, dashed=True)
-    d.text(80, 24, "虚线表示复用，不是物理连线", size=8.1)
+    """The four coloured output edges are the two source-selection tasks."""
+    d = Diagram(122)
+    d.text(80, 118, "(a) PDH 激光稳频：分离解调误差与反射功率", size=9.2)
+    d.text(80, 64, "(b) 双光梳本振校准：提取拍频信号的正交分量", size=9.2)
+    d.ax.plot([2, 158], [70, 70], color="#A5B8C5", lw=.5)
+
+    def branch(key, y, ordinal, inputs, blocks):
+        d.box(key, 47, y-9, 54, 18, f"混频滤波 UCMP{ordinal}\n{blocks}", PALE_GREEN, GREEN)
+        for which, (label, offset) in enumerate(zip(inputs, (5, -5))):
+            port = ("BA" if key == "sin" else "AB")[which]
+            d.text(50.6, y+offset, port, size=8.0, color=GREEN)
+            if key in ("sin", "cos") and label == "拍频信号 F":
+                d.edge(("beat", "right"), (key, "left", (offset+9)/18),
+                       via=((42, 32), (42, y+offset)), color=BLUE)
+                continue
+            node = key+str(which)
+            d.box(node, 2, y+offset-4, 35, 8, label, PALE_BLUE, BLUE)
+            d.edge((node, "right"), (key, "left", (offset+9)/18), color=BLUE)
+
+    branch("error", 99, 1, ["正弦参考", "反射信号 C"], "MIXR → FIRF")
+    d.box("pid", 117, 92, 41, 14, "PID 控制器\n误差输入", PALE_ORANGE, ORANGE)
+    d.edge(("error", "right"), ("pid", "left"), color=ORANGE)
+    d.box("lp", 47, 74, 54, 12, "直接滤波 FIR2")
+    d.box("capture", 117, 73, 41, 14, "PDH 状态机\n功率输入", PALE_ORANGE, ORANGE)
+    d.edge(("error1", "right"), ("lp", "left"), via=((42, 94), (42, 80)), color=BLUE)
+    d.edge(("lp", "right"), ("capture", "left"), color=ORANGE)
+
+    d.box("beat", 2, 28, 35, 8, "拍频信号 F", PALE_BLUE, BLUE)
+    branch("sin", 45, 1, ["正弦参考", "拍频信号 F"], "MIXR → FIRF")
+    branch("cos", 19, 2, ["拍频信号 F", "余弦参考"], "MIX2 → FIR2")
+    d.box("atan_s", 117, 33, 41, 12, "反向 CORDIC\n正弦输入", PALE_ORANGE, ORANGE)
+    d.box("atan_c", 117, 13, 41, 12, "反向 CORDIC\n余弦输入", PALE_ORANGE, ORANGE)
+    d.box("phase", 117, 49, 41, 9, "PID 误差输入")
+    d.edge(("sin", "right"), ("atan_s", "left"), via=((109, 45), (109, 39)), color=ORANGE)
+    d.edge(("cos", "right"), ("atan_c", "left"), color=ORANGE)
+    d.edge(("sin", "right"), ("phase", "left"), via=((109, 45), (109, 53.5)))
+    for x, y, c in ((42, 94, BLUE), (42, 32, BLUE), (109, 45, "#3F3F3F")):
+        d.ax.plot(x, y, "o", ms=2.8, color=c, zorder=4)
+    d.text(80, 4, "绿色框为同一复合模块的不同调用，橙色箭头为智能体需要补接的信号", size=8.1)
     return d.fig, d.check()
 
 

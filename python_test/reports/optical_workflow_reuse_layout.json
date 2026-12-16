@@ -1,8 +1,8 @@
 {
   "passed": true,
   "print_width_mm": 156,
-  "print_height_mm": 116.025,
-  "minimum_font_pt": 8.1,
+  "print_height_mm": 118.95,
+  "minimum_font_pt": 8.0,
   "caption_location": "Numbered caption in manuscript below image; no global title inside artwork.",
   "chapter_labels": "omitted consistently",
   "checks": {
@@ -14,106 +14,152 @@
     "orthogonal_connectors": true
   },
   "nodes": {
-    "pdh": {
+    "error": {
       "bounds": [
-        5,
-        104,
-        69,
-        10
+        47,
+        90,
+        54,
+        18
       ],
-      "text": "PDH 扫描捕获"
+      "text": "混频滤波 UCMP1\nMIXR → FIRF"
     },
-    "pdh_observe": {
+    "error0": {
       "bounds": [
-        5,
-        80,
-        69,
-        15
+        2,
+        100,
+        35,
+        8
       ],
-      "text": "功率支路供捕获判定\n同步解调误差供 PID"
+      "text": "正弦参考"
     },
-    "pdh_decide": {
+    "error1": {
       "bounds": [
-        5,
-        56,
-        69,
-        15
+        2,
+        90,
+        35,
+        8
       ],
-      "text": "幅度、时间门限标定\n扫描识别共振区间"
+      "text": "反射信号 C"
     },
-    "pdh_handoff": {
+    "pid": {
       "bounds": [
-        5,
-        32,
-        69,
-        15
+        117,
+        92,
+        41,
+        14
       ],
-      "text": "暂停扫描相位累加器\n解除 PID 复位"
+      "text": "PID 控制器\n误差输入"
     },
-    "scalo": {
+    "lp": {
       "bounds": [
-        86,
-        104,
-        69,
-        10
+        47,
+        74,
+        54,
+        12
       ],
-      "text": "双光梳本振校准"
+      "text": "直接滤波 FIR2"
     },
-    "scalo_observe": {
+    "capture": {
       "bounds": [
-        86,
-        80,
-        69,
-        15
+        117,
+        73,
+        41,
+        14
       ],
-      "text": "反 CORDIC 相位供频偏估计\n指定 FIR 输出供 PID"
+      "text": "PDH 状态机\n功率输入"
     },
-    "scalo_decide": {
+    "beat": {
       "bounds": [
-        86,
-        56,
-        69,
-        15
+        2,
+        28,
+        35,
+        8
       ],
-      "text": "相位差分与窗口累加\n更新本振偏置"
+      "text": "拍频信号 F"
     },
-    "scalo_handoff": {
+    "sin": {
       "bounds": [
-        86,
-        32,
-        69,
-        15
+        47,
+        36,
+        54,
+        18
       ],
-      "text": "等待校正在链路中传播\n解除指定反馈复位"
+      "text": "混频滤波 UCMP1\nMIXR → FIRF"
     },
-    "common": {
+    "sin0": {
       "bounds": [
-        5,
-        5,
-        150,
-        13
+        2,
+        46,
+        35,
+        8
       ],
-      "text": "共享既有资源：相位累加、混频、FIR、PID 等运算模块\n以及数据／布尔控制互联与寄存器接口"
+      "text": "正弦参考"
+    },
+    "cos": {
+      "bounds": [
+        47,
+        10,
+        54,
+        18
+      ],
+      "text": "混频滤波 UCMP2\nMIX2 → FIR2"
+    },
+    "cos1": {
+      "bounds": [
+        2,
+        10,
+        35,
+        8
+      ],
+      "text": "余弦参考"
+    },
+    "atan_s": {
+      "bounds": [
+        117,
+        33,
+        41,
+        12
+      ],
+      "text": "反向 CORDIC\n正弦输入"
+    },
+    "atan_c": {
+      "bounds": [
+        117,
+        13,
+        41,
+        12
+      ],
+      "text": "反向 CORDIC\n余弦输入"
+    },
+    "phase": {
+      "bounds": [
+        117,
+        49,
+        41,
+        9
+      ],
+      "text": "PID 误差输入"
     }
   },
   "connections": [
     {
       "source": [
-        "pdh",
-        "bottom"
+        "error0",
+        "right"
       ],
       "target": [
-        "pdh_observe",
-        "top"
+        "error",
+        "left",
+        0.7777777777777778
       ],
       "points": [
         [
-          39.5,
-          104
+          37,
+          104.0
         ],
         [
-          39.5,
-          95
+          47,
+          104.0
         ]
       ],
       "dashed": false,
@@ -121,21 +167,74 @@
     },
     {
       "source": [
-        "pdh_observe",
-        "bottom"
+        "error1",
+        "right"
       ],
       "target": [
-        "pdh_decide",
-        "top"
+        "error",
+        "left",
+        0.2222222222222222
       ],
       "points": [
         [
-          39.5,
+          37,
+          94.0
+        ],
+        [
+          47,
+          94.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "error",
+        "right"
+      ],
+      "target": [
+        "pid",
+        "left"
+      ],
+      "points": [
+        [
+          101,
+          99.0
+        ],
+        [
+          117,
+          99.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "error1",
+        "right"
+      ],
+      "target": [
+        "lp",
+        "left"
+      ],
+      "points": [
+        [
+          37,
+          94.0
+        ],
+        [
+          42,
+          94
+        ],
+        [
+          42,
           80
         ],
         [
-          39.5,
-          71
+          47,
+          80.0
         ]
       ],
       "dashed": false,
@@ -143,21 +242,21 @@
     },
     {
       "source": [
-        "pdh_decide",
-        "bottom"
+        "lp",
+        "right"
       ],
       "target": [
-        "pdh_handoff",
-        "top"
+        "capture",
+        "left"
       ],
       "points": [
         [
-          39.5,
-          56
+          101,
+          80.0
         ],
         [
-          39.5,
-          47
+          117,
+          80.0
         ]
       ],
       "dashed": false,
@@ -165,21 +264,22 @@
     },
     {
       "source": [
-        "scalo",
-        "bottom"
+        "sin0",
+        "right"
       ],
       "target": [
-        "scalo_observe",
-        "top"
+        "sin",
+        "left",
+        0.7777777777777778
       ],
       "points": [
         [
-          120.5,
-          104
+          37,
+          50.0
         ],
         [
-          120.5,
-          95
+          47,
+          50.0
         ]
       ],
       "dashed": false,
@@ -187,105 +287,182 @@
     },
     {
       "source": [
-        "scalo_observe",
-        "bottom"
+        "beat",
+        "right"
       ],
       "target": [
-        "scalo_decide",
-        "top"
+        "sin",
+        "left",
+        0.2222222222222222
       ],
       "points": [
         [
-          120.5,
-          80
+          37,
+          32.0
         ],
         [
-          120.5,
-          71
-        ]
-      ],
-      "dashed": false,
-      "both_directions": false
-    },
-    {
-      "source": [
-        "scalo_decide",
-        "bottom"
-      ],
-      "target": [
-        "scalo_handoff",
-        "top"
-      ],
-      "points": [
-        [
-          120.5,
-          56
-        ],
-        [
-          120.5,
-          47
-        ]
-      ],
-      "dashed": false,
-      "both_directions": false
-    },
-    {
-      "source": [
-        "common",
-        "top",
-        0.23
-      ],
-      "target": [
-        "pdh_handoff",
-        "bottom"
-      ],
-      "points": [
-        [
-          39.5,
-          18
-        ],
-        [
-          39.5,
+          42,
           32
+        ],
+        [
+          42,
+          40
+        ],
+        [
+          47,
+          40.0
         ]
       ],
-      "dashed": true,
+      "dashed": false,
       "both_directions": false
     },
     {
       "source": [
-        "common",
-        "top",
-        0.77
+        "beat",
+        "right"
       ],
       "target": [
-        "scalo_handoff",
-        "bottom"
+        "cos",
+        "left",
+        0.7777777777777778
       ],
       "points": [
         [
-          120.5,
-          18
+          37,
+          32.0
         ],
         [
-          120.5,
+          42,
           32
+        ],
+        [
+          42,
+          24
+        ],
+        [
+          47,
+          24.0
         ]
       ],
-      "dashed": true,
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "cos1",
+        "right"
+      ],
+      "target": [
+        "cos",
+        "left",
+        0.2222222222222222
+      ],
+      "points": [
+        [
+          37,
+          14.0
+        ],
+        [
+          47,
+          14.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "sin",
+        "right"
+      ],
+      "target": [
+        "atan_s",
+        "left"
+      ],
+      "points": [
+        [
+          101,
+          45.0
+        ],
+        [
+          109,
+          45
+        ],
+        [
+          109,
+          39
+        ],
+        [
+          117,
+          39.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "cos",
+        "right"
+      ],
+      "target": [
+        "atan_c",
+        "left"
+      ],
+      "points": [
+        [
+          101,
+          19.0
+        ],
+        [
+          117,
+          19.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "sin",
+        "right"
+      ],
+      "target": [
+        "phase",
+        "left"
+      ],
+      "points": [
+        [
+          101,
+          45.0
+        ],
+        [
+          109,
+          45
+        ],
+        [
+          109,
+          53.5
+        ],
+        [
+          117,
+          53.5
+        ]
+      ],
+      "dashed": false,
       "both_directions": false
     }
   ],
-  "evidence_type": "archived_workflow_comparison",
-  "source_commit": "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c",
-  "source": "paper_audit/sources/env.py",
+  "evidence_type": "offline_optical_routing",
+  "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
   "configurations": [
     "setup_pdh",
     "setup_sclo"
   ],
   "evidence": [
-    "reports/pdh_configuration.json",
-    "reports/pdh_auto.json",
-    "reports/scalo_calibration.json"
+    "reports/optical_routes.json",
+    "reports/optical_completion.json",
+    "paper_audit/sources/env.py",
+    "paper_audit/sources/port_numbers.py"
   ]
 }

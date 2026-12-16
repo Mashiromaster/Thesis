@@ -194,9 +194,9 @@
 
 对应依据：[research_roadmap_layout](../reports/research_roadmap_layout.json)
 
-## PDH 与双光梳本振校准的资源复用与控制交接
+## PDH 与双光梳本振校准中的支路复用与关键接线
 
-![PDH 与双光梳本振校准的资源复用与控制交接](optical_workflow_reuse.png)
+![PDH 与双光梳本振校准中的支路复用与关键接线](optical_workflow_reuse.png)
 
 [PNG](optical_workflow_reuse.png) · [SVG](optical_workflow_reuse.svg) · [PDF](optical_workflow_reuse.pdf)
 

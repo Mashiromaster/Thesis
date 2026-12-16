@@ -9,7 +9,7 @@
         "2.5"
       ],
       "verification_sections": [
-        "5.2.1"
+        "5.3.1"
       ],
       "evidence": [
         "latest_revision/results/rtl_replay.json"
@@ -29,8 +29,7 @@
         "3.3.3"
       ],
       "verification_sections": [
-        "5.2.2",
-        "5.2.3"
+        "5.3.2"
       ],
       "evidence": [
         "reports/iir_fixed_point.json",
@@ -53,7 +52,7 @@
         "3.1"
       ],
       "verification_sections": [
-        "5.3.1"
+        "5.3.3"
       ],
       "evidence": [
         "latest_revision/results/reports/runtime_aba.json",
@@ -87,7 +86,7 @@
         "2.5.3"
       ],
       "verification_sections": [
-        "5.3.2"
+        "5.3.4"
       ],
       "evidence": [
         "reports/runtime_pi.json"
@@ -180,14 +179,26 @@
         "2.3.1"
       ],
       "verification_sections": [
-        "5.6"
+        "5.2.1"
       ],
       "evidence": [
         "paper_audit/sources/env.py",
         "reports/pdh_events.json",
-        "reports/scalo_calibration.json"
+        "reports/scalo_calibration.json",
+        "reports/optical_routes.json",
+        "optical_routes.py",
+        "paper_audit/sources/port_numbers.py"
       ],
       "observations": {
+        "shared_instances": [
+          "ACCM",
+          "FIR2",
+          "FIRF",
+          "MIXR",
+          "PIDC",
+          "SCLR",
+          "TRIG"
+        ],
         "same_source_destinations": [
           "FIR_IN",
           "PID_IN"
@@ -209,9 +220,12 @@
         "3.4"
       ],
       "verification_sections": [
-        "5.7.1"
+        "5.2.2"
       ],
       "evidence": [
+        "reports/optical_routes.json",
+        "optical_routes.py",
+        "paper_audit/sources/port_numbers.py",
         "latest_revision/results/reports/parameter_ram256_atomic.json",
         "latest_revision/results/data/parameter_ram256_atomic.csv",
         "latest_revision/results/software_suite.json",
@@ -223,6 +237,36 @@
         "latest_revision/sources/python control/qt_oscilloscope_workbench.py"
       ],
       "observations": {
+        "optical_canvas_table": [
+          [
+            10,
+            0,
+            11,
+            4,
+            15
+          ],
+          [
+            9,
+            1,
+            10,
+            4,
+            15
+          ],
+          [
+            10,
+            0,
+            12,
+            3,
+            15
+          ],
+          [
+            8,
+            2,
+            10,
+            3,
+            15
+          ]
+        ],
         "baseline_parameter_ram": {
           "write_cycles": [
             200,
@@ -256,8 +300,9 @@
         "4.4"
       ],
       "verification_sections": [
-        "5.7.2",
-        "5.7.3"
+        "5.6.1",
+        "5.6.2",
+        "5.6.3"
       ],
       "evidence": [
         "latest_revision/results/software_suite.json",
@@ -268,9 +313,37 @@
         "agent_reuse.py",
         "frontend_reuse.py",
         "agent_offline_eval/host.py",
-        "reports/agent_reuse.json"
+        "reports/agent_reuse.json",
+        "reports/optical_routes.json",
+        "optical_routes.py",
+        "paper_audit/sources/port_numbers.py",
+        "agent_offline_eval/local.py",
+        "optical_completion.py",
+        "reports/optical_completion.json"
       ],
       "observations": {
+        "two_input_selection": {
+          "pdh": {
+            "correct_by_order": [
+              0,
+              1,
+              0,
+              3
+            ],
+            "correct": 4,
+            "followed_list": 8
+          },
+          "sclo": {
+            "correct_by_order": [
+              3,
+              0,
+              0,
+              3
+            ],
+            "correct": 6,
+            "followed_list": 12
+          }
+        },
         "integration_passed": 19,
         "upstream_total": 536,
         "upstream_failures": 1,
@@ -333,7 +406,7 @@
         "4.3.1"
       ],
       "verification_sections": [
-        "5.7.2"
+        "5.6.1"
       ],
       "evidence": [
         "latest_revision/results/mcp_stdio.json"
@@ -347,6 +420,7 @@
   ],
   "evidence_sha256": {
     "agent_offline_eval/host.py": "0d805e94162c9158f39c6e0bff74606b7dc6e493f16546fb2382e091628fe699",
+    "agent_offline_eval/local.py": "01add5206a7fff4d6dc399c196771c2825421e33f6c259e4a0833f3e133c6a74",
     "agent_offline_eval/tasks.json": "359847425cf0c3bfa053f3f1ebf123278aa7f31c1b4324bdb39ffc9bcba13bd8",
     "agent_reuse.py": "062fc602c7db6997dfbec78437cc81b4484d6e973d24dc3497b614e96aa5286c",
     "experiments/agent_offline_v1/manifest.json": "4f81234a3d7a9956647960bc1e79d17ac91f8f102e1807d783a96b047ad0cbc5",
@@ -363,12 +437,17 @@
     "latest_revision/sources/python control/module_general_state_machine.py": "b67fcfd5bedbc6cfdfbe7c10f6f19062e56924cf3d942871b27c2a9fb1cf5b7b",
     "latest_revision/sources/python control/qt_oscilloscope_workbench.py": "d1530da9b009ed2c287cb3950c8f4557be7624b275cc8783da96c1969713e57b",
     "latest_revision/sources/python control/qt_ui_mainwindow.py": "ef671a679cd7ee5fbbbcc065eb9c53a86b106b7f5c6826468b9137f612ab4a89",
+    "optical_completion.py": "859977eefc80094923dcc6e46569f7c36fdac643deece411c7ce40b6b77f70d0",
+    "optical_routes.py": "82ddf8cb2927f29a6a8fff64bec1e8d9c120bb8626a4cf3f47255883096e236c",
     "paper_audit/sources/env.py": "968c05405ba7bcae1520d536a9fb8b4736527d32bb73131aa475bc55ec9e38f2",
+    "paper_audit/sources/port_numbers.py": "31d86ebd4b1cc1acadaebf140822cc36f168bf0b5642a32be676a3b217c8d74a",
     "reports/agent_offline_eval.json": "94707c7386b5dce7a5f264e9bf94754ed2bcf152ab36883a6bff4a954377e349",
     "reports/agent_reuse.json": "b46b9c76b04bdb8dbd5fba5343f94188b95cbbc62cd29c76a32a866280530045",
     "reports/boundary_validation.json": "75ed470d7ec1f3eab7b257268abca15235aea269686d7a36d852782c8193fc9d",
     "reports/frontend_reuse.json": "1929fb01b483e50b26966fd8da1517ecc8809a8c8aa29e631531e75d293a4da5",
     "reports/iir_fixed_point.json": "d402baf8a7f56a2d8fd9485353544e99c0bfea4b47ebbd805fa64f523eecd93c",
+    "reports/optical_completion.json": "e7a116d5f9739e240ab0b2571938295f9913bad3da609965d2630586081bcd47",
+    "reports/optical_routes.json": "a1e744e06d95ec6121a3d4b373c326ae5d7232511c25b2324c08c48734d61f66",
     "reports/pdh_closed_loop.json": "bbf9a34e76bdf7429633a73805ddd4aa4ff64556418f897eb3aa822d524c271f",
     "reports/pdh_configuration.json": "27e7ac2ca19a9feb4645d5b9df19192f0092b02bfe5c14420e1efdac081b8b12",
     "reports/pdh_events.json": "ad72c8f2b581efe2737de51a6ba8876a91f1d71237faf00c68095332b6705596",
@@ -380,28 +459,28 @@
     {
       "domain": "实现时序及资源",
       "protocol_sections": [
-        "5.8.1"
+        "5.7.1"
       ],
       "status": "not_measured_here"
     },
     {
       "domain": "板级",
       "protocol_sections": [
-        "5.8.1"
+        "5.7.1"
       ],
       "status": "not_measured_here"
     },
     {
       "domain": "光学闭环",
       "protocol_sections": [
-        "5.8.2"
+        "5.7.2"
       ],
       "status": "not_measured_here"
     },
     {
       "domain": "人机任务与新 RTL",
       "protocol_sections": [
-        "5.7.3"
+        "5.6.2"
       ],
       "status": "not_measured_here"
     }
