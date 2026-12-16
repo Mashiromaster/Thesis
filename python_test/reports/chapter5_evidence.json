@@ -9,9 +9,7 @@
         "2.5"
       ],
       "verification_sections": [
-        "5.2.1",
-        "5.2.2",
-        "5.2.3"
+        "5.2.1"
       ],
       "evidence": [
         "latest_revision/results/rtl_replay.json"
@@ -31,8 +29,8 @@
         "3.3.4"
       ],
       "verification_sections": [
-        "5.2.4",
-        "5.2.5"
+        "5.2.2",
+        "5.2.3"
       ],
       "evidence": [
         "reports/iir_fixed_point.json",
@@ -54,9 +52,7 @@
         "2.4.3"
       ],
       "verification_sections": [
-        "5.3.1",
-        "5.3.2",
-        "5.3.3"
+        "5.3.1"
       ],
       "evidence": [
         "latest_revision/results/reports/runtime_aba.json",
@@ -90,7 +86,7 @@
         "2.5.3"
       ],
       "verification_sections": [
-        "5.3.4"
+        "5.3.2"
       ],
       "evidence": [
         "reports/runtime_pi.json"
@@ -113,9 +109,8 @@
       ],
       "verification_sections": [
         "5.4.1",
-        "5.4.5",
-        "5.4.6",
-        "5.4.7"
+        "5.4.2",
+        "5.4.3"
       ],
       "evidence": [
         "reports/pdh_events.json",
@@ -143,9 +138,8 @@
         "2.4.2"
       ],
       "verification_sections": [
-        "5.5.2",
-        "5.5.3",
-        "5.5.4"
+        "5.5.1",
+        "5.5.2"
       ],
       "evidence": [
         "reports/scalo_calibration.json",
@@ -185,8 +179,7 @@
         "2.4.3"
       ],
       "verification_sections": [
-        "5.6.1",
-        "5.6.2"
+        "5.6"
       ],
       "evidence": [
         "paper_audit/sources/env.py",
@@ -215,8 +208,7 @@
       ],
       "verification_sections": [
         "5.7.1",
-        "5.7.2",
-        "5.7.4"
+        "5.7.2"
       ],
       "evidence": [
         "latest_revision/results/software_suite.json",
@@ -252,7 +244,7 @@
         "4.4.2"
       ],
       "verification_sections": [
-        "5.7.3"
+        "5.7.1"
       ],
       "evidence": [
         "latest_revision/results/mcp_stdio.json"
@@ -288,30 +280,28 @@
     {
       "domain": "实现时序及资源",
       "protocol_sections": [
-        "5.8.2"
+        "5.8.1"
       ],
       "status": "not_measured_here"
     },
     {
       "domain": "板级",
       "protocol_sections": [
-        "5.8.1",
-        "5.8.3"
+        "5.8.1"
       ],
       "status": "not_measured_here"
     },
     {
       "domain": "光学闭环",
       "protocol_sections": [
-        "5.4.8",
-        "5.5.5"
+        "5.8.2"
       ],
       "status": "not_measured_here"
     },
     {
       "domain": "人机任务与新 RTL",
       "protocol_sections": [
-        "5.7.4"
+        "5.7.2"
       ],
       "status": "not_measured_here"
     }

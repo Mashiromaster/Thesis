@@ -2,8 +2,8 @@
   "results": [
     {
       "file": "全文.md",
-      "math_expressions": 505,
-      "rendered": 505,
+      "math_expressions": 502,
+      "rendered": 502,
       "numbered_displays": 70,
       "images": 30
     },
@@ -37,8 +37,8 @@
     },
     {
       "file": "第五章_实验设计与验证.md",
-      "math_expressions": 150,
-      "rendered": 150,
+      "math_expressions": 147,
+      "rendered": 147,
       "numbered_displays": 12,
       "images": 15
     },

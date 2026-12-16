@@ -1,13 +1,13 @@
 {
   "passed": true,
   "chapters": 6,
-  "sections": 133,
+  "sections": 109,
   "keyword_counts": {
     "关键词": 5,
     "KEY WORDS": 5
   },
   "numbered_equations": 70,
-  "equation_references": 31,
+  "equation_references": 43,
   "figures": [
     {
       "number": "1.1",
@@ -255,7 +255,7 @@
     60,
     61
   ],
-  "explicit_section_references": 103,
+  "explicit_section_references": 91,
   "chapter5_evidence_chains": 9,
   "errors": []
 }

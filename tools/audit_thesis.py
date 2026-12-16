@@ -163,7 +163,8 @@ def audit():
         label=f"RQ{q}"
         contribution="1.5"
         answer=f"6.2.{q}"
-        evidence=re.findall(rf"^## (5\.\d+) [^\n]*（{label}）$",validation,re.M)
+        # Chapter 5 ties each validation section to its question in the opening paragraph.
+        evidence=re.findall(rf"^## (5\.\d+) [^\n]+\n\n[^#\n][^\n]*（{label}）",validation,re.M)
         if contribution not in sections or not evidence:
             errors.append(f"Missing contribution or validation section: {label}")
         if not re.search(rf"^### {re.escape(answer)} {label}[：:]",conclusion,re.M):

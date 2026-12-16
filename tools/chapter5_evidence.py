@@ -56,7 +56,7 @@ def audit():
     base = replay["baseline"]
     require("F1", replay["source_commit"] == PINNED and replay["passed"] and
             base["cases"] == base["passed"] == 82, "Pinned 82-scenario baseline no longer matches")
-    add("F1", "RQ1", ["2.4.2", "2.5"], ["5.2.1", "5.2.2", "5.2.3"], [replay_path],
+    add("F1", "RQ1", ["2.4.2", "2.5"], ["5.2.1"], [replay_path],
         {"scenarios": base["cases"], "output_samples": base["compared_port_samples"],
          "register_samples": base["compared_internal_samples"]}, "仅归档 RTL 的功能与定点实现。")
 
@@ -70,7 +70,7 @@ def audit():
             runs["zpk_50k_high"]["rtl_fundamental_lsb"] > 0 and
             runs["zpk_50k_low"]["arithmetic_relative_rms"] > runs["zpk_50k_high"]["arithmetic_relative_rms"],
             "IIR coefficient guard or fixed-point contrast no longer reproduces")
-    add("F2", "RQ1", ["2.5.2", "3.3.4"], ["5.2.4", "5.2.5"], [iir_path, border_path],
+    add("F2", "RQ1", ["2.5.2", "3.3.4"], ["5.2.2", "5.2.3"], [iir_path, border_path],
         {"rtl_cases": len(runs), "rtl_output_samples": sum(r["rtl_samples"] for r in runs.values()),
          "relative_arithmetic_rms_50k_high": runs["zpk_50k_high"]["arithmetic_relative_rms"],
          "relative_arithmetic_rms_50k_low": runs["zpk_50k_low"]["arithmetic_relative_rms"]},
@@ -83,7 +83,7 @@ def audit():
     require("R1", aba["source_commit"] == PINNED and aba["passed"] and propagation["passed"] and
             delays == [[12,24,40,48]]*2 and aba["A_return_max_error_lsb"] == 0,
             "Commit propagation or periodic P-only return no longer matches")
-    add("R1", "RQ1", ["2.4.1", "2.4.3"], ["5.3.1", "5.3.2", "5.3.3"], [aba_path, propagation_path],
+    add("R1", "RQ1", ["2.4.1", "2.4.3"], ["5.3.1"], [aba_path, propagation_path],
         {"port_samples": aba["compared_port_samples"], "delay_ns": delays,
          "p_only_return_peak_lsb": aba["A_return_max_error_lsb"]}, "片内、持续运行支路；不含串口或转换链。")
 
@@ -95,7 +95,7 @@ def audit():
             all(window[k]["memory_only_mismatches"] == 0 for k in ("retain", "reset")) and
             window["reset"]["monitor_peak_delta_lsb"] > window["retain"]["monitor_peak_delta_lsb"] > 0,
             "PI-state memory contrast did not reproduce")
-    add("R2", "RQ1", ["2.4.3", "2.5.3"], ["5.3.4"], [pi_path],
+    add("R2", "RQ1", ["2.4.3", "2.5.3"], ["5.3.2"], [pi_path],
         {"port_samples": pi["comparison"]["port_samples"], "state_samples": pi["comparison"]["integral_samples"],
          "retain_peak_lsb": window["retain"]["monitor_peak_delta_lsb"],
          "reset_peak_lsb": window["reset"]["monitor_peak_delta_lsb"]}, "外部给定激励，不是无扰闭环试验。")
@@ -121,7 +121,7 @@ def audit():
             ram["final_enable"] and optical["linear"]["nominal"]["phase_margin_deg"] > 0 >
             optical["linear"]["long_delay"]["phase_margin_deg"],
             "PDH numerical and RTL evidence (not a physical measurement) no longer supports the stated contrast")
-    add("A1", "RQ2", ["1.3.1", "2.4.2", "3.5.2"], ["5.4.1", "5.4.5", "5.4.6", "5.4.7"],
+    add("A1", "RQ2", ["1.3.1", "2.4.2", "3.5.2"], ["5.4.1", "5.4.2", "5.4.3"],
         [pdh_path, commands_path, border_path, optical_loop_path],
         {"data_routes": routes["data_routes"], "control_routes": routes["control_routes"],
          "handoff_cycle": pdh["events"]["pid_takeover"]["cycle"],
@@ -152,7 +152,7 @@ def audit():
             c["half_pos"]["input_sha256"] == c["half_neg"]["input_sha256"] and
             again["released_after_last_request_cycles"] == [79] and
             c["bias_wrap"]["requests"][1]["bias_wrapped"], "SCALO quantization or timing evidence differs")
-    add("A2", "RQ2", ["1.3.3", "2.4.2"], ["5.5.2", "5.5.3", "5.5.4"],
+    add("A2", "RQ2", ["1.3.3", "2.4.2"], ["5.5.1", "5.5.2"],
         [scalo_path, border_path, study_path],
         {"bias_correction_code": bias["observed_code"],
          "bias_to_release_cycles": f["scalo_early"]["bias_to_release_cycles"],
@@ -170,7 +170,7 @@ def audit():
     require("A3", {"PID_IN", "FIR_IN"} <= set(shared) and
             p["FIR2_IN"] == "INPUT_C" and s["FIR2_IN"] == "MIXER2_OUT" and
             p["PID_RESET"] != s["PID_RESET"], "Archived source does not show the stated reuse")
-    add("A3", "RQ2", ["2.1", "2.4.3"], ["5.6.1", "5.6.2"], [env, pdh_path, scalo_path],
+    add("A3", "RQ2", ["2.1", "2.4.3"], ["5.6"], [env, pdh_path, scalo_path],
         {"same_source_destinations": shared, "fir2_sources": [p["FIR2_IN"], s["FIR2_IN"]]},
         "对照 A1、A2 和源码，不是第三项应用实验。")
 
@@ -188,7 +188,7 @@ def audit():
             not any(offline[key] for key in ("hardware_tested", "paired_gui_tested", "production_agent_runtime_tested")),
             "Offline Agent evidence uses different task coverage or scope")
     archive = "experiments/agent_offline_v1/"
-    add("S1", "RQ3", ["3.4.4", "4.3", "4.7"], ["5.7.1", "5.7.2", "5.7.4"],
+    add("S1", "RQ3", ["3.4.4", "4.3", "4.7"], ["5.7.1", "5.7.2"],
         [software_path, "agent_offline_eval/tasks.json", archive+"manifest.json",
          archive+"trials.jsonl.gz", "reports/agent_offline_eval.json"],
         {"integration_passed": suite["passed"], "upstream_total": software["total"],
@@ -204,7 +204,7 @@ def audit():
     require("S2", mcp["source_commit"] == PINNED and len(mcp["tools"]) == 5 and
             all(t["read_only"] for t in mcp["tools"]) and len(mcp["calls"]) == 8 and
             all(c["matched_expectation"] for c in mcp["calls"]), "Read-only MCP inventory/outcomes failed")
-    add("S2", "RQ3", ["4.4.2"], ["5.7.3"], [mcp_path],
+    add("S2", "RQ3", ["4.4.2"], ["5.7.1"], [mcp_path],
         {"tools": len(mcp["tools"]), "requests": len(mcp["calls"])}, "真实 stdio 传输；没有设备写入或光学证据。")
 
     text = CHAPTER.read_text()
@@ -218,8 +218,8 @@ def audit():
         require(row["id"], set(row["verification_sections"]) <= headings and
                 set(row["design_sections"]) <= all_sections, "Broken design/verification section link")
 
-    missing = [("实现时序及资源", ["5.8.2"]), ("板级", ["5.8.1", "5.8.3"]),
-               ("光学闭环", ["5.4.8", "5.5.5"]), ("人机任务与新 RTL", ["5.7.4"])]
+    missing = [("实现时序及资源", ["5.8.1"]), ("板级", ["5.8.1"]),
+               ("光学闭环", ["5.8.2"]), ("人机任务与新 RTL", ["5.7.2"])]
     for name, sections in missing:
         require("chapter5", set(sections) <= headings, f"Missing protocol sections: {name}")
     artifacts = sorted({path for row in entries for path in row["evidence"]})
