@@ -210,12 +210,12 @@
   },
   {
     "id": "system_architecture",
-    "title": "系统实时反馈、上位机配置回读与智能体工具调用",
+    "title": "基于 FPGA 的智能微纳光学控制系统总体架构",
     "cases": [
       "system_architecture",
       "system_architecture_layout"
     ],
-    "png_sha256": "9d7f95b82cedef11249437c07c74b8665eb44fd4c88f34e06de0dc55eca908c1"
+    "png_sha256": "462977a7ff7f91c4a5b556e30c6a82b0c4c48fc46351e9d160ff6258499c470b"
   },
   {
     "id": "agent_gateway",
@@ -231,7 +231,7 @@
     "cases": [
       "research_roadmap_layout"
     ],
-    "png_sha256": "08b9f873d37cd273436069011cb5f39aad39b08802e9f302f16f51278d124ad7",
+    "png_sha256": "0d086e22447b06a124e5ea2ee9601e7fe618f89c55f9e7de677062ce47267d6d",
     "evidence_type": "research_framework"
   },
   {

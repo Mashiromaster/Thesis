@@ -156,15 +156,17 @@ class SimulationEvidence(unittest.TestCase):
         self.assertEqual(report["figure_count"],32)
         self.assertEqual(report["numbered_tables"],31)
         self.assertEqual(report["chapter5_evidence_chains"],10)
+        intro = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("1.")]
+        self.assertEqual(intro, ["system_architecture", "research_roadmap"])
         frontend = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("3.")]
         self.assertEqual(frontend, ["frontend_pdh", "frontend_pid", "parameter_atomic"])
         self.assertEqual(report["numbered_equations"],70)
-        self.assertEqual({record["question"] for record in report["research_traceability"].values()}, {"1.4"})
+        self.assertEqual({record["question"] for record in report["research_traceability"].values()}, {"1.3"})
         self.assertEqual({record["contribution"] for record in report["research_traceability"].values()}, {"1.5"})
         roadmap = json.loads((ROOT/"reports/research_roadmap_layout.json").read_text())["nodes"]
         for label, title, design, validation, conclusion in (
-            ("RQ1", "可复用硬件模块设计", 2, ["5.2","5.3","5.4","5.5","5.6"], ["6.2.1","6.2.4"]),
-            ("RQ2", "硬件参数实时读写", 3, ["5.7.1"], ["6.2.2"]),
+            ("RQ1", "统一接口的硬件模块", 2, ["5.2","5.3","5.4","5.5","5.6"], ["6.2.1","6.2.4"]),
+            ("RQ2", "可视化组合与封装复用", 3, ["5.7.1"], ["6.2.2"]),
             ("RQ3", "智能体辅助复杂系统设计", 4, ["5.7.2","5.7.3"], ["6.2.3"]),
         ):
             with self.subTest(question=label):
@@ -207,13 +209,18 @@ class SimulationEvidence(unittest.TestCase):
             self.assertEqual(not errors, valid)
 
     def test_new_diagrams_are_layout_checked_and_traceable(self):
-        for name in ("research_roadmap","optical_workflow_reuse"):
+        for name in ("system_architecture", "research_roadmap", "optical_workflow_reuse"):
             with self.subTest(diagram=name):
                 report=json.loads((ROOT/"reports"/(name+"_layout.json")).read_text())
                 self.assertTrue(report["passed"])
                 self.assertTrue(all(report["checks"].values()))
-                for source in report["evidence"]+([report["source"]] if "source" in report else []):
-                    self.assertTrue((ROOT/source).is_file(),source)
+                if name == "system_architecture":
+                    sources = json.loads((ROOT/"reports/system_architecture.json").read_text())["sources"]
+                else:
+                    sources = report["evidence"] + ([report["source"]] if "source" in report else [])
+                self.assertTrue(sources)
+                for source in sources:
+                    self.assertTrue((ROOT/source).is_file(), source)
 
 
 if __name__=="__main__": unittest.main()

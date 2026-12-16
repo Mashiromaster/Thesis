@@ -635,14 +635,22 @@ def research_overview():
 def system_architecture():
     from academic_diagrams import system_figure
     fig,layout=system_figure()
-    report={"type":"source-based architecture diagram","realtime":"ADC -> FPGA route/compute/state -> DAC -> optical plant",
-            "configuration":"Qt -> protocol -> parameter RAM; reply/readback -> Qt",
-            "agent":"Constrained canvas tools, outside the real-time feedback loop",
-            "source_commit":"f2116d4d99a91e940784ed300508ca394c7a79ab",
-            "sources":["latest_revision/sources/FPGA_Agent/main.py","latest_revision/sources/FPGA_Agent/tool_gateway.py","latest_revision/sources/docs/readback-registers.md"]}
+    report = {
+        "type": "source-based architecture diagram",
+        "realtime": "Photodetector -> ADC -> FPGA modules and state machines -> DAC -> actuator -> optical system",
+        "configuration": "Visual wiring, composite modules and parameter access with readback",
+        "agent": "Constrained tools for editing and checking the same canvas as the operator",
+        "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+        "sources": ["latest_revision/sources/"+path for path in (
+            "Top.vhdl", "modules/signal_router/signal_router.vhdl",
+            "python control/qt_module.py", "python control/qt_custom_composite.py",
+            "python control/qt_ui_mainwindow.py", "FPGA_Agent/main.py",
+            "FPGA_Agent/canvas_bridge.py", "FPGA_Agent/tool_gateway.py", "docs/readback-registers.md"
+        )],
+    }
     (ROOT/"reports/system_architecture.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     (ROOT/"reports/system_architecture_layout.json").write_text(json.dumps(layout,ensure_ascii=False,indent=2)+"\n")
-    save(fig,"system_architecture","系统实时反馈、上位机配置回读与智能体工具调用",
+    save(fig,"system_architecture","基于 FPGA 的智能微纳光学控制系统总体架构",
          ["system_architecture","system_architecture_layout"],layout=False)
 
 

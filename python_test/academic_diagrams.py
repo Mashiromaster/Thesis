@@ -114,31 +114,34 @@ class Diagram:
 
 
 def research_roadmap_figure():
-    d = Diagram(103)
-    d.box("aim", 3, 89, 154, 10, "基于 FPGA 的智能微纳光学控制系统", "#F4F4F4", size=9.5)
+    d = Diagram(116)
+    d.box("aim", 3, 103, 154, 10, "基于 FPGA 的智能微纳光学控制系统", "#F4F4F4", size=9.5)
     columns = (
-        ("rq1", 3, PALE_BLUE, BLUE, "RQ1　可复用硬件模块设计",
-         "如何用同一组模块构建\n不同的光学控制通路？",
-         "统一模块接口\n重配信号与控制通路",
-         "模块仿真与通路切换\nPDH 稳频与双光梳本振校准"),
-        ("rq2", 55.5, PALE_GREEN, GREEN, "RQ2　硬件参数实时读写",
-         "如何在系统运行时调参\n并核对实际生效值？",
-         "前端交互调参与物理量换算\n寄存器写入和回读",
-         "片内参数更新与读回仿真\n前端模拟读写与波形采集"),
+        ("rq1", 3, PALE_BLUE, BLUE, "RQ1　统一接口的硬件模块",
+         "如何用同一组硬件模块\n构建不同的控制通路？",
+         "统一参数访问与端口规范\n分别配置数据和控制连接",
+         "模块运算精度与切换时序\n积分保留与复位对照"),
+        ("rq2", 55.5, PALE_GREEN, GREEN, "RQ2　可视化组合与封装复用",
+         "如何复用局部通路\n并在线调整硬件参数？",
+         "保存内部连线和默认参数\n指定外部端口与可调参数",
+         "复合模块的保存与恢复\n参数写入与回读核对"),
         ("rq3", 108, PALE_ORANGE, ORANGE, "RQ3　智能体辅助复杂系统设计",
-         "如何根据实验目标确定\n模块、连接关系和参数？",
-         "分解任务并生成配置方案\n检查资源、端口和参数约束",
+         "如何依据实验目标设计\n多条相互关联的通路？",
+         "选用基础模块与复合模块\n检查资源、端口和参数",
          "离线搭建与修改控制通路\n核对操作过程和最终配置"),
     )
     for key, x, fill, color, title, question, method, evidence in columns:
-        heading = d.box(key, x, 73, 49, 9, title, color, border=color)
+        heading = d.box(key, x, 87, 49, 9, title, color, border=color)
         heading.text.set_color("white")
-        d.box(key+"_question", x, 57, 49, 15, question, fill, border=color)
-        d.box(key+"_method", x, 31, 49, 17, method, fill, border=color)
-        d.box(key+"_evidence", x, 4, 49, 18, evidence, border=color)
+        d.box(key+"_question", x, 71, 49, 15, question, fill, border=color)
+        d.box(key+"_method", x, 47, 49, 16, method, fill, border=color)
+        d.box(key+"_evidence", x, 23, 49, 16, evidence, border=color)
         d.edge(("aim", "bottom", (x+24.5-3)/154), (key, "top"), color=color)
         d.edge((key+"_question", "bottom"), (key+"_method", "top"), color=color)
         d.edge((key+"_method", "bottom"), (key+"_evidence", "top"), color=color)
+    d.box("applications", 3, 3, 154, 14,
+          "平台通用性验证　对照同一组硬件模块在两类光学任务中的连接与功能\n"
+          "PDH 激光稳频的闭环失谐抑制　　　　双光梳本振校准后的残余频偏", "#F4F4F4")
     return d.fig, d.check()
 
 
@@ -173,33 +176,40 @@ def optical_reuse_figure():
 
 def system_figure():
     d = Diagram(115)
-    d.box("task", 3, 94, 27, 15, "用户意图\n实验任务", PALE_ORANGE)
-    d.box("agent", 42, 94, 43, 15, "Agent 双引擎运行时\n网关校验与单次批准", PALE_ORANGE)
-    d.box("extension", 99, 94, 28, 15, "新 RTL 扩展方案\n（未启用）", PALE_ORANGE, size=8.0)
-    d.edge(("task", "right"), ("agent", "left"))
-    d.edge(("agent", "right"), ("extension", "left"), dashed=True)
-    d.box("qt", 3, 61, 45, 15, "Qt 集成工作台\n画布、参数与实验记录\n示波及 PDH 配置", PALE_BLUE, size=8.2)
-    d.box("registers", 80, 61, 47, 15, "参数 RAM／状态回读 RAM\n影子提交／独立只读状态", PALE_BLUE, size=8.2)
-    d.edge(("agent", "bottom"), ("qt", "top"), via=((63.5, 84), (25.5, 84)),
-           color=ORANGE, dashed=True, label="工具调用与结果反馈", label_at=(45, 87.2), both=True)
-    d.edge(("qt", "right", .72), ("registers", "left", .72), color=BLUE, dashed=True,
-           label="命令提交", label_at=(64, 75))
-    d.edge(("registers", "left", .28), ("qt", "right", .28), color=BLUE, dashed=True,
-           label="协议应答与寄存器回读", label_at=(64, 60))
-    d.box("adc", 3, 33, 22, 14, "ADC\n观测采样", PALE_GREEN)
-    d.box("fpga", 38, 33, 52, 14, "FPGA 实时反馈\n数据／布尔路由、运算与状态机", PALE_GREEN, size=8.2)
-    d.box("dac", 103, 33, 24, 14, "DAC／执行器\n校正输出", PALE_GREEN, size=8.2)
-    d.box("plant", 38, 6, 52, 14, "被控光学系统\n激光、参考腔或拍频链", PALE_GREEN)
+    d.box("user", 3, 96, 32, 16, "实验者\n实验目标与要求", PALE_ORANGE, border=ORANGE)
+    d.box("agent", 50, 96, 52, 16, "智能体辅助设计\n模块选择、连线与参数方案", PALE_ORANGE, border=ORANGE)
+    d.box("library", 112, 96, 45, 16, "复合模块库\n内部连线与默认参数", PALE_BLUE, border=BLUE)
+    d.edge(("user", "right"), ("agent", "left"), color=ORANGE)
+    d.box("canvas", 3, 67, 154, 16,
+          "可视化前端\n模块组合与封装　　端口与资源检查　　硬件参数读写　　波形观测", PALE_BLUE, border=BLUE)
+    for key, x, label, color in (
+        ("user", 19, "搭建与核对", BLUE), ("agent", 76, "工具调用与结果反馈", ORANGE),
+        ("library", 134.5, "保存与复用", BLUE)
+    ):
+        d.edge((key, "bottom"), ("canvas", "top", (x-3)/154), color=color, both=True,
+               label=label, label_at=(x+2.1+len(label)*1.5, 89.5))
+    d.box("fpga", 36, 32, 88, 21,
+          "FPGA 实时控制\n统一接口的运算模块与状态机\n数据互联与布尔控制互联", PALE_GREEN, border=GREEN, size=8.9)
+    d.edge(("canvas", "bottom", 51/154), ("fpga", "top", 18/88),
+           color=BLUE, dashed=True, label="路由与参数写入", label_at=(40, 60))
+    d.edge(("fpga", "top", 70/88), ("canvas", "bottom", 103/154),
+           color=BLUE, dashed=True, label="配置回读与波形采集", label_at=(123, 60))
+    for key, x, y, text in (
+        ("adc", 3, 35.5, "模数转换\nADC"), ("dac", 132, 35.5, "数模转换\nDAC"),
+        ("detector", 3, 5, "光电探测器"), ("actuator", 132, 5, "驱动电路\n与执行器")
+    ):
+        d.box(key, x, y, 25, 14, text, PALE_GREEN, border=GREEN)
+    d.box("plant", 47, 5, 66, 14, "外部激光与被控光路", PALE_GREEN, border=GREEN)
+    d.edge(("detector", "top"), ("adc", "bottom"), color=GREEN,
+           label="电信号", label_at=(23, 27))
     d.edge(("adc", "right"), ("fpga", "left"), color=GREEN)
     d.edge(("fpga", "right"), ("dac", "left"), color=GREEN)
-    d.edge(("registers", "bottom", .38), ("fpga", "top", .75),
-           via=((97.86, 53), (77, 53)), color=BLUE, dashed=True,
-           label="参数／状态接口", label_at=(86.5, 56), both=True)
-    d.edge(("dac", "bottom"), ("plant", "right"), via=((115, 13),), color=GREEN)
-    d.edge(("plant", "left"), ("adc", "bottom"), via=((14, 13),), color=GREEN)
-    d.layer("planning_layer", 92, 19, "智能规划层\n（非实时）", PALE_ORANGE, ORANGE)
-    d.layer("configuration_layer", 59, 19, "配置与交互层\n（非实时）", PALE_BLUE, BLUE)
-    d.layer("realtime_layer", 6, 41, "硬件实时\n反馈闭环\n（确定性延迟）", PALE_GREEN, GREEN)
+    d.edge(("dac", "bottom"), ("actuator", "top"), color=GREEN,
+           label="控制电压", label_at=(135, 27))
+    d.edge(("actuator", "left"), ("plant", "right"), color=GREEN,
+           label="调节", label_at=(122.5, 15.5))
+    d.edge(("plant", "left"), ("detector", "right"), color=GREEN,
+           label="光信号", label_at=(37.5, 15.5))
     return d.fig, d.check()
 
 

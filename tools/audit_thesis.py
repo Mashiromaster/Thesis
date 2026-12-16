@@ -153,12 +153,12 @@ def audit():
     summary = intro.partition("## 1.5 本章小结\n")[2].split("\n[^", 1)[0].strip()
     if not summary or re.search(r"^(?:#{1,6}\s|\s*\|)", summary, re.M):
         errors.append("End chapter 1 with a prose summary in section 1.5, without subheadings or tables")
-    # The introduction poses the questions in prose, with the same labels as Fig. 1.1.
-    question="1.4"
+    # The introduction poses the questions in prose, with the same labels as Fig. 1.2.
+    question="1.3"
     methods=re.search(rf"^## {re.escape(question)} [^\n]+\n(.*?)(?=^## )",intro,re.M | re.S)
     labels = ["RQ1","RQ2","RQ3"]
     if not methods or re.findall(r"^（(RQ\d+)）[^\n]+？$",methods[1],re.M)!=labels:
-        errors.append("Section 1.4 must introduce RQ1, RQ2 and RQ3 in order as questions")
+        errors.append(f"Section {question} must introduce RQ1, RQ2 and RQ3 in order as questions")
 
     chains=[]
     try:

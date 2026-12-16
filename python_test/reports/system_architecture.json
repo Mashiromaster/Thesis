@@ -1,11 +1,17 @@
 {
   "type": "source-based architecture diagram",
-  "realtime": "ADC -> FPGA route/compute/state -> DAC -> optical plant",
-  "configuration": "Qt -> protocol -> parameter RAM; reply/readback -> Qt",
-  "agent": "Constrained canvas tools, outside the real-time feedback loop",
+  "realtime": "Photodetector -> ADC -> FPGA modules and state machines -> DAC -> actuator -> optical system",
+  "configuration": "Visual wiring, composite modules and parameter access with readback",
+  "agent": "Constrained tools for editing and checking the same canvas as the operator",
   "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
   "sources": [
+    "latest_revision/sources/Top.vhdl",
+    "latest_revision/sources/modules/signal_router/signal_router.vhdl",
+    "latest_revision/sources/python control/qt_module.py",
+    "latest_revision/sources/python control/qt_custom_composite.py",
+    "latest_revision/sources/python control/qt_ui_mainwindow.py",
     "latest_revision/sources/FPGA_Agent/main.py",
+    "latest_revision/sources/FPGA_Agent/canvas_bridge.py",
     "latest_revision/sources/FPGA_Agent/tool_gateway.py",
     "latest_revision/sources/docs/readback-registers.md"
   ]

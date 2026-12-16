@@ -170,9 +170,9 @@
 
 对应依据：[iir_pole_sweep](../reports/iir_pole_sweep.json)、[iir_long_1000](../reports/iir_long_1000.json)、[iir_long_10000000](../reports/iir_long_10000000.json)、[iir_unitroot_seeded](../reports/iir_unitroot_seeded.json)
 
-## 系统实时反馈、上位机配置回读与智能体工具调用
+## 基于 FPGA 的智能微纳光学控制系统总体架构
 
-![系统实时反馈、上位机配置回读与智能体工具调用](system_architecture.png)
+![基于 FPGA 的智能微纳光学控制系统总体架构](system_architecture.png)
 
 [PNG](system_architecture.png) · [SVG](system_architecture.svg) · [PDF](system_architecture.pdf)
 

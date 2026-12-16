@@ -14,119 +14,101 @@
     "orthogonal_connectors": true
   },
   "nodes": {
-    "task": {
+    "user": {
       "bounds": [
         3,
-        94,
-        27,
-        15
+        96,
+        32,
+        16
       ],
-      "text": "用户意图\n实验任务"
+      "text": "实验者\n实验目标与要求"
     },
     "agent": {
       "bounds": [
-        42,
-        94,
-        43,
-        15
+        50,
+        96,
+        52,
+        16
       ],
-      "text": "Agent 双引擎运行时\n网关校验与单次批准"
+      "text": "智能体辅助设计\n模块选择、连线与参数方案"
     },
-    "extension": {
+    "library": {
       "bounds": [
-        99,
-        94,
-        28,
-        15
+        112,
+        96,
+        45,
+        16
       ],
-      "text": "新 RTL 扩展方案\n（未启用）"
+      "text": "复合模块库\n内部连线与默认参数"
     },
-    "qt": {
+    "canvas": {
       "bounds": [
         3,
-        61,
-        45,
-        15
+        67,
+        154,
+        16
       ],
-      "text": "Qt 集成工作台\n画布、参数与实验记录\n示波及 PDH 配置"
+      "text": "可视化前端\n模块组合与封装　　端口与资源检查　　硬件参数读写　　波形观测"
     },
-    "registers": {
+    "fpga": {
       "bounds": [
-        80,
-        61,
-        47,
-        15
+        36,
+        32,
+        88,
+        21
       ],
-      "text": "参数 RAM／状态回读 RAM\n影子提交／独立只读状态"
+      "text": "FPGA 实时控制\n统一接口的运算模块与状态机\n数据互联与布尔控制互联"
     },
     "adc": {
       "bounds": [
         3,
-        33,
-        22,
+        35.5,
+        25,
         14
       ],
-      "text": "ADC\n观测采样"
-    },
-    "fpga": {
-      "bounds": [
-        38,
-        33,
-        52,
-        14
-      ],
-      "text": "FPGA 实时反馈\n数据／布尔路由、运算与状态机"
+      "text": "模数转换\nADC"
     },
     "dac": {
       "bounds": [
-        103,
-        33,
-        24,
+        132,
+        35.5,
+        25,
         14
       ],
-      "text": "DAC／执行器\n校正输出"
+      "text": "数模转换\nDAC"
+    },
+    "detector": {
+      "bounds": [
+        3,
+        5,
+        25,
+        14
+      ],
+      "text": "光电探测器"
+    },
+    "actuator": {
+      "bounds": [
+        132,
+        5,
+        25,
+        14
+      ],
+      "text": "驱动电路\n与执行器"
     },
     "plant": {
       "bounds": [
-        38,
-        6,
-        52,
+        47,
+        5,
+        66,
         14
       ],
-      "text": "被控光学系统\n激光、参考腔或拍频链"
-    },
-    "planning_layer": {
-      "bounds": [
-        134,
-        92,
-        24,
-        19
-      ],
-      "text": "智能规划层\n（非实时）"
-    },
-    "configuration_layer": {
-      "bounds": [
-        134,
-        59,
-        24,
-        19
-      ],
-      "text": "配置与交互层\n（非实时）"
-    },
-    "realtime_layer": {
-      "bounds": [
-        134,
-        6,
-        24,
-        41
-      ],
-      "text": "硬件实时\n反馈闭环\n（确定性延迟）"
+      "text": "外部激光与被控光路"
     }
   },
   "connections": [
     {
       "source": [
-        "task",
+        "user",
         "right"
       ],
       "target": [
@@ -135,12 +117,12 @@
       ],
       "points": [
         [
-          30,
-          101.5
+          35,
+          104.0
         ],
         [
-          42,
-          101.5
+          50,
+          104.0
         ]
       ],
       "dashed": false,
@@ -148,25 +130,26 @@
     },
     {
       "source": [
-        "agent",
-        "right"
+        "user",
+        "bottom"
       ],
       "target": [
-        "extension",
-        "left"
+        "canvas",
+        "top",
+        0.1038961038961039
       ],
       "points": [
         [
-          85,
-          101.5
+          19.0,
+          96
         ],
         [
-          99,
-          101.5
+          19.0,
+          83
         ]
       ],
-      "dashed": true,
-      "both_directions": false
+      "dashed": false,
+      "both_directions": true
     },
     {
       "source": [
@@ -174,153 +157,159 @@
         "bottom"
       ],
       "target": [
-        "qt",
-        "top"
+        "canvas",
+        "top",
+        0.474025974025974
       ],
       "points": [
         [
-          63.5,
-          94
+          76.0,
+          96
         ],
         [
-          63.5,
-          84
-        ],
-        [
-          25.5,
-          84
-        ],
-        [
-          25.5,
-          76
+          76.0,
+          83
         ]
       ],
-      "dashed": true,
+      "dashed": false,
       "both_directions": true
     },
     {
       "source": [
-        "qt",
-        "right",
-        0.72
+        "library",
+        "bottom"
       ],
       "target": [
-        "registers",
-        "left",
-        0.72
+        "canvas",
+        "top",
+        0.8538961038961039
       ],
       "points": [
         [
-          48,
-          71.8
+          134.5,
+          96
         ],
         [
-          80,
-          71.8
-        ]
-      ],
-      "dashed": true,
-      "both_directions": false
-    },
-    {
-      "source": [
-        "registers",
-        "left",
-        0.28
-      ],
-      "target": [
-        "qt",
-        "right",
-        0.28
-      ],
-      "points": [
-        [
-          80,
-          65.2
-        ],
-        [
-          48,
-          65.2
-        ]
-      ],
-      "dashed": true,
-      "both_directions": false
-    },
-    {
-      "source": [
-        "adc",
-        "right"
-      ],
-      "target": [
-        "fpga",
-        "left"
-      ],
-      "points": [
-        [
-          25,
-          40.0
-        ],
-        [
-          38,
-          40.0
+          134.5,
+          83
         ]
       ],
       "dashed": false,
-      "both_directions": false
+      "both_directions": true
     },
     {
       "source": [
-        "fpga",
-        "right"
-      ],
-      "target": [
-        "dac",
-        "left"
-      ],
-      "points": [
-        [
-          90,
-          40.0
-        ],
-        [
-          103,
-          40.0
-        ]
-      ],
-      "dashed": false,
-      "both_directions": false
-    },
-    {
-      "source": [
-        "registers",
+        "canvas",
         "bottom",
-        0.38
+        0.33116883116883117
       ],
       "target": [
         "fpga",
         "top",
-        0.75
+        0.20454545454545456
       ],
       "points": [
         [
-          97.86,
-          61
+          54.0,
+          67
         ],
         [
-          97.86,
+          54.0,
           53
-        ],
-        [
-          77,
-          53
-        ],
-        [
-          77.0,
-          47
         ]
       ],
       "dashed": true,
-      "both_directions": true
+      "both_directions": false
+    },
+    {
+      "source": [
+        "fpga",
+        "top",
+        0.7954545454545454
+      ],
+      "target": [
+        "canvas",
+        "bottom",
+        0.6688311688311688
+      ],
+      "points": [
+        [
+          106.0,
+          53
+        ],
+        [
+          105.99999999999999,
+          67
+        ]
+      ],
+      "dashed": true,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "detector",
+        "top"
+      ],
+      "target": [
+        "adc",
+        "bottom"
+      ],
+      "points": [
+        [
+          15.5,
+          19
+        ],
+        [
+          15.5,
+          35.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "adc",
+        "right"
+      ],
+      "target": [
+        "fpga",
+        "left"
+      ],
+      "points": [
+        [
+          28,
+          42.5
+        ],
+        [
+          36,
+          42.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "fpga",
+        "right"
+      ],
+      "target": [
+        "dac",
+        "left"
+      ],
+      "points": [
+        [
+          124,
+          42.5
+        ],
+        [
+          132,
+          42.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
     },
     {
       "source": [
@@ -328,21 +317,39 @@
         "bottom"
       ],
       "target": [
+        "actuator",
+        "top"
+      ],
+      "points": [
+        [
+          144.5,
+          35.5
+        ],
+        [
+          144.5,
+          19
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "actuator",
+        "left"
+      ],
+      "target": [
         "plant",
         "right"
       ],
       "points": [
         [
-          115.0,
-          33
+          132,
+          12.0
         ],
         [
-          115,
-          13
-        ],
-        [
-          90,
-          13.0
+          113,
+          12.0
         ]
       ],
       "dashed": false,
@@ -354,21 +361,17 @@
         "left"
       ],
       "target": [
-        "adc",
-        "bottom"
+        "detector",
+        "right"
       ],
       "points": [
         [
-          38,
-          13.0
+          47,
+          12.0
         ],
         [
-          14,
-          13
-        ],
-        [
-          14.0,
-          33
+          28,
+          12.0
         ]
       ],
       "dashed": false,
