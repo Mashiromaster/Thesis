@@ -2,8 +2,8 @@
   "results": [
     {
       "file": "全文.md",
-      "math_expressions": 514,
-      "rendered": 514,
+      "math_expressions": 505,
+      "rendered": 505,
       "numbered_displays": 70,
       "images": 30
     },
@@ -30,8 +30,8 @@
     },
     {
       "file": "第二章_硬件架构与数字控制实现.md",
-      "math_expressions": 218,
-      "rendered": 218,
+      "math_expressions": 209,
+      "rendered": 209,
       "numbered_displays": 33,
       "images": 11
     },
