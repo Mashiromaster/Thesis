@@ -251,8 +251,9 @@
       "research_question": "RQ3",
       "design_sections": [
         "3.2",
+        "4.2",
         "4.3",
-        "4.5"
+        "4.4"
       ],
       "verification_sections": [
         "5.7.2",
@@ -263,13 +264,53 @@
         "agent_offline_eval/tasks.json",
         "experiments/agent_offline_v1/manifest.json",
         "experiments/agent_offline_v1/trials.jsonl.gz",
-        "reports/agent_offline_eval.json"
+        "reports/agent_offline_eval.json",
+        "agent_reuse.py",
+        "frontend_reuse.py",
+        "agent_offline_eval/host.py",
+        "reports/agent_reuse.json"
       ],
       "observations": {
         "integration_passed": 19,
         "upstream_total": 536,
         "upstream_failures": 1,
         "offline_tasks": 12,
+        "separate_native_replay": {
+          "model_inference": false,
+          "hardware_tested": false,
+          "new_edges": [
+            [
+              "ACC2",
+              1,
+              "TRI2",
+              0
+            ],
+            [
+              "SCLR",
+              0,
+              "UCMP2",
+              0
+            ],
+            [
+              "TRI2",
+              0,
+              "UCMP2",
+              1
+            ]
+          ],
+          "reference_hz": [
+            10000000,
+            6000000
+          ],
+          "pi_hz": [
+            303.5639631116778,
+            1000
+          ],
+          "output_b_via_qt": [
+            18,
+            57
+          ]
+        },
         "offline_reference_passed": 12,
         "offline_negative_controls_rejected": 6,
         "offline_model_trials": {
@@ -289,7 +330,7 @@
       "id": "S2",
       "research_question": "RQ3",
       "design_sections": [
-        "4.2.2"
+        "4.3.1"
       ],
       "verification_sections": [
         "5.7.2"
@@ -305,10 +346,12 @@
     }
   ],
   "evidence_sha256": {
+    "agent_offline_eval/host.py": "0d805e94162c9158f39c6e0bff74606b7dc6e493f16546fb2382e091628fe699",
     "agent_offline_eval/tasks.json": "359847425cf0c3bfa053f3f1ebf123278aa7f31c1b4324bdb39ffc9bcba13bd8",
+    "agent_reuse.py": "062fc602c7db6997dfbec78437cc81b4484d6e973d24dc3497b614e96aa5286c",
     "experiments/agent_offline_v1/manifest.json": "4f81234a3d7a9956647960bc1e79d17ac91f8f102e1807d783a96b047ad0cbc5",
     "experiments/agent_offline_v1/trials.jsonl.gz": "6857b71c5f7e6dbf395e9a48ff03cf0029296c264756c09407a2d6184d8ef180",
-    "frontend_reuse.py": "e01fd1810ea85a453b0781a291b5a270d4e4e54c3bf5bc2e22cd70b117732ff7",
+    "frontend_reuse.py": "3ff1c35c5d9908bbe1b858184e85f0df09cdef2229d6076be73d364ab30d6409",
     "latest_revision/results/data/parameter_ram256_atomic.csv": "20c533696c4fe7a0d9860804973b338b88c5d9d4c2251e229db7ae37d984968c",
     "latest_revision/results/mcp_stdio.json": "5490f63e7ae5ce97f13080991544bc909ae9dc75819a1d3d76139b9abb6f500c",
     "latest_revision/results/reports/parameter_ram256_atomic.json": "af966c881b34cd51470730ec2f01c94efa35cac877e26089130cfdd5a58ce99b",
@@ -322,6 +365,7 @@
     "latest_revision/sources/python control/qt_ui_mainwindow.py": "ef671a679cd7ee5fbbbcc065eb9c53a86b106b7f5c6826468b9137f612ab4a89",
     "paper_audit/sources/env.py": "968c05405ba7bcae1520d536a9fb8b4736527d32bb73131aa475bc55ec9e38f2",
     "reports/agent_offline_eval.json": "94707c7386b5dce7a5f264e9bf94754ed2bcf152ab36883a6bff4a954377e349",
+    "reports/agent_reuse.json": "b46b9c76b04bdb8dbd5fba5343f94188b95cbbc62cd29c76a32a866280530045",
     "reports/boundary_validation.json": "75ed470d7ec1f3eab7b257268abca15235aea269686d7a36d852782c8193fc9d",
     "reports/frontend_reuse.json": "1929fb01b483e50b26966fd8da1517ecc8809a8c8aa29e631531e75d293a4da5",
     "reports/iir_fixed_point.json": "d402baf8a7f56a2d8fd9485353544e99c0bfea4b47ebbd805fa64f523eecd93c",

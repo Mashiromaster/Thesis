@@ -328,6 +328,48 @@ def module_interface_figure():
     return d.fig, d.check()
 
 
+def agent_reuse_figure():
+    """A requested edit, the reused probe, and the output reserved for the operator."""
+    d = Diagram(115)
+    d.text(80, 111, "(a) 实验要求与相应的设计选择", size=9)
+    for i, (label, action, fill, colour) in enumerate((
+        ("保留第一路", "沿用缩放器的输出\n保留原有接线", PALE_BLUE, BLUE),
+        ("第二路参考为 6 MHz", "另选相位累加器\n和三角函数运算器", PALE_GREEN, GREEN),
+        ("复用解调反馈支路", "调用已有复合模块\nPI 交点设为 1 kHz", PALE_GREEN, GREEN),
+        ("输出 B 留给实验者", "保留待接输出端\n由实验者核对后连接", PALE_ORANGE, ORANGE),
+    )):
+        x, key = 3+i*39.5, str(i)
+        d.box("intent"+key, x, 98, 35.5, 8, label, border=colour, size=8.25)
+        d.box("edit"+key, x, 80, 35.5, 13, action, fill, colour, size=8.25)
+        d.edge(("intent"+key, "bottom"), ("edit"+key, "top"), color=colour)
+    d.ax.plot([3, 157], [76, 76], color="#B6C4CA", linewidth=.6)
+    d.text(80, 71, "(b) 主画布上的原有连接、新增连接与待接输出", size=9)
+    d.box("detector", 3, 30, 27, 13, "探测信号\n输入 A", PALE_BLUE, BLUE)
+    d.box("shared", 41, 30, 32, 13, "共用缩放器\nSCLR", PALE_BLUE, BLUE)
+    d.edge(("detector", "right"), ("shared", "left"), color=BLUE)
+    for i, (side, acc, freq, trig, branch, pi, out, fill, color) in enumerate((
+        (1, "ACCM", "10 MHz", "TRIG", "UCMP1", "303.564 Hz", "A", PALE_BLUE, BLUE),
+        (-1, "ACC2", "6 MHz", "TRI2", "UCMP2", "1 kHz", "B", PALE_GREEN, GREEN),
+    )):
+        mid, k = 36.5+side*19, str(i)
+        d.box("acc"+k, 3, mid-7, 27, 14, acc+"\n"+freq, fill, color)
+        d.box("trig"+k, 41, mid-7, 32, 14, trig+"\n正弦参考", fill, color)
+        d.box("branch"+k, 88, mid-9, 37, 18, "解调反馈 "+branch+"\nPI 交点 "+pi,
+              fill, color, size=8.3)
+        d.box("out"+k, 138, mid-5, 19, 10, "输出 "+out,
+              PALE_ORANGE if i else fill, ORANGE if i else color)
+        d.edge(("acc"+k, "right"), ("trig"+k, "left"), color=color)
+        d.edge(("trig"+k, "right"), ("branch"+k, "left"), color=color)
+        d.edge(("shared", "right", .5+side*.25), ("branch"+k, "left", .5-side/3),
+               via=((80, 36.5+side*3.25), (80, mid-side*6)), color=color)
+        d.edge(("branch"+k, "right"), ("out"+k, "left"),
+               color=ORANGE if i else color, dashed=bool(i))
+    d.text(37, 3.8, "原有通路", color=BLUE)
+    d.text(80, 3.8, "工具新增通路", color=GREEN)
+    d.text(127, 3.8, "虚线为实验者补接", color=ORANGE)
+    return d.fig, d.check()
+
+
 def agent_figure():
     d = Diagram(112)
     d.box("request", 3, 94, 32, 13, "用户任务\n聊天与停止", PALE_ORANGE)

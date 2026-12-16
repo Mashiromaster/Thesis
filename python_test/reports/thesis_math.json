@@ -2,10 +2,10 @@
   "results": [
     {
       "file": "全文.md",
-      "math_expressions": 530,
-      "rendered": 530,
+      "math_expressions": 529,
+      "rendered": 529,
       "numbered_displays": 70,
-      "images": 35
+      "images": 36
     },
     {
       "file": "摘要.md",
@@ -51,10 +51,10 @@
     },
     {
       "file": "第四章_Agent辅助设计系统.md",
-      "math_expressions": 10,
-      "rendered": 10,
+      "math_expressions": 9,
+      "rendered": 9,
       "numbered_displays": 0,
-      "images": 1
+      "images": 2
     }
   ],
   "errors": []

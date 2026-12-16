@@ -186,8 +186,9 @@ def pid_example(name, params):
     return {"target_hz": TARGET, "trace": bus.trace, "readback_hz": result}
 
 
-def main():
-    cli = argparse.ArgumentParser(description=__doc__)
+def replay_cli(description, run_id, replay):
+    """Export the pinned UI and run one experiment without any serial access."""
+    cli = argparse.ArgumentParser(description=description)
     cli.add_argument("dclocking", type=Path)
     cli.add_argument("--output", type=Path, required=True)
     args = cli.parse_args()
@@ -200,10 +201,10 @@ def main():
         os.environ["QT_QPA_PLATFORM"] = "offscreen"
         export_pinned(args.dclocking.resolve(), commit, storage)
         host = QtHost(storage)
-        with host.canvas(storage / "settings", "frontend-reuse") as canvas:
-            report = run(host, canvas.window, storage)
+        with host.canvas(storage / "settings", run_id) as canvas:
+            report = replay(canvas, storage)
     args.output.write_text(json.dumps({"commit": commit, **report}, ensure_ascii=False, indent=2) + "\n")
 
 
 if __name__ == "__main__":
-    main()
+    replay_cli(__doc__, "frontend-reuse", lambda canvas, folder: run(canvas.host, canvas.window, folder))

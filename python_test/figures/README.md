@@ -281,3 +281,11 @@
 [PNG](frontend_composite.png) · [SVG](frontend_composite.svg) · [PDF](frontend_composite.pdf)
 
 对应依据：[frontend_composite_layout](../reports/frontend_composite_layout.json)
+
+## 从单路解调反馈到双路控制的画布修改
+
+![从单路解调反馈到双路控制的画布修改](agent_reuse.png)
+
+[PNG](agent_reuse.png) · [SVG](agent_reuse.svg) · [PDF](agent_reuse.pdf)
+
+对应依据：[agent_reuse_layout](../reports/agent_reuse_layout.json)

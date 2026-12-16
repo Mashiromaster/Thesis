@@ -1,6 +1,7 @@
 """Independent integrity checks for retained simulation evidence and figures."""
 
 import csv
+import gzip
 import hashlib
 import json
 import math
@@ -200,9 +201,49 @@ class SimulationEvidence(unittest.TestCase):
                 self.assertEqual([routes[fir], routes[pid], routes[scale]],
                                  [16, 15, 14] if out == 5 else [22, 21, 27])
 
+    def test_scripted_agent_reuses_a_branch_without_writing_to_the_first(self):
+        edit = json.loads((ROOT/"reports/agent_reuse.json").read_text())
+        chapter = (ROOT.parent/"毕业论文初稿/第四章_Agent辅助设计系统.md").read_text()
+        self.assertIn("> " + edit["instruction"], chapter)
+        self.assertFalse(edit["model_inference"] or edit["hardware_tested"])
+        calls = edit["scripted_calls"]
+        self.assertEqual([c["status"] for c in calls], ["read_only"]*4 + ["local_staged"]*8 + ["read_only"])
+        self.assertEqual([c["tool"] for c in calls],
+                         ["list_modules"] + ["get_module_info"]*3 + ["create_module"]*3 +
+                         ["connect_modules"]*3 + ["set_parameter"]*2 + ["list_modules"])
+        self.assertEqual([c["allocated"] for c in calls[4:7]], edit["new_nodes"])
+        self.assertEqual(calls[6]["arguments"]["module_type"], "解调反馈")
+        keys = ("source_node", "source_port", "destination_node", "destination_port")
+        edges = sorted([call["arguments"][key] for key in keys] for call in calls[7:10])
+        self.assertEqual(edges, edit["new_edges"])
+        self.assertEqual(edges, [["ACC2", 1, "TRI2", 0], ["SCLR", 0, "UCMP2", 0], ["TRI2", 0, "UCMP2", 1]])
+        self.assertIn(["SCLR", 0, "UCMP1", 0], edit["preserved_edges"])
+        self.assertEqual([call["arguments"] for call in calls[10:12]],
+                         [{"node_name": "ACC2", "params": {"freq": 6000000}},
+                          {"node_name": "UCMP2", "params": {"<PI交点频率>": 1000}}])
+        self.assertNotIn(edit["output_b_via_qt"], edit["staged_routes"])
+
+    def test_fir_edit_examples_match_archived_calls(self):
+        with gzip.open(ROOT/"experiments/agent_offline_v1/trials.jsonl.gz", "rt") as records:
+            trials = {r["trial_id"]: r["events"] for r in map(json.loads, records)}
+        reference = trials["reference/insert_fir"]
+        self.assertEqual([e["action"][0] for e in reference], ["create", "connect", "cut", "connect", "connect"])
+        self.assertEqual(reference[1]["status"], "failed")
+        bypass = trials["negative_control/fir_bypass"]
+        good, bad = (events[-1]["state"]["edges"] for events in (reference, bypass))
+        self.assertEqual(len(good), len(bad))
+        self.assertIn(["FIRF", 0, "PIDC", 1], good)
+        self.assertIn(["TRIG", 0, "PIDC", 1], bad)
+        for seed in (42, 43):
+            create, first, second = trials[f"local_model_named/insert_fir-{seed}"]
+            self.assertIn("FIRF", create["state"]["nodes"])
+            for event in (first, second):
+                self.assertIn("FIR2", event["action"])
+                self.assertEqual(event["status"], "failed")
+
     def test_figures_have_sources_and_export_formats(self):
         catalog=json.loads((ROOT/"figures/catalog.json").read_text())
-        self.assertEqual(len(catalog),35)
+        self.assertEqual(len(catalog),36)
         for entry in catalog:
             for ext in ("png","svg","pdf"):
                 self.assertGreater((ROOT/"figures"/(entry["id"]+"."+ext)).stat().st_size,1000)
@@ -224,8 +265,8 @@ class SimulationEvidence(unittest.TestCase):
         report=audit_manuscript()
         self.assertTrue(report["passed"],report["errors"])
         self.assertEqual(report["keyword_counts"], {"关键词": 5, "KEY WORDS": 5})
-        self.assertEqual(report["figure_count"],35)
-        self.assertEqual(report["numbered_tables"],33)
+        self.assertEqual(report["figure_count"],36)
+        self.assertEqual(report["numbered_tables"],32)
         self.assertEqual(report["chapter5_evidence_chains"],10)
         intro = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("1.")]
         self.assertEqual(intro, ["system_architecture", "research_roadmap"])
@@ -233,6 +274,8 @@ class SimulationEvidence(unittest.TestCase):
         self.assertEqual(hardware[:4], ["module_reuse", "module_interface", "router_switch", "generator_chain"])
         frontend = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("3.")]
         self.assertEqual(frontend, ["frontend_pdh", "frontend_composite", "frontend_pid", "parameter_atomic"])
+        agent = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("4.")]
+        self.assertEqual(agent, ["agent_reuse", "agent_gateway"])
         self.assertEqual(report["numbered_equations"],70)
         self.assertEqual({record["question"] for record in report["research_traceability"].values()}, {"1.3"})
         self.assertEqual({record["contribution"] for record in report["research_traceability"].values()}, {"1.5"})
@@ -283,7 +326,7 @@ class SimulationEvidence(unittest.TestCase):
 
     def test_new_diagrams_are_layout_checked_and_traceable(self):
         for name in ("system_architecture", "research_roadmap", "optical_workflow_reuse",
-                     "module_reuse", "module_interface", "frontend_composite"):
+                     "module_reuse", "module_interface", "frontend_composite", "agent_reuse"):
             with self.subTest(diagram=name):
                 report=json.loads((ROOT/"reports"/(name+"_layout.json")).read_text())
                 self.assertTrue(report["passed"])

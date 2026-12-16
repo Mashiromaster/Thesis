@@ -337,5 +337,14 @@
     ],
     "png_sha256": "f9a0af8bbe4e89518d5175312d1b06cc4765d8f1797cb5b9f4bacbcdcdd703e7",
     "evidence_type": "offline_qt_composite"
+  },
+  {
+    "id": "agent_reuse",
+    "title": "从单路解调反馈到双路控制的画布修改",
+    "cases": [
+      "agent_reuse_layout"
+    ],
+    "png_sha256": "9e668f16687319d6e6047e676d0ba15d7d6141bf0c0495cafc61a6e969ac77bf",
+    "evidence_type": "scripted_native_replay"
   }
 ]

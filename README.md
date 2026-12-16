@@ -7,7 +7,7 @@
 | 第一章 绪论 | 统一接口的硬件模块、前端组合与封装复用、智能体辅助设计及两类光学应用 | [第一章](毕业论文初稿/第一章_绪论.md) |
 | 第二章 运行时可重构 FPGA 架构 | 模块划分、统一接口、数据与控制互联及可复用运算模块的定点实现 | [第二章](毕业论文初稿/第二章_硬件架构与数字控制实现.md) |
 | 第三章 可视化前端设计与硬件参数在线读写 | 自由组合硬件模块、封装并复用解调反馈支路、在线调参和观测波形 | [第三章](毕业论文初稿/第三章_上位机软件设计.md) |
-| 第四章 受约束智能体辅助设计 | 用与人工配置共用的接口执行和核对受约束的配置任务 | [第四章](毕业论文初稿/第四章_Agent辅助设计系统.md) |
+| 第四章 面向复杂光学控制系统的智能体辅助设计方法 | 从自然语言需求出发，比较双路解调反馈的支路复用与 PDH 稳频的基础模块组合，核对前端执行结果 | [第四章](毕业论文初稿/第四章_Agent辅助设计系统.md) |
 | 第五章 智能微纳光学控制系统的仿真与功能验证 | 片内重配、两类光学应用对照、前端模拟读写和智能体离线配置 | [第五章](毕业论文初稿/第五章_实验设计与验证.md) |
 | 第六章 总结与展望 | 总结 FPGA 硬件、可视化前端、智能体辅助设计及两类光学实验的应用验证 | [第六章](毕业论文初稿/第六章_总结与展望.md) |
 
@@ -21,7 +21,7 @@
 
 ## 模块仿真与论文插图
 
-[`python_test/`](python_test/README.md) 保存原始 RTL 快照、Python 定点模型、VHDL 测试平台、逐周期激励、CSV 数据、VCD 波形和 35 组 PNG/SVG/PDF 图件。82 个基准场景覆盖 13 类核心模块、8 档参数存储器及信号发生链路，结果见 [RTL 复跑结果](python_test/latest_revision/results/rtl_replay.json)。
+[`python_test/`](python_test/README.md) 保存原始 RTL 快照、Python 定点模型、VHDL 测试平台、逐周期激励、CSV 数据、VCD 波形和 36 组 PNG/SVG/PDF 图件。82 个基准场景覆盖 13 类核心模块、8 档参数存储器及信号发生链路，结果见 [RTL 复跑结果](python_test/latest_revision/results/rtl_replay.json)。
 
 [带积分的运行时重配](python_test/experiments/runtime_pi/README.md) 单列三组同版 RTL 对照：恒 FIR、切换并保留积分、切换且显式复位。用 `python3 python_test/runtime_pi.py --check` 从归档波形复核数据与报告；这组三个工况不并入 82 个基准场景。
 
@@ -32,6 +32,8 @@
 [PDH 理论调研和数学闭环](python_test/experiments/pdh_closed_loop/README.md) 包含光腔复包络、分离的功率／误差支路、执行器，以及原版采样门控的独立 RTL 回放。仿真结果不作为物理光路实测。
 
 [前端配置与模拟回读](毕业论文初稿/第三章_上位机软件设计.md)通过[双路复用示例](python_test/figures/frontend_composite.png)说明复合模块的端口与参数映射，用两张 Qt 离线界面图展示接线和交互调参。[离线复现记录](python_test/reports/frontend_reuse.json)列出两条支路重载前后的实例、路由与模拟总线访问。第 5.7.1 节通过[参数存储器波形](python_test/latest_revision/results/data/parameter_ram256_atomic.csv)核对片内提交和读回时序，并依据[软件测试日志](python_test/latest_revision/results/software_suite.log)分析其中 64 项前端测试，已计入软件全集。实机通信时延和光学性能另行评价。
+
+[双路扩展离线复现](python_test/reports/agent_reuse.json)通过预设工具调用在 Native 运行时和 Qt 画布上增加第二路解调反馈，核对已有连接、新支路的独立调参和人工补接输出。此例单独记录，未调用语言模型。
 
 [Agent 离线配置评价](python_test/experiments/agent_offline_v1/README.md) 固定 12 项任务，以真实 Qt 画布和网关回执评分，分别归档参考执行、反例和两种本地模型适配器的试次；不计为生产运行时或板级结果。
 

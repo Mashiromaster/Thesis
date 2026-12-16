@@ -680,6 +680,14 @@ def system_architecture():
          ["system_architecture","system_architecture_layout"],layout=False)
 
 
+def agent_reuse():
+    from academic_diagrams import agent_reuse_figure
+    report = json.loads((ROOT/"reports/agent_reuse.json").read_text())
+    save_diagrams([(agent_reuse_figure, "agent_reuse", "从单路解调反馈到双路控制的画布修改",
+                    {"evidence_type": "scripted_native_replay", "source_commit": report["commit"],
+                     "evidence": ["agent_reuse.py", "frontend_reuse.py", "reports/agent_reuse.json"]})])
+
+
 def agent_gateway():
     from academic_diagrams import agent_figure
     fig,report=agent_figure()
@@ -930,7 +938,7 @@ def make_all(selected=None):
     configure()
     CATALOG.clear()
     WAVEFORM_LAYOUTS.clear()
-    functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,pdh_optical_loop,scalo,scalo_accuracy_convergence,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,hardware_architecture,agent_gateway,research_overview,frontend_figures,frontend_composite)
+    functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,pdh_optical_loop,scalo,scalo_accuracy_convergence,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,hardware_architecture,agent_gateway,research_overview,frontend_figures,frontend_composite,agent_reuse)
     previous=json.loads((ROOT/"figures/catalog.json").read_text()) if selected else []
     for fn in functions:
         if not selected or fn.__name__ in selected: fn()

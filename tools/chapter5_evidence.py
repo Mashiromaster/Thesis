@@ -248,11 +248,23 @@ def audit():
             not any(offline[key] for key in ("hardware_tested", "paired_gui_tested", "production_agent_runtime_tested")),
             "Offline Agent evidence uses different task coverage or scope")
     archive = "experiments/agent_offline_v1/"
-    add("S1", "RQ3", ["3.2", "4.3", "4.5"], ["5.7.2", "5.7.3"],
+    reuse_trace = "reports/agent_reuse.json"
+    edit = read(reuse_trace)
+    require("S1", edit["commit"] == PINNED and edit["runtime"] == "Native" and
+            edit["model_inference"] is False and edit["hardware_tested"] is False and
+            len(edit["preserved_edges"]) == 5 and len(edit["new_edges"]) == 3 and
+            edit["reference_hz"] == [10_000_000, 6_000_000] and
+            [round(value, 3) for value in edit["pi_hz"]] == [303.564, 1000] and
+            edit["staged_routes"] == [[5, 20], [21, 24], [22, 19], [24, 21], [27, 15], [38, 23]] and
+            edit["output_b_via_qt"] == [18, 57], "Scripted branch reuse differs from Chapter 4")
+    add("S1", "RQ3", ["3.2", "4.2", "4.3", "4.4"], ["5.7.2", "5.7.3"],
         [software_path, "agent_offline_eval/tasks.json", archive+"manifest.json",
-         archive+"trials.jsonl.gz", "reports/agent_offline_eval.json"],
+         archive+"trials.jsonl.gz", "reports/agent_offline_eval.json", "agent_reuse.py", "frontend_reuse.py",
+         "agent_offline_eval/host.py", reuse_trace],
         {"integration_passed": suite["passed"], "upstream_total": software["total"],
          "upstream_failures": software["failures"], "offline_tasks": offline["task_count"],
+         "separate_native_replay": {k: edit[k] for k in ("model_inference", "hardware_tested", "new_edges",
+                                                          "reference_hz", "pi_hz", "output_b_via_qt")},
          "offline_reference_passed": groups["reference"]["passed"],
          "offline_negative_controls_rejected": groups["negative_control"]["attempted"],
          "offline_model_trials": {group: {key: groups[group][key] for key in ("passed", "attempted")}
@@ -264,7 +276,7 @@ def audit():
     require("S2", mcp["source_commit"] == PINNED and len(mcp["tools"]) == 5 and
             all(t["read_only"] for t in mcp["tools"]) and len(mcp["calls"]) == 8 and
             all(c["matched_expectation"] for c in mcp["calls"]), "Read-only MCP inventory/outcomes failed")
-    add("S2", "RQ3", ["4.2.2"], ["5.7.2"], [mcp_path],
+    add("S2", "RQ3", ["4.3.1"], ["5.7.2"], [mcp_path],
         {"tools": len(mcp["tools"]), "requests": len(mcp["calls"])}, "真实 stdio 传输；没有设备写入或光学证据。")
 
     text = CHAPTER.read_text()

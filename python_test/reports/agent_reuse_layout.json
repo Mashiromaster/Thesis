@@ -1,0 +1,495 @@
+{
+  "passed": true,
+  "print_width_mm": 156,
+  "print_height_mm": 112.125,
+  "minimum_font_pt": 8.25,
+  "caption_location": "Numbered caption in manuscript below image; no global title inside artwork.",
+  "chapter_labels": "omitted consistently",
+  "checks": {
+    "text_within_node_boxes": true,
+    "node_boxes_disjoint": true,
+    "connector_lines_clear_of_text": true,
+    "connectors_outside_box_interiors": true,
+    "named_ports_on_exact_box_boundaries": true,
+    "orthogonal_connectors": true
+  },
+  "nodes": {
+    "intent0": {
+      "bounds": [
+        3.0,
+        98,
+        35.5,
+        8
+      ],
+      "text": "保留第一路"
+    },
+    "edit0": {
+      "bounds": [
+        3.0,
+        80,
+        35.5,
+        13
+      ],
+      "text": "沿用缩放器的输出\n保留原有接线"
+    },
+    "intent1": {
+      "bounds": [
+        42.5,
+        98,
+        35.5,
+        8
+      ],
+      "text": "第二路参考为 6 MHz"
+    },
+    "edit1": {
+      "bounds": [
+        42.5,
+        80,
+        35.5,
+        13
+      ],
+      "text": "另选相位累加器\n和三角函数运算器"
+    },
+    "intent2": {
+      "bounds": [
+        82.0,
+        98,
+        35.5,
+        8
+      ],
+      "text": "复用解调反馈支路"
+    },
+    "edit2": {
+      "bounds": [
+        82.0,
+        80,
+        35.5,
+        13
+      ],
+      "text": "调用已有复合模块\nPI 交点设为 1 kHz"
+    },
+    "intent3": {
+      "bounds": [
+        121.5,
+        98,
+        35.5,
+        8
+      ],
+      "text": "输出 B 留给实验者"
+    },
+    "edit3": {
+      "bounds": [
+        121.5,
+        80,
+        35.5,
+        13
+      ],
+      "text": "保留待接输出端\n由实验者核对后连接"
+    },
+    "detector": {
+      "bounds": [
+        3,
+        30,
+        27,
+        13
+      ],
+      "text": "探测信号\n输入 A"
+    },
+    "shared": {
+      "bounds": [
+        41,
+        30,
+        32,
+        13
+      ],
+      "text": "共用缩放器\nSCLR"
+    },
+    "acc0": {
+      "bounds": [
+        3,
+        48.5,
+        27,
+        14
+      ],
+      "text": "ACCM\n10 MHz"
+    },
+    "trig0": {
+      "bounds": [
+        41,
+        48.5,
+        32,
+        14
+      ],
+      "text": "TRIG\n正弦参考"
+    },
+    "branch0": {
+      "bounds": [
+        88,
+        46.5,
+        37,
+        18
+      ],
+      "text": "解调反馈 UCMP1\nPI 交点 303.564 Hz"
+    },
+    "out0": {
+      "bounds": [
+        138,
+        50.5,
+        19,
+        10
+      ],
+      "text": "输出 A"
+    },
+    "acc1": {
+      "bounds": [
+        3,
+        10.5,
+        27,
+        14
+      ],
+      "text": "ACC2\n6 MHz"
+    },
+    "trig1": {
+      "bounds": [
+        41,
+        10.5,
+        32,
+        14
+      ],
+      "text": "TRI2\n正弦参考"
+    },
+    "branch1": {
+      "bounds": [
+        88,
+        8.5,
+        37,
+        18
+      ],
+      "text": "解调反馈 UCMP2\nPI 交点 1 kHz"
+    },
+    "out1": {
+      "bounds": [
+        138,
+        12.5,
+        19,
+        10
+      ],
+      "text": "输出 B"
+    }
+  },
+  "connections": [
+    {
+      "source": [
+        "intent0",
+        "bottom"
+      ],
+      "target": [
+        "edit0",
+        "top"
+      ],
+      "points": [
+        [
+          20.75,
+          98
+        ],
+        [
+          20.75,
+          93
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "intent1",
+        "bottom"
+      ],
+      "target": [
+        "edit1",
+        "top"
+      ],
+      "points": [
+        [
+          60.25,
+          98
+        ],
+        [
+          60.25,
+          93
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "intent2",
+        "bottom"
+      ],
+      "target": [
+        "edit2",
+        "top"
+      ],
+      "points": [
+        [
+          99.75,
+          98
+        ],
+        [
+          99.75,
+          93
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "intent3",
+        "bottom"
+      ],
+      "target": [
+        "edit3",
+        "top"
+      ],
+      "points": [
+        [
+          139.25,
+          98
+        ],
+        [
+          139.25,
+          93
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "detector",
+        "right"
+      ],
+      "target": [
+        "shared",
+        "left"
+      ],
+      "points": [
+        [
+          30,
+          36.5
+        ],
+        [
+          41,
+          36.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "acc0",
+        "right"
+      ],
+      "target": [
+        "trig0",
+        "left"
+      ],
+      "points": [
+        [
+          30,
+          55.5
+        ],
+        [
+          41,
+          55.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "trig0",
+        "right"
+      ],
+      "target": [
+        "branch0",
+        "left"
+      ],
+      "points": [
+        [
+          73,
+          55.5
+        ],
+        [
+          88,
+          55.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "shared",
+        "right",
+        0.75
+      ],
+      "target": [
+        "branch0",
+        "left",
+        0.16666666666666669
+      ],
+      "points": [
+        [
+          73,
+          39.75
+        ],
+        [
+          80,
+          39.75
+        ],
+        [
+          80,
+          49.5
+        ],
+        [
+          88,
+          49.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "branch0",
+        "right"
+      ],
+      "target": [
+        "out0",
+        "left"
+      ],
+      "points": [
+        [
+          125,
+          55.5
+        ],
+        [
+          138,
+          55.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "acc1",
+        "right"
+      ],
+      "target": [
+        "trig1",
+        "left"
+      ],
+      "points": [
+        [
+          30,
+          17.5
+        ],
+        [
+          41,
+          17.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "trig1",
+        "right"
+      ],
+      "target": [
+        "branch1",
+        "left"
+      ],
+      "points": [
+        [
+          73,
+          17.5
+        ],
+        [
+          88,
+          17.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "shared",
+        "right",
+        0.25
+      ],
+      "target": [
+        "branch1",
+        "left",
+        0.8333333333333333
+      ],
+      "points": [
+        [
+          73,
+          33.25
+        ],
+        [
+          80,
+          33.25
+        ],
+        [
+          80,
+          23.5
+        ],
+        [
+          88,
+          23.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "branch1",
+        "right"
+      ],
+      "target": [
+        "out1",
+        "left"
+      ],
+      "points": [
+        [
+          125,
+          17.5
+        ],
+        [
+          138,
+          17.5
+        ]
+      ],
+      "dashed": true,
+      "both_directions": false
+    }
+  ],
+  "evidence_type": "scripted_native_replay",
+  "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+  "evidence": [
+    "agent_reuse.py",
+    "frontend_reuse.py",
+    "reports/agent_reuse.json"
+  ]
+}

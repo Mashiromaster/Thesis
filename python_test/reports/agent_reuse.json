@@ -1,0 +1,213 @@
+{
+  "commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+  "instruction": "保留第一路的接线和参数。共用缩放后的探测信号，调用库中的“解调反馈”再加一路。第二路用独立的 6 MHz 正弦参考，PI 交点设为 1 kHz。只改离线画布，输出 B 留给我接。",
+  "runtime": "Native",
+  "model_inference": false,
+  "hardware_tested": false,
+  "scripted_calls": [
+    {
+      "tool": "list_modules",
+      "arguments": {
+        "scope": "both"
+      },
+      "status": "read_only"
+    },
+    {
+      "tool": "get_module_info",
+      "arguments": {
+        "module_type": "累加器"
+      },
+      "status": "read_only"
+    },
+    {
+      "tool": "get_module_info",
+      "arguments": {
+        "module_type": "三角函数运算器"
+      },
+      "status": "read_only"
+    },
+    {
+      "tool": "get_module_info",
+      "arguments": {
+        "module_type": "解调反馈"
+      },
+      "status": "read_only"
+    },
+    {
+      "tool": "create_module",
+      "arguments": {
+        "module_type": "累加器"
+      },
+      "status": "local_staged",
+      "allocated": "ACC2"
+    },
+    {
+      "tool": "create_module",
+      "arguments": {
+        "module_type": "三角函数运算器"
+      },
+      "status": "local_staged",
+      "allocated": "TRI2"
+    },
+    {
+      "tool": "create_module",
+      "arguments": {
+        "module_type": "解调反馈"
+      },
+      "status": "local_staged",
+      "allocated": "UCMP2"
+    },
+    {
+      "tool": "connect_modules",
+      "arguments": {
+        "source_node": "ACC2",
+        "source_port": 1,
+        "destination_node": "TRI2",
+        "destination_port": 0
+      },
+      "status": "local_staged"
+    },
+    {
+      "tool": "connect_modules",
+      "arguments": {
+        "source_node": "TRI2",
+        "source_port": 0,
+        "destination_node": "UCMP2",
+        "destination_port": 1
+      },
+      "status": "local_staged"
+    },
+    {
+      "tool": "connect_modules",
+      "arguments": {
+        "source_node": "SCLR",
+        "source_port": 0,
+        "destination_node": "UCMP2",
+        "destination_port": 0
+      },
+      "status": "local_staged"
+    },
+    {
+      "tool": "set_parameter",
+      "arguments": {
+        "node_name": "ACC2",
+        "params": {
+          "freq": 6000000
+        }
+      },
+      "status": "local_staged"
+    },
+    {
+      "tool": "set_parameter",
+      "arguments": {
+        "node_name": "UCMP2",
+        "params": {
+          "<PI交点频率>": 1000
+        }
+      },
+      "status": "local_staged"
+    },
+    {
+      "tool": "list_modules",
+      "arguments": {
+        "scope": "on_canvas"
+      },
+      "status": "read_only"
+    }
+  ],
+  "preserved_edges": [
+    [
+      "ACCM",
+      1,
+      "TRIG",
+      0
+    ],
+    [
+      "SCLR",
+      0,
+      "UCMP1",
+      0
+    ],
+    [
+      "TRIG",
+      0,
+      "UCMP1",
+      1
+    ],
+    [
+      "UCMP1",
+      0,
+      "border_in",
+      0
+    ],
+    [
+      "border_out",
+      0,
+      "SCLR",
+      0
+    ]
+  ],
+  "new_nodes": [
+    "ACC2",
+    "TRI2",
+    "UCMP2"
+  ],
+  "new_edges": [
+    [
+      "ACC2",
+      1,
+      "TRI2",
+      0
+    ],
+    [
+      "SCLR",
+      0,
+      "UCMP2",
+      0
+    ],
+    [
+      "TRI2",
+      0,
+      "UCMP2",
+      1
+    ]
+  ],
+  "staged_routes": [
+    [
+      5,
+      20
+    ],
+    [
+      21,
+      24
+    ],
+    [
+      22,
+      19
+    ],
+    [
+      24,
+      21
+    ],
+    [
+      27,
+      15
+    ],
+    [
+      38,
+      23
+    ]
+  ],
+  "output_b_via_qt": [
+    18,
+    57
+  ],
+  "pi_hz": [
+    303.5639631116778,
+    1000
+  ],
+  "reference_hz": [
+    10000000,
+    6000000
+  ]
+}

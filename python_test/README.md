@@ -72,7 +72,7 @@ python3 python_test/plot_results.py
 | `data/*.vcd.gz` | 仿真器直接生成的原始 VCD，gzip 无损压缩，可供 GTKWave 打开 |
 | `reports/*.json` | 比较样本数、差异、独立数学检查和原始数据校验和 |
 | `reports/*.log.gz` | 原始仿真命令和仿真器日志 |
-| `figures/` | 35 组 PNG、SVG、PDF 图件及来源清单（25 组波形／数值图、8 张架构、接线或流程图、2 张离线界面图） |
+| `figures/` | 36 组 PNG、SVG、PDF 图件及来源清单（25 组波形／数值图、9 张架构、接线或流程图、2 张离线界面图） |
 
 CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大于 64 位的总线为完整十六进制字符串，64 位控制总线使用精确整数。参数总线以 `parameter_id` 关联同名 `*_parameters.json`。`X` 原样保留初始化期间的不定值。
 
@@ -88,7 +88,7 @@ CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大
 
 图 2.1 根据 `setup_pll` 和 `setup_duallock` 的实际接线对比相位反馈和双路控制，仅画出主通路。图 2.2 根据顶层与模块源码说明统一封装。两图可用 `python3 python_test/plot_results.py --only hardware_architecture` 重新生成。
 
-第二章另引用路由、信号发生、CORDIC、混频、FIR/IIR、PID 和辅助运算图；第三章引用两张界面图、复合模块示意图与参数原子提交图；第五章引用 DDS 控制、A→B→A 切换、PDH 手动/自动过程、实际接线与 SCALO 图。全部引用采用仓库内相对路径，分章与 `全文.md` 使用相同图片。
+第二章另引用路由、信号发生、CORDIC、混频、FIR/IIR、PID 和辅助运算图；第三章引用两张界面图、复合模块示意图与参数原子提交图。第四章用双路扩展示意图和智能体交互图说明控制通路设计。第五章引用 DDS 控制、A→B→A 切换、PDH 手动/自动过程、实际接线与 SCALO 图。全部引用采用仓库内相对路径，分章与 `全文.md` 使用相同图片。
 
 仿真时钟用于定义离散时间轴。图中的数字码、逻辑状态与定点误差来自 RTL 功能仿真；板级相位噪声、模拟转换器噪声和光学稳频性能按论文相应的实验测量条件评价。
 
@@ -156,6 +156,18 @@ python3 -m unittest discover -s python_test/tests -v
 三类补充测试均保留原始设计提交与数据哈希。运行 `boundary_validation.py --audit-only` 从已有数据重算报告；该步骤不重跑 RTL。图 1.1 为系统总体架构图，图 5.2、图 5.9 和图 5.13 分别对应 IIR 数值边界、PDH 重启与 SCALO 撤销。图 1.2 和图 5.15 由 `plot_results.py --only research_overview` 生成，分别说明研究路线与两类应用对照。
 
 手动 GUI 与 Agent 的共同任务、成功等级和记录字段见 [对照协议](experiments/agent_gui_protocol.json)，尚无成对数据。[离线配置任务 v1](experiments/agent_offline_v1/README.md) 已完成 12 项网关参考和两个各 36 轮的本地模型条件，与受控运行时集成、MCP 测试分别统计。板级测量与光学性能评价方案分别见第 5.8.1 节和第 5.8.2 节。
+
+## 智能体通过前端复用已有支路
+
+[图 4.1](figures/agent_reuse.png)和表 4.2 取自[双路扩展记录](reports/agent_reuse.json)。在论文仓库根目录运行以下命令。`dc` 指向含提交 `f2116d4d99a91e940784ed300508ca394c7a79ab` 与 PySide6 环境的 DClocking 仓库。
+
+```sh
+dc=/path/to/DClocking
+"$dc/.venv/bin/python" -B python_test/agent_reuse.py "$dc" --output python_test/reports/agent_reuse.json
+python3 -B python_test/plot_results.py --only agent_reuse
+```
+
+脚本向 Native 运行时发送第 4.1 节的指令。预设程序按既定顺序请求工具，根据前端返回的节点名、端口序号和参数字段调整调用参数。脚本核对原有节点及连线、复合模块的内部路由和两路 PID 的交点设定值，最后在 Qt 画布上模拟实验者补接输出 B。记录以 `<PI交点频率>` 代替每次封装时随机生成的参数标识，便于比较。运行中不访问串口，不调用语言模型。该记录独立于软件测试全集和第 5.7.3 节的离线模型评价。
 
 ## 前端图件与读写验证
 
