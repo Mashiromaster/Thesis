@@ -26,7 +26,7 @@
       "research_question": "RQ1",
       "design_sections": [
         "2.5.2",
-        "3.3.2"
+        "3.3.3"
       ],
       "verification_sections": [
         "5.2.2",
@@ -50,7 +50,7 @@
       "design_sections": [
         "2.2.2",
         "2.3.1",
-        "3.2"
+        "3.1"
       ],
       "verification_sections": [
         "5.3.1"
@@ -106,7 +106,7 @@
       "design_sections": [
         "1.4.1",
         "2.3.2",
-        "3.5"
+        "3.4"
       ],
       "verification_sections": [
         "5.4.1",
@@ -204,9 +204,9 @@
       "research_question": "RQ2",
       "design_sections": [
         "2.2.2",
+        "3.2",
         "3.3",
-        "3.4",
-        "3.5"
+        "3.4"
       ],
       "verification_sections": [
         "5.7.1"
@@ -216,6 +216,8 @@
         "latest_revision/results/data/parameter_ram256_atomic.csv",
         "latest_revision/results/software_suite.json",
         "latest_revision/results/software_suite.log",
+        "reports/frontend_reuse.json",
+        "frontend_reuse.py",
         "latest_revision/sources/python control/module_general_state_machine.py",
         "latest_revision/sources/python control/qt_ui_mainwindow.py",
         "latest_revision/sources/python control/qt_oscilloscope_workbench.py"
@@ -230,6 +232,10 @@
           "update_cycle": 303,
           "word_zero_readback_cycle": 304
         },
+        "separate_offline_replay": {
+          "pid_readback_hz": 1000.0018376497958,
+          "third_call_rejected": "PID控制器"
+        },
         "passed_by_module": {
           "test_general_state_machine_ui": 9,
           "test_pid_param_canvas": 13,
@@ -238,13 +244,13 @@
         },
         "included_in_suite": 64
       },
-      "limitation": "片内时序取自已有 RTL 基准集。Qt 控件使用模拟设备接口，未测量前端至板卡的总延迟。"
+      "limitation": "片内时序取自已有 RTL 基准集。复合模块的离线复现单独记录，未计入软件全集。Qt 控件使用模拟设备接口，未测量前端至板卡的总延迟。"
     },
     {
       "id": "S1",
       "research_question": "RQ3",
       "design_sections": [
-        "3.5",
+        "3.2",
         "4.3",
         "4.5"
       ],
@@ -302,6 +308,7 @@
     "agent_offline_eval/tasks.json": "359847425cf0c3bfa053f3f1ebf123278aa7f31c1b4324bdb39ffc9bcba13bd8",
     "experiments/agent_offline_v1/manifest.json": "4f81234a3d7a9956647960bc1e79d17ac91f8f102e1807d783a96b047ad0cbc5",
     "experiments/agent_offline_v1/trials.jsonl.gz": "6857b71c5f7e6dbf395e9a48ff03cf0029296c264756c09407a2d6184d8ef180",
+    "frontend_reuse.py": "e01fd1810ea85a453b0781a291b5a270d4e4e54c3bf5bc2e22cd70b117732ff7",
     "latest_revision/results/data/parameter_ram256_atomic.csv": "20c533696c4fe7a0d9860804973b338b88c5d9d4c2251e229db7ae37d984968c",
     "latest_revision/results/mcp_stdio.json": "5490f63e7ae5ce97f13080991544bc909ae9dc75819a1d3d76139b9abb6f500c",
     "latest_revision/results/reports/parameter_ram256_atomic.json": "af966c881b34cd51470730ec2f01c94efa35cac877e26089130cfdd5a58ce99b",
@@ -316,6 +323,7 @@
     "paper_audit/sources/env.py": "968c05405ba7bcae1520d536a9fb8b4736527d32bb73131aa475bc55ec9e38f2",
     "reports/agent_offline_eval.json": "94707c7386b5dce7a5f264e9bf94754ed2bcf152ab36883a6bff4a954377e349",
     "reports/boundary_validation.json": "75ed470d7ec1f3eab7b257268abca15235aea269686d7a36d852782c8193fc9d",
+    "reports/frontend_reuse.json": "1929fb01b483e50b26966fd8da1517ecc8809a8c8aa29e631531e75d293a4da5",
     "reports/iir_fixed_point.json": "d402baf8a7f56a2d8fd9485353544e99c0bfea4b47ebbd805fa64f523eecd93c",
     "reports/pdh_closed_loop.json": "bbf9a34e76bdf7429633a73805ddd4aa4ff64556418f897eb3aa822d524c271f",
     "reports/pdh_configuration.json": "27e7ac2ca19a9feb4645d5b9df19192f0092b02bfe5c14420e1efdac081b8b12",

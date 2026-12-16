@@ -1,0 +1,218 @@
+{
+  "commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+  "scope": "offline Qt with route and parameter callbacks, separate in-memory PID driver",
+  "hardware_tested": false,
+  "components": [
+    "混频器",
+    "FIR滤波器",
+    "PID控制器",
+    "线性缩放器"
+  ],
+  "exposed_parameters": [
+    "pi_corner",
+    "scale"
+  ],
+  "third_call_rejected": "PID控制器",
+  "original": {
+    "branches": [
+      {
+        "ordinal": 1,
+        "instances": [
+          "MIXR",
+          "FIRF",
+          "PIDC",
+          "SCLR"
+        ],
+        "pi_hz": 1000,
+        "reference_source": 2,
+        "output_destination": 56
+      },
+      {
+        "ordinal": 2,
+        "instances": [
+          "MIX2",
+          "FIR2",
+          "PID2",
+          "SCL2"
+        ],
+        "pi_hz": 303.5639631116778,
+        "reference_source": 24,
+        "output_destination": 57
+      }
+    ],
+    "source_to_destination": [
+      [
+        2,
+        13
+      ],
+      [
+        5,
+        56
+      ],
+      [
+        14,
+        5
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        16,
+        11
+      ],
+      [
+        17,
+        57
+      ],
+      [
+        21,
+        24
+      ],
+      [
+        22,
+        19
+      ],
+      [
+        24,
+        21
+      ],
+      [
+        27,
+        14
+      ],
+      [
+        37,
+        4
+      ],
+      [
+        38,
+        23
+      ],
+      [
+        56,
+        12
+      ],
+      [
+        56,
+        20
+      ]
+    ]
+  },
+  "reloaded": {
+    "branches": [
+      {
+        "ordinal": 1,
+        "instances": [
+          "MIX2",
+          "FIR2",
+          "PID2",
+          "SCL2"
+        ],
+        "pi_hz": 1000,
+        "reference_source": 2,
+        "output_destination": 56
+      },
+      {
+        "ordinal": 2,
+        "instances": [
+          "MIXR",
+          "FIRF",
+          "PIDC",
+          "SCLR"
+        ],
+        "pi_hz": 303.5639631116778,
+        "reference_source": 24,
+        "output_destination": 57
+      }
+    ],
+    "source_to_destination": [
+      [
+        2,
+        21
+      ],
+      [
+        5,
+        57
+      ],
+      [
+        14,
+        5
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        16,
+        11
+      ],
+      [
+        17,
+        56
+      ],
+      [
+        21,
+        24
+      ],
+      [
+        22,
+        19
+      ],
+      [
+        24,
+        13
+      ],
+      [
+        27,
+        14
+      ],
+      [
+        37,
+        4
+      ],
+      [
+        38,
+        23
+      ],
+      [
+        56,
+        12
+      ],
+      [
+        56,
+        20
+      ]
+    ]
+  },
+  "pid_example": {
+    "target_hz": 1000,
+    "trace": [
+      [
+        "read",
+        "PIDC",
+        0,
+        65536
+      ],
+      [
+        "write",
+        "PIDC",
+        1,
+        215889
+      ],
+      [
+        "read",
+        "PIDC",
+        0,
+        65536
+      ],
+      [
+        "read",
+        "PIDC",
+        1,
+        215889
+      ]
+    ],
+    "readback_hz": 1000.0018376497958
+  }
+}

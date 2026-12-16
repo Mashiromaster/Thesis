@@ -72,7 +72,7 @@ python3 python_test/plot_results.py
 | `data/*.vcd.gz` | 仿真器直接生成的原始 VCD，gzip 无损压缩，可供 GTKWave 打开 |
 | `reports/*.json` | 比较样本数、差异、独立数学检查和原始数据校验和 |
 | `reports/*.log.gz` | 原始仿真命令和仿真器日志 |
-| `figures/` | 34 组 PNG、SVG、PDF 图件及来源清单（25 组波形／数值图、7 张架构、接线或流程图、2 张离线界面图） |
+| `figures/` | 35 组 PNG、SVG、PDF 图件及来源清单（25 组波形／数值图、8 张架构、接线或流程图、2 张离线界面图） |
 
 CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大于 64 位的总线为完整十六进制字符串，64 位控制总线使用精确整数。参数总线以 `parameter_id` 关联同名 `*_parameters.json`。`X` 原样保留初始化期间的不定值。
 
@@ -88,7 +88,7 @@ CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大
 
 图 2.1 根据 `setup_pll` 和 `setup_duallock` 的实际接线对比相位反馈和双路控制，仅画出主通路。图 2.2 根据顶层与模块源码说明统一封装。两图可用 `python3 python_test/plot_results.py --only hardware_architecture` 重新生成。
 
-第二章另引用路由、信号发生、CORDIC、混频、FIR/IIR、PID 和辅助运算图；第三章引用参数原子提交图；第五章引用 DDS 控制、A→B→A 切换、PDH 手动/自动过程、实际接线与 SCALO 图。全部引用采用仓库内相对路径，分章与 `全文.md` 使用相同图片。
+第二章另引用路由、信号发生、CORDIC、混频、FIR/IIR、PID 和辅助运算图；第三章引用两张界面图、复合模块示意图与参数原子提交图；第五章引用 DDS 控制、A→B→A 切换、PDH 手动/自动过程、实际接线与 SCALO 图。全部引用采用仓库内相对路径，分章与 `全文.md` 使用相同图片。
 
 仿真时钟用于定义离散时间轴。图中的数字码、逻辑状态与定点误差来自 RTL 功能仿真；板级相位噪声、模拟转换器噪声和光学稳频性能按论文相应的实验测量条件评价。
 
@@ -159,7 +159,9 @@ python3 -m unittest discover -s python_test/tests -v
 
 ## 前端图件与读写验证
 
-[图 3.1](figures/frontend_pdh.png)从 `pdh_internal` 任务的目标图中取出两个 FIR、PDH 状态机和 PID 控制器的三个连接。实际 Qt 画布运行在离线模式，脚本通过工具网关预置直接增益码与对应物理量。[图 3.2](figures/frontend_pid.png)显示由同一组参数计算的 PID 幅频响应。为使图件可重复，脚本固定原生线条色板的选色，并在导出时下移纵轴单位，避开最高刻度。PDF、SVG 内嵌高清界面截图。
+[图 3.1](figures/frontend_pdh.png)从 `pdh_internal` 任务的目标图中取出两个 FIR、PDH 状态机和 PID 控制器的三个连接。实际 Qt 画布运行在离线模式，脚本通过工具网关预置直接增益码与对应物理量。[图 3.3](figures/frontend_pid.png)显示由同一组参数计算的 PID 幅频响应。为使图件可重复，脚本固定原生线条色板的选色，并在导出时下移纵轴单位，避开最高刻度。PDF、SVG 内嵌高清界面截图。
+
+[图 3.2](figures/frontend_composite.png)是依据[离线画布记录](reports/frontend_reuse.json)绘制的示意图。`frontend_reuse.py` 在实际 Qt 工作台上定义解调反馈支路，记录两次调用、第三次调用的资源检查、调参及整图重载。模拟回调截取路由和参数请求，再将首次调参请求交给使用内存总线的 PID 驱动。记录中的连线按“源、目的”排列。两次创建与文件重载的实例分配顺序可能不同，核对时按各支路的参考信号、输出通道及参数逐项比较。此例未配置完整滤波器系数或实际执行器，未测量控制输出，也未计入既有软件测试总数。
 
 在论文仓库根目录运行下列命令。`dc` 指向含提交 `f2116d4d99a91e940784ed300508ca394c7a79ab` 与 PySide6 环境的 DClocking 仓库。脚本将该版本导出至临时目录，执行时禁止访问串口。不同平台的系统字体和 Qt 版本可能影响像素排列。
 
@@ -167,6 +169,8 @@ python3 -m unittest discover -s python_test/tests -v
 dc=/path/to/DClocking
 "$dc/.venv/bin/python" -B python_test/render_frontend.py "$dc" --output python_test/figures
 python3 -B python_test/plot_results.py --only frontend_figures
+"$dc/.venv/bin/python" -B python_test/frontend_reuse.py "$dc" --output python_test/reports/frontend_reuse.json
+python3 -B python_test/plot_results.py --only frontend_composite
 ```
 
 第 5.7.1 节的片内参数更新与读回时序来自[参数存储器仿真](latest_revision/results/data/parameter_ram256_atomic.csv)，属于已有 RTL 基准集。该节的前端读写结果和表 5.11 取自[软件全集日志](latest_revision/results/software_suite.log)中的四组测试。使用上述提交的干净工作目录，从 DClocking 根目录复跑这 64 项软件测试。测试使用内存总线与模拟回调，既不连接板卡，也不测量串口延迟。

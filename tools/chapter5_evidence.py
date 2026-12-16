@@ -45,7 +45,7 @@ def parse_routes(source, name):
 
 
 def parameter_readback(report_path, data_path):
-    """Check Fig. 3.3 and the synchronous read port in the same baseline run."""
+    """Check Fig. 3.4 and the synchronous read port in the same baseline run."""
     report = read(report_path)
     data = EVIDENCE / data_path
     require("U1", report["passed"] and report["core"] == "parameter_ram_256" and
@@ -98,7 +98,7 @@ def audit():
             runs["zpk_50k_high"]["rtl_fundamental_lsb"] > 0 and
             runs["zpk_50k_low"]["arithmetic_relative_rms"] > runs["zpk_50k_high"]["arithmetic_relative_rms"],
             "IIR coefficient guard or fixed-point contrast no longer reproduces")
-    add("F2", "RQ1", ["2.5.2", "3.3.2"], ["5.2.2", "5.2.3"], [iir_path, border_path],
+    add("F2", "RQ1", ["2.5.2", "3.3.3"], ["5.2.2", "5.2.3"], [iir_path, border_path],
         {"rtl_cases": len(runs), "rtl_output_samples": sum(r["rtl_samples"] for r in runs.values()),
          "relative_arithmetic_rms_50k_high": runs["zpk_50k_high"]["arithmetic_relative_rms"],
          "relative_arithmetic_rms_50k_low": runs["zpk_50k_low"]["arithmetic_relative_rms"]},
@@ -111,7 +111,7 @@ def audit():
     require("R1", aba["source_commit"] == PINNED and aba["passed"] and propagation["passed"] and
             delays == [[12,24,40,48]]*2 and aba["A_return_max_error_lsb"] == 0,
             "Commit propagation or periodic P-only return no longer matches")
-    add("R1", "RQ1", ["2.2.2", "2.3.1", "3.2"], ["5.3.1"], [aba_path, propagation_path],
+    add("R1", "RQ1", ["2.2.2", "2.3.1", "3.1"], ["5.3.1"], [aba_path, propagation_path],
         {"port_samples": aba["compared_port_samples"], "delay_ns": delays,
          "p_only_return_peak_lsb": aba["A_return_max_error_lsb"]}, "片内、持续运行支路；不含串口或转换链。")
 
@@ -149,7 +149,7 @@ def audit():
             ram["final_enable"] and optical["linear"]["nominal"]["phase_margin_deg"] > 0 >
             optical["linear"]["long_delay"]["phase_margin_deg"],
             "PDH numerical and RTL evidence (not a physical measurement) no longer supports the stated contrast")
-    add("A1", "RQ1", ["1.4.1", "2.3.2", "3.5"], ["5.4.1", "5.4.2", "5.4.3"],
+    add("A1", "RQ1", ["1.4.1", "2.3.2", "3.4"], ["5.4.1", "5.4.2", "5.4.3"],
         [pdh_path, commands_path, border_path, optical_loop_path],
         {"data_routes": routes["data_routes"], "control_routes": routes["control_routes"],
          "handoff_cycle": pdh["events"]["pid_takeover"]["cycle"],
@@ -222,13 +222,24 @@ def audit():
                 f"Changed front-end test counts or outcome for {module}")
     ram_report = LATEST+"reports/parameter_ram256_atomic.json"
     ram_trace = LATEST+"data/parameter_ram256_atomic.csv"
-    add("U1", "RQ2", ["2.2.2", "3.3", "3.4", "3.5"], ["5.7.1"],
-        [ram_report, ram_trace, software_path, log_path, "latest_revision/sources/python control/module_general_state_machine.py",
+    reuse_path = "reports/frontend_reuse.json"
+    reuse = read(reuse_path)
+    edit = reuse["pid_example"]
+    require("U1", reuse["commit"] == PINNED and reuse["hardware_tested"] is False and
+            reuse["third_call_rejected"] == "PID控制器" and
+            edit["trace"] == [["read", "PIDC", 0, 65536], ["write", "PIDC", 1, 215889],
+                              ["read", "PIDC", 0, 65536], ["read", "PIDC", 1, 215889]] and
+            round(edit["readback_hz"], 5) == 1000.00184, "Unexpected offline PID replay")
+    add("U1", "RQ2", ["2.2.2", "3.2", "3.3", "3.4"], ["5.7.1"],
+        [ram_report, ram_trace, software_path, log_path, reuse_path, "frontend_reuse.py",
+         "latest_revision/sources/python control/module_general_state_machine.py",
          "latest_revision/sources/python control/qt_ui_mainwindow.py",
          "latest_revision/sources/python control/qt_oscilloscope_workbench.py"],
         {"baseline_parameter_ram": parameter_readback(ram_report, ram_trace),
+         "separate_offline_replay": {"pid_readback_hz": edit["readback_hz"],
+                                     "third_call_rejected": reuse["third_call_rejected"]},
          "passed_by_module": groups_ui, "included_in_suite": sum(groups_ui.values())},
-        "片内时序取自已有 RTL 基准集。Qt 控件使用模拟设备接口，未测量前端至板卡的总延迟。")
+        "片内时序取自已有 RTL 基准集。复合模块的离线复现单独记录，未计入软件全集。Qt 控件使用模拟设备接口，未测量前端至板卡的总延迟。")
     offline = verify_report()
     groups = offline["summary"]
     require("S1", offline["source_commit"] == PINNED and offline["task_count"] == 12 and
@@ -237,7 +248,7 @@ def audit():
             not any(offline[key] for key in ("hardware_tested", "paired_gui_tested", "production_agent_runtime_tested")),
             "Offline Agent evidence uses different task coverage or scope")
     archive = "experiments/agent_offline_v1/"
-    add("S1", "RQ3", ["3.5", "4.3", "4.5"], ["5.7.2", "5.7.3"],
+    add("S1", "RQ3", ["3.2", "4.3", "4.5"], ["5.7.2", "5.7.3"],
         [software_path, "agent_offline_eval/tasks.json", archive+"manifest.json",
          archive+"trials.jsonl.gz", "reports/agent_offline_eval.json"],
         {"integration_passed": suite["passed"], "upstream_total": software["total"],

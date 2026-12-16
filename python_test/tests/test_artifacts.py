@@ -170,9 +170,39 @@ class SimulationEvidence(unittest.TestCase):
                     self.assertEqual(inventory.pop(address), (kind, ports))
         self.assertFalse(inventory)
 
+    def test_frontend_composite_bindings_match_table_and_routes(self):
+        # Check the saved logical branch and its reallocated hardware separately.
+        replay = json.loads((ROOT/"reports/frontend_reuse.json").read_text())
+        package = (ROOT/"latest_revision/sources/packages/mypak.vhdl").read_text()
+        addresses = dict(re.findall(r"constant BUS_(\w+)_ADDR\s*:.*?to_unsigned\((\d+),", package))
+        chapter = (ROOT.parent/"毕业论文初稿/第三章_上位机软件设计.md").read_text()
+        table = re.search(r"^表 3\.2 [^\n]+\n\n((?:\|[^\n]+\n)+)", chapter, re.M)[1]
+        rows = table.splitlines()[2:]
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(replay["exposed_parameters"], ["pi_corner", "scale"])
+        for col, phase in enumerate(("original", "reloaded"), 3):
+            graph = replay[phase]
+            self.assertEqual(len(graph["branches"]), 2)
+            routes = {dst: src for src, dst in graph["source_to_destination"]}
+            self.assertEqual(len(routes), 14)
+            for i, (branch, row) in enumerate(zip(graph["branches"], rows)):
+                cells = [v.strip() for v in row.strip("|").split("|")]
+                self.assertEqual(cells[:3], [str(i+1), f"正弦参考 {i+1}", "AB"[i]])
+                self.assertEqual(cells[col].split("、"), [addresses[n] for n in branch["instances"]])
+                self.assertEqual(float(cells[5].removesuffix(" Hz").replace(",", "")), round(branch["pi_hz"], 3))
+                self.assertEqual(branch["reference_source"], (2, 24)[i])
+                self.assertEqual(branch["output_destination"], 56+i)
+                # Follow each path from its mixer through the FIR, PID and scaler.
+                a, b, fir, pid, scale, out = {
+                    "MIXR": (12, 13, 11, 10, 5, 5), "MIX2": (20, 21, 19, 24, 14, 17),
+                }[branch["instances"][0]]
+                self.assertEqual([routes[a], routes[b], routes[56+i]], [56, (2, 24)[i], out])
+                self.assertEqual([routes[fir], routes[pid], routes[scale]],
+                                 [16, 15, 14] if out == 5 else [22, 21, 27])
+
     def test_figures_have_sources_and_export_formats(self):
         catalog=json.loads((ROOT/"figures/catalog.json").read_text())
-        self.assertEqual(len(catalog),34)
+        self.assertEqual(len(catalog),35)
         for entry in catalog:
             for ext in ("png","svg","pdf"):
                 self.assertGreater((ROOT/"figures"/(entry["id"]+"."+ext)).stat().st_size,1000)
@@ -194,15 +224,15 @@ class SimulationEvidence(unittest.TestCase):
         report=audit_manuscript()
         self.assertTrue(report["passed"],report["errors"])
         self.assertEqual(report["keyword_counts"], {"关键词": 5, "KEY WORDS": 5})
-        self.assertEqual(report["figure_count"],34)
-        self.assertEqual(report["numbered_tables"],32)
+        self.assertEqual(report["figure_count"],35)
+        self.assertEqual(report["numbered_tables"],33)
         self.assertEqual(report["chapter5_evidence_chains"],10)
         intro = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("1.")]
         self.assertEqual(intro, ["system_architecture", "research_roadmap"])
         hardware = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("2.")]
         self.assertEqual(hardware[:4], ["module_reuse", "module_interface", "router_switch", "generator_chain"])
         frontend = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("3.")]
-        self.assertEqual(frontend, ["frontend_pdh", "frontend_pid", "parameter_atomic"])
+        self.assertEqual(frontend, ["frontend_pdh", "frontend_composite", "frontend_pid", "parameter_atomic"])
         self.assertEqual(report["numbered_equations"],70)
         self.assertEqual({record["question"] for record in report["research_traceability"].values()}, {"1.3"})
         self.assertEqual({record["contribution"] for record in report["research_traceability"].values()}, {"1.5"})
@@ -253,7 +283,7 @@ class SimulationEvidence(unittest.TestCase):
 
     def test_new_diagrams_are_layout_checked_and_traceable(self):
         for name in ("system_architecture", "research_roadmap", "optical_workflow_reuse",
-                     "module_reuse", "module_interface"):
+                     "module_reuse", "module_interface", "frontend_composite"):
             with self.subTest(diagram=name):
                 report=json.loads((ROOT/"reports"/(name+"_layout.json")).read_text())
                 self.assertTrue(report["passed"])

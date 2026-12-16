@@ -253,6 +253,46 @@ def module_reuse_figure():
     return d.fig, d.check()
 
 
+def frontend_composite_figure():
+    """Show which ports and parameters survive encapsulation and reuse."""
+    d = Diagram(108)
+    d.text(80, 103.5, "(a) 自定义组合工作台中的支路定义", size=9)
+    d.ax.add_patch(Rectangle((29, 64), 99, 26, facecolor="#F8FAFC", edgecolor=BLUE,
+                             linewidth=.7, linestyle=(0, (4, 2)), zorder=0))
+    d.box("detector", 3, 80, 20, 8, "探测信号", border=BLUE)
+    d.box("reference", 3, 66, 20, 8, "参考信号", border=ORANGE)
+    d.box("reset", 75, 92, 23, 7, "复位请求", border=PURPLE)
+    d.box("output", 134, 73, 23, 8, "控制输出", border=GREEN)
+    for key, x, text, fill, color in (
+        ("mix", 33, "混频器", PALE_BLUE, BLUE), ("fir", 56, "FIR", PALE_BLUE, BLUE),
+        ("pid", 78, "PID", PALE_GREEN, GREEN), ("scale", 103, "缩放器", PALE_GREEN, GREEN)
+    ):
+        d.box(key, x, 71, 17, 12, text, fill, color)
+    d.edge(("detector", "right"), ("mix", "left", .75), via=((26, 84), (26, 80)), color=BLUE)
+    d.edge(("reference", "right"), ("mix", "left", .25), via=((26, 70), (26, 74)), color=ORANGE)
+    d.edge(("reset", "bottom"), ("pid", "top"), color=PURPLE)
+    for left, right, color in (("mix", "fir", BLUE), ("fir", "pid", BLUE),
+                               ("pid", "scale", GREEN), ("scale", "output", GREEN)):
+        d.edge((left, "right"), (right, "left"), color=color)
+    d.text(86.5, 67.5, "PI 交点频率", 8, GREEN)
+    d.text(111.5, 67.5, "缩放系数", 8, GREEN)
+    d.ax.plot([3, 157], [59, 59], color="#B6C4CA", linewidth=.6)
+    d.text(80, 54, "(b) 主画布上两次调用同一复合模块", size=9)
+    d.box("adc", 3, 21, 25, 12, "探测信号\n输入 A", PALE_BLUE, BLUE)
+    for i, sign in enumerate((1, -1), 1):
+        key, mid = str(i), 27+sign*12
+        d.box("ref"+key, 35, mid-9-4, 27, 8, "正弦参考 "+key, PALE_ORANGE, ORANGE)
+        d.box("branch"+key, 73, mid-7, 47, 14, "解调反馈支路 "+key, PALE_GREEN, GREEN)
+        d.box("out"+key, 132, mid-5, 25, 10, "输出 "+"AB"[i-1], border=GREEN)
+        signal_y = mid+3
+        d.edge(("adc", "right", .5+sign*.25), ("branch"+key, "left", 10/14),
+               via=((31, 27+sign*3), (31, signal_y)), color=BLUE)
+        d.edge(("ref"+key, "right"), ("branch"+key, "left", 4/14),
+               via=((67, mid-9), (67, mid-3)), color=ORANGE)
+        d.edge(("branch"+key, "right"), ("out"+key, "left"), color=GREEN)
+    return d.fig, d.check()
+
+
 def module_interface_figure():
     """Logical interfaces of one parameterized instance, independent of core type."""
     d = Diagram(113)

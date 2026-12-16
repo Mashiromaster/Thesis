@@ -273,3 +273,11 @@
 [PNG](module_interface.png) · [SVG](module_interface.svg) · [PDF](module_interface.pdf)
 
 对应依据：[module_interface_layout](../reports/module_interface_layout.json)
+
+## 解调反馈支路的封装与双路复用
+
+![解调反馈支路的封装与双路复用](frontend_composite.png)
+
+[PNG](frontend_composite.png) · [SVG](frontend_composite.svg) · [PDF](frontend_composite.pdf)
+
+对应依据：[frontend_composite_layout](../reports/frontend_composite_layout.json)

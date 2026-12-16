@@ -904,6 +904,14 @@ def parameter_ram():
     save(fig,"parameter_atomic","参数影子写入、原子提交与掩码更新",["parameter_ram256_atomic"])
 
 
+def frontend_composite():
+    from academic_diagrams import frontend_composite_figure
+    report = json.loads((ROOT/"reports/frontend_reuse.json").read_text())
+    save_diagrams([(frontend_composite_figure, "frontend_composite", "解调反馈支路的封装与双路复用",
+                    {"evidence_type": "offline_qt_composite", "source_commit": report["commit"],
+                     "evidence": ["frontend_reuse.py", "reports/frontend_reuse.json"]})])
+
+
 def frontend_figures():
     """Register native Qt exports without requiring Qt to rebuild the plots."""
     commit = json.loads((ROOT/"agent_offline_eval/tasks.json").read_text())["source_commit"]
@@ -922,7 +930,7 @@ def make_all(selected=None):
     configure()
     CATALOG.clear()
     WAVEFORM_LAYOUTS.clear()
-    functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,pdh_optical_loop,scalo,scalo_accuracy_convergence,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,hardware_architecture,agent_gateway,research_overview,frontend_figures)
+    functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,pdh_optical_loop,scalo,scalo_accuracy_convergence,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,hardware_architecture,agent_gateway,research_overview,frontend_figures,frontend_composite)
     previous=json.loads((ROOT/"figures/catalog.json").read_text()) if selected else []
     for fn in functions:
         if not selected or fn.__name__ in selected: fn()

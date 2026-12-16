@@ -328,5 +328,14 @@
     ],
     "png_sha256": "57aa3d6572f6bae894dde194fe07138788fe7d68fdd310f6767fe358bde4fc61",
     "evidence_type": "module_interface"
+  },
+  {
+    "id": "frontend_composite",
+    "title": "解调反馈支路的封装与双路复用",
+    "cases": [
+      "frontend_composite_layout"
+    ],
+    "png_sha256": "f9a0af8bbe4e89518d5175312d1b06cc4765d8f1797cb5b9f4bacbcdcdd703e7",
+    "evidence_type": "offline_qt_composite"
   }
 ]
