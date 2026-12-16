@@ -150,13 +150,14 @@ def audit():
 
     # The same three questions should appear in the introduction, validation and conclusion.
     intro,validation,conclusion=(chapter_text[CHAPTERS[i]] for i in (0,4,5))
-    table_questions=re.findall(r"^\|\s*(RQ[123])\b",intro,re.M)
-    if table_questions!=["RQ1","RQ2","RQ3"]: errors.append("The contribution table must list RQ1, RQ2 and RQ3 in order")
+    summary = intro.partition("## 1.5 本章小结\n")[2].split("\n[^", 1)[0].strip()
+    if not summary or re.search(r"^(?:#{1,6}\s|\s*\|)", summary, re.M):
+        errors.append("End chapter 1 with a prose summary in section 1.5, without subheadings or tables")
     traceability={}
     for q in range(1,4):
         label=f"RQ{q}"
         question=f"1.4.{q}"
-        contribution=f"1.5.{q}"
+        contribution="1.5"
         answer=f"6.2.{q}"
         evidence=re.findall(rf"^## (5\.\d+) [^\n]*（{label}）$",validation,re.M)
         if not re.search(rf"^### {re.escape(question)} {label}[：:]",intro,re.M):
