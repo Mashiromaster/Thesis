@@ -158,18 +158,24 @@ def audit():
     methods=re.search(rf"^## {re.escape(question)} [^\n]+\n(.*?)(?=^## )",intro,re.M | re.S)
     if not methods or re.findall(r"^[^#\n].*?（(RQ\d+)）",methods[1],re.M)!=["RQ1","RQ2","RQ3"]:
         errors.append("Section 1.4 must introduce RQ1, RQ2 and RQ3 in order in the text")
+    # Chapter 6 follows the system architecture. Link its findings to the
+    # questions through the cited validation sections, including subsections.
+    findings = re.findall(r"^### (6\.2\.\d+) [^\n]+\n(.*?)(?=^#{1,3} |\Z)", conclusion, re.M | re.S)
+    cited = {number: set(re.findall(r"第\s*(5\.\d+)(?:\.\d+)?\s*节", body))
+             for number, body in findings}
     traceability={}
     for q in range(1,4):
         label=f"RQ{q}"
         contribution="1.5"
-        answer=f"6.2.{q}"
         # Chapter 5 ties each validation section to its question in the opening paragraph.
         evidence=re.findall(rf"^## (5\.\d+) [^\n]+\n\n[^#\n][^\n]*（{label}）",validation,re.M)
         if contribution not in sections or not evidence:
             errors.append(f"Missing contribution or validation section: {label}")
-        if not re.search(rf"^### {re.escape(answer)} [^\n]+\n\n[^#\n][^\n]*（{label}）",conclusion,re.M):
-            errors.append(f"Missing question in opening paragraph of conclusion: {label}")
-        traceability[label]={"question":question,"contribution":contribution,"validation":evidence,"conclusion":answer}
+        answers = [number for number, refs in cited.items() if refs.intersection(evidence)]
+        for section in evidence:
+            if not any(section in refs for refs in cited.values()):
+                errors.append(f"No conclusion cites validation section {section} for {label}")
+        traceability[label]={"question":question,"contribution":contribution,"validation":evidence,"conclusion":answers}
     for name,text in generated().items():
         if (THESIS/name).read_text()!=text: errors.append(f"Generated manuscript is stale: {name}")
     catalog=json.loads((THESIS.parent/"python_test/figures/catalog.json").read_text())

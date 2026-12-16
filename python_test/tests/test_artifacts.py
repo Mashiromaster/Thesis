@@ -163,6 +163,8 @@ class SimulationEvidence(unittest.TestCase):
         self.assertEqual({record["contribution"] for record in report["research_traceability"].values()}, {"1.5"})
         self.assertEqual({q:record["validation"] for q,record in report["research_traceability"].items()},
                          {"RQ1":["5.3"],"RQ2":["5.4","5.5","5.6"],"RQ3":["5.7"]})
+        self.assertEqual({q:record["conclusion"] for q,record in report["research_traceability"].items()},
+                         {"RQ1":["6.2.1"],"RQ2":["6.2.4"],"RQ3":["6.2.2","6.2.3"]})
 
     def test_table_without_caption_is_reported_even_at_chapter_end(self):
         body = ["| 名称 | 值 |", "| :--- | ---: |", "| 输入 | 1 |"]
