@@ -153,15 +153,17 @@ def audit():
     summary = intro.partition("## 1.5 本章小结\n")[2].split("\n[^", 1)[0].strip()
     if not summary or re.search(r"^(?:#{1,6}\s|\s*\|)", summary, re.M):
         errors.append("End chapter 1 with a prose summary in section 1.5, without subheadings or tables")
+    # The introduction poses the questions in prose, with the same labels as Fig. 1.1.
+    question="1.4"
+    methods=re.search(rf"^## {re.escape(question)} [^\n]+\n(.*?)(?=^## )",intro,re.M | re.S)
+    if not methods or re.findall(r"^[^#\n].*?（(RQ\d+)）",methods[1],re.M)!=["RQ1","RQ2","RQ3"]:
+        errors.append("Section 1.4 must introduce RQ1, RQ2 and RQ3 in order in the text")
     traceability={}
     for q in range(1,4):
         label=f"RQ{q}"
-        question=f"1.4.{q}"
         contribution="1.5"
         answer=f"6.2.{q}"
         evidence=re.findall(rf"^## (5\.\d+) [^\n]*（{label}）$",validation,re.M)
-        if not re.search(rf"^### {re.escape(question)} {label}[：:]",intro,re.M):
-            errors.append(f"Missing research-question heading: {label}")
         if contribution not in sections or not evidence:
             errors.append(f"Missing contribution or validation section: {label}")
         if not re.search(rf"^### {re.escape(answer)} {label}[：:]",conclusion,re.M):

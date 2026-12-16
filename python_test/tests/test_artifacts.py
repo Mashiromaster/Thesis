@@ -156,6 +156,7 @@ class SimulationEvidence(unittest.TestCase):
         self.assertEqual(report["figure_count"],30)
         self.assertEqual(report["numbered_tables"],31)
         self.assertEqual(report["numbered_equations"],70)
+        self.assertEqual({record["question"] for record in report["research_traceability"].values()}, {"1.4"})
         self.assertEqual({record["contribution"] for record in report["research_traceability"].values()}, {"1.5"})
         self.assertEqual({q:record["validation"] for q,record in report["research_traceability"].items()},
                          {"RQ1":["5.3"],"RQ2":["5.4","5.5","5.6"],"RQ3":["5.7"]})

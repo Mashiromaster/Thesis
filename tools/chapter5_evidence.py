@@ -121,7 +121,7 @@ def audit():
             ram["final_enable"] and optical["linear"]["nominal"]["phase_margin_deg"] > 0 >
             optical["linear"]["long_delay"]["phase_margin_deg"],
             "PDH numerical and RTL evidence (not a physical measurement) no longer supports the stated contrast")
-    add("A1", "RQ2", ["1.3.3", "2.4.6", "3.5.2"], ["5.4.1", "5.4.5", "5.4.6", "5.4.7"],
+    add("A1", "RQ2", ["1.3.1", "2.4.6", "3.5.2"], ["5.4.1", "5.4.5", "5.4.6", "5.4.7"],
         [pdh_path, commands_path, border_path, optical_loop_path],
         {"data_routes": routes["data_routes"], "control_routes": routes["control_routes"],
          "handoff_cycle": pdh["events"]["pid_takeover"]["cycle"],
@@ -152,7 +152,7 @@ def audit():
             c["half_pos"]["input_sha256"] == c["half_neg"]["input_sha256"] and
             again["released_after_last_request_cycles"] == [79] and
             c["bias_wrap"]["requests"][1]["bias_wrapped"], "SCALO quantization or timing evidence differs")
-    add("A2", "RQ2", ["1.3.6", "2.4.6"], ["5.5.2", "5.5.3", "5.5.4"],
+    add("A2", "RQ2", ["1.3.3", "2.4.6"], ["5.5.2", "5.5.3", "5.5.4"],
         [scalo_path, border_path, study_path],
         {"bias_correction_code": bias["observed_code"],
          "bias_to_release_cycles": f["scalo_early"]["bias_to_release_cycles"],

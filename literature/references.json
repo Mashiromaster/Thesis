@@ -1274,7 +1274,7 @@
     "doi": "10.1364/ao.49.004801",
     "type": "journal-article",
     "topic": "laser_noise_linewidth",
-    "supported_summary_zh": "从频率噪声功率谱近似估计激光线宽，建立β分离线及相应有效噪声面积方法，可直接引用于第1.3.5节线宽指标。",
+    "supported_summary_zh": "从频率噪声功率谱近似估计激光线宽，建立β分离线及相应有效噪声面积方法，可直接引用于第1.3.2节线宽指标。",
     "source_url": "https://opg.optica.org/ao/abstract.cfm?uri=ao-49-25-4801",
     "crossref_url": "https://api.crossref.org/works/10.1364/AO.49.004801",
     "metadata_verification": "publisher-deposited Crossref record and Optica publisher page",
