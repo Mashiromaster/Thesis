@@ -115,24 +115,29 @@ class Diagram:
 
 def research_roadmap_figure():
     d = Diagram(103)
-    d.box("aim", 3, 89, 154, 10, "在既有 FPGA 资源上重组光学控制流程", "#F4F4F4")
+    d.box("aim", 3, 89, 154, 10, "基于 FPGA 的智能微纳光学控制系统", "#F4F4F4", size=9.5)
     columns = (
-        ("rq1", 3, PALE_BLUE, BLUE, "RQ1　拓扑重配\n何时切换信号源？",
-         "数据与布尔控制互联\n影子提交与传播",
-         "RTL 功能与往返切换\n积分保留与复位对照"),
-        ("rq2", 55.5, PALE_GREEN, GREEN, "RQ2　流程复用\n如何完成反馈交接？",
-         "共享运算与路由\n专用状态机",
-         "PDH 捕获与数学闭环\nSCALO 数字本振校准"),
-        ("rq3", 108, PALE_ORANGE, ORANGE, "RQ3　辅助配置\n如何核对执行结果？",
-         "物理量映射与工具约束\n批准、执行与分级回执",
-         "受控集成与只读 MCP\n离线配置任务"),
+        ("rq1", 3, PALE_BLUE, BLUE, "RQ1　可复用硬件模块设计",
+         "如何用同一组模块构建\n不同的光学控制通路？",
+         "统一模块接口\n重配信号与控制通路",
+         "模块仿真与通路切换\nPDH 稳频与双光梳本振校准"),
+        ("rq2", 55.5, PALE_GREEN, GREEN, "RQ2　硬件参数实时读写",
+         "如何在系统运行时调参\n并核对实际生效值？",
+         "前端交互调参与物理量换算\n寄存器写入和回读",
+         "片内参数更新与读回仿真\n前端模拟读写与波形采集"),
+        ("rq3", 108, PALE_ORANGE, ORANGE, "RQ3　智能体辅助复杂系统设计",
+         "如何根据实验目标确定\n模块、连接关系和参数？",
+         "分解任务并生成配置方案\n检查资源、端口和参数约束",
+         "离线搭建与修改控制通路\n核对操作过程和最终配置"),
     )
-    for key, x, fill, color, question, method, evidence in columns:
-        d.box(key, x, 66, 49, 15, question, fill, border=color)
-        d.box(key+"_method", x, 38, 49, 17, method, fill, border=color)
-        d.box(key+"_evidence", x, 9, 49, 18, evidence, border=color)
+    for key, x, fill, color, title, question, method, evidence in columns:
+        heading = d.box(key, x, 73, 49, 9, title, color, border=color)
+        heading.text.set_color("white")
+        d.box(key+"_question", x, 57, 49, 15, question, fill, border=color)
+        d.box(key+"_method", x, 31, 49, 17, method, fill, border=color)
+        d.box(key+"_evidence", x, 4, 49, 18, evidence, border=color)
         d.edge(("aim", "bottom", (x+24.5-3)/154), (key, "top"), color=color)
-        d.edge((key, "bottom"), (key+"_method", "top"), color=color)
+        d.edge((key+"_question", "bottom"), (key+"_method", "top"), color=color)
         d.edge((key+"_method", "bottom"), (key+"_evidence", "top"), color=color)
     return d.fig, d.check()
 

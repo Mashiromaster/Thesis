@@ -3,6 +3,7 @@
 
 import argparse
 import ast
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -41,6 +42,33 @@ def parse_routes(source, name):
             target, origin = map(ast.unparse, call.args)
             routes[target] = origin
     return routes
+
+
+def parameter_readback(report_path, data_path):
+    """Check Fig. 3.3 and the synchronous read port in the same baseline run."""
+    report = read(report_path)
+    data = EVIDENCE / data_path
+    require("U1", report["passed"] and report["core"] == "parameter_ram_256" and
+            hashlib.sha256(data.read_bytes()).hexdigest() == report["data_sha256"],
+            "Parameter memory trace differs from the RTL report")
+    with data.open(newline="") as stream:
+        window = [r for r in csv.DictReader(stream) if 160 <= int(r["cycle"]) <= 304]
+    writes = [(int(r["cycle"]), int(r["waddr_in"])) for r in window if r["wen_in"] == "1"]
+    commits = [int(r["cycle"]) for r in window if r["wval_in"] == "1"]
+    require("U1", writes == [(200, 0), (240, 1)] and commits == [300] and
+            all(r["raddr_in"] == "0" and r["ren_in"] == r["rtl_rval_out"] == "1" for r in window),
+            "Expected two writes, one commit and continuous reads of word zero")
+    words = [int(r["wdata_in"]) for r in window if r["wen_in"] == "1"]
+    def transitions(column):
+        return [(int(r["cycle"]), int(r[column], 0)) for previous, r in zip(window, window[1:])
+                if previous[column] != r[column]]
+
+    updates = transitions("rtl_ram_data_out")
+    reads = transitions("rtl_rdata_out")
+    require("U1", updates == [(303, words[0] | (words[1] << 32))] and reads == [(304, words[0])],
+            "Unexpected parameter update or readback timing")
+    return {"write_cycles": [cycle for cycle, _ in writes], "commit_cycle": commits[0],
+            "update_cycle": updates[0][0], "word_zero_readback_cycle": reads[0][0]}
 
 
 def audit():
@@ -121,7 +149,7 @@ def audit():
             ram["final_enable"] and optical["linear"]["nominal"]["phase_margin_deg"] > 0 >
             optical["linear"]["long_delay"]["phase_margin_deg"],
             "PDH numerical and RTL evidence (not a physical measurement) no longer supports the stated contrast")
-    add("A1", "RQ2", ["1.3.1", "2.4.2", "3.5"], ["5.4.1", "5.4.2", "5.4.3"],
+    add("A1", "RQ1", ["1.3.1", "2.4.2", "3.5"], ["5.4.1", "5.4.2", "5.4.3"],
         [pdh_path, commands_path, border_path, optical_loop_path],
         {"data_routes": routes["data_routes"], "control_routes": routes["control_routes"],
          "handoff_cycle": pdh["events"]["pid_takeover"]["cycle"],
@@ -152,7 +180,7 @@ def audit():
             c["half_pos"]["input_sha256"] == c["half_neg"]["input_sha256"] and
             again["released_after_last_request_cycles"] == [79] and
             c["bias_wrap"]["requests"][1]["bias_wrapped"], "SCALO quantization or timing evidence differs")
-    add("A2", "RQ2", ["1.3.3", "2.4.2"], ["5.5.1", "5.5.2"],
+    add("A2", "RQ1", ["1.3.3", "2.4.2"], ["5.5.1", "5.5.2"],
         [scalo_path, border_path, study_path],
         {"bias_correction_code": bias["observed_code"],
          "bias_to_release_cycles": f["scalo_early"]["bias_to_release_cycles"],
@@ -170,7 +198,7 @@ def audit():
     require("A3", {"PID_IN", "FIR_IN"} <= set(shared) and
             p["FIR2_IN"] == "INPUT_C" and s["FIR2_IN"] == "MIXER2_OUT" and
             p["PID_RESET"] != s["PID_RESET"], "Archived source does not show the stated reuse")
-    add("A3", "RQ2", ["2.1", "2.4.3"], ["5.6"], [env, pdh_path, scalo_path],
+    add("A3", "RQ1", ["2.1", "2.4.3"], ["5.6"], [env, pdh_path, scalo_path],
         {"same_source_destinations": shared, "fir2_sources": [p["FIR2_IN"], s["FIR2_IN"]]},
         "对照 A1、A2 和源码，不是第三项应用实验。")
 
@@ -192,12 +220,15 @@ def audit():
         require("U1", len({name for name, _ in cases}) == len(cases) == expected and
                 all(result.strip().splitlines()[-1] == "ok" for _, result in cases),
                 f"Changed front-end test counts or outcome for {module}")
-    add("U1", "RQ3", ["3.3", "3.4", "3.5"], ["5.7.1"],
-        [software_path, log_path, "latest_revision/sources/python control/module_general_state_machine.py",
+    ram_report = LATEST+"reports/parameter_ram256_atomic.json"
+    ram_trace = LATEST+"data/parameter_ram256_atomic.csv"
+    add("U1", "RQ2", ["2.4.1", "3.3", "3.4", "3.5"], ["5.7.1"],
+        [ram_report, ram_trace, software_path, log_path, "latest_revision/sources/python control/module_general_state_machine.py",
          "latest_revision/sources/python control/qt_ui_mainwindow.py",
          "latest_revision/sources/python control/qt_oscilloscope_workbench.py"],
-        {"passed_by_module": groups_ui, "included_in_suite": sum(groups_ui.values())},
-        "Qt 控件配合内存总线、模拟设备读写和采集回调。不能据此推断实机通信延迟或光学控制效果。")
+        {"baseline_parameter_ram": parameter_readback(ram_report, ram_trace),
+         "passed_by_module": groups_ui, "included_in_suite": sum(groups_ui.values())},
+        "片内时序取自已有 RTL 基准集。Qt 控件使用模拟设备接口，未测量前端至板卡的总延迟。")
     offline = verify_report()
     groups = offline["summary"]
     require("S1", offline["source_commit"] == PINNED and offline["task_count"] == 12 and
@@ -226,6 +257,11 @@ def audit():
         {"tools": len(mcp["tools"]), "requests": len(mcp["calls"])}, "真实 stdio 传输；没有设备写入或光学证据。")
 
     text = CHAPTER.read_text()
+    plan = text.partition("## 5.1 ")[2].partition("\n|")[0]
+    grouped = [(mark, label) for label, body in re.findall(r"（(RQ\d+)）([^\n]+)", plan)
+               for mark in re.findall(r"\b[A-Z]\d+\b", body)]
+    require("chapter5", grouped == [(row["id"], row["research_question"]) for row in entries],
+            "Research questions in section 5.1 do not match the evidence index")
     table = re.findall(r"^\| ([A-Z]\d+) \| ([^|\n]+) \| [^|\n]+ \| ([^|\n]+) \|$", text, re.M)
     require("chapter5", [t[0] for t in table] == [row["id"] for row in entries],
             "Table 5.1 must cover the evidence index in order")

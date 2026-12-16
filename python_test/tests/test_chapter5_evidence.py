@@ -17,6 +17,9 @@ class Chapter5Evidence(unittest.TestCase):
         self.assertEqual([e["id"] for e in report["chains"]],
                          ["F1", "F2", "R1", "R2", "A1", "A2", "A3", "U1", "S1", "S2"])
         observations = {row["id"]: row["observations"] for row in report["chains"]}
+        ram = observations["U1"]["baseline_parameter_ram"]
+        self.assertEqual(ram["update_cycle"] - ram["commit_cycle"], 3)
+        self.assertEqual(ram["word_zero_readback_cycle"] - ram["update_cycle"], 1)
         self.assertEqual(observations["U1"]["included_in_suite"], 64)
         self.assertLessEqual(observations["U1"]["included_in_suite"], observations["S1"]["upstream_total"])
         self.assertEqual(observations["S1"]["upstream_failures"], 1)
@@ -36,6 +39,13 @@ class Chapter5Evidence(unittest.TestCase):
 
         with patch.object(Path, "read_text", changed):
             with self.assertRaisesRegex(ValueError, "U1"):
+                ledger.audit()
+
+    def test_frontend_evidence_cannot_be_attributed_to_the_agent(self):
+        text = ledger.CHAPTER.read_text().replace("（RQ2）", "（RQ3）")
+        with patch.object(ledger, "CHAPTER", wraps=ledger.CHAPTER) as chapter:
+            chapter.read_text.return_value = text
+            with self.assertRaisesRegex(ValueError, "Research questions"):
                 ledger.audit()
 
     def test_stale_frontend_section_in_matrix_is_detected(self):

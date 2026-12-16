@@ -21,88 +21,115 @@
         154,
         10
       ],
-      "text": "在既有 FPGA 资源上重组光学控制流程"
+      "text": "基于 FPGA 的智能微纳光学控制系统"
     },
     "rq1": {
       "bounds": [
         3,
-        66,
+        73,
+        49,
+        9
+      ],
+      "text": "RQ1　可复用硬件模块设计"
+    },
+    "rq1_question": {
+      "bounds": [
+        3,
+        57,
         49,
         15
       ],
-      "text": "RQ1　拓扑重配\n何时切换信号源？"
+      "text": "如何用同一组模块构建\n不同的光学控制通路？"
     },
     "rq1_method": {
       "bounds": [
         3,
-        38,
+        31,
         49,
         17
       ],
-      "text": "数据与布尔控制互联\n影子提交与传播"
+      "text": "统一模块接口\n重配信号与控制通路"
     },
     "rq1_evidence": {
       "bounds": [
         3,
-        9,
+        4,
         49,
         18
       ],
-      "text": "RTL 功能与往返切换\n积分保留与复位对照"
+      "text": "模块仿真与通路切换\nPDH 稳频与双光梳本振校准"
     },
     "rq2": {
       "bounds": [
         55.5,
-        66,
+        73,
+        49,
+        9
+      ],
+      "text": "RQ2　硬件参数实时读写"
+    },
+    "rq2_question": {
+      "bounds": [
+        55.5,
+        57,
         49,
         15
       ],
-      "text": "RQ2　流程复用\n如何完成反馈交接？"
+      "text": "如何在系统运行时调参\n并核对实际生效值？"
     },
     "rq2_method": {
       "bounds": [
         55.5,
-        38,
+        31,
         49,
         17
       ],
-      "text": "共享运算与路由\n专用状态机"
+      "text": "前端交互调参与物理量换算\n寄存器写入和回读"
     },
     "rq2_evidence": {
       "bounds": [
         55.5,
-        9,
+        4,
         49,
         18
       ],
-      "text": "PDH 捕获与数学闭环\nSCALO 数字本振校准"
+      "text": "片内参数更新与读回仿真\n前端模拟读写与波形采集"
     },
     "rq3": {
       "bounds": [
         108,
-        66,
+        73,
+        49,
+        9
+      ],
+      "text": "RQ3　智能体辅助复杂系统设计"
+    },
+    "rq3_question": {
+      "bounds": [
+        108,
+        57,
         49,
         15
       ],
-      "text": "RQ3　辅助配置\n如何核对执行结果？"
+      "text": "如何根据实验目标确定\n模块、连接关系和参数？"
     },
     "rq3_method": {
       "bounds": [
         108,
-        38,
+        31,
         49,
         17
       ],
-      "text": "物理量映射与工具约束\n批准、执行与分级回执"
+      "text": "分解任务并生成配置方案\n检查资源、端口和参数约束"
     },
     "rq3_evidence": {
       "bounds": [
         108,
-        9,
+        4,
         49,
         18
       ],
-      "text": "受控集成与只读 MCP\n离线配置任务"
+      "text": "离线搭建与修改控制通路\n核对操作过程和最终配置"
     }
   },
   "connections": [
@@ -123,7 +150,7 @@
         ],
         [
           27.5,
-          81
+          82
         ]
       ],
       "dashed": false,
@@ -131,7 +158,7 @@
     },
     {
       "source": [
-        "rq1",
+        "rq1_question",
         "bottom"
       ],
       "target": [
@@ -141,11 +168,11 @@
       "points": [
         [
           27.5,
-          66
+          57
         ],
         [
           27.5,
-          55
+          48
         ]
       ],
       "dashed": false,
@@ -163,11 +190,11 @@
       "points": [
         [
           27.5,
-          38
+          31
         ],
         [
           27.5,
-          27
+          22
         ]
       ],
       "dashed": false,
@@ -190,7 +217,7 @@
         ],
         [
           80.0,
-          81
+          82
         ]
       ],
       "dashed": false,
@@ -198,7 +225,7 @@
     },
     {
       "source": [
-        "rq2",
+        "rq2_question",
         "bottom"
       ],
       "target": [
@@ -208,11 +235,11 @@
       "points": [
         [
           80.0,
-          66
+          57
         ],
         [
           80.0,
-          55
+          48
         ]
       ],
       "dashed": false,
@@ -230,11 +257,11 @@
       "points": [
         [
           80.0,
-          38
+          31
         ],
         [
           80.0,
-          27
+          22
         ]
       ],
       "dashed": false,
@@ -257,7 +284,7 @@
         ],
         [
           132.5,
-          81
+          82
         ]
       ],
       "dashed": false,
@@ -265,7 +292,7 @@
     },
     {
       "source": [
-        "rq3",
+        "rq3_question",
         "bottom"
       ],
       "target": [
@@ -275,11 +302,11 @@
       "points": [
         [
           132.5,
-          66
+          57
         ],
         [
           132.5,
-          55
+          48
         ]
       ],
       "dashed": false,
@@ -297,11 +324,11 @@
       "points": [
         [
           132.5,
-          38
+          31
         ],
         [
           132.5,
-          27
+          22
         ]
       ],
       "dashed": false,
@@ -317,7 +344,9 @@
     "reports/pdh_closed_loop.json",
     "reports/scalo_calibration.json",
     "reports/scalo_study.json",
+    "latest_revision/results/data/parameter_ram256_atomic.csv",
     "latest_revision/results/software_suite.json",
+    "latest_revision/results/software_suite.log",
     "latest_revision/results/mcp_stdio.json",
     "reports/agent_offline_eval.json"
   ]

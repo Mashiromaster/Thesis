@@ -149,52 +149,67 @@ def audit():
         if number not in equations: errors.append(f"{name}:{line}: missing equation {number}")
 
     # The same three questions should appear in the introduction, validation and conclusion.
-    intro,validation,conclusion=(chapter_text[CHAPTERS[i]] for i in (0,4,5))
+    intro,conclusion=chapter_text[CHAPTERS[0]],chapter_text[CHAPTERS[5]]
     summary = intro.partition("## 1.5 本章小结\n")[2].split("\n[^", 1)[0].strip()
     if not summary or re.search(r"^(?:#{1,6}\s|\s*\|)", summary, re.M):
         errors.append("End chapter 1 with a prose summary in section 1.5, without subheadings or tables")
     # The introduction poses the questions in prose, with the same labels as Fig. 1.1.
     question="1.4"
     methods=re.search(rf"^## {re.escape(question)} [^\n]+\n(.*?)(?=^## )",intro,re.M | re.S)
-    if not methods or re.findall(r"^[^#\n].*?（(RQ\d+)）",methods[1],re.M)!=["RQ1","RQ2","RQ3"]:
-        errors.append("Section 1.4 must introduce RQ1, RQ2 and RQ3 in order in the text")
-    # Chapter 6 follows the system architecture. Link its findings to the
-    # questions through the cited validation sections, including subsections.
+    labels = ["RQ1","RQ2","RQ3"]
+    if not methods or re.findall(r"^（(RQ\d+)）[^\n]+？$",methods[1],re.M)!=labels:
+        errors.append("Section 1.4 must introduce RQ1, RQ2 and RQ3 in order as questions")
+
+    chains=[]
+    try:
+        evidence=audit_evidence()
+        chains=evidence["chains"]
+        if evidence!=json.loads(EVIDENCE_REPORT.read_text()):
+            errors.append("Chapter 5 evidence ledger is out of sync")
+    except (OSError, ValueError, KeyError) as exc:
+        errors.append(f"Chapter 5 evidence: {exc}")
+
+    # Use the evidence index checked against section 5.1. Only collapse a
+    # section's subsections when they all address the same research question.
+    owners = {}
+    for row in chains:
+        for ref in row["verification_sections"]:
+            owners.setdefault(".".join(ref.split(".")[:2]), set()).add(row["research_question"])
     findings = re.findall(r"^### (6\.2\.\d+) [^\n]+\n(.*?)(?=^#{1,3} |\Z)", conclusion, re.M | re.S)
-    cited = {number: set(re.findall(r"第\s*(5\.\d+)(?:\.\d+)?\s*节", body))
+    cited = {number: set(re.findall(r"第\s*(5\.\d+(?:\.\d+)?)\s*节", body))
              for number, body in findings}
     traceability={}
-    for q in range(1,4):
-        label=f"RQ{q}"
-        contribution="1.5"
-        # Chapter 5 ties each validation section to its question in the opening paragraph.
-        evidence=re.findall(rf"^## (5\.\d+) [^\n]+\n\n[^#\n][^\n]*（{label}）",validation,re.M)
-        if contribution not in sections or not evidence:
+    for design, label in enumerate(labels, 2):
+        chapter = CHAPTERS[design-1]
+        if f"（{label}）" not in chapter_text[chapter].split("\n## ", 1)[0]:
+            errors.append(f"{chapter} must introduce {label}")
+        rows = [row for row in chains if row["research_question"] == label]
+        validation = []
+        for row in rows:
+            for ref in row["verification_sections"]:
+                parent = ".".join(ref.split(".")[:2])
+                section = parent if len(owners[parent]) == 1 else ref
+                if section not in validation:
+                    validation.append(section)
+        if "1.5" not in sections or not validation:
             errors.append(f"Missing contribution or validation section: {label}")
-        answers = [number for number, refs in cited.items() if refs.intersection(evidence)]
-        for section in evidence:
+        answers = [number for number, refs in cited.items() if refs.intersection(validation)]
+        for section in validation:
             if not any(section in refs for refs in cited.values()):
                 errors.append(f"No conclusion cites validation section {section} for {label}")
-        traceability[label]={"question":question,"contribution":contribution,"validation":evidence,"conclusion":answers}
+        traceability[label] = {"question": question, "design": design,
+            "contribution": "1.5", "validation": validation, "conclusion": answers}
     for name,text in generated().items():
         if (THESIS/name).read_text()!=text: errors.append(f"Generated manuscript is stale: {name}")
     catalog=json.loads((THESIS.parent/"python_test/figures/catalog.json").read_text())
     if {Path(x["path"]).stem for x in figures}!={x["id"] for x in catalog}:
         errors.append("Manuscript figure paths differ from the figure catalog")
-    evidence_chains=0
-    try:
-        evidence=audit_evidence()
-        evidence_chains=len(evidence["chains"])
-        if evidence!=json.loads(EVIDENCE_REPORT.read_text()):
-            errors.append("Chapter 5 evidence ledger is out of sync")
-    except (OSError, ValueError, KeyError) as exc:
-        errors.append(f"Chapter 5 evidence: {exc}")
     report={"passed":not errors,"chapters":len(CHAPTERS),"sections":len(sections),
       "keyword_counts":counts,"numbered_equations":len(equations),"equation_references":len(equation_references),
       "figures":figures,"figure_count":len(figures),"numbered_tables":len(tables),
       "visual_references":len(visual_references),"research_traceability":traceability,"bibliography_entries":len(numbers),
       "cited_references":sorted(citations),"explicit_section_references":cross_references,
-      "chapter5_evidence_chains":evidence_chains,"errors":errors}
+      "chapter5_evidence_chains":len(chains),"errors":errors}
     return report
 
 

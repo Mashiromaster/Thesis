@@ -172,38 +172,44 @@
   ],
   "figure_count": 32,
   "numbered_tables": 31,
-  "visual_references": 165,
+  "visual_references": 167,
   "research_traceability": {
     "RQ1": {
       "question": "1.4",
+      "design": 2,
       "contribution": "1.5",
       "validation": [
-        "5.3"
-      ],
-      "conclusion": [
-        "6.2.1"
-      ]
-    },
-    "RQ2": {
-      "question": "1.4",
-      "contribution": "1.5",
-      "validation": [
+        "5.2",
+        "5.3",
         "5.4",
         "5.5",
         "5.6"
       ],
       "conclusion": [
+        "6.2.1",
         "6.2.4"
+      ]
+    },
+    "RQ2": {
+      "question": "1.4",
+      "design": 3,
+      "contribution": "1.5",
+      "validation": [
+        "5.7.1"
+      ],
+      "conclusion": [
+        "6.2.2"
       ]
     },
     "RQ3": {
       "question": "1.4",
+      "design": 4,
       "contribution": "1.5",
       "validation": [
-        "5.7"
+        "5.7.2",
+        "5.7.3"
       ],
       "conclusion": [
-        "6.2.2",
         "6.2.3"
       ]
     }
@@ -272,7 +278,7 @@
     60,
     61
   ],
-  "explicit_section_references": 107,
+  "explicit_section_references": 111,
   "chapter5_evidence_chains": 10,
   "errors": []
 }

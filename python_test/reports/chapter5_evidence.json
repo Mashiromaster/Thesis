@@ -102,7 +102,7 @@
     },
     {
       "id": "A1",
-      "research_question": "RQ2",
+      "research_question": "RQ1",
       "design_sections": [
         "1.3.1",
         "2.4.2",
@@ -133,7 +133,7 @@
     },
     {
       "id": "A2",
-      "research_question": "RQ2",
+      "research_question": "RQ1",
       "design_sections": [
         "1.3.3",
         "2.4.2"
@@ -174,7 +174,7 @@
     },
     {
       "id": "A3",
-      "research_question": "RQ2",
+      "research_question": "RQ1",
       "design_sections": [
         "2.1",
         "2.4.3"
@@ -201,8 +201,9 @@
     },
     {
       "id": "U1",
-      "research_question": "RQ3",
+      "research_question": "RQ2",
       "design_sections": [
+        "2.4.1",
         "3.3",
         "3.4",
         "3.5"
@@ -211,6 +212,8 @@
         "5.7.1"
       ],
       "evidence": [
+        "latest_revision/results/reports/parameter_ram256_atomic.json",
+        "latest_revision/results/data/parameter_ram256_atomic.csv",
         "latest_revision/results/software_suite.json",
         "latest_revision/results/software_suite.log",
         "latest_revision/sources/python control/module_general_state_machine.py",
@@ -218,6 +221,15 @@
         "latest_revision/sources/python control/qt_oscilloscope_workbench.py"
       ],
       "observations": {
+        "baseline_parameter_ram": {
+          "write_cycles": [
+            200,
+            240
+          ],
+          "commit_cycle": 300,
+          "update_cycle": 303,
+          "word_zero_readback_cycle": 304
+        },
         "passed_by_module": {
           "test_general_state_machine_ui": 9,
           "test_pid_param_canvas": 13,
@@ -226,7 +238,7 @@
         },
         "included_in_suite": 64
       },
-      "limitation": "Qt 控件配合内存总线、模拟设备读写和采集回调。不能据此推断实机通信延迟或光学控制效果。"
+      "limitation": "片内时序取自已有 RTL 基准集。Qt 控件使用模拟设备接口，未测量前端至板卡的总延迟。"
     },
     {
       "id": "S1",
@@ -290,7 +302,9 @@
     "agent_offline_eval/tasks.json": "359847425cf0c3bfa053f3f1ebf123278aa7f31c1b4324bdb39ffc9bcba13bd8",
     "experiments/agent_offline_v1/manifest.json": "4f81234a3d7a9956647960bc1e79d17ac91f8f102e1807d783a96b047ad0cbc5",
     "experiments/agent_offline_v1/trials.jsonl.gz": "6857b71c5f7e6dbf395e9a48ff03cf0029296c264756c09407a2d6184d8ef180",
+    "latest_revision/results/data/parameter_ram256_atomic.csv": "20c533696c4fe7a0d9860804973b338b88c5d9d4c2251e229db7ae37d984968c",
     "latest_revision/results/mcp_stdio.json": "5490f63e7ae5ce97f13080991544bc909ae9dc75819a1d3d76139b9abb6f500c",
+    "latest_revision/results/reports/parameter_ram256_atomic.json": "af966c881b34cd51470730ec2f01c94efa35cac877e26089130cfdd5a58ce99b",
     "latest_revision/results/reports/runtime_aba.json": "3e6c6de5afd5dd55655a9de5b3d4c6241e93d2bdb080122b6ae87ce53346b0a8",
     "latest_revision/results/reports/runtime_propagation.json": "10172e8d08f33d751c5648eff5c229245e2a3b7bc0637ab1f2bf2b84b9865d9b",
     "latest_revision/results/rtl_replay.json": "1d6586030d794ca2f663faa99cc6d43247656fde3587b4061f9c42a1a90db5f8",

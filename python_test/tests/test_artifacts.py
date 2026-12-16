@@ -161,10 +161,18 @@ class SimulationEvidence(unittest.TestCase):
         self.assertEqual(report["numbered_equations"],70)
         self.assertEqual({record["question"] for record in report["research_traceability"].values()}, {"1.4"})
         self.assertEqual({record["contribution"] for record in report["research_traceability"].values()}, {"1.5"})
-        self.assertEqual({q:record["validation"] for q,record in report["research_traceability"].items()},
-                         {"RQ1":["5.3"],"RQ2":["5.4","5.5","5.6"],"RQ3":["5.7"]})
-        self.assertEqual({q:record["conclusion"] for q,record in report["research_traceability"].items()},
-                         {"RQ1":["6.2.1"],"RQ2":["6.2.4"],"RQ3":["6.2.2","6.2.3"]})
+        roadmap = json.loads((ROOT/"reports/research_roadmap_layout.json").read_text())["nodes"]
+        for label, title, design, validation, conclusion in (
+            ("RQ1", "可复用硬件模块设计", 2, ["5.2","5.3","5.4","5.5","5.6"], ["6.2.1","6.2.4"]),
+            ("RQ2", "硬件参数实时读写", 3, ["5.7.1"], ["6.2.2"]),
+            ("RQ3", "智能体辅助复杂系统设计", 4, ["5.7.2","5.7.3"], ["6.2.3"]),
+        ):
+            with self.subTest(question=label):
+                self.assertEqual(roadmap[label.lower()]["text"].split(), [label, title])
+                record = report["research_traceability"][label]
+                self.assertEqual(record["design"], design)
+                self.assertEqual(record["validation"], validation)
+                self.assertEqual(record["conclusion"], conclusion)
 
     def test_table_without_caption_is_reported_even_at_chapter_end(self):
         body = ["| 名称 | 值 |", "| :--- | ---: |", "| 输入 | 1 |"]
