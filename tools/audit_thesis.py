@@ -175,7 +175,9 @@ def audit():
     for row in chains:
         for ref in row["verification_sections"]:
             owners.setdefault(".".join(ref.split(".")[:2]), set()).add(row["research_question"])
-    findings = re.findall(r"^### (6\.2\.\d+) [^\n]+\n(.*?)(?=^#{1,3} |\Z)", conclusion, re.M | re.S)
+    # Chapter 6 reports the three contributions and then compares applications.
+    # Citations in the outlook do not count as evidence for a conclusion.
+    findings = re.findall(r"^#{2,3} (6\.1\.\d+|6\.2) [^\n]+\n(.*?)(?=^#{1,3} |\Z)", conclusion, re.M | re.S)
     cited = {number: set(re.findall(r"第\s*(5\.\d+(?:\.\d+)?)\s*节", body))
              for number, body in findings}
     traceability={}

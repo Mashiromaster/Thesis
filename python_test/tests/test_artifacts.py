@@ -335,9 +335,9 @@ class SimulationEvidence(unittest.TestCase):
         self.assertEqual({record["contribution"] for record in report["research_traceability"].values()}, {"1.5"})
         roadmap = json.loads((ROOT/"reports/research_roadmap_layout.json").read_text())["nodes"]
         for label, title, design, validation, conclusion in (
-            ("RQ1", "统一接口的硬件模块", 2, ["5.3","5.4","5.5","5.2.1"], ["6.2.1","6.2.4"]),
-            ("RQ2", "可视化组合与封装复用", 3, ["5.2.2"], ["6.2.2"]),
-            ("RQ3", "智能体辅助复杂系统设计", 4, ["5.6"], ["6.2.3"]),
+            ("RQ1", "统一接口的硬件模块", 2, ["5.3","5.4","5.5","5.2.1"], ["6.1.1","6.2"]),
+            ("RQ2", "可视化组合与封装复用", 3, ["5.2.2"], ["6.1.2","6.2"]),
+            ("RQ3", "智能体辅助复杂系统设计", 4, ["5.6"], ["6.1.3"]),
         ):
             with self.subTest(question=label):
                 self.assertEqual(roadmap[label.lower()]["text"].split(), [label, title])
