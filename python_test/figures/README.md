@@ -257,3 +257,19 @@
 [PNG](frontend_pid.png) · [SVG](frontend_pid.svg) · [PDF](frontend_pid.pdf)
 
 离线界面示例，见[生成脚本](../render_frontend.py)与[画布定义](../agent_offline_eval/tasks.json)。
+
+## 相位反馈与双路控制中的模块复用
+
+![相位反馈与双路控制中的模块复用](module_reuse.png)
+
+[PNG](module_reuse.png) · [SVG](module_reuse.svg) · [PDF](module_reuse.pdf)
+
+对应依据：[module_reuse_layout](../reports/module_reuse_layout.json)
+
+## 硬件模块的统一封装与接口
+
+![硬件模块的统一封装与接口](module_interface.png)
+
+[PNG](module_interface.png) · [SVG](module_interface.svg) · [PDF](module_interface.pdf)
+
+对应依据：[module_interface_layout](../reports/module_interface_layout.json)

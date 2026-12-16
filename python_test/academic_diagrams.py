@@ -213,6 +213,81 @@ def system_figure():
     return d.fig, d.check()
 
 
+def module_reuse_figure():
+    """Compare the two configured processing paths, omitting monitor outputs."""
+    d = Diagram(132)
+    for key, y, heading, refs in (
+        ("phase", 96, "(a) 相位反馈　两条支路共用一个振荡器", ("正弦参考", "余弦参考")),
+        ("dual", 31, "(b) 双路控制　两条支路分别设置参考频率", ("参考信号 1", "参考信号 2")),
+    ):
+        d.text(80, y+31, heading, size=9.1)
+        d.box(key+"_input", 3, y-8, 22, 16, "探测信号\n采样值", "#F4F4F4")
+        if key == "phase":
+            d.box("angle", 84, y-13, 16, 26, "反正切\n运算器", PALE_GREEN, border=GREEN)
+            d.box("unwrap", 105, y-8, 15, 16, "相位\n解卷绕", PALE_GREEN, border=GREEN)
+            d.box("feedback", 125, y-8, 13, 16, "PID 1", PALE_GREEN, border=GREEN)
+            d.box("gain", 143, y-8, 14, 16, "缩放器\n1", PALE_GREEN, border=GREEN)
+            for src, dst in (("angle", "unwrap"), ("unwrap", "feedback"), ("feedback", "gain")):
+                d.edge((src, "right"), (dst, "left"), color=GREEN)
+        for channel, sign in enumerate((1, -1), 1):
+            suffix = str(channel)
+            row = key+suffix
+            mid = y+sign*10
+            d.box(row+"_reference", 31, y+sign*23-4, 30, 8, refs[channel-1],
+                  PALE_ORANGE, border=ORANGE)
+            d.box(row+"_mix", 35, mid-5, 22, 10, "混频器 "+suffix, PALE_BLUE, border=BLUE)
+            d.box(row+"_fir", 64, mid-5, 15, 10, "FIR "+suffix, PALE_BLUE, border=BLUE)
+            d.edge((key+"_input", "right", .5+sign*.22), (row+"_mix", "left"),
+                   via=((29, y+sign*3.52), (29, mid)), color=BLUE)
+            d.edge((row+"_reference", "bottom" if sign == 1 else "top"),
+                   (row+"_mix", "top" if sign == 1 else "bottom"), color=ORANGE)
+            d.edge((row+"_mix", "right"), (row+"_fir", "left"), color=BLUE)
+            if key == "phase":
+                d.edge((row+"_fir", "right"), ("angle", "left", (13+sign*10)/26), color=BLUE)
+            else:
+                d.box(row+"_pid", 85, mid-5, 32, 10, "PID "+suffix, PALE_GREEN, border=GREEN)
+                d.box(row+"_scale", 125, mid-5, 32, 10, "缩放器 "+suffix, PALE_GREEN, border=GREEN)
+                d.edge((row+"_fir", "right"), (row+"_pid", "left"), color=BLUE)
+                d.edge((row+"_pid", "right"), (row+"_scale", "left"), color=GREEN)
+    d.ax.plot([3, 157], [65, 65], color="#B6C4CA", linewidth=.6)
+    return d.fig, d.check()
+
+
+def module_interface_figure():
+    """Logical interfaces of one parameterized instance, independent of core type."""
+    d = Diagram(113)
+    d.box("bus", 18, 99, 124, 11, "片内总线　模块选择与地址译码　　命令、数据与应答",
+          "#F4F4F4", size=9)
+    d.box("handler", 18, 77, 124, 11, "总线处理器　命令解析、读写控制与复位管理",
+          PALE_BLUE, border=BLUE, size=9)
+    d.edge(("bus", "bottom", .25), ("handler", "top", .25), color=BLUE,
+           label="选通、字地址、命令与数据", label_at=(29, 93.5))
+    d.edge(("handler", "top", .75), ("bus", "bottom", .75), color=BLUE,
+           label="返回数据与响应状态", label_at=(129, 93.5))
+    d.box("parameter", 6, 46, 55, 17, "参数存储器\n影子写入与统一提交",
+          PALE_BLUE, border=BLUE)
+    d.box("readback", 99, 46, 55, 17, "只读状态接口\n选择并寄存当前状态字",
+          PALE_BLUE, border=BLUE)
+    d.edge(("handler", "bottom", .125), ("parameter", "top"), color=BLUE, both=True,
+           label="参数读写", label_at=(20, 70))
+    d.edge(("handler", "bottom", .875), ("readback", "top"), color=BLUE, both=True,
+           label="状态读取", label_at=(140, 70))
+    d.box("core", 39, 10, 82, 21, "运算内核或状态机\n按系统时钟处理输入并更新内部状态",
+          PALE_GREEN, border=GREEN, size=8.9)
+    d.edge(("parameter", "bottom", .8), ("core", "top", 11/82), color=BLUE,
+           label="有效参数", label_at=(40, 38.5))
+    d.edge(("core", "top", 71/82), ("readback", "bottom", .2), color=BLUE,
+           label="状态向量", label_at=(120, 38.5))
+    d.edge(("handler", "bottom"), ("core", "top"), color=BLUE, dashed=True,
+           label="内核复位", label_at=(89, 54.5))
+    d.box("inputs", 3, 10, 28, 21, "输入端口\n16 位数据\n1 位控制", PALE_GREEN, border=GREEN)
+    d.box("outputs", 129, 10, 28, 21, "输出端口\n16 位数据\n1 位控制", PALE_GREEN, border=GREEN)
+    d.edge(("inputs", "right"), ("core", "left"), color=GREEN)
+    d.edge(("core", "right"), ("outputs", "left"), color=GREEN)
+    d.text(80, 4, "数据与控制端口按功能设置，图中位宽均指单个端口。", size=8.0)
+    return d.fig, d.check()
+
+
 def agent_figure():
     d = Diagram(112)
     d.box("request", 3, 94, 32, 13, "用户任务\n聊天与停止", PALE_ORANGE)

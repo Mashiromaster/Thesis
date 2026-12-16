@@ -1,0 +1,728 @@
+{
+  "passed": true,
+  "print_width_mm": 156,
+  "print_height_mm": 128.7,
+  "minimum_font_pt": 8.6,
+  "caption_location": "Numbered caption in manuscript below image; no global title inside artwork.",
+  "chapter_labels": "omitted consistently",
+  "checks": {
+    "text_within_node_boxes": true,
+    "node_boxes_disjoint": true,
+    "connector_lines_clear_of_text": true,
+    "connectors_outside_box_interiors": true,
+    "named_ports_on_exact_box_boundaries": true,
+    "orthogonal_connectors": true
+  },
+  "nodes": {
+    "phase_input": {
+      "bounds": [
+        3,
+        88,
+        22,
+        16
+      ],
+      "text": "探测信号\n采样值"
+    },
+    "angle": {
+      "bounds": [
+        84,
+        83,
+        16,
+        26
+      ],
+      "text": "反正切\n运算器"
+    },
+    "unwrap": {
+      "bounds": [
+        105,
+        88,
+        15,
+        16
+      ],
+      "text": "相位\n解卷绕"
+    },
+    "feedback": {
+      "bounds": [
+        125,
+        88,
+        13,
+        16
+      ],
+      "text": "PID 1"
+    },
+    "gain": {
+      "bounds": [
+        143,
+        88,
+        14,
+        16
+      ],
+      "text": "缩放器\n1"
+    },
+    "phase1_reference": {
+      "bounds": [
+        31,
+        115,
+        30,
+        8
+      ],
+      "text": "正弦参考"
+    },
+    "phase1_mix": {
+      "bounds": [
+        35,
+        101,
+        22,
+        10
+      ],
+      "text": "混频器 1"
+    },
+    "phase1_fir": {
+      "bounds": [
+        64,
+        101,
+        15,
+        10
+      ],
+      "text": "FIR 1"
+    },
+    "phase2_reference": {
+      "bounds": [
+        31,
+        69,
+        30,
+        8
+      ],
+      "text": "余弦参考"
+    },
+    "phase2_mix": {
+      "bounds": [
+        35,
+        81,
+        22,
+        10
+      ],
+      "text": "混频器 2"
+    },
+    "phase2_fir": {
+      "bounds": [
+        64,
+        81,
+        15,
+        10
+      ],
+      "text": "FIR 2"
+    },
+    "dual_input": {
+      "bounds": [
+        3,
+        23,
+        22,
+        16
+      ],
+      "text": "探测信号\n采样值"
+    },
+    "dual1_reference": {
+      "bounds": [
+        31,
+        50,
+        30,
+        8
+      ],
+      "text": "参考信号 1"
+    },
+    "dual1_mix": {
+      "bounds": [
+        35,
+        36,
+        22,
+        10
+      ],
+      "text": "混频器 1"
+    },
+    "dual1_fir": {
+      "bounds": [
+        64,
+        36,
+        15,
+        10
+      ],
+      "text": "FIR 1"
+    },
+    "dual1_pid": {
+      "bounds": [
+        85,
+        36,
+        32,
+        10
+      ],
+      "text": "PID 1"
+    },
+    "dual1_scale": {
+      "bounds": [
+        125,
+        36,
+        32,
+        10
+      ],
+      "text": "缩放器 1"
+    },
+    "dual2_reference": {
+      "bounds": [
+        31,
+        4,
+        30,
+        8
+      ],
+      "text": "参考信号 2"
+    },
+    "dual2_mix": {
+      "bounds": [
+        35,
+        16,
+        22,
+        10
+      ],
+      "text": "混频器 2"
+    },
+    "dual2_fir": {
+      "bounds": [
+        64,
+        16,
+        15,
+        10
+      ],
+      "text": "FIR 2"
+    },
+    "dual2_pid": {
+      "bounds": [
+        85,
+        16,
+        32,
+        10
+      ],
+      "text": "PID 2"
+    },
+    "dual2_scale": {
+      "bounds": [
+        125,
+        16,
+        32,
+        10
+      ],
+      "text": "缩放器 2"
+    }
+  },
+  "connections": [
+    {
+      "source": [
+        "angle",
+        "right"
+      ],
+      "target": [
+        "unwrap",
+        "left"
+      ],
+      "points": [
+        [
+          100,
+          96.0
+        ],
+        [
+          105,
+          96.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "unwrap",
+        "right"
+      ],
+      "target": [
+        "feedback",
+        "left"
+      ],
+      "points": [
+        [
+          120,
+          96.0
+        ],
+        [
+          125,
+          96.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "feedback",
+        "right"
+      ],
+      "target": [
+        "gain",
+        "left"
+      ],
+      "points": [
+        [
+          138,
+          96.0
+        ],
+        [
+          143,
+          96.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "phase_input",
+        "right",
+        0.72
+      ],
+      "target": [
+        "phase1_mix",
+        "left"
+      ],
+      "points": [
+        [
+          25,
+          99.52
+        ],
+        [
+          29,
+          99.52
+        ],
+        [
+          29,
+          106
+        ],
+        [
+          35,
+          106.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "phase1_reference",
+        "bottom"
+      ],
+      "target": [
+        "phase1_mix",
+        "top"
+      ],
+      "points": [
+        [
+          46.0,
+          115
+        ],
+        [
+          46.0,
+          111
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "phase1_mix",
+        "right"
+      ],
+      "target": [
+        "phase1_fir",
+        "left"
+      ],
+      "points": [
+        [
+          57,
+          106.0
+        ],
+        [
+          64,
+          106.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "phase1_fir",
+        "right"
+      ],
+      "target": [
+        "angle",
+        "left",
+        0.8846153846153846
+      ],
+      "points": [
+        [
+          79,
+          106.0
+        ],
+        [
+          84,
+          106.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "phase_input",
+        "right",
+        0.28
+      ],
+      "target": [
+        "phase2_mix",
+        "left"
+      ],
+      "points": [
+        [
+          25,
+          92.48
+        ],
+        [
+          29,
+          92.48
+        ],
+        [
+          29,
+          86
+        ],
+        [
+          35,
+          86.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "phase2_reference",
+        "top"
+      ],
+      "target": [
+        "phase2_mix",
+        "bottom"
+      ],
+      "points": [
+        [
+          46.0,
+          77
+        ],
+        [
+          46.0,
+          81
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "phase2_mix",
+        "right"
+      ],
+      "target": [
+        "phase2_fir",
+        "left"
+      ],
+      "points": [
+        [
+          57,
+          86.0
+        ],
+        [
+          64,
+          86.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "phase2_fir",
+        "right"
+      ],
+      "target": [
+        "angle",
+        "left",
+        0.11538461538461539
+      ],
+      "points": [
+        [
+          79,
+          86.0
+        ],
+        [
+          84,
+          86.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "dual_input",
+        "right",
+        0.72
+      ],
+      "target": [
+        "dual1_mix",
+        "left"
+      ],
+      "points": [
+        [
+          25,
+          34.519999999999996
+        ],
+        [
+          29,
+          34.52
+        ],
+        [
+          29,
+          41
+        ],
+        [
+          35,
+          41.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "dual1_reference",
+        "bottom"
+      ],
+      "target": [
+        "dual1_mix",
+        "top"
+      ],
+      "points": [
+        [
+          46.0,
+          50
+        ],
+        [
+          46.0,
+          46
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "dual1_mix",
+        "right"
+      ],
+      "target": [
+        "dual1_fir",
+        "left"
+      ],
+      "points": [
+        [
+          57,
+          41.0
+        ],
+        [
+          64,
+          41.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "dual1_fir",
+        "right"
+      ],
+      "target": [
+        "dual1_pid",
+        "left"
+      ],
+      "points": [
+        [
+          79,
+          41.0
+        ],
+        [
+          85,
+          41.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "dual1_pid",
+        "right"
+      ],
+      "target": [
+        "dual1_scale",
+        "left"
+      ],
+      "points": [
+        [
+          117,
+          41.0
+        ],
+        [
+          125,
+          41.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "dual_input",
+        "right",
+        0.28
+      ],
+      "target": [
+        "dual2_mix",
+        "left"
+      ],
+      "points": [
+        [
+          25,
+          27.48
+        ],
+        [
+          29,
+          27.48
+        ],
+        [
+          29,
+          21
+        ],
+        [
+          35,
+          21.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "dual2_reference",
+        "top"
+      ],
+      "target": [
+        "dual2_mix",
+        "bottom"
+      ],
+      "points": [
+        [
+          46.0,
+          12
+        ],
+        [
+          46.0,
+          16
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "dual2_mix",
+        "right"
+      ],
+      "target": [
+        "dual2_fir",
+        "left"
+      ],
+      "points": [
+        [
+          57,
+          21.0
+        ],
+        [
+          64,
+          21.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "dual2_fir",
+        "right"
+      ],
+      "target": [
+        "dual2_pid",
+        "left"
+      ],
+      "points": [
+        [
+          79,
+          21.0
+        ],
+        [
+          85,
+          21.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "dual2_pid",
+        "right"
+      ],
+      "target": [
+        "dual2_scale",
+        "left"
+      ],
+      "points": [
+        [
+          117,
+          21.0
+        ],
+        [
+          125,
+          21.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    }
+  ],
+  "evidence_type": "archived_workflow_comparison",
+  "source_commit": "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c",
+  "configurations": [
+    "setup_pll",
+    "setup_duallock"
+  ],
+  "evidence": [
+    "paper_audit/sources/env.py",
+    "paper_audit/sources/port_numbers.py"
+  ]
+}

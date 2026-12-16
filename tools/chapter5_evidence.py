@@ -84,7 +84,7 @@ def audit():
     base = replay["baseline"]
     require("F1", replay["source_commit"] == PINNED and replay["passed"] and
             base["cases"] == base["passed"] == 82, "Pinned 82-scenario baseline no longer matches")
-    add("F1", "RQ1", ["2.4.2", "2.5"], ["5.2.1"], [replay_path],
+    add("F1", "RQ1", ["2.2.1", "2.5"], ["5.2.1"], [replay_path],
         {"scenarios": base["cases"], "output_samples": base["compared_port_samples"],
          "register_samples": base["compared_internal_samples"]}, "仅归档 RTL 的功能与定点实现。")
 
@@ -111,7 +111,7 @@ def audit():
     require("R1", aba["source_commit"] == PINNED and aba["passed"] and propagation["passed"] and
             delays == [[12,24,40,48]]*2 and aba["A_return_max_error_lsb"] == 0,
             "Commit propagation or periodic P-only return no longer matches")
-    add("R1", "RQ1", ["2.4.1", "2.4.3", "3.2"], ["5.3.1"], [aba_path, propagation_path],
+    add("R1", "RQ1", ["2.2.2", "2.3.1", "3.2"], ["5.3.1"], [aba_path, propagation_path],
         {"port_samples": aba["compared_port_samples"], "delay_ns": delays,
          "p_only_return_peak_lsb": aba["A_return_max_error_lsb"]}, "片内、持续运行支路；不含串口或转换链。")
 
@@ -123,7 +123,7 @@ def audit():
             all(window[k]["memory_only_mismatches"] == 0 for k in ("retain", "reset")) and
             window["reset"]["monitor_peak_delta_lsb"] > window["retain"]["monitor_peak_delta_lsb"] > 0,
             "PI-state memory contrast did not reproduce")
-    add("R2", "RQ1", ["2.4.3", "2.5.3"], ["5.3.2"], [pi_path],
+    add("R2", "RQ1", ["2.3.1", "2.5.3"], ["5.3.2"], [pi_path],
         {"port_samples": pi["comparison"]["port_samples"], "state_samples": pi["comparison"]["integral_samples"],
          "retain_peak_lsb": window["retain"]["monitor_peak_delta_lsb"],
          "reset_peak_lsb": window["reset"]["monitor_peak_delta_lsb"]}, "外部给定激励，不是无扰闭环试验。")
@@ -149,7 +149,7 @@ def audit():
             ram["final_enable"] and optical["linear"]["nominal"]["phase_margin_deg"] > 0 >
             optical["linear"]["long_delay"]["phase_margin_deg"],
             "PDH numerical and RTL evidence (not a physical measurement) no longer supports the stated contrast")
-    add("A1", "RQ1", ["1.4.1", "2.4.2", "3.5"], ["5.4.1", "5.4.2", "5.4.3"],
+    add("A1", "RQ1", ["1.4.1", "2.3.2", "3.5"], ["5.4.1", "5.4.2", "5.4.3"],
         [pdh_path, commands_path, border_path, optical_loop_path],
         {"data_routes": routes["data_routes"], "control_routes": routes["control_routes"],
          "handoff_cycle": pdh["events"]["pid_takeover"]["cycle"],
@@ -180,7 +180,7 @@ def audit():
             c["half_pos"]["input_sha256"] == c["half_neg"]["input_sha256"] and
             again["released_after_last_request_cycles"] == [79] and
             c["bias_wrap"]["requests"][1]["bias_wrapped"], "SCALO quantization or timing evidence differs")
-    add("A2", "RQ1", ["1.4.2", "2.4.2"], ["5.5.1", "5.5.2"],
+    add("A2", "RQ1", ["1.4.2", "2.3.2"], ["5.5.1", "5.5.2"],
         [scalo_path, border_path, study_path],
         {"bias_correction_code": bias["observed_code"],
          "bias_to_release_cycles": f["scalo_early"]["bias_to_release_cycles"],
@@ -198,7 +198,7 @@ def audit():
     require("A3", {"PID_IN", "FIR_IN"} <= set(shared) and
             p["FIR2_IN"] == "INPUT_C" and s["FIR2_IN"] == "MIXER2_OUT" and
             p["PID_RESET"] != s["PID_RESET"], "Archived source does not show the stated reuse")
-    add("A3", "RQ1", ["2.1", "2.4.3"], ["5.6"], [env, pdh_path, scalo_path],
+    add("A3", "RQ1", ["2.1", "2.3.1"], ["5.6"], [env, pdh_path, scalo_path],
         {"same_source_destinations": shared, "fir2_sources": [p["FIR2_IN"], s["FIR2_IN"]]},
         "对照 A1、A2 和源码，不是第三项应用实验。")
 
@@ -222,7 +222,7 @@ def audit():
                 f"Changed front-end test counts or outcome for {module}")
     ram_report = LATEST+"reports/parameter_ram256_atomic.json"
     ram_trace = LATEST+"data/parameter_ram256_atomic.csv"
-    add("U1", "RQ2", ["2.4.1", "3.3", "3.4", "3.5"], ["5.7.1"],
+    add("U1", "RQ2", ["2.2.2", "3.3", "3.4", "3.5"], ["5.7.1"],
         [ram_report, ram_trace, software_path, log_path, "latest_revision/sources/python control/module_general_state_machine.py",
          "latest_revision/sources/python control/qt_ui_mainwindow.py",
          "latest_revision/sources/python control/qt_oscilloscope_workbench.py"],

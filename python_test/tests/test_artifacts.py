@@ -129,9 +129,50 @@ class SimulationEvidence(unittest.TestCase):
                 r=m.step({"rst":0,"param":0,"sig_a_in":unsigned(a,16),"sig_b_in":unsigned(b,16)})
                 self.assertEqual(signed(r["sig_out"],16),(a*b)//65536)
 
+    def test_module_inventory_matches_top_level_wiring(self):
+        """Check Table 2.1 against the archived bus decoder and signal banks."""
+        sources = ROOT/"latest_revision/sources"
+        top = (sources/"Top.vhdl").read_text().lower()
+        package = (sources/"packages/mypak.vhdl").read_text().lower()
+        addresses = dict(re.findall(r"constant (bus_\w+_addr)\s*:.*?to_unsigned\((\d+),", package))
+        blocks = re.findall(r"module_(\d+)_block\s*:\s*block(.*?)end block module_\1_block;", top, re.S)
+        inventory = {}
+        for number, block in blocks:
+            symbol = re.search(r"mbus\s*=\s*(\w+)", block)[1]
+            self.assertEqual(addresses[symbol], number)
+            kind = re.search(r"entity work\.module_(\w+)", block)[1]
+            # A module input uses a router output, and vice versa.
+            ports = tuple(block.count(f"{bank}_bank_{direction}(")
+                          for bank in ("sig", "ctrl") for direction in ("out", "in"))
+            inventory[int(number)] = (kind, ports)
+        self.assertEqual(set(inventory), set(range(1, 36)))
+        self.assertEqual(inventory.pop(1)[0], "signal_router")
+        self.assertEqual(inventory.pop(5)[0], "moku_mim_wrapper")
+
+        text = (ROOT.parent/"毕业论文初稿/第二章_硬件架构与数字控制实现.md").read_text()
+        table = re.search(r"^表 2\.1 [^\n]+\n\n((?:\|[^\n]+\n)+)", text, re.M)[1]
+        rows = table.splitlines()[2:]
+        self.assertEqual(len(rows), 13)
+        kinds = set()
+        for row in rows:
+            _, name, count, numbers, data, control = [c.strip() for c in row.strip("|").split("|")]
+            with self.subTest(module=name):
+                ports = tuple(map(int, data.split("／") + control.split("／")))
+                ids = []
+                for group in numbers.split("、"):
+                    bounds = group.split("–")
+                    ids.extend(range(int(bounds[0]), int(bounds[-1])+1))
+                self.assertEqual(len(ids), int(count))
+                kind = inventory[ids[0]][0]
+                self.assertNotIn(kind, kinds)
+                kinds.add(kind)
+                for address in ids:
+                    self.assertEqual(inventory.pop(address), (kind, ports))
+        self.assertFalse(inventory)
+
     def test_figures_have_sources_and_export_formats(self):
         catalog=json.loads((ROOT/"figures/catalog.json").read_text())
-        self.assertEqual(len(catalog),32)
+        self.assertEqual(len(catalog),34)
         for entry in catalog:
             for ext in ("png","svg","pdf"):
                 self.assertGreater((ROOT/"figures"/(entry["id"]+"."+ext)).stat().st_size,1000)
@@ -153,11 +194,13 @@ class SimulationEvidence(unittest.TestCase):
         report=audit_manuscript()
         self.assertTrue(report["passed"],report["errors"])
         self.assertEqual(report["keyword_counts"], {"关键词": 5, "KEY WORDS": 5})
-        self.assertEqual(report["figure_count"],32)
-        self.assertEqual(report["numbered_tables"],31)
+        self.assertEqual(report["figure_count"],34)
+        self.assertEqual(report["numbered_tables"],32)
         self.assertEqual(report["chapter5_evidence_chains"],10)
         intro = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("1.")]
         self.assertEqual(intro, ["system_architecture", "research_roadmap"])
+        hardware = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("2.")]
+        self.assertEqual(hardware[:4], ["module_reuse", "module_interface", "router_switch", "generator_chain"])
         frontend = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("3.")]
         self.assertEqual(frontend, ["frontend_pdh", "frontend_pid", "parameter_atomic"])
         self.assertEqual(report["numbered_equations"],70)
@@ -209,7 +252,8 @@ class SimulationEvidence(unittest.TestCase):
             self.assertEqual(not errors, valid)
 
     def test_new_diagrams_are_layout_checked_and_traceable(self):
-        for name in ("system_architecture", "research_roadmap", "optical_workflow_reuse"):
+        for name in ("system_architecture", "research_roadmap", "optical_workflow_reuse",
+                     "module_reuse", "module_interface"):
             with self.subTest(diagram=name):
                 report=json.loads((ROOT/"reports"/(name+"_layout.json")).read_text())
                 self.assertTrue(report["passed"])

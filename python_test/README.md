@@ -72,7 +72,7 @@ python3 python_test/plot_results.py
 | `data/*.vcd.gz` | 仿真器直接生成的原始 VCD，gzip 无损压缩，可供 GTKWave 打开 |
 | `reports/*.json` | 比较样本数、差异、独立数学检查和原始数据校验和 |
 | `reports/*.log.gz` | 原始仿真命令和仿真器日志 |
-| `figures/` | 32 组 PNG、SVG、PDF 图件及来源清单（25 组波形／数值图、5 张架构、接线或流程图、2 张离线界面图） |
+| `figures/` | 34 组 PNG、SVG、PDF 图件及来源清单（25 组波形／数值图、7 张架构、接线或流程图、2 张离线界面图） |
 
 CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大于 64 位的总线为完整十六进制字符串，64 位控制总线使用精确整数。参数总线以 `parameter_id` 关联同名 `*_parameters.json`。`X` 原样保留初始化期间的不定值。
 
@@ -86,7 +86,9 @@ CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大
 
 系统总图、智能体网关图与 PDH 接线图由 `academic_diagrams.py` 统一排版，采用 156 mm 原始印刷宽度、至少 8 pt 图内文字、正交连线和按方框边界计算的端点。全图图题保留在正文图片下方；图内仅保留功能标签、分层标记及必要子图说明。导出前检查真实字体边界、连线穿字和方框重叠，结果见 `reports/system_architecture_layout.json` 与 `reports/pdh_wiring_layout.json`。PNG、SVG、PDF 使用同一布局，PDF 以其原始宽度插入论文。
 
-第二章引用路由、信号发生、CORDIC、混频、FIR/IIR、PID 和辅助运算图；第三章引用参数原子提交图；第五章引用 DDS 控制、A→B→A 切换、PDH 手动/自动过程、实际接线与 SCALO 图。全部引用采用仓库内相对路径，分章与 `全文.md` 使用相同图片。
+图 2.1 根据 `setup_pll` 和 `setup_duallock` 的实际接线对比相位反馈和双路控制，仅画出主通路。图 2.2 根据顶层与模块源码说明统一封装。两图可用 `python3 python_test/plot_results.py --only hardware_architecture` 重新生成。
+
+第二章另引用路由、信号发生、CORDIC、混频、FIR/IIR、PID 和辅助运算图；第三章引用参数原子提交图；第五章引用 DDS 控制、A→B→A 切换、PDH 手动/自动过程、实际接线与 SCALO 图。全部引用采用仓库内相对路径，分章与 `全文.md` 使用相同图片。
 
 仿真时钟用于定义离散时间轴。图中的数字码、逻辑状态与定点误差来自 RTL 功能仿真；板级相位噪声、模拟转换器噪声和光学稳频性能按论文相应的实验测量条件评价。
 

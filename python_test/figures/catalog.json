@@ -310,5 +310,23 @@
     "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
     "evidence_type": "offline_qt_preview",
     "source": "render_frontend.py"
+  },
+  {
+    "id": "module_reuse",
+    "title": "相位反馈与双路控制中的模块复用",
+    "cases": [
+      "module_reuse_layout"
+    ],
+    "png_sha256": "89741007d66750eae0b8bb28e057cd17337f456034ebdfe6e3d8e7503c43a69c",
+    "evidence_type": "archived_workflow_comparison"
+  },
+  {
+    "id": "module_interface",
+    "title": "硬件模块的统一封装与接口",
+    "cases": [
+      "module_interface_layout"
+    ],
+    "png_sha256": "57aa3d6572f6bae894dde194fe07138788fe7d68fdd310f6767fe358bde4fc61",
+    "evidence_type": "module_interface"
   }
 ]

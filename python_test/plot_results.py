@@ -623,6 +623,10 @@ def research_overview():
           "configurations": ["setup_pdh", "setup_sclo"],
           "evidence": ["reports/pdh_configuration.json", "reports/pdh_auto.json", "reports/scalo_calibration.json"]}),
     )
+    save_diagrams(diagrams)
+
+
+def save_diagrams(diagrams):
     for builder, name, title, provenance in diagrams:
         fig, layout = builder()
         report = name+"_layout"
@@ -630,6 +634,28 @@ def research_overview():
             json.dumps({**layout, **provenance}, ensure_ascii=False, indent=2)+"\n")
         save(fig, name, title, [report], layout=False)
         CATALOG[-1]["evidence_type"] = provenance["evidence_type"]
+
+
+def hardware_architecture():
+    from academic_diagrams import module_reuse_figure, module_interface_figure
+
+    diagrams = (
+        (module_reuse_figure, "module_reuse", "相位反馈与双路控制中的模块复用",
+         {"evidence_type": "archived_workflow_comparison",
+          "source_commit": "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c",
+          "configurations": ["setup_pll", "setup_duallock"],
+          "evidence": ["paper_audit/sources/env.py", "paper_audit/sources/port_numbers.py"]}),
+        (module_interface_figure, "module_interface", "硬件模块的统一封装与接口",
+         {"evidence_type": "module_interface",
+          "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+          "evidence": ["latest_revision/sources/"+path for path in (
+              "Top.vhdl", "packages/mypak.vhdl", "bus_handler.vhdl", "parameter_ram.vhdl",
+              "readback_ram.vhdl", "docs/readback-registers.md",
+              "modules/pid_controller/pid_controller.vhdl",
+              "modules/general_state_machine/general_state_machine.vhdl"
+          )]}),
+    )
+    save_diagrams(diagrams)
 
 
 def system_architecture():
@@ -896,7 +922,7 @@ def make_all(selected=None):
     configure()
     CATALOG.clear()
     WAVEFORM_LAYOUTS.clear()
-    functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,pdh_optical_loop,scalo,scalo_accuracy_convergence,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,agent_gateway,research_overview,frontend_figures)
+    functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,pdh_optical_loop,scalo,scalo_accuracy_convergence,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,hardware_architecture,agent_gateway,research_overview,frontend_figures)
     previous=json.loads((ROOT/"figures/catalog.json").read_text()) if selected else []
     for fn in functions:
         if not selected or fn.__name__ in selected: fn()
