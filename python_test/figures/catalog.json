@@ -292,5 +292,23 @@
     "png_sha256": "e6af119e0428ddaa28c42d635f705718beed072396a6b07c401088faac4a12a4",
     "evidence_type": "linearized_and_nonlinear_numerical_plant",
     "evidence_root": "experiments/pdh_closed_loop"
+  },
+  {
+    "id": "frontend_pdh",
+    "title": "可视化前端的 PDH 局部通路与 PID 参数面板",
+    "cases": [],
+    "png_sha256": "86462382a42543ad048839e10e7736232b5fbf931e201c3cc974d3b1c01a5d56",
+    "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+    "evidence_type": "offline_qt_preview",
+    "source": "render_frontend.py"
+  },
+  {
+    "id": "frontend_pid",
+    "title": "PID 参数面板的幅频响应预览与交点调节",
+    "cases": [],
+    "png_sha256": "c4c44977b5dc738a6a9732ecc517fe424e993126739518040eb88390b84778b0",
+    "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+    "evidence_type": "offline_qt_preview",
+    "source": "render_frontend.py"
   }
 ]

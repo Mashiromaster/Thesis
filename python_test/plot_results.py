@@ -868,11 +868,25 @@ def parameter_ram():
     save(fig,"parameter_atomic","参数影子写入、原子提交与掩码更新",["parameter_ram256_atomic"])
 
 
+def frontend_figures():
+    """Register native Qt exports without requiring Qt to rebuild the plots."""
+    commit = json.loads((ROOT/"agent_offline_eval/tasks.json").read_text())["source_commit"]
+    for name, title in (("frontend_pdh", "可视化前端的 PDH 局部通路与 PID 参数面板"),
+                        ("frontend_pid", "PID 参数面板的幅频响应预览与交点调节")):
+        png = ROOT/"figures"/(name+".png")
+        if not all(png.with_suffix(ext).is_file() for ext in (".png", ".svg", ".pdf")):
+            raise FileNotFoundError(f"Run render_frontend.py first to export {name}")
+        CATALOG.append({"id": name, "title": title, "cases": [],
+                        "png_sha256": hashlib.sha256(png.read_bytes()).hexdigest(),
+                        "source_commit": commit, "evidence_type": "offline_qt_preview",
+                        "source": "render_frontend.py"})
+
+
 def make_all(selected=None):
     configure()
     CATALOG.clear()
     WAVEFORM_LAYOUTS.clear()
-    functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,pdh_optical_loop,scalo,scalo_accuracy_convergence,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,agent_gateway,research_overview)
+    functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,pdh_optical_loop,scalo,scalo_accuracy_convergence,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,agent_gateway,research_overview,frontend_figures)
     previous=json.loads((ROOT/"figures/catalog.json").read_text()) if selected else []
     for fn in functions:
         if not selected or fn.__name__ in selected: fn()
@@ -881,10 +895,14 @@ def make_all(selected=None):
         merged=[changed.pop(entry["id"],entry) for entry in previous]
         merged.extend(changed.values());CATALOG[:]=merged
     (ROOT/"figures/catalog.json").write_text(json.dumps(CATALOG,ensure_ascii=False,indent=2)+"\n")
-    gallery=["# 论文图件与数据索引","","波形来自归档 RTL 数据；接线、流程对照和技术路线图的依据见各自说明。各图提供可用于论文排版的矢量版本。",""]
+    gallery=["# 论文图件与数据索引","","波形、仿真结果和结构图的来源见各图说明。两张前端图由离线 Qt 控件生成，PDF 和 SVG 内嵌高清截图。",""]
     for entry in CATALOG:
         name=entry["id"]
-        gallery += ["## "+entry["title"],"",f"![{entry['title']}]({name}.png)","",f"[PNG]({name}.png) · [SVG]({name}.svg) · [PDF]({name}.pdf)","","对应依据："+"、".join(f"[{c}](../reports/{c}.json)" for c in entry["cases"]),""]
+        if entry.get("evidence_type") == "offline_qt_preview":
+            basis = "离线界面示例，见[生成脚本](../render_frontend.py)与[画布定义](../agent_offline_eval/tasks.json)。"
+        else:
+            basis = "对应依据："+"、".join(f"[{c}](../reports/{c}.json)" for c in entry["cases"])
+        gallery += ["## "+entry["title"],"",f"![{entry['title']}]({name}.png)","",f"[PNG]({name}.png) · [SVG]({name}.svg) · [PDF]({name}.pdf)","",basis,""]
     (ROOT/"figures/README.md").write_text("\n".join(gallery))
     layout_path=ROOT/"reports/waveform_layout.json"
     if WAVEFORM_LAYOUTS:

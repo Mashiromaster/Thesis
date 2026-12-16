@@ -12,15 +12,16 @@
 | 固定 RTL 的 A→B→A | §5.3.1、§5.8.1 | [新版补充仿真](../latest_revision/results/reports/runtime_aba.json)与[历史仿真](../reports/runtime_aba.json)分开；同一比特流的板级切换为待测方案 |
 | 带积分时的状态交接 | 图 5.5、§5.3.2 | [PI 三组对照](../reports/runtime_pi.json)；路由恢复与状态恢复分别核对，不推导光学闭环无扰切换 |
 | IIR 系数生成与算术误差 | 图 5.3、§5.2.2–5.2.3 | [IIR 四组对照](../reports/iir_fixed_point.json)分离浮点构造、系数舍入、递归截断和输出取位；历史极点与状态记录保留 |
-| 设计与结论的对应 | 表 5.1、§5.9 | [九条证据链](../reports/chapter5_evidence.json)明确已测对象和待测口径 |
+| 设计与结论的对应 | 表 5.1、§5.9 | [十组验证依据](../reports/chapter5_evidence.json)明确已测对象和待测口径 |
 | Agent 配置与生成分开评价 | §4.4–4.5、§5.7 | 归档生成器的 SKELETON 语义；生成任务按具名模块连续记录验收 |
-| 任务起点与类型负例 | §5.7.2 | 增量修改从预置画布开始；布尔→PID 数据输入作负例，phase→PID 作合法项 |
+| 任务起点与类型负例 | §5.7.3 | 增量修改从预置画布开始；布尔→PID 数据输入作负例，phase→PID 作合法项 |
 | 平台相关工作 | §1.2，相关平台研究 | 官方 PyRPL/Moku 文档，比较端口范围、控制、提交和性能条件 |
 | 腔往返相位 | §1.3.1 | FSR 使用 Hz，φ=ω/FSR=2πν/FSR |
-| PI 定标 | §2.2.3、§2.5.3、§3.2.2 | 积分有效更新率 125 MHz，等增益近似 303.6 Hz |
+| PI 定标 | §2.2.3、§2.5.3、§3.3.1 | 积分有效更新率 125 MHz，等增益近似 303.6 Hz |
 | FIR 群时延与 UGF 估算 | §2.2.4、§2.6、§5.3.1、§5.8.1 | 对称 64 抽头 126 ns；完整相频响应不重复计入；明确 −90° 非延迟相位和 45° 裕度假设 |
 | ADC/SINAD | §2.3、§5.8.1 | AD9680 为 14 位，理想 SNR 86.0 dB，ENOB 由 SINAD 算出 |
-| Qt 串口 | §3.1.1 | 主窗口 QSerialPort→QtSerial；旧 env.py→uart.MySerial/pyserial |
+| 交互调参与模拟回读 | 图 3.1–3.3、§5.7.1 | [64 项前端软件测试](../latest_revision/results/software_suite.log)覆盖参数交互、量化回读、冲突与快照隔离，计入软件全集 |
+| Qt 串口 | §3.1 | 主窗口 QSerialPort→QtSerial；旧 env.py→uart.MySerial/pyserial |
 | PDH 归档接线与交接 | 图 5.6、§5.4.1 | [15 条路由核对](../reports/pdh_configuration.json)，功率、误差与执行器路径分开 |
 | PDH 波形解释力 | 图 5.7、图 5.8，§5.4.2 | 修正 sig_in 标签，增加 saw_input、扫描边界及[标定/接管事件](../reports/pdh_events.json) |
 | PDH 理论与数学闭环 | 图 5.10、图 5.11，§5.4.3 | [调研、数值轨迹与 RTL 回放](../experiments/pdh_closed_loop/README.md)；不把接管和物理锁定混为一谈 |

@@ -167,8 +167,8 @@ def audit():
         evidence=re.findall(rf"^## (5\.\d+) [^\n]+\n\n[^#\n][^\n]*（{label}）",validation,re.M)
         if contribution not in sections or not evidence:
             errors.append(f"Missing contribution or validation section: {label}")
-        if not re.search(rf"^### {re.escape(answer)} {label}[：:]",conclusion,re.M):
-            errors.append(f"Missing conclusion heading: {label}")
+        if not re.search(rf"^### {re.escape(answer)} [^\n]+\n\n[^#\n][^\n]*（{label}）",conclusion,re.M):
+            errors.append(f"Missing question in opening paragraph of conclusion: {label}")
         traceability[label]={"question":question,"contribution":contribution,"validation":evidence,"conclusion":answer}
     for name,text in generated().items():
         if (THESIS/name).read_text()!=text: errors.append(f"Generated manuscript is stale: {name}")

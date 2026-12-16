@@ -1,6 +1,6 @@
 # 论文图件与数据索引
 
-波形来自归档 RTL 数据；接线、流程对照和技术路线图的依据见各自说明。各图提供可用于论文排版的矢量版本。
+波形、仿真结果和结构图的来源见各图说明。两张前端图由离线 Qt 控件生成，PDF 和 SVG 内嵌高清截图。
 
 ## DDS 正弦、余弦与扫描锯齿波的 RTL 仿真
 
@@ -241,3 +241,19 @@
 [PNG](pdh_loop_boundaries.png) · [SVG](pdh_loop_boundaries.svg) · [PDF](pdh_loop_boundaries.pdf)
 
 对应依据：[pdh_closed_loop](../reports/pdh_closed_loop.json)
+
+## 可视化前端的 PDH 局部通路与 PID 参数面板
+
+![可视化前端的 PDH 局部通路与 PID 参数面板](frontend_pdh.png)
+
+[PNG](frontend_pdh.png) · [SVG](frontend_pdh.svg) · [PDF](frontend_pdh.pdf)
+
+离线界面示例，见[生成脚本](../render_frontend.py)与[画布定义](../agent_offline_eval/tasks.json)。
+
+## PID 参数面板的幅频响应预览与交点调节
+
+![PID 参数面板的幅频响应预览与交点调节](frontend_pid.png)
+
+[PNG](frontend_pid.png) · [SVG](frontend_pid.svg) · [PDF](frontend_pid.pdf)
+
+离线界面示例，见[生成脚本](../render_frontend.py)与[画布定义](../agent_offline_eval/tasks.json)。

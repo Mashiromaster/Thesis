@@ -15,11 +15,35 @@ class Chapter5Evidence(unittest.TestCase):
         report = ledger.audit()
         self.assertEqual(report, json.loads(ledger.REPORT.read_text()))
         self.assertEqual([e["id"] for e in report["chains"]],
-                         ["F1", "F2", "R1", "R2", "A1", "A2", "A3", "S1", "S2"])
-        self.assertEqual(report["chains"][7]["observations"]["upstream_failures"], 1)
+                         ["F1", "F2", "R1", "R2", "A1", "A2", "A3", "U1", "S1", "S2"])
+        observations = {row["id"]: row["observations"] for row in report["chains"]}
+        self.assertEqual(observations["U1"]["included_in_suite"], 64)
+        self.assertLessEqual(observations["U1"]["included_in_suite"], observations["S1"]["upstream_total"])
+        self.assertEqual(observations["S1"]["upstream_failures"], 1)
         self.assertEqual({row["domain"] for row in report["unmeasured"]},
                          {"实现时序及资源", "板级", "光学闭环", "人机任务与新 RTL"})
         self.assertTrue(all(row["status"] == "not_measured_here" for row in report["unmeasured"]))
+
+    def test_frontend_evidence_requires_the_recorded_passes(self):
+        original = Path.read_text
+
+        def changed(path, *args, **kwargs):
+            text = original(path, *args, **kwargs)
+            if path.name == "software_suite.log":
+                return text.replace("test_apply_writes_and_reads_back_state) ... ok",
+                                    "test_apply_writes_and_reads_back_state) ... FAIL")
+            return text
+
+        with patch.object(Path, "read_text", changed):
+            with self.assertRaisesRegex(ValueError, "U1"):
+                ledger.audit()
+
+    def test_stale_frontend_section_in_matrix_is_detected(self):
+        text = ledger.CHAPTER.read_text().replace("第 3.3 节、第 3.4 节", "第 3.2 节、第 3.4 节")
+        with patch.object(ledger, "CHAPTER", wraps=ledger.CHAPTER) as chapter:
+            chapter.read_text.return_value = text
+            with self.assertRaisesRegex(ValueError, "U1"):
+                ledger.audit()
 
     def test_a_changed_integration_result_cannot_keep_the_same_conclusion(self):
         read = ledger.read

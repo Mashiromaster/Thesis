@@ -1,13 +1,13 @@
 {
   "passed": true,
   "chapters": 6,
-  "sections": 87,
+  "sections": 75,
   "keyword_counts": {
     "关键词": 5,
     "KEY WORDS": 5
   },
   "numbered_equations": 70,
-  "equation_references": 51,
+  "equation_references": 53,
   "figures": [
     {
       "number": "1.1",
@@ -76,6 +76,16 @@
     },
     {
       "number": "3.1",
+      "path": "../python_test/figures/frontend_pdh.png",
+      "file": "第三章_上位机软件设计.md"
+    },
+    {
+      "number": "3.2",
+      "path": "../python_test/figures/frontend_pid.png",
+      "file": "第三章_上位机软件设计.md"
+    },
+    {
+      "number": "3.3",
       "path": "../python_test/figures/parameter_atomic.png",
       "file": "第三章_上位机软件设计.md"
     },
@@ -160,9 +170,9 @@
       "file": "第五章_实验设计与验证.md"
     }
   ],
-  "figure_count": 30,
+  "figure_count": 32,
   "numbered_tables": 31,
-  "visual_references": 150,
+  "visual_references": 165,
   "research_traceability": {
     "RQ1": {
       "question": "1.4",
@@ -255,7 +265,7 @@
     60,
     61
   ],
-  "explicit_section_references": 103,
-  "chapter5_evidence_chains": 9,
+  "explicit_section_references": 107,
+  "chapter5_evidence_chains": 10,
   "errors": []
 }

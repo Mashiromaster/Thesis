@@ -49,7 +49,8 @@
       "research_question": "RQ1",
       "design_sections": [
         "2.4.1",
-        "2.4.3"
+        "2.4.3",
+        "3.2"
       ],
       "verification_sections": [
         "5.3.1"
@@ -199,6 +200,35 @@
       "limitation": "对照 A1、A2 和源码，不是第三项应用实验。"
     },
     {
+      "id": "U1",
+      "research_question": "RQ3",
+      "design_sections": [
+        "3.3",
+        "3.4",
+        "3.5"
+      ],
+      "verification_sections": [
+        "5.7.1"
+      ],
+      "evidence": [
+        "latest_revision/results/software_suite.json",
+        "latest_revision/results/software_suite.log",
+        "latest_revision/sources/python control/module_general_state_machine.py",
+        "latest_revision/sources/python control/qt_ui_mainwindow.py",
+        "latest_revision/sources/python control/qt_oscilloscope_workbench.py"
+      ],
+      "observations": {
+        "passed_by_module": {
+          "test_general_state_machine_ui": 9,
+          "test_pid_param_canvas": 13,
+          "test_pdh_workspace_integration": 33,
+          "test_scope_pdh_snapshot": 9
+        },
+        "included_in_suite": 64
+      },
+      "limitation": "Qt 控件配合内存总线、模拟设备读写和采集回调。不能据此推断实机通信延迟或光学控制效果。"
+    },
+    {
       "id": "S1",
       "research_question": "RQ3",
       "design_sections": [
@@ -207,8 +237,8 @@
         "4.5"
       ],
       "verification_sections": [
-        "5.7.1",
-        "5.7.2"
+        "5.7.2",
+        "5.7.3"
       ],
       "evidence": [
         "latest_revision/results/software_suite.json",
@@ -244,7 +274,7 @@
         "4.2.2"
       ],
       "verification_sections": [
-        "5.7.1"
+        "5.7.2"
       ],
       "evidence": [
         "latest_revision/results/mcp_stdio.json"
@@ -265,6 +295,10 @@
     "latest_revision/results/reports/runtime_propagation.json": "10172e8d08f33d751c5648eff5c229245e2a3b7bc0637ab1f2bf2b84b9865d9b",
     "latest_revision/results/rtl_replay.json": "1d6586030d794ca2f663faa99cc6d43247656fde3587b4061f9c42a1a90db5f8",
     "latest_revision/results/software_suite.json": "6ff6b4418d629a7c60e1e62d2882566b09cdd26c3232ade87985a1f2f447e310",
+    "latest_revision/results/software_suite.log": "d9a12b2a62925e372a5a695486a0e38865c8f7e8f0dc8173d0ce246ac8ceab3b",
+    "latest_revision/sources/python control/module_general_state_machine.py": "b67fcfd5bedbc6cfdfbe7c10f6f19062e56924cf3d942871b27c2a9fb1cf5b7b",
+    "latest_revision/sources/python control/qt_oscilloscope_workbench.py": "d1530da9b009ed2c287cb3950c8f4557be7624b275cc8783da96c1969713e57b",
+    "latest_revision/sources/python control/qt_ui_mainwindow.py": "ef671a679cd7ee5fbbbcc065eb9c53a86b106b7f5c6826468b9137f612ab4a89",
     "paper_audit/sources/env.py": "968c05405ba7bcae1520d536a9fb8b4736527d32bb73131aa475bc55ec9e38f2",
     "reports/agent_offline_eval.json": "94707c7386b5dce7a5f264e9bf94754ed2bcf152ab36883a6bff4a954377e349",
     "reports/boundary_validation.json": "75ed470d7ec1f3eab7b257268abca15235aea269686d7a36d852782c8193fc9d",
@@ -301,7 +335,7 @@
     {
       "domain": "人机任务与新 RTL",
       "protocol_sections": [
-        "5.7.2"
+        "5.7.3"
       ],
       "status": "not_measured_here"
     }

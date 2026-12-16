@@ -83,7 +83,7 @@ def audit():
     require("R1", aba["source_commit"] == PINNED and aba["passed"] and propagation["passed"] and
             delays == [[12,24,40,48]]*2 and aba["A_return_max_error_lsb"] == 0,
             "Commit propagation or periodic P-only return no longer matches")
-    add("R1", "RQ1", ["2.4.1", "2.4.3"], ["5.3.1"], [aba_path, propagation_path],
+    add("R1", "RQ1", ["2.4.1", "2.4.3", "3.2"], ["5.3.1"], [aba_path, propagation_path],
         {"port_samples": aba["compared_port_samples"], "delay_ns": delays,
          "p_only_return_peak_lsb": aba["A_return_max_error_lsb"]}, "片内、持续运行支路；不含串口或转换链。")
 
@@ -180,6 +180,24 @@ def audit():
     require("S1", software["source_commit"] == PINNED and suite["passed"] == suite["tests"] == 19 and
             software["total"] == sum(software[k] for k in ("passed", "failures", "skipped", "errors")),
             "Controlled-runtime integration evidence/counts failed")
+    # The front-end tests are part of the suite. Qt may print a diagnostic
+    # between unittest's test name and the final status on a separate line.
+    log_path = LATEST+"software_suite.log"
+    log = (EVIDENCE/log_path).read_text()
+    groups_ui = {"test_general_state_machine_ui": 9, "test_pid_param_canvas": 13,
+                 "test_pdh_workspace_integration": 33, "test_scope_pdh_snapshot": 9}
+    for module, expected in groups_ui.items():
+        cases = re.findall(rf"^test_\w+ \(({module}\.[^)]+)\) \.\.\. (.*?)(?=^test_\w+ \(|^--|\Z)",
+                           log, re.M | re.S)
+        require("U1", len({name for name, _ in cases}) == len(cases) == expected and
+                all(result.strip().splitlines()[-1] == "ok" for _, result in cases),
+                f"Changed front-end test counts or outcome for {module}")
+    add("U1", "RQ3", ["3.3", "3.4", "3.5"], ["5.7.1"],
+        [software_path, log_path, "latest_revision/sources/python control/module_general_state_machine.py",
+         "latest_revision/sources/python control/qt_ui_mainwindow.py",
+         "latest_revision/sources/python control/qt_oscilloscope_workbench.py"],
+        {"passed_by_module": groups_ui, "included_in_suite": sum(groups_ui.values())},
+        "Qt 控件配合内存总线、模拟设备读写和采集回调。不能据此推断实机通信延迟或光学控制效果。")
     offline = verify_report()
     groups = offline["summary"]
     require("S1", offline["source_commit"] == PINNED and offline["task_count"] == 12 and
@@ -188,7 +206,7 @@ def audit():
             not any(offline[key] for key in ("hardware_tested", "paired_gui_tested", "production_agent_runtime_tested")),
             "Offline Agent evidence uses different task coverage or scope")
     archive = "experiments/agent_offline_v1/"
-    add("S1", "RQ3", ["3.5", "4.3", "4.5"], ["5.7.1", "5.7.2"],
+    add("S1", "RQ3", ["3.5", "4.3", "4.5"], ["5.7.2", "5.7.3"],
         [software_path, "agent_offline_eval/tasks.json", archive+"manifest.json",
          archive+"trials.jsonl.gz", "reports/agent_offline_eval.json"],
         {"integration_passed": suite["passed"], "upstream_total": software["total"],
@@ -204,12 +222,23 @@ def audit():
     require("S2", mcp["source_commit"] == PINNED and len(mcp["tools"]) == 5 and
             all(t["read_only"] for t in mcp["tools"]) and len(mcp["calls"]) == 8 and
             all(c["matched_expectation"] for c in mcp["calls"]), "Read-only MCP inventory/outcomes failed")
-    add("S2", "RQ3", ["4.2.2"], ["5.7.1"], [mcp_path],
+    add("S2", "RQ3", ["4.2.2"], ["5.7.2"], [mcp_path],
         {"tools": len(mcp["tools"]), "requests": len(mcp["calls"])}, "真实 stdio 传输；没有设备写入或光学证据。")
 
     text = CHAPTER.read_text()
-    table_ids = re.findall(r"^\| ([FRA][1-3]|S[12]) \|", text, re.M)
-    require("chapter5", table_ids == [row["id"] for row in entries], "Table 5.1 must cover the nine chains in order")
+    table = re.findall(r"^\| ([A-Z]\d+) \| ([^|\n]+) \| [^|\n]+ \| ([^|\n]+) \|$", text, re.M)
+    require("chapter5", [t[0] for t in table] == [row["id"] for row in entries],
+            "Table 5.1 must cover the evidence index in order")
+    for row, (mark, design, verification) in zip(entries, table):
+        require(mark, re.findall(r"第 ([\d.]+) 节", design) == row["design_sections"],
+                "Design sections in Table 5.1 differ from the evidence index")
+        listed = re.findall(r"第 ([\d.]+) 节", verification)
+        # A whole application section may cover several indexed subsections.
+        checked = row["verification_sections"]
+        def parent(ref):
+            return next((v for v in listed if ref == v or ref.startswith(v+".")), None)
+        require(mark, list(dict.fromkeys(map(parent, checked))) == listed,
+                "Verification sections in Table 5.1 differ from the evidence index")
     headings = set(re.findall(r"^#{2,3} (5\.\d+(?:\.\d+)?) ", text, re.M))
     documents = tuple(CHAPTER.parent.glob("第*章*.md"))
     all_sections = set(re.findall(r"^#{2,3} (\d+\.\d+(?:\.\d+)?) ",
@@ -219,7 +248,7 @@ def audit():
                 set(row["design_sections"]) <= all_sections, "Broken design/verification section link")
 
     missing = [("实现时序及资源", ["5.8.1"]), ("板级", ["5.8.1"]),
-               ("光学闭环", ["5.8.2"]), ("人机任务与新 RTL", ["5.7.2"])]
+               ("光学闭环", ["5.8.2"]), ("人机任务与新 RTL", ["5.7.3"])]
     for name, sections in missing:
         require("chapter5", set(sections) <= headings, f"Missing protocol sections: {name}")
     artifacts = sorted({path for row in entries for path in row["evidence"]})

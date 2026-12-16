@@ -131,7 +131,7 @@ class SimulationEvidence(unittest.TestCase):
 
     def test_figures_have_sources_and_export_formats(self):
         catalog=json.loads((ROOT/"figures/catalog.json").read_text())
-        self.assertEqual(len(catalog),30)
+        self.assertEqual(len(catalog),32)
         for entry in catalog:
             for ext in ("png","svg","pdf"):
                 self.assertGreater((ROOT/"figures"/(entry["id"]+"."+ext)).stat().st_size,1000)
@@ -153,8 +153,11 @@ class SimulationEvidence(unittest.TestCase):
         report=audit_manuscript()
         self.assertTrue(report["passed"],report["errors"])
         self.assertEqual(report["keyword_counts"], {"关键词": 5, "KEY WORDS": 5})
-        self.assertEqual(report["figure_count"],30)
+        self.assertEqual(report["figure_count"],32)
         self.assertEqual(report["numbered_tables"],31)
+        self.assertEqual(report["chapter5_evidence_chains"],10)
+        frontend = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("3.")]
+        self.assertEqual(frontend, ["frontend_pdh", "frontend_pid", "parameter_atomic"])
         self.assertEqual(report["numbered_equations"],70)
         self.assertEqual({record["question"] for record in report["research_traceability"].values()}, {"1.4"})
         self.assertEqual({record["contribution"] for record in report["research_traceability"].values()}, {"1.5"})
