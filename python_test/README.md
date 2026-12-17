@@ -155,7 +155,7 @@ python3 -m unittest discover -s python_test/tests -v
 
 三类补充测试均保留原始设计提交与数据哈希。运行 `boundary_validation.py --audit-only` 从已有数据重算报告；该步骤不重跑 RTL。图 1.1 为系统总体架构图，图 5.3、图 5.10 和图 5.14 分别对应 IIR 数值边界、PDH 重启与 SCALO 撤销。图 1.2 由 `plot_results.py --only research_overview` 生成，图 5.1 由 `plot_results.py --only optical_workflows` 生成。
 
-手动 GUI 与 Agent 的共同任务、成功等级和记录字段见 [对照协议](experiments/agent_gui_protocol.json)，尚无成对数据。[离线配置任务 v1](experiments/agent_offline_v1/README.md) 已完成 12 项网关参考和两个各 36 轮的本地模型条件，与受控运行时集成、MCP 测试分别统计。板级测量与光学性能评价方案分别见第 5.7.1 节和第 5.7.2 节。
+手动 GUI 与 Agent 的共同任务、成功等级和记录字段见 [对照协议](experiments/agent_gui_protocol.json)，尚无成对数据。[离线配置任务 v1](experiments/agent_offline_v1/README.md) 已完成 12 项网关参考和两个各 36 轮的本地模型条件，与受控运行时集成、MCP 测试分别统计。板级与光学性能的评价依据见第 5.7 节，详细测量方案见[附录 B](../毕业论文初稿/附录B_板级与光学性能测量方案.md)。
 
 ## 两类光学控制通路的复用与局部接线
 

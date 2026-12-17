@@ -7,7 +7,7 @@ const root=path.join(__dirname,'..','毕业论文初稿')+path.sep;
 const unsafeTeX=/\\(?:operatorname|tag)\b|(?<!\\)\\[,;!{}]|\*|\\\\[ \t]+\S/;
 const cjkPunctuation=/[，。；：、（）／]/;
 let results=[],errors=[];
-for(const file of fs.readdirSync(root).filter(x=>x.endsWith('.md')&&(x.startsWith('第')||x==='全文.md'||x==='摘要.md'))){
+for(const file of fs.readdirSync(root).filter(x=>x.endsWith('.md')&&(x.startsWith('第')||x.startsWith('附录')||x==='全文.md'||x==='摘要.md'))){
  const src=fs.readFileSync(root+file,'utf8');
  const formulas=[...src.matchAll(/\$\$([\s\S]*?)\$\$|(?<!\$)\$(?!\$)([^$\n]+?)\$(?!\$)/g)];
  for(const math of formulas){
@@ -22,8 +22,8 @@ for(const file of fs.readdirSync(root).filter(x=>x.endsWith('.md')&&(x.startsWit
  const html=md.render(src);
  const rendered=(html.match(/class="katex"/g)||[]).length;
  const displays=formulas.filter(match=>match[1]!==undefined).length;
- const labels=[...html.matchAll(/<mtext>\((\d+\.\d+)\)<\/mtext>/g)].map(m=>m[1]);
- const expectedLabels=[...src.matchAll(/^\\qquad\\text\{\((\d+\.\d+)\)\}$/gm)].map(m=>m[1]);
+ const labels=[...html.matchAll(/<mtext>\((\d+\.\d+|[A-Z]-\d+)\)<\/mtext>/g)].map(m=>m[1]);
+ const expectedLabels=[...src.matchAll(/^\\qquad\\text\{\((\d+\.\d+|[A-Z]-\d+)\)\}$/gm)].map(m=>m[1]);
  if(labels.length!==displays||labels.join()!==expectedLabels.join()||html.includes('<mlabeledtr'))
   errors.push({file,displays,numbers:labels.length,error:'Display equation number rendering mismatch'});
  const expected=formulas.length;

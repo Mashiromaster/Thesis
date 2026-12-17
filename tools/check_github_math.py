@@ -73,7 +73,7 @@ def main():
         ref = git("rev-parse", "--verify", "--end-of-options", f"{args.ref}^{{commit}}").strip()
         paths = [MANUSCRIPT / args.file] if args.file else [
             Path(name) for name in git("ls-tree", "-r", "--name-only", "-z", ref, "--", str(MANUSCRIPT)).split("\0")
-            if name.endswith(".md") and (Path(name).name.startswith("第") or Path(name).name in ("全文.md", "摘要.md"))
+            if name.endswith(".md") and (Path(name).name.startswith(("第", "附录")) or Path(name).name in ("全文.md", "摘要.md"))
         ]
     else:
         paths = [MANUSCRIPT / args.file]

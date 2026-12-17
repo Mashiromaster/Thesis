@@ -311,9 +311,13 @@ class SimulationEvidence(unittest.TestCase):
             text=(thesis/filename).read_text()
             for target in re.findall(r"!\[[^\]]*\]\(([^)]+)\)",text):
                 self.assertTrue((thesis/target).is_file(),target)
-        parts=["摘要.md","目录.md","第一章_绪论.md","第二章_硬件架构与数字控制实现.md","第三章_上位机软件设计.md","第四章_Agent辅助设计系统.md","第五章_实验设计与验证.md","第六章_总结与展望.md","参考文献.md"]
-        expected="# 基于 FPGA的智能微纳光学控制系统\n\n"+"\n\n".join((thesis/f).read_text().strip() for f in parts)+"\n"
+        parts=["摘要.md","目录.md","第一章_绪论.md","第二章_硬件架构与数字控制实现.md","第三章_上位机软件设计.md","第四章_Agent辅助设计系统.md","第五章_实验设计与验证.md","第六章_总结与展望.md","参考文献.md",
+               "附录A_PDH反射光场与同步解调.md","附录B_板级与光学性能测量方案.md"]
+        expected="# 基于 FPGA 的智能微纳光学控制系统\n\n"+"\n\n".join((thesis/f).read_text().strip() for f in parts)+"\n"
         self.assertEqual((thesis/"全文.md").read_text(),expected)
+        contents=(thesis/"目录.md").read_text()
+        self.assertLess(contents.index("参考文献"),contents.index("附录 A"))
+        self.assertLess(contents.index("附录 A"),contents.index("附录 B"))
 
     def test_core_questions_link_methods_validation_and_conclusion(self):
         report=audit_manuscript()
@@ -330,7 +334,8 @@ class SimulationEvidence(unittest.TestCase):
         self.assertEqual(frontend, ["frontend_pdh", "frontend_composite", "frontend_pid", "parameter_atomic"])
         agent = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("4.")]
         self.assertEqual(agent, ["agent_reuse", "agent_gateway"])
-        self.assertEqual(report["numbered_equations"],70)
+        self.assertEqual(report["appendices"],2)
+        self.assertEqual(report["numbered_equations"],69)
         self.assertEqual({record["question"] for record in report["research_traceability"].values()}, {"1.3"})
         self.assertEqual({record["contribution"] for record in report["research_traceability"].values()}, {"1.5"})
         roadmap = json.loads((ROOT/"reports/research_roadmap_layout.json").read_text())["nodes"]
@@ -369,6 +374,17 @@ class SimulationEvidence(unittest.TestCase):
         for bad in ("", r"\tag{3.1}", r"\qquad\text{(3-1)}", r"\qquad\text{(4.1)}",
                     r"\qquad\text{(3.2)}", label + "\n" + label, "\\tag{3.1}\n" + label):
             self.assertTrue(manuscript_equations(text.replace(label, bad), "chapter.md", 3)[1])
+
+    def test_appendix_numbering_is_separate_from_chapter_numbering(self):
+        body = "$$\nx=1\n" + r"\qquad\text{(A-1)}" + "\n$$"
+        self.assertEqual(manuscript_equations(body, "appendix.md", "A"), (["A-1"], []))
+        for wrong in ("A.1", "1.1", "B-1", "A-2"):
+            self.assertTrue(manuscript_equations(body.replace("A-1", wrong), "appendix.md", "A")[1])
+        self.assertTrue(manuscript_equations(body, "chapter.md", 1)[1])
+        lines = ["表 B.1 测量指标", "", "| 名称 | 数值 |", "| --- | --- |", "| 指标 | 1 |"]
+        tables, errors = manuscript_tables(lines, "appendix.md")
+        self.assertEqual([t["number"] for t in tables], ["B.1"])
+        self.assertFalse(errors)
 
     def test_github_payload_match_does_not_make_a_labeled_row_safe(self):
         for label, valid in ((r"\qquad\text{(1.2)}", True), (r"\tag{1.2}", False)):

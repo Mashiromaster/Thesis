@@ -2,9 +2,9 @@
   "results": [
     {
       "file": "全文.md",
-      "math_expressions": 533,
-      "rendered": 533,
-      "numbered_displays": 70,
+      "math_expressions": 534,
+      "rendered": 534,
+      "numbered_displays": 69,
       "images": 36
     },
     {
@@ -16,9 +16,9 @@
     },
     {
       "file": "第一章_绪论.md",
-      "math_expressions": 111,
-      "rendered": 111,
-      "numbered_displays": 20,
+      "math_expressions": 66,
+      "rendered": 66,
+      "numbered_displays": 12,
       "images": 2
     },
     {
@@ -37,9 +37,9 @@
     },
     {
       "file": "第五章_实验设计与验证.md",
-      "math_expressions": 150,
-      "rendered": 150,
-      "numbered_displays": 12,
+      "math_expressions": 142,
+      "rendered": 142,
+      "numbered_displays": 10,
       "images": 15
     },
     {
@@ -55,6 +55,20 @@
       "rendered": 9,
       "numbered_displays": 0,
       "images": 2
+    },
+    {
+      "file": "附录A_PDH反射光场与同步解调.md",
+      "math_expressions": 26,
+      "rendered": 26,
+      "numbered_displays": 6,
+      "images": 0
+    },
+    {
+      "file": "附录B_板级与光学性能测量方案.md",
+      "math_expressions": 28,
+      "rendered": 28,
+      "numbered_displays": 3,
+      "images": 0
     }
   ],
   "errors": []

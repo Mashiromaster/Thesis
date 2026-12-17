@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-from sync_thesis import CHAPTERS, DISPLAY_MATH, THESIS, generated, split_equation
+from sync_thesis import APPENDICES, CHAPTERS, DISPLAY_MATH, THESIS, generated, split_equation
 from chapter5_evidence import REPORT as EVIDENCE_REPORT, audit as audit_evidence
 
 
@@ -30,7 +30,7 @@ def manuscript_equations(text, name, chapter):
     """Number display blocks as units, including multi-line aligned expressions."""
     numbers, errors = [], []
     for index, block in enumerate(DISPLAY_MATH.finditer(text), 1):
-        expected = f"{chapter}.{index}"
+        expected = f"{chapter}-{index}" if chapter in APPENDICES else f"{chapter}.{index}"
         try:
             _, number = split_equation(block[1])
         except ValueError:
@@ -53,7 +53,7 @@ def manuscript_tables(lines, name):
                 r"\s*\|(?:\s*:?-+:?\s*\|)+\s*", lines[n+1]):
             continue
         previous = next((i for i in range(n-1, -1, -1) if lines[i].strip()), None)
-        caption = re.fullmatch(r"表 (\d+\.\d+)\s+\S.*", lines[previous]) if previous is not None else None
+        caption = re.fullmatch(r"表 ((?:\d+|[A-Z])\.\d+)\s+\S.*", lines[previous]) if previous is not None else None
         if caption:
             tables.append({"number": caption[1], "file": name, "line": previous+1})
         else:
@@ -63,13 +63,19 @@ def manuscript_tables(lines, name):
 
 def audit():
     counts, errors = front_matter((THESIS/"摘要.md").read_text(), (THESIS/"目录.md").read_text())
-    chapter_text={name:(THESIS/name).read_text() for name in CHAPTERS}
+    units = {**dict(enumerate(CHAPTERS, 1)), **APPENDICES}
+    chapter_text={name:(THESIS/name).read_text() for name in units.values()}
     sections={}
-    for name,text in chapter_text.items():
+    for chapter,name in units.items():
+        text = chapter_text[name]
+        if chapter in APPENDICES and not re.match(rf"# 附录 {chapter}\s+\S", text):
+            errors.append(f"{name}: missing appendix heading for {chapter}")
         for n,line in enumerate(text.splitlines(),1):
-            match=re.match(r"#{2,3} (\d+(?:\.\d+)+)\s",line)
+            match=re.match(r"#{2,3} ((?:\d+|[A-Z])(?:\.\d+)+)\s",line)
             if match:
                 key=match[1]
+                if key.split(".")[0] != str(chapter):
+                    errors.append(f"{name}:{n}: section {key} belongs to another chapter or appendix")
                 if key in sections: errors.append(f"Duplicate section {key}")
                 sections[key]={"file":name,"line":n}
     figures=[]
@@ -79,7 +85,8 @@ def audit():
     equation_references=[]
     cross_references=0
     citations=set()
-    for chapter,(name,text) in enumerate(chapter_text.items(),1):
+    for chapter,name in units.items():
+        text = chapter_text[name]
         lines=text.splitlines()
         numbers, equation_errors = manuscript_equations(text, name, chapter)
         equations.extend(numbers)
@@ -89,22 +96,25 @@ def audit():
         errors.extend(table_errors)
         for n,line in enumerate(lines):
             # Count explicit section references, not numbers within equations.
-            for ref in re.findall(r"(?:第\s*|(?:见|按|如)\s*)(\d+\.\d+(?:\.\d+)?)\s*节",line):
+            for ref in re.findall(r"(?:第\s*|(?:见|按|如)\s*)((?:\d+|[A-Z])\.\d+(?:\.\d+)?)\s*节",line):
                 cross_references+=1
                 if ref not in sections: errors.append(f"{name}:{n+1}: missing section {ref}")
+            for ref in re.findall(r"附录\s*([A-Z](?:\.\d+)*)",line):
+                if ref not in APPENDICES and ref not in sections:
+                    errors.append(f"{name}:{n+1}: missing appendix or section {ref}")
             image=re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)",line)
             if image:
                 path=THESIS/image[2]
                 if not path.is_file(): errors.append(f"{name}:{n+1}: missing image {image[2]}")
                 following=next((x for x in lines[n+1:] if x.strip()),"")
-                caption=re.match(r"图 (\d+\.\d+)\s",following)
+                caption=re.match(r"图 ((?:\d+|[A-Z])\.\d+)\s",following)
                 if not caption: errors.append(f"{name}:{n+1}: image needs numbered caption")
                 else: figures.append({"number":caption[1],"path":image[2],"file":name})
             # Also collect old separators so a stale prose reference cannot disappear.
             visual_references.extend((kind,number,name,n+1) for kind,number in
-                                     re.findall(r"(图|(?<!代)表)\s*(\d+[.．–—－-]\d+)",line))
+                                     re.findall(r"(图|(?<!代)表)\s*((?:\d+|[A-Z])[.．–—－-]\d+)",line))
             equation_references.extend((number,name,n+1) for number in
-                                       re.findall(r"式\s*（(\d+[.．–—－-]\d+)）",line))
+                                       re.findall(r"式\s*（((?:\d+|[A-Z])[.．–—－-]\d+)）",line))
         prose=re.sub(r"`[^`]*`","",text)
         for group in re.findall(r"\[(\d+(?:\s*[,，–-]\s*\d+)*)\]",prose):
             for part in re.split("[,，]", group):
@@ -139,7 +149,7 @@ def audit():
         ids=[x["number"] for x in entries]
         known[kind]=set(ids)
         if len(known[kind])!=len(ids): errors.append(f"Duplicate {kind} numbers")
-        for chapter,filename in enumerate(CHAPTERS,1):
+        for chapter,filename in units.items():
             actual=[x["number"] for x in entries if x["file"]==filename]
             expected=[f"{chapter}.{n}" for n in range(1,len(actual)+1)]
             if actual!=expected: errors.append(f"Nonconsecutive {kind} in chapter {chapter}: {actual}")
@@ -206,7 +216,7 @@ def audit():
     catalog=json.loads((THESIS.parent/"python_test/figures/catalog.json").read_text())
     if {Path(x["path"]).stem for x in figures}!={x["id"] for x in catalog}:
         errors.append("Manuscript figure paths differ from the figure catalog")
-    report={"passed":not errors,"chapters":len(CHAPTERS),"sections":len(sections),
+    report={"passed":not errors,"chapters":len(CHAPTERS),"appendices":len(APPENDICES),"sections":len(sections),
       "keyword_counts":counts,"numbered_equations":len(equations),"equation_references":len(equation_references),
       "figures":figures,"figure_count":len(figures),"numbered_tables":len(tables),
       "visual_references":len(visual_references),"research_traceability":traceability,"bibliography_entries":len(numbers),

@@ -8,10 +8,11 @@ import re
 ROOT=Path(__file__).resolve().parents[1]
 THESIS=ROOT/"毕业论文初稿"
 CHAPTERS=["第一章_绪论.md","第二章_硬件架构与数字控制实现.md","第三章_上位机软件设计.md","第四章_Agent辅助设计系统.md","第五章_实验设计与验证.md","第六章_总结与展望.md"]
+APPENDICES={"A":"附录A_PDH反射光场与同步解调.md","B":"附录B_板级与光学性能测量方案.md"}
 
 
 DISPLAY_MATH = re.compile(r"\$\$(.*?)\$\$", re.S)
-EQUATION_LABEL = re.compile(r"\\qquad\\text\{\((\d+\.\d+)\)\}")
+EQUATION_LABEL = re.compile(r"\\qquad\\text\{\((\d+\.\d+|[A-Z]-\d+)\)\}")
 
 
 def split_equation(body):
@@ -25,7 +26,8 @@ def split_equation(body):
 
 def generated():
     toc=["# 目录",""]
-    for file in CHAPTERS:
+    body=[*CHAPTERS,"参考文献.md",*APPENDICES.values()]
+    for file in body:
         for line in (THESIS/file).read_text().splitlines():
             if line.startswith("# "):
                 toc += ["## "+line[2:],""]
@@ -33,11 +35,11 @@ def generated():
                 toc.append("- "+line[3:])
             elif line.startswith("### "):
                 toc.append("  - "+line[4:])
-        toc.append("")
-    toc += ["参考文献",""]
+        if toc[-1]:
+            toc.append("")
     contents="\n".join(toc)
-    parts=["摘要.md","目录.md",*CHAPTERS,"参考文献.md"]
-    full="# 基于 FPGA的智能微纳光学控制系统\n\n"+"\n\n".join((contents if p=="目录.md" else (THESIS/p).read_text()).strip() for p in parts)+"\n"
+    parts=["摘要.md","目录.md",*body]
+    full="# 基于 FPGA 的智能微纳光学控制系统\n\n"+"\n\n".join((contents if p=="目录.md" else (THESIS/p).read_text()).strip() for p in parts)+"\n"
     return {"目录.md":contents,"全文.md":full}
 
 
