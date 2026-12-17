@@ -219,11 +219,11 @@
   },
   {
     "id": "agent_gateway",
-    "title": "桌面智能体与外部模型访问光学控制通路的方式",
+    "title": "实验者、智能体与可视化前端协同调整 PDH 稳频通路的过程",
     "cases": [
       "agent_gateway_layout"
     ],
-    "png_sha256": "fe7606b92e800761ab278c6c3776492e0bf423fb6b807dcb138fc179a494d311"
+    "png_sha256": "280517670b11030250b139bf861cea3ba6af458a2ceee9539da3deb175aa31a0"
   },
   {
     "id": "research_roadmap",

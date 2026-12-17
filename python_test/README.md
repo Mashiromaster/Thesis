@@ -176,7 +176,7 @@ python3 -B python_test/plot_results.py --only optical_workflows
 
 ## 智能体通过前端复用已有支路
 
-[图 4.1](figures/agent_reuse.png)和表 4.3 取自[双路扩展记录](reports/agent_reuse.json)。在论文仓库根目录运行以下命令。`dc` 指向含提交 `f2116d4d99a91e940784ed300508ca394c7a79ab` 与 PySide6 环境的 DClocking 仓库。
+[图 4.1](figures/agent_reuse.png)和表 4.2 取自[双路扩展记录](reports/agent_reuse.json)。在论文仓库根目录运行以下命令。`dc` 指向含提交 `f2116d4d99a91e940784ed300508ca394c7a79ab` 与 PySide6 环境的 DClocking 仓库。
 
 ```sh
 dc=/path/to/DClocking
@@ -184,16 +184,28 @@ dc=/path/to/DClocking
 python3 -B python_test/plot_results.py --only agent_reuse
 ```
 
-脚本向 Native 运行时发送第 4.2.1 节的指令。预设程序按既定顺序请求工具，根据前端返回的节点名、端口序号和参数字段调整调用参数。脚本核对原有节点及连线、复合模块的内部路由和两路 PID 的交点设定值，最后在 Qt 画布上模拟实验者补接输出 B。记录以 `<PI交点频率>` 代替每次封装时随机生成的参数标识，便于比较。运行中不访问串口，不调用语言模型。该记录独立于软件测试全集和第 5.6.2 节的离线模型评价。
+脚本向 Native 运行时发送第 4.1 节的双路扩展指令。预设程序按既定顺序请求工具，根据前端返回的节点名、端口序号和参数字段调整调用参数。脚本核对原有节点及连线、复合模块的内部路由和两路 PID 的交点设定值，最后在 Qt 画布上模拟实验者补接输出 B。记录以 `<PI交点频率>` 代替每次封装时随机生成的参数标识，便于比较。运行中不访问串口，不调用语言模型。该记录独立于软件测试全集和第 5.6.2 节的离线模型评价。
 
 ## 第四章的智能体接口检查
 
-[图 4.2](figures/agent_gateway.png)按 DClocking 的 `FPGA_Agent` 分支提交 `4b1c77a84d4e904642195ad7b66ef0aa493562f9` 绘制。[接口检查记录](reports/agent_interfaces.json)保留测试名称、跳过原因、环境版本和测试文件的 SHA-256。以下结果单独统计，与表 5.13 的软件回归、表 5.14 的独立协议请求及离线模型试验各自对应不同的验证条件。
+图 4.2 展示实验者和智能体协同修改 PDH 通路的步骤。配套[设计技能](experiments/pdh-design/SKILL.md)包括可编辑的[光路与控制接线图](experiments/pdh-design/references/pdh-layout.md)和[端口清单](experiments/pdh-design/references/pdh-route.json)。清单用模块用途标识节点，同一份说明可供不同的实例分配使用。
+
+第 5.6.1 节的[离线复现](reports/pdh_replay.json)使用预设程序直接读取清单。以含下述提交的 DClocking 仓库为 `dc`，在论文仓库根目录执行。实测环境为 Python 3.13、PySide6 6.12.0 和 mcp 2.2.0。Python 环境需能加载 Qt 的 offscreen 插件。
+
+```sh
+dc=/path/to/DClocking
+python3 -B python_test/pdh_replay.py "$dc" --output /tmp/pdh_replay.json
+diff -u python_test/reports/pdh_replay.json /tmp/pdh_replay.json
+```
+
+脚本导出固定提交，调用进程内 MCP 客户端和服务端，将请求交给 Qt 主线程执行。第一次创建 10 个基础节点，通过工具连接 11 条内部连线，模拟人工补接 4 条板卡连线。程序读取画布并将连接按用途写入临时文件。第二次读取该文件，反向分配两个累加器。两组均以 4 MHz 参考频率、1 kHz 扫描频率和单位倍率为初始条件，沿三角函数运算器的相位输入确定调节对象，依次调至 6、8、10 MHz，逐次核对画布后等待 1 s 再执行下一步。另在隔离的空白画布上恢复第二组配置，故意沿用第一组的旧实例名。这组反例仅用于验证错选分支时缓存仍可与请求相符。每组结束后立即停止。串口访问被禁用，路由提交被拦截，设参仅更新本地缓存。未启动常驻服务，未调用语言模型，也未测量定时精度。
+
+[图 4.2](figures/agent_gateway.png)与模板复现采用 DClocking 的 `FPGA_Agent` 分支提交 `4b1c77a84d4e904642195ad7b66ef0aa493562f9`。[接口检查记录](reports/agent_interfaces.json)保留测试名称、跳过原因、环境版本和测试文件的 SHA-256。以下结果单独统计，与表 5.13 的软件回归、表 5.14 的独立协议请求及离线模型试验各自对应不同的验证条件。
 
 | 设计环节 | 实现依据与核对内容 |
 | --- | --- |
 | 工具封装 | [工具定义](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/FPGA_Agent/tool_definitions.py)、[参数与权限检查](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/FPGA_Agent/tool_gateway.py)、[画布接口](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/FPGA_Agent/canvas_bridge.py)共同处理按名称调用组合模块的请求。 |
-| 设计技能 | [系统提示](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/FPGA_Agent/prompts/system_prompt.txt)、[PDH 接线范例](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/FPGA_Agent/module_registry.py#L743-L787)和[阅读指南](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/docs/implementations/agent-reading-guide.md)提供搭建规则。第 4.2.1 节的技能示例按双路扩展任务整理。 |
+| 设计技能 | [系统提示](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/FPGA_Agent/prompts/system_prompt.txt)、[PDH 接线范例](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/FPGA_Agent/module_registry.py#L743-L787)和[阅读指南](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/docs/implementations/agent-reading-guide.md)提供搭建规则。第 4.1 节给出双路扩展任务，第 4.2.2 节说明 PDH 接线图的保存与复用。 |
 | 外部模型接入 | [MCP 工具和资源](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/FPGA_Agent/mcp_server.py)与[实时画布权限](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/FPGA_Agent/mcp_live_service.py)分别说明可发现的工具和允许执行的操作。[实时服务测试](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/tests/test_mcp_live_server.py#L114-L174)通过本机 HTTP 调用模拟画布接口。 |
 | 设计循环 | [引擎选择与上下文](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/FPGA_Agent/runtime_agent_core.py)、[运行时](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/FPGA_Agent/harness_runtime.py)与[宿主工具注册](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/FPGA_Agent/harness_host_tools.mjs)说明模型请求、回执和下一轮决策的关系。 |
 

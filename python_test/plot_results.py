@@ -701,6 +701,8 @@ def agent_gateway():
     fig,report=agent_figure()
     report["source_commit"]="4b1c77a84d4e904642195ad7b66ef0aa493562f9"
     report["source_repository"]="https://github.com/hosinonisiki/DClocking"
+    report["evidence"]=["experiments/pdh-design/SKILL.md", "experiments/pdh-design/references/pdh-route.json",
+                        "experiments/pdh-design/references/pdh-layout.md", "reports/pdh_replay.json"]
     report["source_files"]=[
         "FPGA_Agent/runtime_agent_core.py", "FPGA_Agent/harness_runtime.py",
         "FPGA_Agent/harness_host_tools.mjs", "FPGA_Agent/tool_gateway.py",
@@ -709,7 +711,7 @@ def agent_gateway():
         "docs/implementations/agent-reading-guide.md",
     ]
     (ROOT/"reports/agent_gateway_layout.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
-    save(fig,"agent_gateway","桌面智能体与外部模型访问光学控制通路的方式",
+    save(fig,"agent_gateway","实验者、智能体与可视化前端协同调整 PDH 稳频通路的过程",
          ["agent_gateway_layout"],layout=False)
 
 

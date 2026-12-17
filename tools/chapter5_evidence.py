@@ -131,6 +131,48 @@ def optical_checks():
     return shared, counts, trials
 
 
+def pdh_template_check(template_path, diagram_path, replay_path):
+    """Check both allocation orders and the isolated stale-name control by signal role."""
+    template, replay = read(template_path), read(replay_path)
+    flat = read("reports/optical_routes.json")["applications"]["pdh"]["flat"]["edges"]
+    diagram = (EVIDENCE / diagram_path).read_text().split("## FPGA 内部信号与控制")[-1]
+    wiring = re.findall(r'^\s*(\w+)(?:\[[^\]]+\])? +(?:-->|-\.->)(?:\|[^|]+\|)? +(\w+)', diagram, re.M)
+    boundary = {("border_out", 2): "probe", ("border_in", 1): "drive_out", ("border_in", 2): "mod_out"}
+    pairs = [(boundary.get((a, i), a), boundary.get((b, j), b))
+             for a, i, b, j in template["connections"] + template["board"]]
+    require("S1", sorted(wiring) == sorted(pairs), "PDH diagram disagrees with the role-based route")
+    frequencies = [6_000_000, 8_000_000, 10_000_000]
+    initial = {"reference": 4_000_000, "scan": 1_000}
+    require("S1", replay["source_commit"] == AGENT_INTERFACES and replay["reloaded_saved_route"]
+            and replay["template_sha256"] == hashlib.sha256((EVIDENCE / template_path).read_bytes()).hexdigest()
+            and template["sweep"] == {"target": "reference", "ratio": 1, "interval_s": 1,
+                                      "initial_hz": initial, "frequencies_hz": frequencies}
+            and replay["interval_s"] == 1 and len(replay["cases"]) == 2
+            and replay["cases"][0]["edges"] == flat, "PDH template or baseline changed")
+    for trace, reference, scan in zip(replay["cases"], ("ACCM", "ACC2"), ("ACC2", "ACCM"), strict=True):
+        names = trace["roles"]
+        edges = sorted([[names.get(a, a), i, names.get(b, b), j]
+                        for a, i, b, j in template["connections"] + template["board"]])
+        require("S1", names["reference"] == trace["target"] == reference and names["scan"] == scan
+                and set(names) == set(template["nodes"]) and len(set(names.values())) == 10
+                and trace["edges"] == edges and len(edges) == 15
+                and [reference, 0, "TRIG", 0] in edges and ["PDHS", 2, scan, 3] in edges
+                and trace["calls"]["connect_modules"] == 11 and trace["serial_attempts"] == 0
+                and trace["initial_hz"] == initial
+                and trace["steps"] == [{"requested_hz": f, "cached_hz": f, "effect": "local_staged",
+                                        "reference_hz": f, "scan_hz": initial["scan"]}
+                                      for f in frequencies], "PDH replay changed target, routing or cached frequency")
+    control, swapped = replay["stale_name_control"], replay["cases"][1]
+    require("S1", all(control[k] == swapped[k] for k in ("initial_hz", "roles", "edges", "calls", "serial_attempts"))
+            and control["target"] == swapped["roles"]["scan"] == replay["cases"][0]["target"]
+            and control["steps"] == [{"requested_hz": f, "cached_hz": f, "effect": "local_staged",
+                                      "reference_hz": initial["reference"], "scan_hz": f}
+                                     for f in frequencies], "PDH stale-name control no longer isolates target selection")
+    return {"reference_instances": [c["target"] for c in replay["cases"]], "edges_per_case": 15,
+            "initial_hz": initial, "stale_name_modified_role": "scan",
+            "reference_cache_hz": frequencies, "wait_s": replay["interval_s"], "scope": replay["scope"]}
+
+
 def audit():
     entries = []
 
@@ -333,12 +375,17 @@ def audit():
                 len(set(recorded["passed"])) == len(recorded["passed"]) == passed and
                 set(recorded["passed"]).isdisjoint(recorded["skipped"]),
                 f"Separate {group} interface checks differ from the recorded run")
+    template_path = "experiments/pdh-design/references/pdh-route.json"
+    diagram_path = "experiments/pdh-design/references/pdh-layout.md"
+    pdh_trace = "reports/pdh_replay.json"
     add("S1", "RQ3", ["3.2", "4.1", "4.2", "4.3", "4.4"], ["5.6.1", "5.6.2", "5.6.3"],
         [software_path, "agent_offline_eval/tasks.json", archive+"manifest.json",
          archive+"trials.jsonl.gz", "reports/agent_offline_eval.json", "agent_reuse.py", "frontend_reuse.py",
          "agent_offline_eval/host.py", reuse_trace, *route_files, "agent_offline_eval/local.py",
-         "optical_completion.py", "reports/optical_completion.json", interface_path],
+         "optical_completion.py", "reports/optical_completion.json", interface_path,
+         "experiments/pdh-design/SKILL.md", template_path, diagram_path, "pdh_replay.py", pdh_trace],
         {"two_input_selection": completions, "integration_passed": suite["passed"], "upstream_total": software["total"],
+         "scripted_pdh_replay": pdh_template_check(template_path, diagram_path, pdh_trace),
          "separate_interface_checks": {"commit": AGENT_INTERFACES,
                                        "tool_checks_passed": len(groups_checked["tools"]["passed"]),
                                        "tool_checks_skipped": len(groups_checked["tools"]["skipped"]),
@@ -350,7 +397,7 @@ def audit():
          "offline_negative_controls_rejected": groups["negative_control"]["attempted"],
          "offline_model_trials": {group: {key: groups[group][key] for key in ("passed", "attempted")}
                                   for group in MODEL_GROUPS}},
-        "区分受控运行时集成与指定小模型离线实测；未测生产引擎的模型表现、人机效率或实机。")
+        "PDH 模板复用与分步调频由预设程序执行，仅检查离线画布。模型选择单独计分，未测人机效率或实机。")
 
     mcp_path = LATEST+"mcp_stdio.json"
     mcp = read(mcp_path)

@@ -1,0 +1,435 @@
+{
+  "source_commit": "4b1c77a84d4e904642195ad7b66ef0aa493562f9",
+  "reloaded_saved_route": true,
+  "template_sha256": "7af9222a8623d3af06647eba38b6756a96aadb994cb46b288f0a0d615c3a3613",
+  "scope": "scripted in-process MCP, disconnected Qt, local cache only",
+  "interval_s": 1,
+  "cases": [
+    {
+      "roles": {
+        "reference": "ACCM",
+        "scan": "ACC2",
+        "oscillator": "TRIG",
+        "demod": "MIXR",
+        "error_filter": "FIRF",
+        "power_filter": "FIR2",
+        "feedback": "PIDC",
+        "combine": "LTRN",
+        "drive": "SCLR",
+        "capture": "PDHS"
+      },
+      "edges": [
+        [
+          "ACC2",
+          0,
+          "LTRN",
+          1
+        ],
+        [
+          "ACC2",
+          0,
+          "PDHS",
+          1
+        ],
+        [
+          "ACCM",
+          0,
+          "TRIG",
+          0
+        ],
+        [
+          "FIR2",
+          0,
+          "PDHS",
+          0
+        ],
+        [
+          "FIRF",
+          0,
+          "PIDC",
+          1
+        ],
+        [
+          "LTRN",
+          0,
+          "SCLR",
+          0
+        ],
+        [
+          "MIXR",
+          0,
+          "FIRF",
+          0
+        ],
+        [
+          "PDHS",
+          0,
+          "PIDC",
+          0
+        ],
+        [
+          "PDHS",
+          2,
+          "ACC2",
+          3
+        ],
+        [
+          "PIDC",
+          0,
+          "LTRN",
+          0
+        ],
+        [
+          "SCLR",
+          0,
+          "border_in",
+          1
+        ],
+        [
+          "TRIG",
+          0,
+          "MIXR",
+          0
+        ],
+        [
+          "TRIG",
+          0,
+          "border_in",
+          2
+        ],
+        [
+          "border_out",
+          2,
+          "FIR2",
+          0
+        ],
+        [
+          "border_out",
+          2,
+          "MIXR",
+          1
+        ]
+      ],
+      "target": "ACCM",
+      "initial_hz": {
+        "reference": 4000000,
+        "scan": 1000
+      },
+      "steps": [
+        {
+          "requested_hz": 6000000,
+          "cached_hz": 6000000,
+          "effect": "local_staged",
+          "reference_hz": 6000000,
+          "scan_hz": 1000
+        },
+        {
+          "requested_hz": 8000000,
+          "cached_hz": 8000000,
+          "effect": "local_staged",
+          "reference_hz": 8000000,
+          "scan_hz": 1000
+        },
+        {
+          "requested_hz": 10000000,
+          "cached_hz": 10000000,
+          "effect": "local_staged",
+          "reference_hz": 10000000,
+          "scan_hz": 1000
+        }
+      ],
+      "calls": {
+        "create_module": 10,
+        "connect_modules": 11,
+        "list_connections": 5,
+        "set_parameter": 5,
+        "get_node_params": 6
+      },
+      "serial_attempts": 0
+    },
+    {
+      "roles": {
+        "scan": "ACCM",
+        "reference": "ACC2",
+        "oscillator": "TRIG",
+        "demod": "MIXR",
+        "error_filter": "FIRF",
+        "power_filter": "FIR2",
+        "feedback": "PIDC",
+        "combine": "LTRN",
+        "drive": "SCLR",
+        "capture": "PDHS"
+      },
+      "edges": [
+        [
+          "ACC2",
+          0,
+          "TRIG",
+          0
+        ],
+        [
+          "ACCM",
+          0,
+          "LTRN",
+          1
+        ],
+        [
+          "ACCM",
+          0,
+          "PDHS",
+          1
+        ],
+        [
+          "FIR2",
+          0,
+          "PDHS",
+          0
+        ],
+        [
+          "FIRF",
+          0,
+          "PIDC",
+          1
+        ],
+        [
+          "LTRN",
+          0,
+          "SCLR",
+          0
+        ],
+        [
+          "MIXR",
+          0,
+          "FIRF",
+          0
+        ],
+        [
+          "PDHS",
+          0,
+          "PIDC",
+          0
+        ],
+        [
+          "PDHS",
+          2,
+          "ACCM",
+          3
+        ],
+        [
+          "PIDC",
+          0,
+          "LTRN",
+          0
+        ],
+        [
+          "SCLR",
+          0,
+          "border_in",
+          1
+        ],
+        [
+          "TRIG",
+          0,
+          "MIXR",
+          0
+        ],
+        [
+          "TRIG",
+          0,
+          "border_in",
+          2
+        ],
+        [
+          "border_out",
+          2,
+          "FIR2",
+          0
+        ],
+        [
+          "border_out",
+          2,
+          "MIXR",
+          1
+        ]
+      ],
+      "target": "ACC2",
+      "initial_hz": {
+        "reference": 4000000,
+        "scan": 1000
+      },
+      "steps": [
+        {
+          "requested_hz": 6000000,
+          "cached_hz": 6000000,
+          "effect": "local_staged",
+          "reference_hz": 6000000,
+          "scan_hz": 1000
+        },
+        {
+          "requested_hz": 8000000,
+          "cached_hz": 8000000,
+          "effect": "local_staged",
+          "reference_hz": 8000000,
+          "scan_hz": 1000
+        },
+        {
+          "requested_hz": 10000000,
+          "cached_hz": 10000000,
+          "effect": "local_staged",
+          "reference_hz": 10000000,
+          "scan_hz": 1000
+        }
+      ],
+      "calls": {
+        "create_module": 10,
+        "connect_modules": 11,
+        "list_connections": 5,
+        "set_parameter": 5,
+        "get_node_params": 6
+      },
+      "serial_attempts": 0
+    }
+  ],
+  "stale_name_control": {
+    "roles": {
+      "scan": "ACCM",
+      "reference": "ACC2",
+      "oscillator": "TRIG",
+      "demod": "MIXR",
+      "error_filter": "FIRF",
+      "power_filter": "FIR2",
+      "feedback": "PIDC",
+      "combine": "LTRN",
+      "drive": "SCLR",
+      "capture": "PDHS"
+    },
+    "edges": [
+      [
+        "ACC2",
+        0,
+        "TRIG",
+        0
+      ],
+      [
+        "ACCM",
+        0,
+        "LTRN",
+        1
+      ],
+      [
+        "ACCM",
+        0,
+        "PDHS",
+        1
+      ],
+      [
+        "FIR2",
+        0,
+        "PDHS",
+        0
+      ],
+      [
+        "FIRF",
+        0,
+        "PIDC",
+        1
+      ],
+      [
+        "LTRN",
+        0,
+        "SCLR",
+        0
+      ],
+      [
+        "MIXR",
+        0,
+        "FIRF",
+        0
+      ],
+      [
+        "PDHS",
+        0,
+        "PIDC",
+        0
+      ],
+      [
+        "PDHS",
+        2,
+        "ACCM",
+        3
+      ],
+      [
+        "PIDC",
+        0,
+        "LTRN",
+        0
+      ],
+      [
+        "SCLR",
+        0,
+        "border_in",
+        1
+      ],
+      [
+        "TRIG",
+        0,
+        "MIXR",
+        0
+      ],
+      [
+        "TRIG",
+        0,
+        "border_in",
+        2
+      ],
+      [
+        "border_out",
+        2,
+        "FIR2",
+        0
+      ],
+      [
+        "border_out",
+        2,
+        "MIXR",
+        1
+      ]
+    ],
+    "target": "ACCM",
+    "initial_hz": {
+      "reference": 4000000,
+      "scan": 1000
+    },
+    "steps": [
+      {
+        "requested_hz": 6000000,
+        "cached_hz": 6000000,
+        "effect": "local_staged",
+        "reference_hz": 4000000,
+        "scan_hz": 6000000
+      },
+      {
+        "requested_hz": 8000000,
+        "cached_hz": 8000000,
+        "effect": "local_staged",
+        "reference_hz": 4000000,
+        "scan_hz": 8000000
+      },
+      {
+        "requested_hz": 10000000,
+        "cached_hz": 10000000,
+        "effect": "local_staged",
+        "reference_hz": 4000000,
+        "scan_hz": 10000000
+      }
+    ],
+    "calls": {
+      "create_module": 10,
+      "connect_modules": 11,
+      "list_connections": 5,
+      "set_parameter": 5,
+      "get_node_params": 6
+    },
+    "serial_attempts": 0
+  }
+}

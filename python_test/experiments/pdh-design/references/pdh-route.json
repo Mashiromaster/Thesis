@@ -1,0 +1,40 @@
+{
+  "nodes": {
+    "reference": "累加器",
+    "scan": "累加器",
+    "oscillator": "三角函数运算器",
+    "demod": "混频器",
+    "error_filter": "FIR滤波器",
+    "power_filter": "FIR滤波器",
+    "feedback": "PID控制器",
+    "combine": "线性变换器",
+    "drive": "线性缩放器",
+    "capture": "PDH状态机"
+  },
+  "connections": [
+    ["reference", 0, "oscillator", 0],
+    ["oscillator", 0, "demod", 0],
+    ["demod", 0, "error_filter", 0],
+    ["error_filter", 0, "feedback", 1],
+    ["power_filter", 0, "capture", 0],
+    ["feedback", 0, "combine", 0],
+    ["scan", 0, "combine", 1],
+    ["combine", 0, "drive", 0],
+    ["scan", 0, "capture", 1],
+    ["capture", 0, "feedback", 0],
+    ["capture", 2, "scan", 3]
+  ],
+  "board": [
+    ["border_out", 2, "demod", 1],
+    ["border_out", 2, "power_filter", 0],
+    ["drive", 0, "border_in", 1],
+    ["oscillator", 0, "border_in", 2]
+  ],
+  "sweep": {
+    "target": "reference",
+    "ratio": 1,
+    "initial_hz": {"reference": 4000000, "scan": 1000},
+    "interval_s": 1,
+    "frequencies_hz": [6000000, 8000000, 10000000]
+  }
+}

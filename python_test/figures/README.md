@@ -178,9 +178,9 @@
 
 对应依据：[system_architecture](../reports/system_architecture.json)、[system_architecture_layout](../reports/system_architecture_layout.json)
 
-## 桌面智能体与外部模型访问光学控制通路的方式
+## 实验者、智能体与可视化前端协同调整 PDH 稳频通路的过程
 
-![桌面智能体与外部模型访问光学控制通路的方式](agent_gateway.png)
+![实验者、智能体与可视化前端协同调整 PDH 稳频通路的过程](agent_gateway.png)
 
 [PNG](agent_gateway.png) · [SVG](agent_gateway.svg) · [PDF](agent_gateway.pdf)
 

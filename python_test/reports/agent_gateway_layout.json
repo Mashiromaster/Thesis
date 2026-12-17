@@ -1,7 +1,7 @@
 {
   "passed": true,
   "print_width_mm": 156,
-  "print_height_mm": 124.8,
+  "print_height_mm": 110.175,
   "minimum_font_pt": 8.0,
   "caption_location": "Numbered caption in manuscript below image; no global title inside artwork.",
   "chapter_labels": "omitted consistently",
@@ -14,203 +14,124 @@
     "orthogonal_connectors": true
   },
   "nodes": {
-    "skill": {
+    "goal": {
       "bounds": [
-        3,
-        101,
-        37,
-        15
-      ],
-      "text": "设计技能（Skill）\n搭建规则与示例"
-    },
-    "model": {
-      "bounds": [
-        48,
-        101,
-        37,
-        15
-      ],
-      "text": "语言模型\n选择下一步操作"
-    },
-    "runtime": {
-      "bounds": [
-        3,
-        74,
-        82,
-        16
-      ],
-      "text": "DeepSeek Harness 或原生引擎\n依据任务和工具回执组织推理与行动（ReAct）"
-    },
-    "approval": {
-      "bounds": [
-        3,
-        44,
-        27,
-        16
-      ],
-      "text": "实验者\n逐次批准"
-    },
-    "gateway": {
-      "bounds": [
-        41,
-        44,
+        2,
+        84,
         44,
         16
       ],
-      "text": "桌面工具网关\n核对参数与操作权限"
+      "text": "沿用 PDH 稳频通路\n改变参考频率，保留扫描"
     },
-    "client": {
+    "read": {
       "bounds": [
-        93,
-        101,
-        64,
-        15
-      ],
-      "text": "外部应用与语言模型\nMCP 客户端"
-    },
-    "catalog": {
-      "bounds": [
-        93,
-        74,
-        29,
-        16
-      ],
-      "text": "独立 MCP 服务\n只读查询与校验"
-    },
-    "live": {
-      "bounds": [
-        128,
-        74,
-        29,
-        16
-      ],
-      "text": "实时 MCP 服务\n访问当前画布"
-    },
-    "plans": {
-      "bounds": [
-        93,
+        58,
+        84,
         44,
-        29,
         16
       ],
-      "text": "资料与模块规格\n候选通路检查"
-    },
-    "permission": {
-      "bounds": [
-        128,
-        44,
-        29,
-        16
-      ],
-      "text": "默认只读\n单独开启写权限"
+      "text": "读取搭建说明和接线图\n查找参考相位的来源"
     },
     "canvas": {
       "bounds": [
-        3,
-        22,
-        154,
-        12
+        114,
+        84,
+        44,
+        16
       ],
-      "text": "可视化前端（Qt 主线程）　　调用复合模块、连接端口、设置参数与查询状态"
+      "text": "查询当前画布\n返回实例、连线和参数"
     },
-    "fpga": {
+    "binding": {
       "bounds": [
-        3,
-        2,
-        154,
-        11
+        114,
+        57,
+        44,
+        16
       ],
-      "text": "FPGA　　按已配置的信号与控制通路逐拍运算"
+      "text": "三角函数运算器接 ACC2\n扫描偏置由 ACCM 提供"
+    },
+    "plan": {
+      "bounds": [
+        58,
+        57,
+        44,
+        16
+      ],
+      "text": "选定参考累加器 ACC2\n核对相位端口和倍率"
+    },
+    "review": {
+      "bounds": [
+        2,
+        57,
+        44,
+        16
+      ],
+      "text": "确认调频范围\n核对需保留的连接"
+    },
+    "request": {
+      "bounds": [
+        58,
+        30,
+        44,
+        16
+      ],
+      "text": "调用设参工具\n指定 ACC2 和目标频率"
+    },
+    "write": {
+      "bounds": [
+        114,
+        30,
+        44,
+        16
+      ],
+      "text": "检查权限与参数\n更新离线画布"
+    },
+    "result": {
+      "bounds": [
+        114,
+        3,
+        44,
+        16
+      ],
+      "text": "返回更新后的频率设定\n和当前端口连接"
+    },
+    "check": {
+      "bounds": [
+        58,
+        3,
+        44,
+        16
+      ],
+      "text": "核对参考频率\n检查扫描支路是否保持"
+    },
+    "report": {
+      "bounds": [
+        2,
+        3,
+        44,
+        16
+      ],
+      "text": "查看逐次设定结果\n确认完成或处理差异"
     }
   },
   "connections": [
     {
       "source": [
-        "skill",
-        "bottom"
-      ],
-      "target": [
-        "runtime",
-        "top",
-        0.22560975609756098
-      ],
-      "points": [
-        [
-          21.5,
-          101
-        ],
-        [
-          21.5,
-          90
-        ]
-      ],
-      "dashed": false,
-      "both_directions": false
-    },
-    {
-      "source": [
-        "model",
-        "bottom"
-      ],
-      "target": [
-        "runtime",
-        "top",
-        0.774390243902439
-      ],
-      "points": [
-        [
-          66.5,
-          101
-        ],
-        [
-          66.5,
-          90
-        ]
-      ],
-      "dashed": false,
-      "both_directions": true
-    },
-    {
-      "source": [
-        "approval",
+        "goal",
         "right"
       ],
       "target": [
-        "gateway",
+        "read",
         "left"
       ],
       "points": [
         [
-          30,
-          52.0
+          46,
+          92.0
         ],
         [
-          41,
-          52.0
-        ]
-      ],
-      "dashed": false,
-      "both_directions": true
-    },
-    {
-      "source": [
-        "runtime",
-        "bottom",
-        0.5609756097560976
-      ],
-      "target": [
-        "gateway",
-        "top",
-        0.18181818181818182
-      ],
-      "points": [
-        [
-          49.00000000000001,
-          74
-        ],
-        [
-          49.0,
-          60
+          58,
+          92.0
         ]
       ],
       "dashed": false,
@@ -218,23 +139,21 @@
     },
     {
       "source": [
-        "gateway",
-        "top",
-        0.8181818181818182
+        "read",
+        "right"
       ],
       "target": [
-        "runtime",
-        "bottom",
-        0.9024390243902439
+        "canvas",
+        "left"
       ],
       "points": [
         [
-          77.0,
-          60
+          102,
+          92.0
         ],
         [
-          77.0,
-          74
+          114,
+          92.0
         ]
       ],
       "dashed": false,
@@ -242,159 +161,21 @@
     },
     {
       "source": [
-        "client",
-        "bottom",
-        0.2265625
-      ],
-      "target": [
-        "catalog",
-        "top"
-      ],
-      "points": [
-        [
-          107.5,
-          101
-        ],
-        [
-          107.5,
-          90
-        ]
-      ],
-      "dashed": false,
-      "both_directions": true
-    },
-    {
-      "source": [
-        "client",
-        "bottom",
-        0.7734375
-      ],
-      "target": [
-        "live",
-        "top"
-      ],
-      "points": [
-        [
-          142.5,
-          101
-        ],
-        [
-          142.5,
-          90
-        ]
-      ],
-      "dashed": false,
-      "both_directions": true
-    },
-    {
-      "source": [
-        "catalog",
-        "bottom"
-      ],
-      "target": [
-        "plans",
-        "top"
-      ],
-      "points": [
-        [
-          107.5,
-          74
-        ],
-        [
-          107.5,
-          60
-        ]
-      ],
-      "dashed": false,
-      "both_directions": true
-    },
-    {
-      "source": [
-        "live",
-        "bottom"
-      ],
-      "target": [
-        "permission",
-        "top"
-      ],
-      "points": [
-        [
-          142.5,
-          74
-        ],
-        [
-          142.5,
-          60
-        ]
-      ],
-      "dashed": false,
-      "both_directions": true
-    },
-    {
-      "source": [
-        "gateway",
-        "bottom"
-      ],
-      "target": [
         "canvas",
-        "top",
-        0.38961038961038963
-      ],
-      "points": [
-        [
-          63.0,
-          44
-        ],
-        [
-          63.0,
-          34
-        ]
-      ],
-      "dashed": false,
-      "both_directions": true
-    },
-    {
-      "source": [
-        "permission",
         "bottom"
       ],
       "target": [
-        "canvas",
-        "top",
-        0.9058441558441559
+        "binding",
+        "top"
       ],
       "points": [
         [
-          142.5,
-          44
+          136.0,
+          84
         ],
         [
-          142.5,
-          34
-        ]
-      ],
-      "dashed": false,
-      "both_directions": true
-    },
-    {
-      "source": [
-        "canvas",
-        "bottom",
-        0.35
-      ],
-      "target": [
-        "fpga",
-        "top",
-        0.35
-      ],
-      "points": [
-        [
-          56.9,
-          22
-        ],
-        [
-          56.9,
-          13
+          136.0,
+          73
         ]
       ],
       "dashed": false,
@@ -402,31 +183,193 @@
     },
     {
       "source": [
-        "fpga",
-        "top",
-        0.65
+        "binding",
+        "left"
       ],
       "target": [
-        "canvas",
-        "bottom",
-        0.65
+        "plan",
+        "right"
       ],
       "points": [
         [
-          103.10000000000001,
-          13
+          114,
+          65.0
         ],
         [
-          103.10000000000001,
-          22
+          102,
+          65.0
         ]
       ],
       "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "plan",
+        "left"
+      ],
+      "target": [
+        "review",
+        "right"
+      ],
+      "points": [
+        [
+          58,
+          65.0
+        ],
+        [
+          46,
+          65.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "review",
+        "bottom"
+      ],
+      "target": [
+        "request",
+        "left"
+      ],
+      "points": [
+        [
+          24.0,
+          57
+        ],
+        [
+          24,
+          38
+        ],
+        [
+          58,
+          38.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "request",
+        "right"
+      ],
+      "target": [
+        "write",
+        "left"
+      ],
+      "points": [
+        [
+          102,
+          38.0
+        ],
+        [
+          114,
+          38.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "write",
+        "bottom"
+      ],
+      "target": [
+        "result",
+        "top"
+      ],
+      "points": [
+        [
+          136.0,
+          30
+        ],
+        [
+          136.0,
+          19
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "result",
+        "left"
+      ],
+      "target": [
+        "check",
+        "right"
+      ],
+      "points": [
+        [
+          114,
+          11.0
+        ],
+        [
+          102,
+          11.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "check",
+        "left"
+      ],
+      "target": [
+        "report",
+        "right"
+      ],
+      "points": [
+        [
+          58,
+          11.0
+        ],
+        [
+          46,
+          11.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "check",
+        "top"
+      ],
+      "target": [
+        "request",
+        "bottom"
+      ],
+      "points": [
+        [
+          80.0,
+          19
+        ],
+        [
+          80.0,
+          30
+        ]
+      ],
+      "dashed": true,
       "both_directions": false
     }
   ],
   "source_commit": "4b1c77a84d4e904642195ad7b66ef0aa493562f9",
   "source_repository": "https://github.com/hosinonisiki/DClocking",
+  "evidence": [
+    "experiments/pdh-design/SKILL.md",
+    "experiments/pdh-design/references/pdh-route.json",
+    "experiments/pdh-design/references/pdh-layout.md",
+    "reports/pdh_replay.json"
+  ],
   "source_files": [
     "FPGA_Agent/runtime_agent_core.py",
     "FPGA_Agent/harness_runtime.py",

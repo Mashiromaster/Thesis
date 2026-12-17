@@ -385,46 +385,38 @@ def agent_reuse_figure():
 
 
 def agent_figure():
-    """Separate the desktop per-call gateway from the live MCP write policy."""
-    d = Diagram(128)
-    d.text(44, 123, "(a) 桌面智能体", size=9.1)
-    d.text(125, 123, "(b) 外部智能体", size=9.1)
-    d.box("skill", 3, 101, 37, 15, "设计技能（Skill）\n搭建规则与示例", PALE_ORANGE, ORANGE)
-    d.box("model", 48, 101, 37, 15, "语言模型\n选择下一步操作", PALE_ORANGE, ORANGE)
-    d.box("runtime", 3, 74, 82, 16,
-          "DeepSeek Harness 或原生引擎\n依据任务和工具回执组织推理与行动（ReAct）",
-          PALE_ORANGE, ORANGE, size=8.2)
-    d.edge(("skill", "bottom"), ("runtime", "top", 18.5/82), color=ORANGE)
-    d.edge(("model", "bottom"), ("runtime", "top", 63.5/82), color=ORANGE, both=True)
-    d.box("approval", 3, 44, 27, 16, "实验者\n逐次批准", border=BLUE)
-    d.box("gateway", 41, 44, 44, 16, "桌面工具网关\n核对参数与操作权限", PALE_BLUE, BLUE)
-    d.edge(("approval", "right"), ("gateway", "left"), color=BLUE, both=True)
-    d.edge(("runtime", "bottom", 46/82), ("gateway", "top", 8/44),
-           label="工具请求", label_at=(40, 67), color=BLUE)
-    d.edge(("gateway", "top", 36/44), ("runtime", "bottom", 74/82),
-           label="执行回执", label_at=(68, 67), color=BLUE)
+    """Follow one edit from the experimenter's request to the verified canvas."""
+    d = Diagram(113)
+    for x, label, color in ((24, "实验者", BLUE), (80, "智能体", ORANGE), (136, "可视化前端", GREEN)):
+        d.text(x, 108, label, color=color, size=9.6)
 
-    d.box("client", 93, 101, 64, 15, "外部应用与语言模型\nMCP 客户端", PALE_ORANGE, ORANGE)
-    d.box("catalog", 93, 74, 29, 16, "独立 MCP 服务\n只读查询与校验", PALE_BLUE, BLUE, size=8.1)
-    d.box("live", 128, 74, 29, 16, "实时 MCP 服务\n访问当前画布", PALE_BLUE, BLUE, size=8.1)
-    d.edge(("client", "bottom", 14.5/64), ("catalog", "top"), color=BLUE, both=True)
-    d.edge(("client", "bottom", 49.5/64), ("live", "top"), color=BLUE, both=True)
-    d.box("plans", 93, 44, 29, 16, "资料与模块规格\n候选通路检查", border=BLUE, size=8.1)
-    d.box("permission", 128, 44, 29, 16, "默认只读\n单独开启写权限", border=BLUE, size=8.1)
-    d.edge(("catalog", "bottom"), ("plans", "top"), color=BLUE, both=True)
-    d.edge(("live", "bottom"), ("permission", "top"), color=BLUE, both=True)
+    d.box("goal", 2, 84, 44, 16, "沿用 PDH 稳频通路\n改变参考频率，保留扫描", PALE_BLUE, BLUE)
+    d.box("read", 58, 84, 44, 16, "读取搭建说明和接线图\n查找参考相位的来源", PALE_ORANGE, ORANGE)
+    d.box("canvas", 114, 84, 44, 16, "查询当前画布\n返回实例、连线和参数", PALE_GREEN, GREEN)
+    d.edge(("goal", "right"), ("read", "left"), color=BLUE)
+    d.edge(("read", "right"), ("canvas", "left"), color=ORANGE)
 
-    d.box("canvas", 3, 22, 154, 12,
-          "可视化前端（Qt 主线程）　　调用复合模块、连接端口、设置参数与查询状态", PALE_GREEN, GREEN)
-    for node, x in (("gateway", 63), ("permission", 142.5)):
-        d.edge((node, "bottom"), ("canvas", "top", (x-3)/154), color=GREEN, both=True)
-    d.box("fpga", 3, 2, 154, 11, "FPGA　　按已配置的信号与控制通路逐拍运算", border=GREEN)
-    d.edge(("canvas", "bottom", .35), ("fpga", "top", .35), color=GREEN,
-           label="连接与参数", label_at=(47, 17.5))
-    d.edge(("fpga", "top", .65), ("canvas", "bottom", .65), color=GREEN,
-           label="配置与状态读回", label_at=(118, 17.5))
+    d.box("binding", 114, 57, 44, 16, "三角函数运算器接 ACC2\n扫描偏置由 ACCM 提供", border=GREEN, size=8.3)
+    d.box("plan", 58, 57, 44, 16, "选定参考累加器 ACC2\n核对相位端口和倍率", border=ORANGE)
+    d.box("review", 2, 57, 44, 16, "确认调频范围\n核对需保留的连接", border=BLUE)
+    d.edge(("canvas", "bottom"), ("binding", "top"), color=GREEN)
+    d.edge(("binding", "left"), ("plan", "right"), color=GREEN)
+    d.edge(("plan", "left"), ("review", "right"), color=ORANGE)
+
+    d.box("request", 58, 30, 44, 16, "调用设参工具\n指定 ACC2 和目标频率", PALE_ORANGE, ORANGE)
+    d.box("write", 114, 30, 44, 16, "检查权限与参数\n更新离线画布", PALE_GREEN, GREEN)
+    d.edge(("review", "bottom"), ("request", "left"), via=((24, 38),), color=BLUE)
+    d.edge(("request", "right"), ("write", "left"), color=ORANGE)
+
+    d.box("result", 114, 3, 44, 16, "返回更新后的频率设定\n和当前端口连接", border=GREEN)
+    d.box("check", 58, 3, 44, 16, "核对参考频率\n检查扫描支路是否保持", border=ORANGE)
+    d.box("report", 2, 3, 44, 16, "查看逐次设定结果\n确认完成或处理差异", PALE_BLUE, BLUE)
+    d.edge(("write", "bottom"), ("result", "top"), color=GREEN)
+    d.edge(("result", "left"), ("check", "right"), color=GREEN)
+    d.edge(("check", "left"), ("report", "right"), color=ORANGE)
+    d.edge(("check", "top"), ("request", "bottom"), color=ORANGE, dashed=True,
+           label="核对通过后等候下一频点", label_at=(59, 24.5))
     return d.fig, d.check()
-
 
 def pdh_figure():
     d = Diagram(122)

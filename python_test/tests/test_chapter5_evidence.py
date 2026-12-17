@@ -27,6 +27,28 @@ class Chapter5Evidence(unittest.TestCase):
                          {"实现时序及资源", "板级", "光学闭环", "人机任务与新 RTL"})
         self.assertTrue(all(row["status"] == "not_measured_here" for row in report["unmeasured"]))
 
+    def test_pdh_replay_cannot_reuse_stale_instance_or_claim_hardware_readback(self):
+        read = ledger.read
+
+        def changed(path):
+            content = read(path)
+            if path == "reports/pdh_replay.json":
+                case = content["cases"][1]
+                if error == "target":
+                    case["target"] = case["roles"]["scan"]
+                elif error == "routing":
+                    case["edges"][0][1] += 1
+                elif error == "control":
+                    content["stale_name_control"]["steps"] = case["steps"]
+                else:
+                    case["steps"][1]["effect"] = "hardware_verified"
+            return content
+
+        for error in ("target", "routing", "effect", "control"):
+            with self.subTest(error=error), patch.object(ledger, "read", side_effect=changed):
+                with self.assertRaisesRegex(ValueError, "S1: PDH (replay|stale-name)"):
+                    ledger.audit()
+
     def test_live_mcp_requires_both_permission_settings_even_when_total_is_unchanged(self):
         read = ledger.read
 
