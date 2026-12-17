@@ -17,6 +17,7 @@ from python_test.agent_offline_eval.judge import MODEL_GROUPS, verify_report
 EVIDENCE = ROOT / "python_test"
 REPORT = EVIDENCE / "reports/chapter5_evidence.json"
 PINNED = "f2116d4d99a91e940784ed300508ca394c7a79ab"
+AGENT_INTERFACES = "4b1c77a84d4e904642195ad7b66ef0aa493562f9"
 LEGACY = "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c"
 LATEST = "latest_revision/results/"
 CHAPTER = ROOT / "毕业论文初稿/第五章_实验设计与验证.md"
@@ -318,12 +319,30 @@ def audit():
             [round(value, 3) for value in edit["pi_hz"]] == [303.564, 1000] and
             edit["staged_routes"] == [[5, 20], [21, 24], [22, 19], [24, 21], [27, 15], [38, 23]] and
             edit["output_b_via_qt"] == [18, 57], "Scripted branch reuse differs from Chapter 4")
-    add("S1", "RQ3", ["3.2", "4.2", "4.3", "4.4"], ["5.6.1", "5.6.2", "5.6.3"],
+    interface_path = "reports/agent_interfaces.json"
+    interfaces = read(interface_path)
+    groups_checked = interfaces["groups"]
+    require("S1", interfaces["source_commit"] == AGENT_INTERFACES ==
+            read("reports/agent_gateway_layout.json")["source_commit"] and
+            not interfaces["hardware_tested"] and not interfaces["model_inference"],
+            "Figure 4.2 and the supplementary interface checks must share the same source and scope")
+    for group, passed, skipped in (("tools", 44, 1), ("harness", 19, 0), ("mcp", 33, 0)):
+        recorded = groups_checked[group]
+        require("S2" if group == "mcp" else "S1",
+                recorded["total"] == passed + skipped and len(recorded["skipped"]) == skipped and
+                len(set(recorded["passed"])) == len(recorded["passed"]) == passed and
+                set(recorded["passed"]).isdisjoint(recorded["skipped"]),
+                f"Separate {group} interface checks differ from the recorded run")
+    add("S1", "RQ3", ["3.2", "4.1", "4.2", "4.3", "4.4"], ["5.6.1", "5.6.2", "5.6.3"],
         [software_path, "agent_offline_eval/tasks.json", archive+"manifest.json",
          archive+"trials.jsonl.gz", "reports/agent_offline_eval.json", "agent_reuse.py", "frontend_reuse.py",
          "agent_offline_eval/host.py", reuse_trace, *route_files, "agent_offline_eval/local.py",
-         "optical_completion.py", "reports/optical_completion.json"],
+         "optical_completion.py", "reports/optical_completion.json", interface_path],
         {"two_input_selection": completions, "integration_passed": suite["passed"], "upstream_total": software["total"],
+         "separate_interface_checks": {"commit": AGENT_INTERFACES,
+                                       "tool_checks_passed": len(groups_checked["tools"]["passed"]),
+                                       "tool_checks_skipped": len(groups_checked["tools"]["skipped"]),
+                                       "harness_passed": len(groups_checked["harness"]["passed"])},
          "upstream_failures": software["failures"], "offline_tasks": offline["task_count"],
          "separate_native_replay": {k: edit[k] for k in ("model_inference", "hardware_tested", "new_edges",
                                                           "reference_hz", "pi_hz", "output_b_via_qt")},
@@ -338,8 +357,15 @@ def audit():
     require("S2", mcp["source_commit"] == PINNED and len(mcp["tools"]) == 5 and
             all(t["read_only"] for t in mcp["tools"]) and len(mcp["calls"]) == 8 and
             all(c["matched_expectation"] for c in mcp["calls"]), "Read-only MCP inventory/outcomes failed")
-    add("S2", "RQ3", ["4.3.1"], ["5.6.1"], [mcp_path],
-        {"tools": len(mcp["tools"]), "requests": len(mcp["calls"])}, "真实 stdio 传输；没有设备写入或光学证据。")
+    policy_cases = {"tests.test_mcp_live_server.LiveTransportTests." + case for case in (
+        "test_read_only_host_exposes_catalog_and_live_tools", "test_write_enabled_host_applies_canvas_writes")}
+    require("S2", policy_cases.issubset(groups_checked["mcp"]["passed"]),
+            "Live MCP needs both the default refusal and the opt-in write check")
+    add("S2", "RQ3", ["4.3.1", "4.3.2"], ["5.6.1"], [mcp_path, interface_path],
+        {"tools": len(mcp["tools"]), "requests": len(mcp["calls"]),
+         "separate_mcp_checks": {"commit": AGENT_INTERFACES, "passed": len(groups_checked["mcp"]["passed"]),
+                                 "live_write_policy_cases": sorted(policy_cases)}},
+        "独立服务采用 stdio。实时 MCP 权限对照使用本机 HTTP 和模拟画布接口，未核验设备写入或光学效果。")
 
     text = CHAPTER.read_text()
     # Table 5.1 groups the detailed evidence by the three research questions.

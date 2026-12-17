@@ -1,7 +1,7 @@
 {
   "passed": true,
   "print_width_mm": 156,
-  "print_height_mm": 109.2,
+  "print_height_mm": 124.8,
   "minimum_font_pt": 8.0,
   "caption_location": "Numbered caption in manuscript below image; no global title inside artwork.",
   "chapter_labels": "omitted consistently",
@@ -14,106 +14,134 @@
     "orthogonal_connectors": true
   },
   "nodes": {
-    "request": {
+    "skill": {
       "bounds": [
         3,
-        94,
-        32,
-        13
+        101,
+        37,
+        15
       ],
-      "text": "用户任务\n聊天与停止"
-    },
-    "runtime": {
-      "bounds": [
-        49,
-        94,
-        58,
-        13
-      ],
-      "text": "智能体运行时\nHarness／Native"
+      "text": "设计技能（Skill）\n搭建规则与示例"
     },
     "model": {
       "bounds": [
-        122,
-        94,
-        35,
-        13
+        48,
+        101,
+        37,
+        15
       ],
-      "text": "模型服务\n响应与工具请求"
+      "text": "语言模型\n选择下一步操作"
+    },
+    "runtime": {
+      "bounds": [
+        3,
+        74,
+        82,
+        16
+      ],
+      "text": "DeepSeek Harness 或原生引擎\n依据任务和工具回执组织推理与行动（ReAct）"
     },
     "approval": {
       "bounds": [
         3,
-        61,
-        29,
-        18
+        44,
+        27,
+        16
       ],
-      "text": "操作员\n单次批准"
+      "text": "实验者\n逐次批准"
     },
     "gateway": {
       "bounds": [
-        49,
-        61,
-        58,
-        18
+        41,
+        44,
+        44,
+        16
       ],
-      "text": "工具网关\n结构／参数／上下文检查\n取消、去重与分级回执"
+      "text": "桌面工具网关\n核对参数与操作权限"
     },
-    "schema": {
+    "client": {
       "bounds": [
-        122,
-        61,
-        35,
-        18
+        93,
+        101,
+        64,
+        15
       ],
-      "text": "目录与参数规范\n类型、范围与资源"
+      "text": "外部应用与语言模型\nMCP 客户端"
     },
-    "executor": {
+    "catalog": {
       "bounds": [
-        49,
-        34,
-        58,
-        14
+        93,
+        74,
+        29,
+        16
       ],
-      "text": "执行器与画布桥接\nQt 主线程操作"
+      "text": "独立 MCP 服务\n只读查询与校验"
     },
-    "host": {
+    "live": {
       "bounds": [
-        49,
-        7,
-        58,
-        14
+        128,
+        74,
+        29,
+        16
       ],
-      "text": "Qt 画布／设备接口\n本地配置、提交与回读"
+      "text": "实时 MCP 服务\n访问当前画布"
     },
-    "mcp": {
+    "plans": {
       "bounds": [
-        122,
-        34,
-        35,
-        14
+        93,
+        44,
+        29,
+        16
       ],
-      "text": "独立只读 MCP\n候选设计检查"
+      "text": "资料与模块规格\n候选通路检查"
+    },
+    "permission": {
+      "bounds": [
+        128,
+        44,
+        29,
+        16
+      ],
+      "text": "默认只读\n单独开启写权限"
+    },
+    "canvas": {
+      "bounds": [
+        3,
+        22,
+        154,
+        12
+      ],
+      "text": "可视化前端（Qt 主线程）　　调用复合模块、连接端口、设置参数与查询状态"
+    },
+    "fpga": {
+      "bounds": [
+        3,
+        2,
+        154,
+        11
+      ],
+      "text": "FPGA　　按已配置的信号与控制通路逐拍运算"
     }
   },
   "connections": [
     {
       "source": [
-        "request",
-        "right"
+        "skill",
+        "bottom"
       ],
       "target": [
         "runtime",
-        "left"
+        "top",
+        0.22560975609756098
       ],
       "points": [
         [
-          35,
-          100.5
+          21.5,
+          101
         ],
         [
-          49,
-          100.5
+          21.5,
+          90
         ]
       ],
       "dashed": false,
@@ -121,43 +149,22 @@
     },
     {
       "source": [
-        "runtime",
-        "right"
-      ],
-      "target": [
         "model",
-        "left"
-      ],
-      "points": [
-        [
-          107,
-          100.5
-        ],
-        [
-          122,
-          100.5
-        ]
-      ],
-      "dashed": false,
-      "both_directions": true
-    },
-    {
-      "source": [
-        "runtime",
         "bottom"
       ],
       "target": [
-        "gateway",
-        "top"
+        "runtime",
+        "top",
+        0.774390243902439
       ],
       "points": [
         [
-          78.0,
-          94
+          66.5,
+          101
         ],
         [
-          78.0,
-          79
+          66.5,
+          90
         ]
       ],
       "dashed": false,
@@ -174,12 +181,12 @@
       ],
       "points": [
         [
-          32,
-          70.0
+          30,
+          52.0
         ],
         [
-          49,
-          70.0
+          41,
+          52.0
         ]
       ],
       "dashed": false,
@@ -187,21 +194,23 @@
     },
     {
       "source": [
-        "schema",
-        "left"
+        "runtime",
+        "bottom",
+        0.5609756097560976
       ],
       "target": [
         "gateway",
-        "right"
+        "top",
+        0.18181818181818182
       ],
       "points": [
         [
-          122,
-          70.0
+          49.00000000000001,
+          74
         ],
         [
-          107,
-          70.0
+          49.0,
+          60
         ]
       ],
       "dashed": false,
@@ -210,20 +219,45 @@
     {
       "source": [
         "gateway",
-        "bottom"
+        "top",
+        0.8181818181818182
       ],
       "target": [
-        "executor",
+        "runtime",
+        "bottom",
+        0.9024390243902439
+      ],
+      "points": [
+        [
+          77.0,
+          60
+        ],
+        [
+          77.0,
+          74
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "client",
+        "bottom",
+        0.2265625
+      ],
+      "target": [
+        "catalog",
         "top"
       ],
       "points": [
         [
-          78.0,
-          61
+          107.5,
+          101
         ],
         [
-          78.0,
-          48
+          107.5,
+          90
         ]
       ],
       "dashed": false,
@@ -231,21 +265,89 @@
     },
     {
       "source": [
-        "executor",
-        "bottom"
+        "client",
+        "bottom",
+        0.7734375
       ],
       "target": [
-        "host",
+        "live",
         "top"
       ],
       "points": [
         [
-          78.0,
+          142.5,
+          101
+        ],
+        [
+          142.5,
+          90
+        ]
+      ],
+      "dashed": false,
+      "both_directions": true
+    },
+    {
+      "source": [
+        "catalog",
+        "bottom"
+      ],
+      "target": [
+        "plans",
+        "top"
+      ],
+      "points": [
+        [
+          107.5,
+          74
+        ],
+        [
+          107.5,
+          60
+        ]
+      ],
+      "dashed": false,
+      "both_directions": true
+    },
+    {
+      "source": [
+        "live",
+        "bottom"
+      ],
+      "target": [
+        "permission",
+        "top"
+      ],
+      "points": [
+        [
+          142.5,
+          74
+        ],
+        [
+          142.5,
+          60
+        ]
+      ],
+      "dashed": false,
+      "both_directions": true
+    },
+    {
+      "source": [
+        "gateway",
+        "bottom"
+      ],
+      "target": [
+        "canvas",
+        "top",
+        0.38961038961038963
+      ],
+      "points": [
+        [
+          63.0,
+          44
+        ],
+        [
+          63.0,
           34
-        ],
-        [
-          78.0,
-          21
         ]
       ],
       "dashed": false,
@@ -253,26 +355,87 @@
     },
     {
       "source": [
-        "mcp",
-        "top"
+        "permission",
+        "bottom"
       ],
       "target": [
-        "schema",
-        "bottom"
+        "canvas",
+        "top",
+        0.9058441558441559
       ],
       "points": [
         [
-          139.5,
-          48
+          142.5,
+          44
         ],
         [
-          139.5,
-          61
+          142.5,
+          34
         ]
       ],
       "dashed": false,
       "both_directions": true
+    },
+    {
+      "source": [
+        "canvas",
+        "bottom",
+        0.35
+      ],
+      "target": [
+        "fpga",
+        "top",
+        0.35
+      ],
+      "points": [
+        [
+          56.9,
+          22
+        ],
+        [
+          56.9,
+          13
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "fpga",
+        "top",
+        0.65
+      ],
+      "target": [
+        "canvas",
+        "bottom",
+        0.65
+      ],
+      "points": [
+        [
+          103.10000000000001,
+          13
+        ],
+        [
+          103.10000000000001,
+          22
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
     }
   ],
-  "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab"
+  "source_commit": "4b1c77a84d4e904642195ad7b66ef0aa493562f9",
+  "source_repository": "https://github.com/hosinonisiki/DClocking",
+  "source_files": [
+    "FPGA_Agent/runtime_agent_core.py",
+    "FPGA_Agent/harness_runtime.py",
+    "FPGA_Agent/harness_host_tools.mjs",
+    "FPGA_Agent/tool_gateway.py",
+    "FPGA_Agent/canvas_bridge.py",
+    "FPGA_Agent/mcp_server.py",
+    "FPGA_Agent/mcp_live_host.py",
+    "FPGA_Agent/mcp_live_service.py",
+    "docs/implementations/agent-reading-guide.md"
+  ]
 }

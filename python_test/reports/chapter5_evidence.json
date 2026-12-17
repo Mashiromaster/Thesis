@@ -295,6 +295,7 @@
       "research_question": "RQ3",
       "design_sections": [
         "3.2",
+        "4.1",
         "4.2",
         "4.3",
         "4.4"
@@ -319,7 +320,8 @@
         "paper_audit/sources/port_numbers.py",
         "agent_offline_eval/local.py",
         "optical_completion.py",
-        "reports/optical_completion.json"
+        "reports/optical_completion.json",
+        "reports/agent_interfaces.json"
       ],
       "observations": {
         "two_input_selection": {
@@ -346,6 +348,12 @@
         },
         "integration_passed": 19,
         "upstream_total": 536,
+        "separate_interface_checks": {
+          "commit": "4b1c77a84d4e904642195ad7b66ef0aa493562f9",
+          "tool_checks_passed": 44,
+          "tool_checks_skipped": 1,
+          "harness_passed": 19
+        },
         "upstream_failures": 1,
         "offline_tasks": 12,
         "separate_native_replay": {
@@ -403,19 +411,29 @@
       "id": "S2",
       "research_question": "RQ3",
       "design_sections": [
-        "4.3.1"
+        "4.3.1",
+        "4.3.2"
       ],
       "verification_sections": [
         "5.6.1"
       ],
       "evidence": [
-        "latest_revision/results/mcp_stdio.json"
+        "latest_revision/results/mcp_stdio.json",
+        "reports/agent_interfaces.json"
       ],
       "observations": {
         "tools": 5,
-        "requests": 8
+        "requests": 8,
+        "separate_mcp_checks": {
+          "commit": "4b1c77a84d4e904642195ad7b66ef0aa493562f9",
+          "passed": 33,
+          "live_write_policy_cases": [
+            "tests.test_mcp_live_server.LiveTransportTests.test_read_only_host_exposes_catalog_and_live_tools",
+            "tests.test_mcp_live_server.LiveTransportTests.test_write_enabled_host_applies_canvas_writes"
+          ]
+        }
       },
-      "limitation": "真实 stdio 传输；没有设备写入或光学证据。"
+      "limitation": "独立服务采用 stdio。实时 MCP 权限对照使用本机 HTTP 和模拟画布接口，未核验设备写入或光学效果。"
     }
   ],
   "evidence_sha256": {
@@ -441,6 +459,7 @@
     "optical_routes.py": "82ddf8cb2927f29a6a8fff64bec1e8d9c120bb8626a4cf3f47255883096e236c",
     "paper_audit/sources/env.py": "968c05405ba7bcae1520d536a9fb8b4736527d32bb73131aa475bc55ec9e38f2",
     "paper_audit/sources/port_numbers.py": "31d86ebd4b1cc1acadaebf140822cc36f168bf0b5642a32be676a3b217c8d74a",
+    "reports/agent_interfaces.json": "77437714e10b27300fb5af90a99d53899bc7854cd6290e63fab19f7a0ac24c37",
     "reports/agent_offline_eval.json": "94707c7386b5dce7a5f264e9bf94754ed2bcf152ab36883a6bff4a954377e349",
     "reports/agent_reuse.json": "b46b9c76b04bdb8dbd5fba5343f94188b95cbbc62cd29c76a32a866280530045",
     "reports/boundary_validation.json": "75ed470d7ec1f3eab7b257268abca15235aea269686d7a36d852782c8193fc9d",

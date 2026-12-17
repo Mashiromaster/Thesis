@@ -219,11 +219,11 @@
   },
   {
     "id": "agent_gateway",
-    "title": "双引擎智能体、工具网关与只读 MCP",
+    "title": "桌面智能体与外部模型访问光学控制通路的方式",
     "cases": [
       "agent_gateway_layout"
     ],
-    "png_sha256": "4150bd3cbdca5384d88474d125f6c123ce82a876688a0057e357871368defa0b"
+    "png_sha256": "fe7606b92e800761ab278c6c3776492e0bf423fb6b807dcb138fc179a494d311"
   },
   {
     "id": "research_roadmap",

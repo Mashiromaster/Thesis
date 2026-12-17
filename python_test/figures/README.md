@@ -178,9 +178,9 @@
 
 对应依据：[system_architecture](../reports/system_architecture.json)、[system_architecture_layout](../reports/system_architecture_layout.json)
 
-## 双引擎智能体、工具网关与只读 MCP
+## 桌面智能体与外部模型访问光学控制通路的方式
 
-![双引擎智能体、工具网关与只读 MCP](agent_gateway.png)
+![桌面智能体与外部模型访问光学控制通路的方式](agent_gateway.png)
 
 [PNG](agent_gateway.png) · [SVG](agent_gateway.svg) · [PDF](agent_gateway.pdf)
 

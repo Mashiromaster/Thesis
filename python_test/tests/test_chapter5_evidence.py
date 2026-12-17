@@ -27,6 +27,21 @@ class Chapter5Evidence(unittest.TestCase):
                          {"实现时序及资源", "板级", "光学闭环", "人机任务与新 RTL"})
         self.assertTrue(all(row["status"] == "not_measured_here" for row in report["unmeasured"]))
 
+    def test_live_mcp_requires_both_permission_settings_even_when_total_is_unchanged(self):
+        read = ledger.read
+
+        def changed(path):
+            content = read(path)
+            if path == "reports/agent_interfaces.json":
+                checks = content["groups"]["mcp"]["passed"]
+                selected = next(i for i, case in enumerate(checks) if "write_enabled_host_applies" in case)
+                checks[selected] = "unrelated_check"
+            return content
+
+        with patch.object(ledger, "read", side_effect=changed):
+            with self.assertRaisesRegex(ValueError, "S2"):
+                ledger.audit()
+
     def test_frontend_evidence_requires_the_recorded_passes(self):
         original = Path.read_text
 

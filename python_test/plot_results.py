@@ -699,9 +699,17 @@ def agent_reuse():
 def agent_gateway():
     from academic_diagrams import agent_figure
     fig,report=agent_figure()
-    report["source_commit"]="f2116d4d99a91e940784ed300508ca394c7a79ab"
+    report["source_commit"]="4b1c77a84d4e904642195ad7b66ef0aa493562f9"
+    report["source_repository"]="https://github.com/hosinonisiki/DClocking"
+    report["source_files"]=[
+        "FPGA_Agent/runtime_agent_core.py", "FPGA_Agent/harness_runtime.py",
+        "FPGA_Agent/harness_host_tools.mjs", "FPGA_Agent/tool_gateway.py",
+        "FPGA_Agent/canvas_bridge.py", "FPGA_Agent/mcp_server.py",
+        "FPGA_Agent/mcp_live_host.py", "FPGA_Agent/mcp_live_service.py",
+        "docs/implementations/agent-reading-guide.md",
+    ]
     (ROOT/"reports/agent_gateway_layout.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
-    save(fig,"agent_gateway","双引擎智能体、工具网关与只读 MCP",
+    save(fig,"agent_gateway","桌面智能体与外部模型访问光学控制通路的方式",
          ["agent_gateway_layout"],layout=False)
 
 
