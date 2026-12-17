@@ -152,23 +152,31 @@ class SimulationEvidence(unittest.TestCase):
 
         text = (ROOT.parent/"毕业论文初稿/第二章_硬件架构与数字控制实现.md").read_text()
         table = re.search(r"^表 2\.1 [^\n]+\n\n((?:\|[^\n]+\n)+)", text, re.M)[1]
-        rows = table.splitlines()[2:]
-        self.assertEqual(len(rows), 13)
-        kinds = set()
+        header, separator, *rows = table.splitlines()
+        self.assertEqual([c.strip() for c in header.strip("|").split("|")],
+                         ["功能", "基础模块", "实例数", "数据输入／输出", "控制输入／输出"])
+        self.assertEqual(len(separator.strip("|").split("|")), 5)
+        kinds = {
+            "相位累加器": "accumulator", "三角函数运算器": "trigonometric",
+            "混频器": "mixer", "FIR 滤波器": "fir_filter", "IIR 滤波器": "iir_filter",
+            "四象限反正切运算器": "inv_trigonometric", "相位解卷绕模块": "unwrapper",
+            "PID 控制器": "pid_controller", "二维线性变换器": "linear_transformer",
+            "缩放器": "scaler", "通用状态机": "general_state_machine",
+            "PDH 状态机": "pdh_state_machine", "SCALO 状态机": "scalo_state_machine",
+        }
+        self.assertEqual(len(rows), len(kinds))
         for row in rows:
-            _, name, count, numbers, data, control = [c.strip() for c in row.strip("|").split("|")]
+            _, name, count, data, control = [c.strip() for c in row.strip("|").split("|")]
             with self.subTest(module=name):
                 ports = tuple(map(int, data.split("／") + control.split("／")))
-                ids = []
-                for group in numbers.split("、"):
-                    bounds = group.split("–")
-                    ids.extend(range(int(bounds[0]), int(bounds[-1])+1))
+                self.assertIn(name, kinds)
+                kind = kinds.pop(name)
+                ids = [addr for addr, (entity, _) in inventory.items() if entity == kind]
+                self.assertTrue(ids)
                 self.assertEqual(len(ids), int(count))
-                kind = inventory[ids[0]][0]
-                self.assertNotIn(kind, kinds)
-                kinds.add(kind)
                 for address in ids:
                     self.assertEqual(inventory.pop(address), (kind, ports))
+        self.assertFalse(kinds)
         self.assertFalse(inventory)
 
     def test_frontend_composite_bindings_match_table_and_routes(self):
