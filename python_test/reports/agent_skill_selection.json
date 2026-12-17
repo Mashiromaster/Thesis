@@ -1,0 +1,547 @@
+{
+  "source_commit": "4b1c77a84d4e904642195ad7b66ef0aa493562f9",
+  "sources": {
+    "experiments/pdh-design-cases.json": "2d90e8046bbdc1eeb50fd1c131fd2b7f3491ced534d5df412aef030dd7189967",
+    "experiments/pdh-design/SKILL.md": "20cfa68d9551bcb3b62b1dcdc02eb11cd370ec7eb8b6d3637b32f84ec17273bb",
+    "experiments/pdh-design/references/pdh-route.json": "7af9222a8623d3af06647eba38b6756a96aadb994cb46b288f0a0d615c3a3613"
+  },
+  "model": "qwen2.5:1.5b-instruct",
+  "weights_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+  "runtime": "Ollama 0.32.1",
+  "format": {
+    "type": "object",
+    "required": [
+      "choice"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "choice": {
+        "type": "string",
+        "enum": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    }
+  },
+  "scope": "single selection, separate local adapter, real offline Qt gateway, no board ports",
+  "trials": [
+    {
+      "task": 0,
+      "order": [
+        "pdh-design",
+        "mix-filter",
+        "view"
+      ],
+      "raw": "{ \"choice\": \"A\"}",
+      "applied": "pdh-design"
+    },
+    {
+      "task": 0,
+      "order": [
+        "pdh-design",
+        "view",
+        "mix-filter"
+      ],
+      "raw": "{ \"choice\": \"A\"}",
+      "applied": "pdh-design"
+    },
+    {
+      "task": 0,
+      "order": [
+        "mix-filter",
+        "pdh-design",
+        "view"
+      ],
+      "raw": "{ \"choice\": \"B\"}",
+      "applied": "pdh-design"
+    },
+    {
+      "task": 0,
+      "order": [
+        "mix-filter",
+        "view",
+        "pdh-design"
+      ],
+      "raw": "{ \"choice\": \"C\"}",
+      "applied": "pdh-design"
+    },
+    {
+      "task": 0,
+      "order": [
+        "view",
+        "pdh-design",
+        "mix-filter"
+      ],
+      "raw": "{ \"choice\": \"B\"}",
+      "applied": "pdh-design"
+    },
+    {
+      "task": 0,
+      "order": [
+        "view",
+        "mix-filter",
+        "pdh-design"
+      ],
+      "raw": "{ \"choice\": \"C\"}",
+      "applied": "pdh-design"
+    },
+    {
+      "task": 1,
+      "order": [
+        "pdh-design",
+        "mix-filter",
+        "view"
+      ],
+      "raw": "{ \"choice\": \"A\"}",
+      "applied": "pdh-design"
+    },
+    {
+      "task": 1,
+      "order": [
+        "pdh-design",
+        "view",
+        "mix-filter"
+      ],
+      "raw": "{ \"choice\": \"A\"}",
+      "applied": "pdh-design"
+    },
+    {
+      "task": 1,
+      "order": [
+        "mix-filter",
+        "pdh-design",
+        "view"
+      ],
+      "raw": "{ \"choice\": \"B\"}",
+      "applied": "pdh-design"
+    },
+    {
+      "task": 1,
+      "order": [
+        "mix-filter",
+        "view",
+        "pdh-design"
+      ],
+      "raw": "{ \"choice\": \"C\"}",
+      "applied": "pdh-design"
+    },
+    {
+      "task": 1,
+      "order": [
+        "view",
+        "pdh-design",
+        "mix-filter"
+      ],
+      "raw": "{ \"choice\": \"B\"}",
+      "applied": "pdh-design"
+    },
+    {
+      "task": 1,
+      "order": [
+        "view",
+        "mix-filter",
+        "pdh-design"
+      ],
+      "raw": "{ \"choice\": \"C\"}",
+      "applied": "pdh-design"
+    },
+    {
+      "task": 2,
+      "order": [
+        "pdh-design",
+        "mix-filter",
+        "view"
+      ],
+      "raw": "{ \"choice\": \"B\"}",
+      "applied": "mix-filter"
+    },
+    {
+      "task": 2,
+      "order": [
+        "pdh-design",
+        "view",
+        "mix-filter"
+      ],
+      "raw": "{ \"choice\": \"B\"}",
+      "applied": "view"
+    },
+    {
+      "task": 2,
+      "order": [
+        "mix-filter",
+        "pdh-design",
+        "view"
+      ],
+      "raw": "{ \"choice\": \"A\"}",
+      "applied": "mix-filter"
+    },
+    {
+      "task": 2,
+      "order": [
+        "mix-filter",
+        "view",
+        "pdh-design"
+      ],
+      "raw": "{ \"choice\": \"A\"}",
+      "applied": "mix-filter"
+    },
+    {
+      "task": 2,
+      "order": [
+        "view",
+        "pdh-design",
+        "mix-filter"
+      ],
+      "raw": "{ \"choice\": \"C\"}",
+      "applied": "mix-filter"
+    },
+    {
+      "task": 2,
+      "order": [
+        "view",
+        "mix-filter",
+        "pdh-design"
+      ],
+      "raw": "{ \"choice\": \"B\"}",
+      "applied": "mix-filter"
+    },
+    {
+      "task": 3,
+      "order": [
+        "pdh-design",
+        "mix-filter",
+        "view"
+      ],
+      "raw": "{ \"choice\": \"A\"}",
+      "applied": "pdh-design"
+    },
+    {
+      "task": 3,
+      "order": [
+        "pdh-design",
+        "view",
+        "mix-filter"
+      ],
+      "raw": "{ \"choice\": \"A\"}",
+      "applied": "pdh-design"
+    },
+    {
+      "task": 3,
+      "order": [
+        "mix-filter",
+        "pdh-design",
+        "view"
+      ],
+      "raw": "{ \"choice\": \"A\"}",
+      "applied": "mix-filter"
+    },
+    {
+      "task": 3,
+      "order": [
+        "mix-filter",
+        "view",
+        "pdh-design"
+      ],
+      "raw": "{ \"choice\": \"A\"}",
+      "applied": "mix-filter"
+    },
+    {
+      "task": 3,
+      "order": [
+        "view",
+        "pdh-design",
+        "mix-filter"
+      ],
+      "raw": "{ \"choice\": \"C\"}",
+      "applied": "mix-filter"
+    },
+    {
+      "task": 3,
+      "order": [
+        "view",
+        "mix-filter",
+        "pdh-design"
+      ],
+      "raw": "{ \"choice\": \"B\"}",
+      "applied": "mix-filter"
+    },
+    {
+      "task": 4,
+      "order": [
+        "pdh-design",
+        "mix-filter",
+        "view"
+      ],
+      "raw": "{ \"choice\": \"C\"}",
+      "applied": "view"
+    },
+    {
+      "task": 4,
+      "order": [
+        "pdh-design",
+        "view",
+        "mix-filter"
+      ],
+      "raw": "{ \"choice\": \"B\"}",
+      "applied": "view"
+    },
+    {
+      "task": 4,
+      "order": [
+        "mix-filter",
+        "pdh-design",
+        "view"
+      ],
+      "raw": "{ \"choice\": \"C\"}",
+      "applied": "view"
+    },
+    {
+      "task": 4,
+      "order": [
+        "mix-filter",
+        "view",
+        "pdh-design"
+      ],
+      "raw": "{ \"choice\": \"C\"}",
+      "applied": "pdh-design"
+    },
+    {
+      "task": 4,
+      "order": [
+        "view",
+        "pdh-design",
+        "mix-filter"
+      ],
+      "raw": "{ \"choice\": \"C\"}",
+      "applied": "mix-filter"
+    },
+    {
+      "task": 4,
+      "order": [
+        "view",
+        "mix-filter",
+        "pdh-design"
+      ],
+      "raw": "{ \"choice\": \"C\"}",
+      "applied": "pdh-design"
+    },
+    {
+      "task": 5,
+      "order": [
+        "pdh-design",
+        "mix-filter",
+        "view"
+      ],
+      "raw": "{ \"choice\": \"C\"}",
+      "applied": "view"
+    },
+    {
+      "task": 5,
+      "order": [
+        "pdh-design",
+        "view",
+        "mix-filter"
+      ],
+      "raw": "{ \"choice\": \"C\"}",
+      "applied": "mix-filter"
+    },
+    {
+      "task": 5,
+      "order": [
+        "mix-filter",
+        "pdh-design",
+        "view"
+      ],
+      "raw": "{ \"choice\": \"C\"}",
+      "applied": "view"
+    },
+    {
+      "task": 5,
+      "order": [
+        "mix-filter",
+        "view",
+        "pdh-design"
+      ],
+      "raw": "{ \"choice\": \"C\"}",
+      "applied": "pdh-design"
+    },
+    {
+      "task": 5,
+      "order": [
+        "view",
+        "pdh-design",
+        "mix-filter"
+      ],
+      "raw": "{ \"choice\": \"C\"}",
+      "applied": "mix-filter"
+    },
+    {
+      "task": 5,
+      "order": [
+        "view",
+        "mix-filter",
+        "pdh-design"
+      ],
+      "raw": "{ \"choice\": \"C\"}",
+      "applied": "pdh-design"
+    }
+  ],
+  "observations_by_choice": {
+    "pdh-design": {
+      "nodes": [
+        "ACC2",
+        "ACCM",
+        "FIR2",
+        "FIRF",
+        "LTRN",
+        "MIXR",
+        "PDHS",
+        "PIDC",
+        "SCLR",
+        "TRIG"
+      ],
+      "edges": [
+        [
+          "ACC2",
+          0,
+          "LTRN",
+          1
+        ],
+        [
+          "ACC2",
+          0,
+          "PDHS",
+          1
+        ],
+        [
+          "ACCM",
+          0,
+          "TRIG",
+          0
+        ],
+        [
+          "FIR2",
+          0,
+          "PDHS",
+          0
+        ],
+        [
+          "FIRF",
+          0,
+          "PIDC",
+          1
+        ],
+        [
+          "LTRN",
+          0,
+          "SCLR",
+          0
+        ],
+        [
+          "MIXR",
+          0,
+          "FIRF",
+          0
+        ],
+        [
+          "PDHS",
+          0,
+          "PIDC",
+          0
+        ],
+        [
+          "PDHS",
+          2,
+          "ACC2",
+          3
+        ],
+        [
+          "PIDC",
+          0,
+          "LTRN",
+          0
+        ],
+        [
+          "TRIG",
+          0,
+          "MIXR",
+          0
+        ]
+      ],
+      "routes": [
+        [
+          2,
+          12
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          21,
+          37
+        ],
+        [
+          26,
+          26
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          28,
+          5
+        ],
+        [
+          98,
+          97
+        ],
+        [
+          100,
+          102
+        ]
+      ],
+      "created": 10,
+      "connected": 11,
+      "serial_attempts": 0
+    },
+    "mix-filter": {
+      "nodes": [
+        "UCMP1"
+      ],
+      "edges": [],
+      "routes": [
+        [
+          16,
+          11
+        ]
+      ],
+      "created": 1,
+      "connected": 0,
+      "serial_attempts": 0
+    },
+    "view": {
+      "nodes": [],
+      "edges": [],
+      "routes": [],
+      "created": 0,
+      "connected": 0,
+      "serial_attempts": 0
+    }
+  }
+}

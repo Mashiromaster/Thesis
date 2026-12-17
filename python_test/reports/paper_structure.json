@@ -2,13 +2,13 @@
   "passed": true,
   "chapters": 6,
   "appendices": 2,
-  "sections": 74,
+  "sections": 72,
   "keyword_counts": {
     "关键词": 5,
     "KEY WORDS": 5
   },
   "numbered_equations": 69,
-  "equation_references": 76,
+  "equation_references": 75,
   "figures": [
     {
       "number": "1.1",
@@ -193,7 +193,7 @@
   ],
   "figure_count": 36,
   "numbered_tables": 34,
-  "visual_references": 227,
+  "visual_references": 224,
   "research_traceability": {
     "RQ1": {
       "question": "1.3",

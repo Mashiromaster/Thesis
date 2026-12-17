@@ -23,9 +23,35 @@ class Chapter5Evidence(unittest.TestCase):
         self.assertEqual(observations["U1"]["included_in_suite"], 64)
         self.assertLessEqual(observations["U1"]["included_in_suite"], observations["S1"]["upstream_total"])
         self.assertEqual(observations["S1"]["upstream_failures"], 1)
+        selection = observations["S1"]["skill_selection"]
+        self.assertEqual(selection["correct_by_target"], {"pdh-design": 12, "mix-filter": 9, "view": 5})
+        self.assertEqual((selection["prompts"], selection["trials"]), (6, 36))
         self.assertEqual({row["domain"] for row in report["unmeasured"]},
                          {"实现时序及资源", "板级", "光学闭环", "人机任务与新 RTL"})
         self.assertTrue(all(row["status"] == "not_measured_here" for row in report["unmeasured"]))
+
+    def test_skill_selection_rejects_changed_decisions_or_connections(self):
+        read = ledger.read
+
+        def changed(path):
+            content = read(path)
+            if path == "reports/agent_skill_selection.json":
+                if error == "choice":
+                    content["trials"][0]["raw"] = '{"choice":"C"}'
+                elif error == "order":
+                    content["trials"][1]["order"] = content["trials"][0]["order"]
+                elif error == "port":
+                    content["observations_by_choice"]["pdh-design"]["edges"][0][1] += 1
+                elif error == "view":
+                    content["observations_by_choice"]["view"]["nodes"].append("ACCM")
+            if error == "figure" and path == "reports/agent_gateway_layout.json":
+                content["connections"][0]["ports"][0] += 1
+            return content
+
+        for error in ("choice", "order", "port", "view", "figure"):
+            with self.subTest(error=error), patch.object(ledger, "read", side_effect=changed):
+                with self.assertRaisesRegex(ValueError, "S1: Skill selection"):
+                    ledger.skill_selection_check()
 
     def test_pdh_replay_cannot_reuse_stale_instance_or_claim_hardware_readback(self):
         read = ledger.read

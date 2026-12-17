@@ -690,29 +690,21 @@ def system_architecture():
 
 def agent_reuse():
     from academic_diagrams import agent_reuse_figure
-    report = json.loads((ROOT/"reports/agent_reuse.json").read_text())
-    save_diagrams([(agent_reuse_figure, "agent_reuse", "从单路解调反馈到双路控制的画布修改",
-                    {"evidence_type": "scripted_native_replay", "source_commit": report["commit"],
-                     "evidence": ["agent_reuse.py", "frontend_reuse.py", "reports/agent_reuse.json"]})])
+    source = json.loads((ROOT/"reports/agent_skill_selection.json").read_text())
+    save_diagrams([(agent_reuse_figure, "agent_reuse", "光学控制系统中智能体与实验技能、前端工具及 FPGA 的关系",
+                    {"evidence_type": "design_overview", "source_commit": source["source_commit"],
+                     "evidence": ["reports/agent_interfaces.json", "experiments/pdh-design/SKILL.md",
+                                  "reports/agent_skill_selection.json"]})])
 
 
 def agent_gateway():
     from academic_diagrams import agent_figure
-    fig,report=agent_figure()
-    report["source_commit"]="4b1c77a84d4e904642195ad7b66ef0aa493562f9"
-    report["source_repository"]="https://github.com/hosinonisiki/DClocking"
-    report["evidence"]=["experiments/pdh-design/SKILL.md", "experiments/pdh-design/references/pdh-route.json",
-                        "experiments/pdh-design/references/pdh-layout.md", "reports/pdh_replay.json"]
-    report["source_files"]=[
-        "FPGA_Agent/runtime_agent_core.py", "FPGA_Agent/harness_runtime.py",
-        "FPGA_Agent/harness_host_tools.mjs", "FPGA_Agent/tool_gateway.py",
-        "FPGA_Agent/canvas_bridge.py", "FPGA_Agent/mcp_server.py",
-        "FPGA_Agent/mcp_live_host.py", "FPGA_Agent/mcp_live_service.py",
-        "docs/implementations/agent-reading-guide.md",
-    ]
-    (ROOT/"reports/agent_gateway_layout.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
-    save(fig,"agent_gateway","实验者、智能体与可视化前端协同调整 PDH 稳频通路的过程",
-         ["agent_gateway_layout"],layout=False)
+    source = json.loads((ROOT/"reports/agent_skill_selection.json").read_text())
+    pdh = source["observations_by_choice"]["pdh-design"]
+    save_diagrams([(lambda: agent_figure(pdh), "agent_gateway", "调用 PDH 实验技能生成的 FPGA 内部控制线路",
+                    {"evidence_type": "offline_canvas_topology", "source_commit": source["source_commit"],
+                     "evidence": ["reports/agent_skill_selection.json", "agent_skill_selection.py",
+                                  "experiments/pdh-design/references/pdh-route.json"]})])
 
 
 def pdh_wiring():

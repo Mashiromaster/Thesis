@@ -178,9 +178,9 @@
 
 对应依据：[system_architecture](../reports/system_architecture.json)、[system_architecture_layout](../reports/system_architecture_layout.json)
 
-## 实验者、智能体与可视化前端协同调整 PDH 稳频通路的过程
+## 调用 PDH 实验技能生成的 FPGA 内部控制线路
 
-![实验者、智能体与可视化前端协同调整 PDH 稳频通路的过程](agent_gateway.png)
+![调用 PDH 实验技能生成的 FPGA 内部控制线路](agent_gateway.png)
 
 [PNG](agent_gateway.png) · [SVG](agent_gateway.svg) · [PDF](agent_gateway.pdf)
 
@@ -282,9 +282,9 @@
 
 对应依据：[frontend_composite_layout](../reports/frontend_composite_layout.json)
 
-## 从单路解调反馈到双路控制的画布修改
+## 光学控制系统中智能体与实验技能、前端工具及 FPGA 的关系
 
-![从单路解调反馈到双路控制的画布修改](agent_reuse.png)
+![光学控制系统中智能体与实验技能、前端工具及 FPGA 的关系](agent_reuse.png)
 
 [PNG](agent_reuse.png) · [SVG](agent_reuse.svg) · [PDF](agent_reuse.pdf)
 

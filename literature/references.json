@@ -2563,6 +2563,236 @@
     "number": 48
   },
   {
+    "doi": "10.1017/s0269888900008122",
+    "title": "Intelligent agents: theory and practice",
+    "authors": [
+      {
+        "family": "Wooldridge",
+        "given": "Michael"
+      },
+      {
+        "family": "Jennings",
+        "given": "Nicholas R."
+      }
+    ],
+    "author_count": 2,
+    "journal": "The Knowledge Engineering Review",
+    "year": 1995,
+    "volume": "10",
+    "issue": "2",
+    "pages": "115-152",
+    "article_number": "",
+    "type": "journal-article",
+    "topic": "agent_foundations",
+    "supported_claim": "Agents combine goal-directed activity with responses to changes in their environment.",
+    "priority": 1,
+    "sources": [
+      "https://doi.org/10.1017/s0269888900008122",
+      "https://api.crossref.org/works/10.1017/s0269888900008122",
+      "https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/ker95.pdf"
+    ],
+    "publisher": "Maximum Academic Press",
+    "language": "en",
+    "metadata_source": "Crossref publisher-deposited record",
+    "id": "wooldridge1995",
+    "verification_date": "2026-12-17",
+    "number": 49,
+    "suggested_section": "4.1"
+  },
+  {
+    "doi": "10.1007/s11432-024-4222-0",
+    "title": "The rise and potential of large language model based agents: a survey",
+    "authors": [
+      {
+        "family": "Xi",
+        "given": "Zhiheng"
+      },
+      {
+        "family": "Chen",
+        "given": "Wenxiang"
+      },
+      {
+        "family": "Guo",
+        "given": "Xin"
+      },
+      {
+        "family": "He",
+        "given": "Wei"
+      },
+      {
+        "family": "Ding",
+        "given": "Yiwen"
+      },
+      {
+        "family": "Hong",
+        "given": "Boyang"
+      },
+      {
+        "family": "Zhang",
+        "given": "Ming"
+      },
+      {
+        "family": "Wang",
+        "given": "Junzhe"
+      },
+      {
+        "family": "Jin",
+        "given": "Senjie"
+      },
+      {
+        "family": "Zhou",
+        "given": "Enyu"
+      },
+      {
+        "family": "Zheng",
+        "given": "Rui"
+      },
+      {
+        "family": "Fan",
+        "given": "Xiaoran"
+      },
+      {
+        "family": "Wang",
+        "given": "Xiao"
+      },
+      {
+        "family": "Xiong",
+        "given": "Limao"
+      },
+      {
+        "family": "Zhou",
+        "given": "Yuhao"
+      },
+      {
+        "family": "Wang",
+        "given": "Weiran"
+      },
+      {
+        "family": "Jiang",
+        "given": "Changhao"
+      },
+      {
+        "family": "Zou",
+        "given": "Yicheng"
+      },
+      {
+        "family": "Liu",
+        "given": "Xiangyang"
+      },
+      {
+        "family": "Yin",
+        "given": "Zhangyue"
+      },
+      {
+        "family": "Dou",
+        "given": "Shihan"
+      },
+      {
+        "family": "Weng",
+        "given": "Rongxiang"
+      },
+      {
+        "family": "Qin",
+        "given": "Wenjuan"
+      },
+      {
+        "family": "Zheng",
+        "given": "Yongyan"
+      },
+      {
+        "family": "Qiu",
+        "given": "Xipeng"
+      },
+      {
+        "family": "Huang",
+        "given": "Xuanjing"
+      },
+      {
+        "family": "Zhang",
+        "given": "Qi"
+      },
+      {
+        "family": "Gui",
+        "given": "Tao"
+      }
+    ],
+    "journal": "Science China Information Sciences",
+    "year": 2025,
+    "volume": "68",
+    "issue": "2",
+    "pages": "121101",
+    "article_number": "121101",
+    "type": "journal-article",
+    "topic": "agent_architecture",
+    "supported_claim": "Survey organizes LLM agents by architecture, capability acquisition and application, including tool interfaces and planning.",
+    "suggested_section": "4.1",
+    "priority": 1,
+    "sources": [
+      "https://doi.org/10.1007/s11432-024-4222-0",
+      "https://api.crossref.org/works/10.1007/s11432-024-4222-0"
+    ],
+    "publisher": "Springer Science and Business Media LLC",
+    "language": "en",
+    "metadata_source": "Crossref publisher-deposited record",
+    "id": "agentreview2025",
+    "author_count": 28,
+    "verification_date": "2026-12-06",
+    "number": 50
+  },
+  {
+    "id": "yao2023react",
+    "number": 51,
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "authors": [
+      {
+        "family": "Yao",
+        "given": "Shunyu"
+      },
+      {
+        "family": "Zhao",
+        "given": "Jeffrey"
+      },
+      {
+        "family": "Yu",
+        "given": "Dian"
+      },
+      {
+        "family": "Du",
+        "given": "Nan"
+      },
+      {
+        "family": "Shafran",
+        "given": "Izhak"
+      },
+      {
+        "family": "Narasimhan",
+        "given": "Karthik"
+      },
+      {
+        "family": "Cao",
+        "given": "Yuan"
+      }
+    ],
+    "author_count": 7,
+    "type": "proceedings-article",
+    "booktitle": "The Eleventh International Conference on Learning Representations",
+    "year": 2023,
+    "url": "https://openreview.net/forum?id=WE_vluYUL-X",
+    "access_date": "2026-12-07",
+    "doi": "10.48550/arxiv.2210.03629",
+    "doi_note": "DOI identifies the arXiv camera-ready manuscript; the conference record is linked separately.",
+    "sources": [
+      "https://arxiv.org/abs/2210.03629",
+      "https://openreview.net/forum?id=WE_vluYUL-X",
+      "https://react-lm.github.io/"
+    ],
+    "verification_date": "2026-12-07",
+    "topic": "ReAct_original_method",
+    "supported_summary_zh": "ReAct 原始方法将推理轨迹与行动交替组织，并通过环境交互取得观察。用于方法定义；ChemCrow 保留为科研工具使用实例。",
+    "metadata_verification": "Author arXiv v3 record identifies the ICLR camera-ready manuscript; original project page confirms author order and method title.",
+    "suggested_section": "4.1"
+  },
+  {
     "doi": "10.1038/s41586-023-06221-2",
     "title": "Scientific discovery in the age of artificial intelligence",
     "authors": [
@@ -2696,7 +2926,7 @@
     "type": "journal-article",
     "topic": "ai_science",
     "supported_claim": "Review of how AI supports scientific representations, experimental workflows, and discovery across disciplines.",
-    "suggested_section": "1.2 or 4.1",
+    "suggested_section": "4.1",
     "priority": 1,
     "sources": [
       "https://doi.org/10.1038/s41586-023-06221-2",
@@ -2708,147 +2938,7 @@
     "id": "wangscience2023",
     "author_count": 30,
     "verification_date": "2026-12-06",
-    "number": 49
-  },
-  {
-    "doi": "10.1007/s11432-024-4222-0",
-    "title": "The rise and potential of large language model based agents: a survey",
-    "authors": [
-      {
-        "family": "Xi",
-        "given": "Zhiheng"
-      },
-      {
-        "family": "Chen",
-        "given": "Wenxiang"
-      },
-      {
-        "family": "Guo",
-        "given": "Xin"
-      },
-      {
-        "family": "He",
-        "given": "Wei"
-      },
-      {
-        "family": "Ding",
-        "given": "Yiwen"
-      },
-      {
-        "family": "Hong",
-        "given": "Boyang"
-      },
-      {
-        "family": "Zhang",
-        "given": "Ming"
-      },
-      {
-        "family": "Wang",
-        "given": "Junzhe"
-      },
-      {
-        "family": "Jin",
-        "given": "Senjie"
-      },
-      {
-        "family": "Zhou",
-        "given": "Enyu"
-      },
-      {
-        "family": "Zheng",
-        "given": "Rui"
-      },
-      {
-        "family": "Fan",
-        "given": "Xiaoran"
-      },
-      {
-        "family": "Wang",
-        "given": "Xiao"
-      },
-      {
-        "family": "Xiong",
-        "given": "Limao"
-      },
-      {
-        "family": "Zhou",
-        "given": "Yuhao"
-      },
-      {
-        "family": "Wang",
-        "given": "Weiran"
-      },
-      {
-        "family": "Jiang",
-        "given": "Changhao"
-      },
-      {
-        "family": "Zou",
-        "given": "Yicheng"
-      },
-      {
-        "family": "Liu",
-        "given": "Xiangyang"
-      },
-      {
-        "family": "Yin",
-        "given": "Zhangyue"
-      },
-      {
-        "family": "Dou",
-        "given": "Shihan"
-      },
-      {
-        "family": "Weng",
-        "given": "Rongxiang"
-      },
-      {
-        "family": "Qin",
-        "given": "Wenjuan"
-      },
-      {
-        "family": "Zheng",
-        "given": "Yongyan"
-      },
-      {
-        "family": "Qiu",
-        "given": "Xipeng"
-      },
-      {
-        "family": "Huang",
-        "given": "Xuanjing"
-      },
-      {
-        "family": "Zhang",
-        "given": "Qi"
-      },
-      {
-        "family": "Gui",
-        "given": "Tao"
-      }
-    ],
-    "journal": "Science China Information Sciences",
-    "year": 2025,
-    "volume": "68",
-    "issue": "2",
-    "pages": "121101",
-    "article_number": "121101",
-    "type": "journal-article",
-    "topic": "agent_architecture",
-    "supported_claim": "Survey organizes LLM agents by architecture, capability acquisition and application, including tool interfaces and planning.",
-    "suggested_section": "4.1/4.4",
-    "priority": 1,
-    "sources": [
-      "https://doi.org/10.1007/s11432-024-4222-0",
-      "https://api.crossref.org/works/10.1007/s11432-024-4222-0"
-    ],
-    "publisher": "Springer Science and Business Media LLC",
-    "language": "en",
-    "metadata_source": "Crossref publisher-deposited record",
-    "id": "agentreview2025",
-    "author_count": 28,
-    "verification_date": "2026-12-06",
-    "number": 50
+    "number": 52
   },
   {
     "doi": "10.1038/s41586-023-06792-0",
@@ -2880,7 +2970,7 @@
     "type": "journal-article",
     "topic": "llm_tools",
     "supported_claim": "Coscientist links language-model planning to documentation search, code execution and experimental automation.",
-    "suggested_section": "4.1/4.3",
+    "suggested_section": "4.1",
     "priority": 1,
     "sources": [
       "https://doi.org/10.1038/s41586-023-06792-0",
@@ -2892,7 +2982,117 @@
     "id": "boiko2023",
     "author_count": 4,
     "verification_date": "2026-12-06",
-    "number": 51
+    "number": 53
+  },
+  {
+    "doi": "10.1126/science.abc2986",
+    "title": "A universal system for digitization and automatic execution of the chemical synthesis literature",
+    "authors": [
+      {
+        "family": "Mehr",
+        "given": "S. Hessam M."
+      },
+      {
+        "family": "Craven",
+        "given": "Matthew"
+      },
+      {
+        "family": "Leonov",
+        "given": "Artem I."
+      },
+      {
+        "family": "Keenan",
+        "given": "Graham"
+      },
+      {
+        "family": "Cronin",
+        "given": "Leroy"
+      }
+    ],
+    "author_count": 5,
+    "journal": "Science",
+    "year": 2020,
+    "volume": "370",
+    "issue": "6512",
+    "pages": "101-108",
+    "article_number": "",
+    "type": "journal-article",
+    "topic": "executable_experiments",
+    "supported_claim": "A procedural description and an equipment graph are combined to generate executable, platform-specific laboratory instructions.",
+    "priority": 1,
+    "sources": [
+      "https://doi.org/10.1126/science.abc2986",
+      "https://api.crossref.org/works/10.1126/science.abc2986",
+      "https://pubmed.ncbi.nlm.nih.gov/33004517/"
+    ],
+    "publisher": "American Association for the Advancement of Science (AAAS)",
+    "language": "en",
+    "metadata_source": "Crossref publisher-deposited record",
+    "id": "mehr2020",
+    "verification_date": "2026-12-17",
+    "number": 54,
+    "suggested_section": "4.1"
+  },
+  {
+    "doi": "10.1126/sciadv.aee1381",
+    "title": "AI-driven robotics for optics",
+    "authors": [
+      {
+        "family": "Uddin",
+        "given": "Shiekh Zia"
+      },
+      {
+        "family": "Vaidya",
+        "given": "Sachin"
+      },
+      {
+        "family": "Choudhary",
+        "given": "Shrish"
+      },
+      {
+        "family": "Chen",
+        "given": "Zhuo"
+      },
+      {
+        "family": "Salib",
+        "given": "Raafat K."
+      },
+      {
+        "family": "Huang",
+        "given": "Luke"
+      },
+      {
+        "family": "Englund",
+        "given": "Dirk R."
+      },
+      {
+        "family": "Soljačić",
+        "given": "Marin"
+      }
+    ],
+    "author_count": 8,
+    "journal": "Science Advances",
+    "year": 2026,
+    "volume": "12",
+    "issue": "34",
+    "pages": "eaee1381",
+    "article_number": "eaee1381",
+    "type": "journal-article",
+    "topic": "optical_experiment_automation",
+    "supported_claim": "An optical robotics system generates configurations from goals and uses robotics and vision for assembly, alignment and measurement.",
+    "priority": 1,
+    "sources": [
+      "https://doi.org/10.1126/sciadv.aee1381",
+      "https://api.crossref.org/works/10.1126/sciadv.aee1381",
+      "https://pubmed.ncbi.nlm.nih.gov/42616899/"
+    ],
+    "publisher": "American Association for the Advancement of Science (AAAS)",
+    "language": "en",
+    "metadata_source": "Crossref publisher-deposited record",
+    "id": "uddin2026",
+    "verification_date": "2026-12-17",
+    "number": 55,
+    "suggested_section": "4.1"
   },
   {
     "doi": "10.1109/tcad.2024.3383347",
@@ -2936,7 +3136,7 @@
     "type": "journal-article",
     "topic": "eda_agent",
     "supported_claim": "ChatEDA decomposes tasks, generates tool-control scripts and executes an RTL-to-GDSII EDA flow using an LLM and external tools.",
-    "suggested_section": "4.1/4.3/4.6",
+    "suggested_section": "4.2.1",
     "priority": 1,
     "sources": [
       "https://doi.org/10.1109/TCAD.2024.3383347",
@@ -2952,7 +3152,7 @@
     "id": "chateda2024",
     "author_count": 7,
     "verification_date": "2026-12-06",
-    "number": 52
+    "number": 56
   },
   {
     "doi": "10.1109/tcad.2024.3483089",
@@ -2996,7 +3196,7 @@
     "type": "journal-article",
     "topic": "rtl_generation",
     "supported_claim": "RTLCoder studies customized open-source language models for RTL generation and benchmarks functional correctness on HDL problems.",
-    "suggested_section": "4.5/5.2.8",
+    "suggested_section": "4.2.1",
     "priority": 1,
     "sources": [
       "https://doi.org/10.1109/TCAD.2024.3483089",
@@ -3012,7 +3212,7 @@
     "id": "rtlcoder2025",
     "author_count": 7,
     "verification_date": "2026-12-06",
-    "number": 53
+    "number": 57
   },
   {
     "doi": "10.1145/3643681",
@@ -3056,7 +3256,7 @@
     "type": "journal-article",
     "topic": "rtl_generation",
     "supported_claim": "VeriGen fine-tunes code language models for Verilog and evaluates generated completions with syntax checks and independent testbenches.",
-    "suggested_section": "4.5/4.6/5.2.8",
+    "suggested_section": "4.2.1",
     "priority": 1,
     "sources": [
       "https://doi.org/10.1145/3643681",
@@ -3069,324 +3269,6 @@
     "bibliography_pages": "46:1-46:31",
     "id": "verigen2024",
     "author_count": 7,
-    "verification_date": "2026-12-06",
-    "number": 54
-  },
-  {
-    "doi": "10.1126/science.abq1158",
-    "title": "Competition-level code generation with AlphaCode",
-    "authors": [
-      {
-        "family": "Li",
-        "given": "Yujia"
-      },
-      {
-        "family": "Choi",
-        "given": "David"
-      },
-      {
-        "family": "Chung",
-        "given": "Junyoung"
-      },
-      {
-        "family": "Kushman",
-        "given": "Nate"
-      },
-      {
-        "family": "Schrittwieser",
-        "given": "Julian"
-      },
-      {
-        "family": "Leblond",
-        "given": "Rémi"
-      },
-      {
-        "family": "Eccles",
-        "given": "Tom"
-      },
-      {
-        "family": "Keeling",
-        "given": "James"
-      },
-      {
-        "family": "Gimeno",
-        "given": "Felix"
-      },
-      {
-        "family": "Dal Lago",
-        "given": "Agustin"
-      },
-      {
-        "family": "Hubert",
-        "given": "Thomas"
-      },
-      {
-        "family": "Choy",
-        "given": "Peter"
-      },
-      {
-        "family": "de Masson d’Autume",
-        "given": "Cyprien"
-      },
-      {
-        "family": "Babuschkin",
-        "given": "Igor"
-      },
-      {
-        "family": "Chen",
-        "given": "Xinyun"
-      },
-      {
-        "family": "Huang",
-        "given": "Po-Sen"
-      },
-      {
-        "family": "Welbl",
-        "given": "Johannes"
-      },
-      {
-        "family": "Gowal",
-        "given": "Sven"
-      },
-      {
-        "family": "Cherepanov",
-        "given": "Alexey"
-      },
-      {
-        "family": "Molloy",
-        "given": "James"
-      },
-      {
-        "family": "Mankowitz",
-        "given": "Daniel J."
-      },
-      {
-        "family": "Sutherland Robson",
-        "given": "Esme"
-      },
-      {
-        "family": "Kohli",
-        "given": "Pushmeet"
-      },
-      {
-        "family": "de Freitas",
-        "given": "Nando"
-      },
-      {
-        "family": "Kavukcuoglu",
-        "given": "Koray"
-      },
-      {
-        "family": "Vinyals",
-        "given": "Oriol"
-      }
-    ],
-    "journal": "Science",
-    "year": 2022,
-    "volume": "378",
-    "issue": "6624",
-    "pages": "1092-1097",
-    "article_number": "",
-    "type": "journal-article",
-    "topic": "code_generation",
-    "supported_claim": "AlphaCode generates program candidates and applies filtering and test-based selection, motivating executable evaluation of generated code.",
-    "suggested_section": "4.5/5.2.8",
-    "priority": 1,
-    "sources": [
-      "https://doi.org/10.1126/science.abq1158",
-      "https://api.crossref.org/works/10.1126/science.abq1158"
-    ],
-    "publisher": "American Association for the Advancement of Science (AAAS)",
-    "language": "en",
-    "metadata_source": "Crossref publisher-deposited record",
-    "id": "alphacode2022",
-    "author_count": 26,
-    "verification_date": "2026-12-06",
-    "number": 55
-  },
-  {
-    "doi": "10.1145/3695988",
-    "title": "Large Language Models for Software Engineering: A Systematic Literature Review",
-    "authors": [
-      {
-        "family": "Hou",
-        "given": "Xinyi"
-      },
-      {
-        "family": "Zhao",
-        "given": "Yanjie"
-      },
-      {
-        "family": "Liu",
-        "given": "Yue"
-      },
-      {
-        "family": "Yang",
-        "given": "Zhou"
-      },
-      {
-        "family": "Wang",
-        "given": "Kailong"
-      },
-      {
-        "family": "Li",
-        "given": "Li"
-      },
-      {
-        "family": "Luo",
-        "given": "Xiapu"
-      },
-      {
-        "family": "Lo",
-        "given": "David"
-      },
-      {
-        "family": "Grundy",
-        "given": "John"
-      },
-      {
-        "family": "Wang",
-        "given": "Haoyu"
-      }
-    ],
-    "journal": "ACM Transactions on Software Engineering and Methodology",
-    "year": 2024,
-    "volume": "33",
-    "issue": "8",
-    "pages": "220:1-220:79",
-    "article_number": "220",
-    "type": "journal-article",
-    "topic": "code_testing",
-    "supported_claim": "Systematic review covers code generation and other software-engineering uses of LLMs and their evaluation limitations.",
-    "suggested_section": "4.5/4.7",
-    "priority": 1,
-    "sources": [
-      "https://doi.org/10.1145/3695988",
-      "https://api.crossref.org/works/10.1145/3695988",
-      "https://dl.acm.org/doi/10.1145/3695988",
-      "https://xinyi-hou.github.io/files/hou2024large.pdf"
-    ],
-    "publisher": "Association for Computing Machinery (ACM)",
-    "language": "en",
-    "metadata_source": "Crossref publisher-deposited record",
-    "bibliography_pages": "220:1-220:79",
-    "publication_verification": {
-      "year": 2024,
-      "volume": "33",
-      "issue": "8",
-      "article_number": "220",
-      "article_pages": "220:1-220:79",
-      "crossref_published_print": [
-        2024,
-        11,
-        30
-      ],
-      "crossref_published_online": [
-        2024,
-        12,
-        3
-      ],
-      "publisher_pdf_citation": "2024;33(8), Article 220, 79 pages",
-      "author_hosted_publisher_pdf": "https://xinyi-hou.github.io/files/hou2024large.pdf"
-    },
-    "id": "softwarereview2024",
-    "author_count": 10,
-    "verification_date": "2026-12-06",
-    "number": 56
-  },
-  {
-    "id": "yao2023react",
-    "number": 57,
-    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
-    "authors": [
-      {
-        "family": "Yao",
-        "given": "Shunyu"
-      },
-      {
-        "family": "Zhao",
-        "given": "Jeffrey"
-      },
-      {
-        "family": "Yu",
-        "given": "Dian"
-      },
-      {
-        "family": "Du",
-        "given": "Nan"
-      },
-      {
-        "family": "Shafran",
-        "given": "Izhak"
-      },
-      {
-        "family": "Narasimhan",
-        "given": "Karthik"
-      },
-      {
-        "family": "Cao",
-        "given": "Yuan"
-      }
-    ],
-    "author_count": 7,
-    "type": "proceedings-article",
-    "booktitle": "The Eleventh International Conference on Learning Representations",
-    "year": 2023,
-    "url": "https://openreview.net/forum?id=WE_vluYUL-X",
-    "access_date": "2026-12-07",
-    "doi": "10.48550/arxiv.2210.03629",
-    "doi_note": "DOI identifies the arXiv camera-ready manuscript; the conference record is linked separately.",
-    "sources": [
-      "https://arxiv.org/abs/2210.03629",
-      "https://openreview.net/forum?id=WE_vluYUL-X",
-      "https://react-lm.github.io/"
-    ],
-    "verification_date": "2026-12-07",
-    "topic": "ReAct_original_method",
-    "supported_summary_zh": "ReAct 原始方法将推理轨迹与行动交替组织，并通过环境交互取得观察。用于方法定义；ChemCrow 保留为科研工具使用实例。",
-    "metadata_verification": "Author arXiv v3 record identifies the ICLR camera-ready manuscript; original project page confirms author order and method title."
-  },
-  {
-    "doi": "10.1038/s41586-024-07421-0",
-    "title": "Detecting hallucinations in large language models using semantic entropy",
-    "authors": [
-      {
-        "family": "Farquhar",
-        "given": "Sebastian"
-      },
-      {
-        "family": "Kossen",
-        "given": "Jannik"
-      },
-      {
-        "family": "Kuhn",
-        "given": "Lorenz"
-      },
-      {
-        "family": "Gal",
-        "given": "Yarin"
-      }
-    ],
-    "journal": "Nature",
-    "year": 2024,
-    "volume": "630",
-    "issue": "8017",
-    "pages": "625-630",
-    "article_number": "",
-    "type": "journal-article",
-    "topic": "llm_reliability",
-    "supported_claim": "Semantic entropy detects some hallucinated language-model responses, motivating grounded external evaluation.",
-    "suggested_section": "4.7",
-    "priority": 2,
-    "sources": [
-      "https://doi.org/10.1038/s41586-024-07421-0",
-      "https://api.crossref.org/works/10.1038/s41586-024-07421-0"
-    ],
-    "publisher": "Springer Science and Business Media LLC",
-    "language": "en",
-    "metadata_source": "Crossref publisher-deposited record",
-    "id": "entropy2024",
-    "author_count": 4,
     "verification_date": "2026-12-06",
     "number": 58
   },

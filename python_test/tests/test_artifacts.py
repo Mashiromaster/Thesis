@@ -211,8 +211,9 @@ class SimulationEvidence(unittest.TestCase):
 
     def test_scripted_agent_reuses_a_branch_without_writing_to_the_first(self):
         edit = json.loads((ROOT/"reports/agent_reuse.json").read_text())
-        chapter = (ROOT.parent/"毕业论文初稿/第四章_Agent辅助设计系统.md").read_text()
-        self.assertIn("> " + edit["instruction"], chapter)
+        chapter = (ROOT.parent/"毕业论文初稿/第五章_实验设计与验证.md").read_text()
+        section = chapter.partition("### 5.6.1 ")[2].partition("### 5.6.2 ")[0]
+        self.assertIn("> " + edit["instruction"], section)
         self.assertFalse(edit["model_inference"] or edit["hardware_tested"])
         calls = edit["scripted_calls"]
         self.assertEqual([c["status"] for c in calls], ["read_only"]*4 + ["local_staged"]*8 + ["read_only"])

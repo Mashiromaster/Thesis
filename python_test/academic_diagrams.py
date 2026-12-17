@@ -343,80 +343,77 @@ def module_interface_figure():
 
 
 def agent_reuse_figure():
-    """A requested edit, the reused probe, and the output reserved for the operator."""
-    d = Diagram(115)
-    d.text(80, 111, "(a) 实验要求与相应的设计选择", size=9)
-    for i, (label, action, fill, colour) in enumerate((
-        ("保留第一路", "沿用缩放器的输出\n保留原有接线", PALE_BLUE, BLUE),
-        ("第二路参考为 6 MHz", "另选相位累加器\n和三角函数运算器", PALE_GREEN, GREEN),
-        ("复用解调反馈支路", "调用已有复合模块\nPI 交点设为 1 kHz", PALE_GREEN, GREEN),
-        ("输出 B 留给实验者", "保留待接输出端\n由实验者核对后连接", PALE_ORANGE, ORANGE),
-    )):
-        x, key = 3+i*39.5, str(i)
-        d.box("intent"+key, x, 98, 35.5, 8, label, border=colour, size=8.25)
-        d.box("edit"+key, x, 80, 35.5, 13, action, fill, colour, size=8.25)
-        d.edge(("intent"+key, "bottom"), ("edit"+key, "top"), color=colour)
-    d.ax.plot([3, 157], [76, 76], color="#B6C4CA", linewidth=.6)
-    d.text(80, 71, "(b) 主画布上的原有连接、新增连接与待接输出", size=9)
-    d.box("detector", 3, 30, 27, 13, "探测信号\n输入 A", PALE_BLUE, BLUE)
-    d.box("shared", 41, 30, 32, 13, "共用缩放器\nSCLR", PALE_BLUE, BLUE)
-    d.edge(("detector", "right"), ("shared", "left"), color=BLUE)
-    for i, (side, acc, freq, trig, branch, pi, out, fill, color) in enumerate((
-        (1, "ACCM", "10 MHz", "TRIG", "UCMP1", "303.564 Hz", "A", PALE_BLUE, BLUE),
-        (-1, "ACC2", "6 MHz", "TRI2", "UCMP2", "1 kHz", "B", PALE_GREEN, GREEN),
-    )):
-        mid, k = 36.5+side*19, str(i)
-        d.box("acc"+k, 3, mid-7, 27, 14, acc+"\n"+freq, fill, color)
-        d.box("trig"+k, 41, mid-7, 32, 14, trig+"\n正弦参考", fill, color)
-        d.box("branch"+k, 88, mid-9, 37, 18, "解调反馈 "+branch+"\nPI 交点 "+pi,
-              fill, color, size=8.3)
-        d.box("out"+k, 138, mid-5, 19, 10, "输出 "+out,
-              PALE_ORANGE if i else fill, ORANGE if i else color)
-        d.edge(("acc"+k, "right"), ("trig"+k, "left"), color=color)
-        d.edge(("trig"+k, "right"), ("branch"+k, "left"), color=color)
-        d.edge(("shared", "right", .5+side*.25), ("branch"+k, "left", .5-side/3),
-               via=((80, 36.5+side*3.25), (80, mid-side*6)), color=color)
-        d.edge(("branch"+k, "right"), ("out"+k, "left"),
-               color=ORANGE if i else color, dashed=bool(i))
-    d.text(37, 3.8, "原有通路", color=BLUE)
-    d.text(80, 3.8, "工具新增通路", color=GREEN)
-    d.text(127, 3.8, "虚线为实验者补接", color=ORANGE)
+    """Separate experiment-level knowledge from reusable frontend operations."""
+    d = Diagram(114)
+    d.box("task", 31, 99, 98, 12, "实验要求　用参考腔稳频，生成扫描与反馈线路", "#F4F4F4", size=9.1)
+    d.box("agent", 54, 70, 52, 18, "智能体\n理解实验目标，选择操作", PALE_ORANGE, ORANGE, size=9.0)
+    d.box("skill", 2, 70, 41, 18, "实验技能\n光路图、接线与操作条件", PALE_BLUE, BLUE, size=8.5)
+    d.box("tool", 117, 70, 41, 18, "通用工具\n模块及复合通路的调用", PALE_BLUE, BLUE, size=8.5)
+    d.edge(("task", "bottom"), ("agent", "top"), color=ORANGE)
+    d.edge(("skill", "right"), ("agent", "left"), color=BLUE, both=True)
+    d.edge(("tool", "left"), ("agent", "right"), color=BLUE, both=True)
+    d.box("frontend", 54, 35, 52, 18, "可视化前端\n分配实例、接线、调参", PALE_GREEN, GREEN, size=9.0)
+    d.edge(("agent", "bottom", .29), ("frontend", "top", .29), color=ORANGE,
+           label="操作请求", label_at=(60.5, 61.5))
+    d.edge(("frontend", "top", .71), ("agent", "bottom", .71), color=GREEN,
+           label="结果反馈", label_at=(99.5, 61.5))
+    d.box("inspect", 2, 35, 41, 18, "查询与核对\n资源占用、端口及权限", border=GREEN)
+    d.box("canvas", 117, 35, 41, 18, "控制线路图\n查看、修改与保存", border=GREEN)
+    d.edge(("frontend", "left"), ("inspect", "right"), color=GREEN, both=True)
+    d.edge(("frontend", "right"), ("canvas", "left"), color=GREEN, both=True)
+    d.box("fpga", 31, 3, 98, 15, "FPGA　　信号处理、扫描捕获与实时反馈控制", border=BLUE, size=9.1)
+    d.edge(("frontend", "bottom", .29), ("fpga", "top", (23+52*.29)/98),
+           color=BLUE, label="确认后提交配置", label_at=(56, 26.5))
+    d.edge(("fpga", "top", (23+52*.71)/98), ("frontend", "bottom", .71),
+           color=BLUE, label="配置与状态回读", label_at=(104, 26.5))
     return d.fig, d.check()
 
 
-def agent_figure():
-    """Follow one edit from the experimenter's request to the verified canvas."""
-    d = Diagram(113)
-    for x, label, color in ((24, "实验者", BLUE), (80, "智能体", ORANGE), (136, "可视化前端", GREEN)):
-        d.text(x, 108, label, color=color, size=9.6)
+def agent_figure(observed):
+    """Draw the observed internal graph only. Board wiring is still pending."""
+    d = Diagram(108)
+    d.box("ACCM", 3, 88, 24, 16, "参考累加器\nACCM", PALE_BLUE, BLUE)
+    d.box("TRIG", 35, 88, 24, 16, "正弦参考\nTRIG", PALE_BLUE, BLUE)
+    d.box("MIXR", 67, 88, 24, 16, "混频器\nMIXR", PALE_BLUE, BLUE)
+    d.box("FIRF", 99, 88, 24, 16, "误差低通\nFIRF", PALE_BLUE, BLUE)
+    d.box("PIDC", 131, 88, 24, 16, "反馈控制\nPIDC", PALE_BLUE, BLUE)
+    d.box("FIR2", 3, 55, 24, 16, "功率低通\nFIR2", PALE_GREEN, GREEN)
+    d.box("PDHS", 67, 55, 24, 16, "捕获状态机\nPDHS", PALE_GREEN, GREEN)
+    d.box("ACC2", 35, 22, 24, 16, "扫描累加器\nACC2", PALE_ORANGE, ORANGE)
+    d.box("LTRN", 99, 22, 24, 16, "线性叠加\nLTRN", PALE_ORANGE, ORANGE)
+    d.box("SCLR", 131, 22, 24, 16, "输出缩放\nSCLR", PALE_ORANGE, ORANGE)
 
-    d.box("goal", 2, 84, 44, 16, "沿用 PDH 稳频通路\n改变参考频率，保留扫描", PALE_BLUE, BLUE)
-    d.box("read", 58, 84, 44, 16, "读取搭建说明和接线图\n查找参考相位的来源", PALE_ORANGE, ORANGE)
-    d.box("canvas", 114, 84, 44, 16, "查询当前画布\n返回实例、连线和参数", PALE_GREEN, GREEN)
-    d.edge(("goal", "right"), ("read", "left"), color=BLUE)
-    d.edge(("read", "right"), ("canvas", "left"), color=ORANGE)
+    def wire(a, i, b, j, start, end, color, **kw):
+        assert [a, i, b, j] in observed["edges"], (a, i, b, j)
+        d.edge((a, *start), (b, *end), color=color, **kw)
+        d.edges[-1]["ports"] = [i, j]
 
-    d.box("binding", 114, 57, 44, 16, "三角函数运算器接 ACC2\n扫描偏置由 ACCM 提供", border=GREEN, size=8.3)
-    d.box("plan", 58, 57, 44, 16, "选定参考累加器 ACC2\n核对相位端口和倍率", border=ORANGE)
-    d.box("review", 2, 57, 44, 16, "确认调频范围\n核对需保留的连接", border=BLUE)
-    d.edge(("canvas", "bottom"), ("binding", "top"), color=GREEN)
-    d.edge(("binding", "left"), ("plan", "right"), color=GREEN)
-    d.edge(("plan", "left"), ("review", "right"), color=ORANGE)
-
-    d.box("request", 58, 30, 44, 16, "调用设参工具\n指定 ACC2 和目标频率", PALE_ORANGE, ORANGE)
-    d.box("write", 114, 30, 44, 16, "检查权限与参数\n更新离线画布", PALE_GREEN, GREEN)
-    d.edge(("review", "bottom"), ("request", "left"), via=((24, 38),), color=BLUE)
-    d.edge(("request", "right"), ("write", "left"), color=ORANGE)
-
-    d.box("result", 114, 3, 44, 16, "返回更新后的频率设定\n和当前端口连接", border=GREEN)
-    d.box("check", 58, 3, 44, 16, "核对参考频率\n检查扫描支路是否保持", border=ORANGE)
-    d.box("report", 2, 3, 44, 16, "查看逐次设定结果\n确认完成或处理差异", PALE_BLUE, BLUE)
-    d.edge(("write", "bottom"), ("result", "top"), color=GREEN)
-    d.edge(("result", "left"), ("check", "right"), color=GREEN)
-    d.edge(("check", "left"), ("report", "right"), color=ORANGE)
-    d.edge(("check", "top"), ("request", "bottom"), color=ORANGE, dashed=True,
-           label="核对通过后等候下一频点", label_at=(59, 24.5))
+    for a, b, j in (("ACCM", "TRIG", 0), ("TRIG", "MIXR", 0),
+                    ("MIXR", "FIRF", 0), ("FIRF", "PIDC", 1)):
+        wire(a, 0, b, j, ("right",), ("left",), BLUE)
+    wire("FIR2", 0, "PDHS", 0, ("right", .75), ("left", .75), GREEN,
+         label="反射功率", label_at=(47, 71))
+    wire("PDHS", 0, "PIDC", 0, ("right",), ("bottom", .32), GREEN,
+         via=((138.68, 63),), dashed=True, label="复位请求", label_at=(112, 67))
+    wire("PDHS", 2, "ACC2", 3, ("left", .25), ("top",), GREEN, via=((47, 59),),
+         dashed=True, label="暂停扫描", label_at=(38, 49))
+    wire("ACC2", 0, "PDHS", 1, ("right", .75), ("bottom",), ORANGE, via=((79, 34),),
+         label="扫描观测", label_at=(88, 46))
+    wire("ACC2", 0, "LTRN", 1, ("right", .25), ("left", .25), ORANGE,
+         label="扫描偏置", label_at=(79, 21))
+    wire("PIDC", 0, "LTRN", 0, ("bottom", .78), ("top",), BLUE,
+         via=((149.72, 48), (111, 48)), label="反馈校正", label_at=(130, 52))
+    wire("LTRN", 0, "SCLR", 0, ("right",), ("left",), ORANGE)
+    assert sorted(observed["nodes"]) == sorted(d.nodes)
+    assert sorted(observed["edges"]) == sorted([e["source"][0], e["ports"][0],
+                                               e["target"][0], e["ports"][1]] for e in d.edges)
+    d.ax.plot([4, 14], [8, 8], color=BLUE, linewidth=.9)
+    d.text(24, 8, "数据连接", size=8.1)
+    d.ax.plot([37, 47], [8, 8], color=GREEN, linewidth=.9, linestyle=(0, (4, 2.5)))
+    d.text(57, 8, "控制连接", size=8.1)
+    d.text(114, 8, "待接板卡端口　探测输入、调制输出、执行器输出", size=8.1)
     return d.fig, d.check()
+
 
 def pdh_figure():
     d = Diagram(122)

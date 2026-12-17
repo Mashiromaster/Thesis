@@ -296,9 +296,10 @@
       "design_sections": [
         "3.2",
         "4.1",
-        "4.2",
-        "4.3",
-        "4.4"
+        "4.2.1",
+        "4.2.2",
+        "4.2.3",
+        "4.3"
       ],
       "verification_sections": [
         "5.6.1",
@@ -326,7 +327,11 @@
         "experiments/pdh-design/references/pdh-route.json",
         "experiments/pdh-design/references/pdh-layout.md",
         "pdh_replay.py",
-        "reports/pdh_replay.json"
+        "reports/pdh_replay.json",
+        "experiments/pdh-design-cases.json",
+        "agent_skill_selection.py",
+        "reports/agent_skill_selection.json",
+        "reports/agent_gateway_layout.json"
       ],
       "observations": {
         "two_input_selection": {
@@ -353,6 +358,19 @@
         },
         "integration_passed": 19,
         "upstream_total": 536,
+        "skill_selection": {
+          "model": "qwen2.5:1.5b-instruct",
+          "trials": 36,
+          "prompts": 6,
+          "correct_by_target": {
+            "pdh-design": 12,
+            "mix-filter": 9,
+            "view": 5
+          },
+          "internal_connections": 11,
+          "excluded_board_connections": 4,
+          "scope": "single selection, separate local adapter, real offline Qt gateway, no board ports"
+        },
         "scripted_pdh_replay": {
           "reference_instances": [
             "ACCM",
@@ -429,14 +447,13 @@
           }
         }
       },
-      "limitation": "PDH 模板复用与分步调频由预设程序执行，仅检查离线画布。模型选择单独计分，未测人机效率或实机。"
+      "limitation": "模型在三个候选操作中作单轮选择。程序按清单连线，另以预设程序检验重新分配和分步调频。均使用离线画布，未测人机效率或实机。"
     },
     {
       "id": "S2",
       "research_question": "RQ3",
       "design_sections": [
-        "4.3.1",
-        "4.3.2"
+        "4.2.3"
       ],
       "verification_sections": [
         "5.6.1"
@@ -465,8 +482,10 @@
     "agent_offline_eval/local.py": "01add5206a7fff4d6dc399c196771c2825421e33f6c259e4a0833f3e133c6a74",
     "agent_offline_eval/tasks.json": "359847425cf0c3bfa053f3f1ebf123278aa7f31c1b4324bdb39ffc9bcba13bd8",
     "agent_reuse.py": "062fc602c7db6997dfbec78437cc81b4484d6e973d24dc3497b614e96aa5286c",
+    "agent_skill_selection.py": "3f468df80c33a6b104ec3e2492315b14022e3c2030ed88c68d52fedd84cb73ed",
     "experiments/agent_offline_v1/manifest.json": "4f81234a3d7a9956647960bc1e79d17ac91f8f102e1807d783a96b047ad0cbc5",
     "experiments/agent_offline_v1/trials.jsonl.gz": "6857b71c5f7e6dbf395e9a48ff03cf0029296c264756c09407a2d6184d8ef180",
+    "experiments/pdh-design-cases.json": "2d90e8046bbdc1eeb50fd1c131fd2b7f3491ced534d5df412aef030dd7189967",
     "experiments/pdh-design/SKILL.md": "20cfa68d9551bcb3b62b1dcdc02eb11cd370ec7eb8b6d3637b32f84ec17273bb",
     "experiments/pdh-design/references/pdh-layout.md": "b11a89bec97e2459aebf38c24570eb0ad85e0afc6c670c018152ad067772bcb6",
     "experiments/pdh-design/references/pdh-route.json": "7af9222a8623d3af06647eba38b6756a96aadb994cb46b288f0a0d615c3a3613",
@@ -487,9 +506,11 @@
     "paper_audit/sources/env.py": "968c05405ba7bcae1520d536a9fb8b4736527d32bb73131aa475bc55ec9e38f2",
     "paper_audit/sources/port_numbers.py": "31d86ebd4b1cc1acadaebf140822cc36f168bf0b5642a32be676a3b217c8d74a",
     "pdh_replay.py": "d7f4d8622d8d3a7e47fd26e32b677e17167aa55dc1ebd37a81867b5463f76183",
+    "reports/agent_gateway_layout.json": "270e3be8ad596cdaba93fd31a85590fc1f45d9fadef06357eeeb7d5a436ecc81",
     "reports/agent_interfaces.json": "77437714e10b27300fb5af90a99d53899bc7854cd6290e63fab19f7a0ac24c37",
     "reports/agent_offline_eval.json": "94707c7386b5dce7a5f264e9bf94754ed2bcf152ab36883a6bff4a954377e349",
     "reports/agent_reuse.json": "b46b9c76b04bdb8dbd5fba5343f94188b95cbbc62cd29c76a32a866280530045",
+    "reports/agent_skill_selection.json": "fd89f2a4afa7f0a725773f2e97635704a90749fea6a3224f41f8cb1430a64fc7",
     "reports/boundary_validation.json": "75ed470d7ec1f3eab7b257268abca15235aea269686d7a36d852782c8193fc9d",
     "reports/frontend_reuse.json": "1929fb01b483e50b26966fd8da1517ecc8809a8c8aa29e631531e75d293a4da5",
     "reports/iir_fixed_point.json": "d402baf8a7f56a2d8fd9485353544e99c0bfea4b47ebbd805fa64f523eecd93c",

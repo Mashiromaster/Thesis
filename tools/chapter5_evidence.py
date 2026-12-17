@@ -5,6 +5,7 @@ import argparse
 import ast
 import csv
 import hashlib
+from itertools import permutations
 import json
 from pathlib import Path
 import re
@@ -171,6 +172,59 @@ def pdh_template_check(template_path, diagram_path, replay_path):
     return {"reference_instances": [c["target"] for c in replay["cases"]], "edges_per_case": 15,
             "initial_hz": initial, "stale_name_modified_role": "scan",
             "reference_cache_hz": frequencies, "wait_s": replay["interval_s"], "scope": replay["scope"]}
+
+
+def skill_selection_check():
+    """Recompute Table 4.3 from the shuffled menus and check the port pairs in Fig. 4.2."""
+    plan_path = "experiments/pdh-design-cases.json"
+    plan = read(plan_path)
+    run = read("reports/agent_skill_selection.json")
+    profile = read("experiments/agent_offline_v1/manifest.json")["model_profiles"]["local_model"]
+    sources = [plan_path, "experiments/pdh-design/SKILL.md", "experiments/pdh-design/references/pdh-route.json"]
+    require("S1", run["source_commit"] == AGENT_INTERFACES
+            and run["sources"] == {p: hashlib.sha256((EVIDENCE / p).read_bytes()).hexdigest() for p in sources}
+            and run["model"] == plan["model"] == profile["name"]
+            and run["weights_digest"] == profile["weights_digest"], "Skill selection sources changed")
+    options = ["pdh-design", "mix-filter", "view"]
+    targets = [t["target"] for t in plan["tasks"]]
+    require("S1", list(plan["options"]) == options and targets == [k for k in options for _ in range(2)]
+            and [(row["task"], tuple(row["order"])) for row in run["trials"]] ==
+            [(i, order) for i in range(len(targets)) for order in permutations(options)],
+            "Skill selection requires all six permutations of each prompt")
+    counts = [[0] * len(options) for _ in targets]
+    for row in run["trials"]:
+        letter = json.loads(row["raw"])["choice"]
+        require("S1", letter in ("A", "B", "C") and row["order"]["ABC".index(letter)] == row["applied"],
+                "Skill selection differs from the recorded model response")
+        counts[row["task"]][options.index(row["applied"])] += 1
+    chapter4 = next(CHAPTER.parent.glob("第四章_*.md")).read_text()
+    require("S1", "> " + plan["tasks"][1]["prompt"] in chapter4,
+            "Skill selection prompt differs from the example in Section 4.2.2")
+    cells = chapter4.partition("\n表 4.3 ")[2].split("\n\n")[1].splitlines()[2:]
+    totals = {k: sum(c[i] for task, c in zip(targets, counts) if task == k) for i, k in enumerate(options)}
+    require("S1", counts == [[int(c) for c in line.split("|")[2:-1]] for line in cells]
+            and totals == dict(zip(options, [12, 9, 5])), "Skill selection counts disagree with Section 4.3")
+
+    fig = read("reports/agent_gateway_layout.json")
+    drawn = sorted([[e["source"][0], e["ports"][0], e["target"][0], e["ports"][1]] for e in fig["connections"]])
+    flat = read("reports/optical_routes.json")["applications"]["pdh"]["flat"]
+    edges = [e for e in flat["edges"] if not e[0].startswith("border") and not e[2].startswith("border")]
+    # The later host numbers Boolean ports from 96 instead of 64.
+    routes = [[v + 32 if v >= 64 else v for v in pair] for pair in flat["routes"] if pair not in flat["border"]]
+    obs = run["observations_by_choice"]
+    pdh, mix, view = (obs[k] for k in options)
+    require("S1", fig["passed"] and fig["source_commit"] == run["source_commit"]
+            and pdh["nodes"] == sorted(flat["slots"]) == sorted(fig["nodes"]) and pdh["created"] == 10
+            and pdh["edges"] == edges == drawn and pdh["connected"] == len(edges) == 11
+            and pdh["routes"] == routes and len(flat["border"]) == 4
+            and mix["nodes"] == ["UCMP1"] and mix["routes"] == [[16, 11]] and mix["edges"] == []
+            and mix["created"] == 1 and mix["connected"] == 0
+            and view["nodes"] == view["edges"] == view["routes"] == []
+            and view["created"] == view["connected"] == 0
+            and all(item["serial_attempts"] == 0 for item in obs.values()), "Skill selection canvas mismatch")
+    return {"model": run["model"], "trials": len(run["trials"]), "prompts": len(targets),
+            "correct_by_target": totals, "internal_connections": len(edges),
+            "excluded_board_connections": len(flat["border"]), "scope": run["scope"]}
 
 
 def audit():
@@ -360,14 +414,13 @@ def audit():
             edit["reference_hz"] == [10_000_000, 6_000_000] and
             [round(value, 3) for value in edit["pi_hz"]] == [303.564, 1000] and
             edit["staged_routes"] == [[5, 20], [21, 24], [22, 19], [24, 21], [27, 15], [38, 23]] and
-            edit["output_b_via_qt"] == [18, 57], "Scripted branch reuse differs from Chapter 4")
+            edit["output_b_via_qt"] == [18, 57], "Scripted branch reuse differs from Section 5.6.1")
     interface_path = "reports/agent_interfaces.json"
     interfaces = read(interface_path)
     groups_checked = interfaces["groups"]
-    require("S1", interfaces["source_commit"] == AGENT_INTERFACES ==
-            read("reports/agent_gateway_layout.json")["source_commit"] and
+    require("S1", interfaces["source_commit"] == AGENT_INTERFACES and
             not interfaces["hardware_tested"] and not interfaces["model_inference"],
-            "Figure 4.2 and the supplementary interface checks must share the same source and scope")
+            "The separate interface checks must not include hardware or model inference")
     for group, passed, skipped in (("tools", 44, 1), ("harness", 19, 0), ("mcp", 33, 0)):
         recorded = groups_checked[group]
         require("S2" if group == "mcp" else "S1",
@@ -378,13 +431,16 @@ def audit():
     template_path = "experiments/pdh-design/references/pdh-route.json"
     diagram_path = "experiments/pdh-design/references/pdh-layout.md"
     pdh_trace = "reports/pdh_replay.json"
-    add("S1", "RQ3", ["3.2", "4.1", "4.2", "4.3", "4.4"], ["5.6.1", "5.6.2", "5.6.3"],
+    add("S1", "RQ3", ["3.2", "4.1", "4.2.1", "4.2.2", "4.2.3", "4.3"], ["5.6.1", "5.6.2", "5.6.3"],
         [software_path, "agent_offline_eval/tasks.json", archive+"manifest.json",
          archive+"trials.jsonl.gz", "reports/agent_offline_eval.json", "agent_reuse.py", "frontend_reuse.py",
          "agent_offline_eval/host.py", reuse_trace, *route_files, "agent_offline_eval/local.py",
          "optical_completion.py", "reports/optical_completion.json", interface_path,
-         "experiments/pdh-design/SKILL.md", template_path, diagram_path, "pdh_replay.py", pdh_trace],
+         "experiments/pdh-design/SKILL.md", template_path, diagram_path, "pdh_replay.py", pdh_trace,
+         "experiments/pdh-design-cases.json", "agent_skill_selection.py", "reports/agent_skill_selection.json",
+         "reports/agent_gateway_layout.json"],
         {"two_input_selection": completions, "integration_passed": suite["passed"], "upstream_total": software["total"],
+         "skill_selection": skill_selection_check(),
          "scripted_pdh_replay": pdh_template_check(template_path, diagram_path, pdh_trace),
          "separate_interface_checks": {"commit": AGENT_INTERFACES,
                                        "tool_checks_passed": len(groups_checked["tools"]["passed"]),
@@ -397,7 +453,7 @@ def audit():
          "offline_negative_controls_rejected": groups["negative_control"]["attempted"],
          "offline_model_trials": {group: {key: groups[group][key] for key in ("passed", "attempted")}
                                   for group in MODEL_GROUPS}},
-        "PDH 模板复用与分步调频由预设程序执行，仅检查离线画布。模型选择单独计分，未测人机效率或实机。")
+        "模型在三个候选操作中作单轮选择。程序按清单连线，另以预设程序检验重新分配和分步调频。均使用离线画布，未测人机效率或实机。")
 
     mcp_path = LATEST+"mcp_stdio.json"
     mcp = read(mcp_path)
@@ -408,7 +464,7 @@ def audit():
         "test_read_only_host_exposes_catalog_and_live_tools", "test_write_enabled_host_applies_canvas_writes")}
     require("S2", policy_cases.issubset(groups_checked["mcp"]["passed"]),
             "Live MCP needs both the default refusal and the opt-in write check")
-    add("S2", "RQ3", ["4.3.1", "4.3.2"], ["5.6.1"], [mcp_path, interface_path],
+    add("S2", "RQ3", ["4.2.3"], ["5.6.1"], [mcp_path, interface_path],
         {"tools": len(mcp["tools"]), "requests": len(mcp["calls"]),
          "separate_mcp_checks": {"commit": AGENT_INTERFACES, "passed": len(groups_checked["mcp"]["passed"]),
                                  "live_write_policy_cases": sorted(policy_cases)}},

@@ -1,10 +1,10 @@
 {
   "passed": true,
-  "verification_date": "2026-12-07",
+  "verification_date": "2026-12-17",
   "reference_count": 61,
   "journal_article_count": 60,
   "conference_paper_count": 1,
-  "journal_count": 35,
+  "journal_count": 36,
   "year_range": [
     1959,
     2026
@@ -94,11 +94,11 @@
       3,
       4
     ],
-    "review": "All pages visually inspected; original ReAct conference source distinguished from journal articles."
+    "review": "Four pages visually inspected with Chinese font support. The conference citation for ReAct is distinguished from journal articles."
   },
   "sha256": {
-    "literature/references.json": "b4ea1739066f7e877ec334fbdb36efc4fafb87abab37169452bb63d4e8621b22",
-    "毕业论文初稿/参考文献_北大硕士格式.docx": "f0fd0a1e4fd5150105e3295fefd84bbeae8331138fdf6fdbd2fee740f018e3a3",
-    "毕业论文初稿/参考文献.md": "6fd7800a852ec81f3c968af1824fd448377aeba4fd8c1f52423453cb626ef645"
+    "literature/references.json": "f5ed958fde0426a617ba1d0ddcd90eb6dbd6b99f69f7b35d229f330d56b086d6",
+    "毕业论文初稿/参考文献_北大硕士格式.docx": "de6aae6d909c5685793bd837e71b756646d7bb364623d79d36eb26dec2c8f556",
+    "毕业论文初稿/参考文献.md": "ede49f6c09b3e427539cff432edc6a39f7aa9d1746ec44c7fc655e3f9d195088"
   }
 }

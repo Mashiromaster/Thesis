@@ -1,7 +1,7 @@
 {
   "passed": true,
   "print_width_mm": 156,
-  "print_height_mm": 110.175,
+  "print_height_mm": 105.3,
   "minimum_font_pt": 8.0,
   "caption_location": "Numbered caption in manuscript below image; no global title inside artwork.",
   "chapter_labels": "omitted consistently",
@@ -14,371 +14,418 @@
     "orthogonal_connectors": true
   },
   "nodes": {
-    "goal": {
+    "ACCM": {
       "bounds": [
-        2,
-        84,
-        44,
-        16
-      ],
-      "text": "沿用 PDH 稳频通路\n改变参考频率，保留扫描"
-    },
-    "read": {
-      "bounds": [
-        58,
-        84,
-        44,
-        16
-      ],
-      "text": "读取搭建说明和接线图\n查找参考相位的来源"
-    },
-    "canvas": {
-      "bounds": [
-        114,
-        84,
-        44,
-        16
-      ],
-      "text": "查询当前画布\n返回实例、连线和参数"
-    },
-    "binding": {
-      "bounds": [
-        114,
-        57,
-        44,
-        16
-      ],
-      "text": "三角函数运算器接 ACC2\n扫描偏置由 ACCM 提供"
-    },
-    "plan": {
-      "bounds": [
-        58,
-        57,
-        44,
-        16
-      ],
-      "text": "选定参考累加器 ACC2\n核对相位端口和倍率"
-    },
-    "review": {
-      "bounds": [
-        2,
-        57,
-        44,
-        16
-      ],
-      "text": "确认调频范围\n核对需保留的连接"
-    },
-    "request": {
-      "bounds": [
-        58,
-        30,
-        44,
-        16
-      ],
-      "text": "调用设参工具\n指定 ACC2 和目标频率"
-    },
-    "write": {
-      "bounds": [
-        114,
-        30,
-        44,
-        16
-      ],
-      "text": "检查权限与参数\n更新离线画布"
-    },
-    "result": {
-      "bounds": [
-        114,
         3,
-        44,
+        88,
+        24,
         16
       ],
-      "text": "返回更新后的频率设定\n和当前端口连接"
+      "text": "参考累加器\nACCM"
     },
-    "check": {
+    "TRIG": {
       "bounds": [
-        58,
-        3,
-        44,
+        35,
+        88,
+        24,
         16
       ],
-      "text": "核对参考频率\n检查扫描支路是否保持"
+      "text": "正弦参考\nTRIG"
     },
-    "report": {
+    "MIXR": {
       "bounds": [
-        2,
-        3,
-        44,
+        67,
+        88,
+        24,
         16
       ],
-      "text": "查看逐次设定结果\n确认完成或处理差异"
+      "text": "混频器\nMIXR"
+    },
+    "FIRF": {
+      "bounds": [
+        99,
+        88,
+        24,
+        16
+      ],
+      "text": "误差低通\nFIRF"
+    },
+    "PIDC": {
+      "bounds": [
+        131,
+        88,
+        24,
+        16
+      ],
+      "text": "反馈控制\nPIDC"
+    },
+    "FIR2": {
+      "bounds": [
+        3,
+        55,
+        24,
+        16
+      ],
+      "text": "功率低通\nFIR2"
+    },
+    "PDHS": {
+      "bounds": [
+        67,
+        55,
+        24,
+        16
+      ],
+      "text": "捕获状态机\nPDHS"
+    },
+    "ACC2": {
+      "bounds": [
+        35,
+        22,
+        24,
+        16
+      ],
+      "text": "扫描累加器\nACC2"
+    },
+    "LTRN": {
+      "bounds": [
+        99,
+        22,
+        24,
+        16
+      ],
+      "text": "线性叠加\nLTRN"
+    },
+    "SCLR": {
+      "bounds": [
+        131,
+        22,
+        24,
+        16
+      ],
+      "text": "输出缩放\nSCLR"
     }
   },
   "connections": [
     {
       "source": [
-        "goal",
+        "ACCM",
         "right"
       ],
       "target": [
-        "read",
+        "TRIG",
         "left"
       ],
       "points": [
         [
-          46,
-          92.0
+          27,
+          96.0
         ],
         [
-          58,
-          92.0
+          35,
+          96.0
         ]
       ],
       "dashed": false,
-      "both_directions": false
+      "both_directions": false,
+      "ports": [
+        0,
+        0
+      ]
     },
     {
       "source": [
-        "read",
+        "TRIG",
         "right"
       ],
       "target": [
-        "canvas",
+        "MIXR",
         "left"
       ],
       "points": [
         [
-          102,
-          92.0
+          59,
+          96.0
         ],
         [
-          114,
-          92.0
+          67,
+          96.0
         ]
       ],
       "dashed": false,
-      "both_directions": false
+      "both_directions": false,
+      "ports": [
+        0,
+        0
+      ]
     },
     {
       "source": [
-        "canvas",
-        "bottom"
-      ],
-      "target": [
-        "binding",
-        "top"
-      ],
-      "points": [
-        [
-          136.0,
-          84
-        ],
-        [
-          136.0,
-          73
-        ]
-      ],
-      "dashed": false,
-      "both_directions": false
-    },
-    {
-      "source": [
-        "binding",
-        "left"
-      ],
-      "target": [
-        "plan",
-        "right"
-      ],
-      "points": [
-        [
-          114,
-          65.0
-        ],
-        [
-          102,
-          65.0
-        ]
-      ],
-      "dashed": false,
-      "both_directions": false
-    },
-    {
-      "source": [
-        "plan",
-        "left"
-      ],
-      "target": [
-        "review",
-        "right"
-      ],
-      "points": [
-        [
-          58,
-          65.0
-        ],
-        [
-          46,
-          65.0
-        ]
-      ],
-      "dashed": false,
-      "both_directions": false
-    },
-    {
-      "source": [
-        "review",
-        "bottom"
-      ],
-      "target": [
-        "request",
-        "left"
-      ],
-      "points": [
-        [
-          24.0,
-          57
-        ],
-        [
-          24,
-          38
-        ],
-        [
-          58,
-          38.0
-        ]
-      ],
-      "dashed": false,
-      "both_directions": false
-    },
-    {
-      "source": [
-        "request",
+        "MIXR",
         "right"
       ],
       "target": [
-        "write",
+        "FIRF",
         "left"
       ],
       "points": [
         [
-          102,
-          38.0
+          91,
+          96.0
         ],
         [
-          114,
-          38.0
+          99,
+          96.0
         ]
       ],
       "dashed": false,
-      "both_directions": false
+      "both_directions": false,
+      "ports": [
+        0,
+        0
+      ]
     },
     {
       "source": [
-        "write",
-        "bottom"
-      ],
-      "target": [
-        "result",
-        "top"
-      ],
-      "points": [
-        [
-          136.0,
-          30
-        ],
-        [
-          136.0,
-          19
-        ]
-      ],
-      "dashed": false,
-      "both_directions": false
-    },
-    {
-      "source": [
-        "result",
-        "left"
-      ],
-      "target": [
-        "check",
+        "FIRF",
         "right"
       ],
-      "points": [
-        [
-          114,
-          11.0
-        ],
-        [
-          102,
-          11.0
-        ]
-      ],
-      "dashed": false,
-      "both_directions": false
-    },
-    {
-      "source": [
-        "check",
+      "target": [
+        "PIDC",
         "left"
       ],
-      "target": [
-        "report",
-        "right"
-      ],
       "points": [
         [
-          58,
-          11.0
+          123,
+          96.0
         ],
         [
-          46,
-          11.0
+          131,
+          96.0
         ]
       ],
       "dashed": false,
-      "both_directions": false
+      "both_directions": false,
+      "ports": [
+        0,
+        1
+      ]
     },
     {
       "source": [
-        "check",
-        "top"
+        "FIR2",
+        "right",
+        0.75
       ],
       "target": [
-        "request",
-        "bottom"
+        "PDHS",
+        "left",
+        0.75
       ],
       "points": [
         [
-          80.0,
-          19
+          27,
+          67.0
         ],
         [
-          80.0,
-          30
+          67,
+          67.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false,
+      "ports": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": [
+        "PDHS",
+        "right"
+      ],
+      "target": [
+        "PIDC",
+        "bottom",
+        0.32
+      ],
+      "points": [
+        [
+          91,
+          63.0
+        ],
+        [
+          138.68,
+          63
+        ],
+        [
+          138.68,
+          88
         ]
       ],
       "dashed": true,
-      "both_directions": false
+      "both_directions": false,
+      "ports": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": [
+        "PDHS",
+        "left",
+        0.25
+      ],
+      "target": [
+        "ACC2",
+        "top"
+      ],
+      "points": [
+        [
+          67,
+          59.0
+        ],
+        [
+          47,
+          59
+        ],
+        [
+          47.0,
+          38
+        ]
+      ],
+      "dashed": true,
+      "both_directions": false,
+      "ports": [
+        2,
+        3
+      ]
+    },
+    {
+      "source": [
+        "ACC2",
+        "right",
+        0.75
+      ],
+      "target": [
+        "PDHS",
+        "bottom"
+      ],
+      "points": [
+        [
+          59,
+          34.0
+        ],
+        [
+          79,
+          34
+        ],
+        [
+          79.0,
+          55
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false,
+      "ports": [
+        0,
+        1
+      ]
+    },
+    {
+      "source": [
+        "ACC2",
+        "right",
+        0.25
+      ],
+      "target": [
+        "LTRN",
+        "left",
+        0.25
+      ],
+      "points": [
+        [
+          59,
+          26.0
+        ],
+        [
+          99,
+          26.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false,
+      "ports": [
+        0,
+        1
+      ]
+    },
+    {
+      "source": [
+        "PIDC",
+        "bottom",
+        0.78
+      ],
+      "target": [
+        "LTRN",
+        "top"
+      ],
+      "points": [
+        [
+          149.72,
+          88
+        ],
+        [
+          149.72,
+          48
+        ],
+        [
+          111,
+          48
+        ],
+        [
+          111.0,
+          38
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false,
+      "ports": [
+        0,
+        0
+      ]
+    },
+    {
+      "source": [
+        "LTRN",
+        "right"
+      ],
+      "target": [
+        "SCLR",
+        "left"
+      ],
+      "points": [
+        [
+          123,
+          30.0
+        ],
+        [
+          131,
+          30.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false,
+      "ports": [
+        0,
+        0
+      ]
     }
   ],
+  "evidence_type": "offline_canvas_topology",
   "source_commit": "4b1c77a84d4e904642195ad7b66ef0aa493562f9",
-  "source_repository": "https://github.com/hosinonisiki/DClocking",
   "evidence": [
-    "experiments/pdh-design/SKILL.md",
-    "experiments/pdh-design/references/pdh-route.json",
-    "experiments/pdh-design/references/pdh-layout.md",
-    "reports/pdh_replay.json"
-  ],
-  "source_files": [
-    "FPGA_Agent/runtime_agent_core.py",
-    "FPGA_Agent/harness_runtime.py",
-    "FPGA_Agent/harness_host_tools.mjs",
-    "FPGA_Agent/tool_gateway.py",
-    "FPGA_Agent/canvas_bridge.py",
-    "FPGA_Agent/mcp_server.py",
-    "FPGA_Agent/mcp_live_host.py",
-    "FPGA_Agent/mcp_live_service.py",
-    "docs/implementations/agent-reading-guide.md"
+    "reports/agent_skill_selection.json",
+    "agent_skill_selection.py",
+    "experiments/pdh-design/references/pdh-route.json"
   ]
 }

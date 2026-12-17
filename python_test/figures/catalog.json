@@ -219,11 +219,12 @@
   },
   {
     "id": "agent_gateway",
-    "title": "实验者、智能体与可视化前端协同调整 PDH 稳频通路的过程",
+    "title": "调用 PDH 实验技能生成的 FPGA 内部控制线路",
     "cases": [
       "agent_gateway_layout"
     ],
-    "png_sha256": "280517670b11030250b139bf861cea3ba6af458a2ceee9539da3deb175aa31a0"
+    "png_sha256": "061d493e2edd523cfb4d627dfb68b32ff4c9854eb4f3e2393824f995a86d0c6e",
+    "evidence_type": "offline_canvas_topology"
   },
   {
     "id": "research_roadmap",
@@ -340,11 +341,11 @@
   },
   {
     "id": "agent_reuse",
-    "title": "从单路解调反馈到双路控制的画布修改",
+    "title": "光学控制系统中智能体与实验技能、前端工具及 FPGA 的关系",
     "cases": [
       "agent_reuse_layout"
     ],
-    "png_sha256": "9e668f16687319d6e6047e676d0ba15d7d6141bf0c0495cafc61a6e969ac77bf",
-    "evidence_type": "scripted_native_replay"
+    "png_sha256": "68ee718a6b02807e4063fd8d9a7e813686e7fac88f4b5fecb6194fea4a478446",
+    "evidence_type": "design_overview"
   }
 ]

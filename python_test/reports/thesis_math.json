@@ -2,8 +2,8 @@
   "results": [
     {
       "file": "全文.md",
-      "math_expressions": 566,
-      "rendered": 566,
+      "math_expressions": 557,
+      "rendered": 557,
       "numbered_displays": 69,
       "images": 36
     },
@@ -51,8 +51,8 @@
     },
     {
       "file": "第四章_Agent辅助设计系统.md",
-      "math_expressions": 15,
-      "rendered": 15,
+      "math_expressions": 6,
+      "rendered": 6,
       "numbered_displays": 0,
       "images": 2
     },
