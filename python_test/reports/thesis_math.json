@@ -2,8 +2,8 @@
   "results": [
     {
       "file": "全文.md",
-      "math_expressions": 534,
-      "rendered": 534,
+      "math_expressions": 566,
+      "rendered": 566,
       "numbered_displays": 69,
       "images": 36
     },
@@ -16,8 +16,8 @@
     },
     {
       "file": "第一章_绪论.md",
-      "math_expressions": 66,
-      "rendered": 66,
+      "math_expressions": 70,
+      "rendered": 70,
       "numbered_displays": 12,
       "images": 2
     },
@@ -30,15 +30,15 @@
     },
     {
       "file": "第二章_硬件架构与数字控制实现.md",
-      "math_expressions": 246,
-      "rendered": 246,
+      "math_expressions": 256,
+      "rendered": 256,
       "numbered_displays": 35,
       "images": 13
     },
     {
       "file": "第五章_实验设计与验证.md",
-      "math_expressions": 142,
-      "rendered": 142,
+      "math_expressions": 154,
+      "rendered": 154,
       "numbered_displays": 10,
       "images": 15
     },
@@ -51,8 +51,8 @@
     },
     {
       "file": "第四章_Agent辅助设计系统.md",
-      "math_expressions": 9,
-      "rendered": 9,
+      "math_expressions": 15,
+      "rendered": 15,
       "numbered_displays": 0,
       "images": 2
     },
