@@ -74,7 +74,7 @@ def parameter_readback(report_path, data_path):
 
 
 def optical_checks():
-    """Recalculate Tables 5.2 and 5.17 from recorded routes and raw model outputs."""
+    """Recalculate Tables 5.1 and 5.16 from recorded routes and raw model outputs."""
     routes, completion = read("reports/optical_routes.json"), read("reports/optical_completion.json")
     profile = read("experiments/agent_offline_v1/manifest.json")["model_profiles"]["local_model"]
     require("A3", routes["commit"] == completion["commit"] == PINNED and
@@ -125,10 +125,10 @@ def optical_checks():
     shared = sorted(devices[0] & devices[1])
     require("A3", len(shared) == 7 and all(len(d) == 10 for d in devices), "Different slot overlap")
     require("U1", counts == [[10,0,11,4,15], [9,1,10,4,15], [10,0,12,3,15], [8,2,10,3,15]],
-            "Canvas or routing counts differ from Table 5.2")
+            "Canvas or routing counts differ from Table 5.1")
     require("S1", trials["pdh"]["correct_by_order"] == [0,1,0,3] and
             trials["sclo"]["correct_by_order"] == [3,0,0,3] and trials["sclo"]["followed_list"] == 12,
-            "Order effect differs from Table 5.17")
+            "Order effect differs from Table 5.16")
     return shared, counts, trials
 
 
@@ -471,20 +471,21 @@ def audit():
         "独立服务采用 stdio。实时 MCP 权限对照使用本机 HTTP 和模拟画布接口，未核验设备写入或光学效果。")
 
     text = CHAPTER.read_text()
-    # Table 5.1 groups the detailed evidence by the three research questions.
+    # Each research question in Section 5.1 cites its results in the same paragraph.
     plan = text.partition("## 5.1 ")[2].partition("## 5.2 ")[0]
-    rows = re.findall(r"^\| [^|\n]+（(RQ\d+)） \| [^|\n]+ \| [^|\n]+ \| ([^|\n]+) \|$", plan, re.M)
-    require("chapter5", [q for q, _ in rows] == list(dict.fromkeys(r["research_question"] for r in entries)),
-            "Table 5.1 must cover the three questions in order")
-    for question, results in rows:
+    paragraphs = [(q, paragraph) for paragraph in re.split(r"\n\s*\n", plan)
+                  for q in re.findall(r"（(RQ\d+)）", paragraph)]
+    require("chapter5", [q for q, _ in paragraphs] == list(dict.fromkeys(r["research_question"] for r in entries)),
+            "Section 5.1 must cover the three questions in order")
+    for question, results in paragraphs:
         listed = re.findall(r"第 ([\d.]+) 节", results)
         checked = {ref for row in entries if row["research_question"] == question
                    for ref in row["verification_sections"]}
         covered = {ref for ref in checked for v in listed if ref == v or ref.startswith(v+".")}
         require(question, checked == covered and all(any(k == v or k.startswith(v+".") for k in checked)
-                                                      for v in listed), "Missing or extra section in Table 5.1")
-    for n, expected in (("5.2", [[*map(str, row[:4]), "15/15"] for row in canvas_counts]),
-                        ("5.17", [[f"{a}/3", f"{b}/3"] for a, b in zip(
+                                                      for v in listed), "Missing or extra section in Section 5.1")
+    for n, expected in (("5.1", [[*map(str, row[:4]), "15/15"] for row in canvas_counts]),
+                        ("5.16", [[f"{a}/3", f"{b}/3"] for a, b in zip(
                             completions["pdh"]["correct_by_order"], completions["sclo"]["correct_by_order"])]
                          + [["4/12", "6/12"]])):
         cells = text.partition("\n表 "+n+" ")[2].split("\n\n")[1].splitlines()[2:]

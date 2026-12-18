@@ -11,7 +11,7 @@ import chapter5_evidence as ledger
 
 
 class Chapter5Evidence(unittest.TestCase):
-    def test_chapter_matrix_matches_archived_evidence(self):
+    def test_chapter_plan_matches_archived_evidence(self):
         report = ledger.audit()
         self.assertEqual(report, json.loads(ledger.REPORT.read_text()))
         self.assertEqual([e["id"] for e in report["chains"]],
@@ -108,10 +108,10 @@ class Chapter5Evidence(unittest.TestCase):
         text = ledger.CHAPTER.read_text().replace("（RQ2）", "（RQ3）")
         with patch.object(ledger, "CHAPTER", wraps=ledger.CHAPTER) as chapter:
             chapter.read_text.return_value = text
-            with self.assertRaisesRegex(ValueError, "Table 5.1"):
+            with self.assertRaisesRegex(ValueError, r"Section 5\.1"):
                 ledger.audit()
 
-    def test_stale_frontend_section_in_matrix_is_detected(self):
+    def test_stale_frontend_section_in_prose_is_detected(self):
         text = ledger.CHAPTER.read_text().replace("第 5.2.2 节", "第 5.2.1 节")
         with patch.object(ledger, "CHAPTER", wraps=ledger.CHAPTER) as chapter:
             chapter.read_text.return_value = text

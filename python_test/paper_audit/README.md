@@ -12,7 +12,7 @@
 | 固定 RTL 的 A→B→A | §5.3.3、§5.7.1 | [新版补充仿真](../latest_revision/results/reports/runtime_aba.json)与[历史仿真](../reports/runtime_aba.json)分开；同一比特流的板级切换为待测方案 |
 | 带积分时的状态交接 | 图 5.6、§5.3.4 | [PI 三组对照](../reports/runtime_pi.json)；路由恢复与状态恢复分别核对，不推导光学闭环无扰切换 |
 | IIR 系数生成与算术误差 | 图 5.4、§5.3.2 | [IIR 四组对照](../reports/iir_fixed_point.json)分离浮点构造、系数舍入、递归截断和输出取位；历史极点与状态记录保留 |
-| 设计与结论的对应 | 表 5.1、§5.8 | [十组验证依据](../reports/chapter5_evidence.json)明确已测对象和待测口径 |
+| 设计与结论的对应 | §5.1、§5.8 | [十组验证依据](../reports/chapter5_evidence.json)明确已测对象和待测口径 |
 | 实验技能与通用工具的选择 | 图 4.1、图 4.2、表 4.3 | [单轮试验](../reports/agent_skill_selection.json)按六种排列记录选项和对应的画布结果，稳频方案仅生成 11 条内部连线 |
 | 接线复现与调参 | 表 4.2、表 4.4、§5.6.1 | [预设程序](../reports/pdh_replay.json)模拟补接四条板卡连线，分别按信号用途及旧实例名调节参考频率 |
 | 复用支路与独立调参 | 图 3.2、§5.6.1 | [双路扩展记录](../reports/agent_reuse.json)保存预设调用、Qt 画布连接和人工补接输出的模拟结果 |
@@ -30,8 +30,8 @@
 | PDH 波形解释力 | 图 5.8、图 5.9，§5.4.2 | 修正 sig_in 标签，增加 saw_input、扫描边界及[标定/接管事件](../reports/pdh_events.json) |
 | PDH 理论与数学闭环 | 图 5.11、图 5.12，§5.4.3 | [调研、数值轨迹与 RTL 回放](../experiments/pdh_closed_loop/README.md)；不把接管和物理锁定混为一谈 |
 | SCALO 精度、收敛与边界 | 图 5.15，§5.5.1–5.5.2 | [12 组 RTL 对照](../reports/scalo_study.json)；偏置缩放、观察窗、负向残差、半周歧义与重触发 |
-| 两类光学通路复用 | 图 5.1、表 5.2、§5.2 | 同一混频滤波定义分别调用一次和两次，比较[四套画布的选源请求](../reports/optical_routes.json)与参考配置 |
-| 智能体选择信号源 | 表 5.17、§5.6.3 | [24 轮独立记录](../reports/optical_completion.json)按两种源端与两种目的端顺序统计，逐轮比较模型选择与最终接线 |
+| 两类光学通路复用 | 图 5.1、表 5.1、§5.2 | 同一混频滤波定义分别调用一次和两次，比较[四套画布的选源请求](../reports/optical_routes.json)与参考配置 |
+| 智能体选择信号源 | 表 5.16、§5.6.3 | [24 轮独立记录](../reports/optical_completion.json)按两种源端与两种目的端顺序统计，逐轮比较模型选择与最终接线 |
 
 ## 材料类型
 
