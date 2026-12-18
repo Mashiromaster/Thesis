@@ -912,60 +912,66 @@
     "runtime_pi": {
       "passed": true,
       "legend_and_notes_outside_plot": true,
-      "information_items_checked": 7,
+      "information_items_checked": 10,
       "panels": [
         {
           "row": 1,
           "column": 1,
-          "legend_labels": [],
-          "notes": [
-            "虚线为 PID 输入源切换；阴影只表示复位组的 16 周期自动复位。"
+          "legend_labels": [
+            "输入源切换",
+            "自动复位窗口"
           ],
-          "legend_columns": 1,
+          "notes": [
+            "仅显式复位组在每次切换时复位 16 拍。"
+          ],
+          "legend_columns": 2,
+          "information_strip": true
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "legend_labels": [
+            "恒 A 组",
+            "积分保留组",
+            "显式复位组"
+          ],
+          "notes": [
+            "恒 A 组始终选用 FIR。积分寄存器值除以 2²⁴ 后折算为输出码。"
+          ],
+          "legend_columns": 3,
           "information_strip": true
         },
         {
           "row": 2,
           "column": 1,
           "legend_labels": [
-            "始终选中 FIR",
-            "切换：保留积分",
-            "切换：显式复位"
+            "积分保留组",
+            "显式复位组"
           ],
           "notes": [
-            "积分寄存器除以 2²⁴ 显示为输出码等效值。三组在首次切换前重合，复位组随后从零重新积分。"
-          ],
-          "legend_columns": 3,
-          "information_strip": true
-        },
-        {
-          "row": 3,
-          "column": 1,
-          "legend_labels": [
-            "切换：保留积分",
-            "切换：显式复位"
-          ],
-          "notes": [
-            "阴影为监测口的复位门控区间，橙色虚线为首个非零样本（提交后 112 ns）。",
-            "门控开始时，保留组与复位组同一时标的相邻变化为 −795 和 −5825 码。"
+            "阴影为门控区间，橙色虚线标出复位组首个非零样本（112 ns）。",
+            "门控开始时，两组输出分别变化 −795 和 −5825 码。"
           ],
           "legend_columns": 2,
           "information_strip": true
         },
         {
-          "row": 4,
-          "column": 1,
-          "legend_labels": [],
+          "row": 2,
+          "column": 2,
+          "legend_labels": [
+            "积分保留组 − 恒 A 组"
+          ],
           "notes": [
-            "128 点窗口内 PID 输入完全一致，保留组的偏差由积分历史产生；纵轴放大显示。"
+            "两组 PID 输入在 128 点窗口内逐拍一致。",
+            "受积分历史影响，保留组的输出比恒 A 组低 12–13 LSB。"
           ],
           "legend_columns": 1,
           "information_strip": true
         }
       ],
       "figure_size_inches": [
-        8.2,
-        11.687
+        9.2,
+        7.503
       ]
     },
     "iir_fixed_point": {

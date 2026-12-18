@@ -474,14 +474,14 @@ def runtime_pi_reconfiguration():
     transitions, result = report["transitions"], report["return_to_a"]
     lo, hi = result["cycles"]
     t = (np.arange(len(traces["retain"])) * CLOCK_NS + SAMPLE_OFFSET_NS) / 1000
-    labels = {"retain": "切换：保留积分", "reset": "切换：显式复位", "always_a": "始终选中 FIR"}
+    labels = {"retain": "积分保留组", "reset": "显式复位组", "always_a": "恒 A 组"}
     colors = {"retain": COLORS[0], "reset": COLORS[1], "always_a": ".42"}
 
     def values(name, field, window):
         return np.array([r[field] for r in traces[name][window]])
 
-    fig, axes = plt.subplots(4, 1, figsize=(8.2, 8.4),
-                             gridspec_kw={"height_ratios": [1, 2, 2, 1.55]})
+    fig, axes = plt.subplots(2, 2, figsize=(9.2, 5.9))
+    axes = axes.ravel()
     view = slice(320, 1480)
     axes[0].step(t[view], values("retain", "marker", view), where="post", color=COLORS[0])
     axes[0].set_yticks([0, 1], ["A · FIR", "B · IIR"])
@@ -489,11 +489,13 @@ def runtime_pi_reconfiguration():
     style(axes[0], "(a) 路由切换与自动复位窗口", ylabel="PI 输入源")
     for axis in axes[:2]:
         for event in transitions:
-            axis.axvspan(t[event["reset_assert_cycle"]], t[event["reset_release_cycle"]],
-                         color=COLORS[1], alpha=.15)
-            axis.axvline(t[event["pid_input_cycle"]], linestyle=":", color=".46", linewidth=.8)
+            reset = axis.axvspan(t[event["reset_assert_cycle"]], t[event["reset_release_cycle"]],
+                                 color=COLORS[1], alpha=.15)
+            switch = axis.axvline(t[event["pid_input_cycle"]], linestyle=":", color=".46", linewidth=.8)
+        if axis is axes[0]:
+            axis.legend([switch, reset], ["输入源切换", "自动复位窗口"], ncol=2)
         axis.set_xlim(t[view.start], t[view.stop-1])
-    note(axes[0], "虚线为 PID 输入源切换；阴影只表示复位组的 16 周期自动复位。")
+    note(axes[0], "仅显式复位组在每次切换时复位 16 拍。")
 
     for name in ("always_a", "retain", "reset"):
         axes[1].step(t[view], values(name, "integral", view)/2**24, where="post",
@@ -502,8 +504,8 @@ def runtime_pi_reconfiguration():
                      linewidth=.8 if name == "always_a" else 1.4,
                      zorder=3 if name == "always_a" else 2)
     axes[1].legend(ncol=3)
-    style(axes[1], "(b) 48 位积分寄存器的时序演化", ylabel="积分状态 / 输出码等效值")
-    note(axes[1], "积分寄存器除以 2²⁴ 显示为输出码等效值。三组在首次切换前重合，复位组随后从零重新积分。")
+    style(axes[1], "(b) 48 位积分寄存器的时序演化", ylabel="积分状态 / 输出等效码")
+    note(axes[1], "恒 A 组始终选用 FIR。积分寄存器值除以 2²⁴ 后折算为输出码。")
 
     event = transitions[0]
     c = event["commit_cycle"]
@@ -520,21 +522,24 @@ def runtime_pi_reconfiguration():
     resumes = event["monitor_first_nonzero_after_gate_cycle"]
     axes[2].axvline((resumes-c)*CLOCK_NS, linestyle=":", color=COLORS[1], linewidth=.8)
     axes[2].legend(ncol=2)
-    style(axes[2], "(c) 首次切换的监测输出", xlabel="相对提交周期的时间 / ns", ylabel="监测输出 / 码")
+    style(axes[2], "(c) 首次切换的监测输出", xlabel="相对首次提交的时间 / ns", ylabel="监测输出 / 码")
     retain_step, reset_step = (str(event["entry_step_lsb"][name]).replace("-", "−")
                                for name in ("retain", "reset"))
-    note(axes[2], f"阴影为监测口的复位门控区间，橙色虚线为首个非零样本（提交后 {(resumes-c)*CLOCK_NS} ns）。")
-    note(axes[2], f"门控开始时，保留组与复位组同一时标的相邻变化为 {retain_step} 和 {reset_step} 码。")
+    note(axes[2], f"阴影为门控区间，橙色虚线标出复位组首个非零样本（{(resumes-c)*CLOCK_NS} ns）。")
+    note(axes[2], f"门控开始时，两组输出分别变化 {retain_step} 和 {reset_step} 码。")
 
     returned = slice(lo, hi)
     delta = values("retain", "monitor", returned) - values("always_a", "monitor", returned)
-    axes[3].step(t[returned], delta, where="post", color=COLORS[0])
+    axes[3].step(t[returned], delta, where="post", color=COLORS[0],
+                 label="积分保留组 − 恒 A 组")
+    axes[3].legend()
     if delta.max()-delta.min() < 4:
         axes[3].set_yticks(np.unique(delta))
         axes[3].set_ylim(delta.min()-.45, delta.max()+.45)
     axes[3].set_xlim(t[lo], t[hi-1])
-    style(axes[3], "(d) 返回 FIR 后保留组相对始终选 FIR 的输出差", ylabel="输出差 / LSB")
-    note(axes[3], "128 点窗口内 PID 输入完全一致，保留组的偏差由积分历史产生；纵轴放大显示。")
+    style(axes[3], "(d) 切回 FIR 后的监测输出差", ylabel="输出差 / LSB")
+    note(axes[3], f"两组 PID 输入在 {hi-lo} 点窗口内逐拍一致。")
+    note(axes[3], f"受积分历史影响，保留组的输出比恒 A 组低 {-delta.max()}–{-delta.min()} LSB。")
     save(fig, "runtime_pi", "带积分状态的运行时重配与自动复位对照", ["runtime_pi"])
     CATALOG[-1].update({"source_commit": report["source_commit"],
                         "evidence_root": "experiments/runtime_pi"})

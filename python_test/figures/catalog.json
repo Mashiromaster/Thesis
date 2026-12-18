@@ -250,7 +250,7 @@
     "cases": [
       "runtime_pi"
     ],
-    "png_sha256": "b1c38f87ae2ad19010a08e53c5dad6031cf6039662a91d0b7bae1a8b3f8cdbf0",
+    "png_sha256": "64c6b29a66ff4498190d5498ba1b25ea096169a25c4b87f3c7941e6cbe7539c3",
     "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
     "evidence_root": "experiments/runtime_pi"
   },
