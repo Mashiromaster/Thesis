@@ -193,7 +193,7 @@
   ],
   "figure_count": 36,
   "numbered_tables": 33,
-  "visual_references": 222,
+  "visual_references": 217,
   "research_traceability": {
     "RQ1": {
       "question": "1.3",
@@ -298,7 +298,7 @@
     60,
     61
   ],
-  "explicit_section_references": 55,
+  "explicit_section_references": 50,
   "chapter5_evidence_chains": 10,
   "errors": []
 }

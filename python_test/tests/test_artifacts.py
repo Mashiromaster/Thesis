@@ -328,6 +328,20 @@ class SimulationEvidence(unittest.TestCase):
         self.assertLess(contents.index("参考文献"),contents.index("附录 A"))
         self.assertLess(contents.index("附录 A"),contents.index("附录 B"))
 
+    def test_manuscript_keeps_revision_metadata_in_reproduction_notes(self):
+        text = (ROOT.parent / "毕业论文初稿" / "全文.md").read_text()
+        # Figure paths are shared with the reproduction material. Hardware
+        # configuration commits are part of the experiment's timing model.
+        metadata = re.compile(
+            r"DClocking|FPGA_Agent|分支提交|提交哈希|提交记录|源码快照|软件回归|"
+            r"github\.com/[^/\s]+/[^/\s]+/(?:blob|tree|commit)/[0-9a-f]{7,40}|"
+            r"(?<!!)\[[^\]]*\]\(\.\./python_test/|"
+            r"(?:版本|提交|commit)\s*[\x60*]*[0-9a-f]{7,40}\b",
+            re.I,
+        )
+        for number, line in enumerate(text.splitlines(), 1):
+            self.assertNotRegex(line, metadata, f"全文.md:{number}")
+
     def test_core_questions_link_methods_validation_and_conclusion(self):
         report=audit_manuscript()
         self.assertTrue(report["passed"],report["errors"])

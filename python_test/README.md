@@ -26,6 +26,34 @@
 
 新版延迟依次为配置 12 ns、PID 输入 24 ns、PID 输出 40 ns、监测口 48 ns；原 8/16/32/36 ns 仅对应旧版。软件全集 536 项包含 524 通过、11 跳过和一项旧依赖文件断言失败，19 项实际 Harness 集成和八组只读 MCP 请求分别统计。
 
+## 论文方法与复现资料索引
+
+- 第二、三章采用[串口请求帧格式](latest_revision/sources/python%20control/qt_bus.py)及[模块驱动的读写次序](latest_revision/sources/python%20control/module.py)计算请求发送时间。图 3.2 和表 3.2 的依据为[双路复用对照](reports/frontend_reuse.json)。
+- 第四章的 PDH 方案包括[光路与控制接线图](experiments/pdh-design/references/pdh-layout.md)、[连接清单](experiments/pdh-design/references/pdh-route.json)和[技能说明](experiments/pdh-design/SKILL.md)。[方案选择](reports/agent_skill_selection.json)与[分步调频](reports/pdh_replay.json)分别对应表 4.3 和表 4.4。后者的累加器甲、乙分别对应 `ACCM` 和 `ACC2`。
+- 第 5.2 节采用 `setup_pdh` 和 `setup_sclo` 作为[参考路由](reports/optical_routes.json)。全局布尔端口的[编号起点](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/python%20control/port_numbers.py#L3-L5)有 64 和 96 两种约定，比较时以模块、方向和模块内序号为准。实际接线方法见[搭建程序](optical_routes.py)。
+- 第 5.3 节的反向 CORDIC 边界对照见[边界输入波形](latest_revision/results/data/inv_trigonometric_buf_for_io.csv)和[反向 CORDIC 内核](latest_revision/sources/modules/inv_trigonometric/inv_trigonometric.vhdl#L110-L130)。FIR 基准用 `firwin` 设计，多项式分解对照用 `residuez` 求留数。图 5.6 的定量依据见[积分状态记录](reports/runtime_pi.json)。
+- 第 5.4、5.5 节分别对应 [PDH 数值模型及逐拍回放](reports/pdh_closed_loop.json)和 [SCALO 数字本振耦合](reports/scalo_study.json)。RTL 功能仿真使用 GHDL 6.0.0。[复现环境与基准数据](latest_revision/README.md)列出不同寄存结构下的周期参考。[第五章验证索引](reports/chapter5_evidence.json)区分各组数据的来源与适用范围。
+- 表 5.12 中的两组对照分别见[累加器调参与清空画布的对照](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/tests/test_harness_qt_e2e.py#L170-L241)和[实时画布权限试验](reports/agent_interfaces.json)。表 5.13 依据[独立只读请求](latest_revision/results/mcp_stdio.json)。表 5.14、表 5.15 的位置参数与具名参数分别对应[离线试验](experiments/agent_offline_v1/README.md)的位置数组和具名对象。表 5.16 的逐轮结果见[关键输入接线](reports/optical_completion.json)。
+
+[软件测试全集](latest_revision/results/software_suite.json)在 macOS、Python 3.14、PySide6 6.11.1 和 Qt 离屏模式下运行。536 项中 524 项通过，11 项跳过，1 项未通过。64 项前端调参与采集检查及 19 项受控运行时集成检查已计入全集。未通过项涉及 MCP 依赖声明所在的文件，具体原因与跳过项见[环境及测试说明](latest_revision/README.md#结果与统计单位)。这些测试与模型配置试验分别统计。
+
+从论文根目录复核各组数据、同步全文并检查结构可依次运行下列命令。
+
+```sh
+python3 python_test/run.py --no-plots
+python3 python_test/runtime_aba.py
+python3 python_test/runtime_pi.py --check
+python3 python_test/iir_experiment.py --check
+python3 python_test/pdh_closed_loop.py --check
+python3 python_test/scalo_study.py --check
+python3 tools/chapter5_evidence.py --check
+python3 python_test/audit_pdh.py
+python3 python_test/plot_results.py
+python3 tools/sync_thesis.py
+python3 -m unittest discover -s python_test/tests -v
+python3 tools/audit_thesis.py
+```
+
 ## 运行
 
 已有 NumPy、SciPy、Matplotlib 与 GHDL 时，从仓库根目录运行：
@@ -209,7 +237,7 @@ diff -u python_test/reports/pdh_replay.json /tmp/pdh_replay.json
 
 脚本导出固定提交，调用进程内 MCP 客户端和服务端，将请求交给 Qt 主线程执行。第一次创建 10 个基础节点，通过工具连接 11 条内部连线，模拟人工补接 4 条板卡连线。程序读取画布并将连接按用途写入临时文件。第二次读取该文件，反向分配两个累加器。两组均以 4 MHz 参考频率、1 kHz 扫描频率和单位倍率为初始条件，沿三角函数运算器的相位输入确定调节对象，依次调至 6、8、10 MHz，逐次核对画布后等待 1 s 再执行下一步。另在隔离的空白画布上恢复第二组配置，故意沿用第一组的旧实例名。这组反例仅用于验证错选分支时缓存仍可与请求相符。每组结束后立即停止。串口访问被禁用，路由提交被拦截，设参仅更新本地缓存。未启动常驻服务，未调用语言模型，也未测量定时精度。
 
-上述方案选择与模板复现采用 DClocking 的 `FPGA_Agent` 分支提交 `4b1c77a84d4e904642195ad7b66ef0aa493562f9`。[接口检查记录](reports/agent_interfaces.json)保留测试名称、跳过原因、环境版本和测试文件的 SHA-256。以下结果单独统计，与表 5.12 的软件回归、表 5.13 的独立协议请求及离线模型试验各自对应不同的验证条件。
+上述方案选择与模板复现采用 DClocking 的 `FPGA_Agent` 分支提交 `4b1c77a84d4e904642195ad7b66ef0aa493562f9`。[接口检查记录](reports/agent_interfaces.json)保留测试名称、跳过原因、环境版本和测试文件的 SHA-256。表 5.12 中的画布写权限对照来自此处的模拟画布试验。表 5.13 的独立协议请求、软件全集及离线模型试验按各自的验证条件分别统计。
 
 | 设计环节 | 实现依据与核对内容 |
 | --- | --- |

@@ -15,11 +15,11 @@
 
 [摘要](毕业论文初稿/摘要.md) · [目录](毕业论文初稿/目录.md) · [参考文献](毕业论文初稿/参考文献.md) · [全文](毕业论文初稿/全文.md) · [论文结构与实验复现说明](毕业论文初稿/初稿说明.md)。选题阶段的 [原始提纲](蒋政毕业设计提纲.md) 保留作历史参考。
 
-## 代码版本与论文依据
+## 论文方法与验证依据
 
-硬件与软件回归采用 DClocking **f2116d4**。第四章另按 [FPGA_Agent 分支的 4b1c77a](https://github.com/hosinonisiki/DClocking/tree/4b1c77a84d4e904642195ad7b66ef0aa493562f9) 说明智能体如何通过前端设计通路。[PDH 实验技能](python_test/experiments/pdh-design/SKILL.md)附有可编辑的光路图、端口清单和分步调频示例。[方案选择试验](python_test/reports/agent_skill_selection.json)记录模型在三项候选操作中的选择及离线画布结果。[接口检查与复现方法](python_test/README.md#第四章的智能体接口检查)单列该提交的验证范围。
+[PDH 实验技能](python_test/experiments/pdh-design/SKILL.md)附有光路图、端口清单和分步调频示例。[方案选择试验](python_test/reports/agent_skill_selection.json)比较不同实验指令下模型所选的操作与前端生成的通路。第 5.6 节进一步检验操作权限、逐步搭建和关键输入的选择。
 
-`f2116d4` 重跑的 82 个场景全部通过，端口与内部寄存器比对零失配；A→B→A 的配置、PID 输入、PID 输出和监测口传播为 **12/24/40/48 ns**。71 个场景与旧 CSV 一致，11 个因流水变化采用新参考，原数据保留。软件全集为 524 通过、11 跳过、1 失败；实际运行时集成 19 项通过，MCP 八组请求符合预期。统计单位和失败原因见[新版复核说明](python_test/latest_revision/README.md)及[归档检查](python_test/reports/latest_revision.json)。
+[复现资料索引](python_test/README.md#论文方法与复现资料索引)汇集各章使用的硬件配置、参考模型、软件测试与原始数据。论文中给出的控制指标来自仿真，实际板级和光学性能的测量方案见[附录 B](毕业论文初稿/附录B_板级与光学性能测量方案.md)。
 
 ## 模块仿真与论文插图
 
