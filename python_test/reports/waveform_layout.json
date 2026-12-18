@@ -664,8 +664,8 @@
           "information_strip": true
         },
         {
-          "row": 2,
-          "column": 1,
+          "row": 1,
+          "column": 2,
           "legend_labels": [
             "有效参数字 0",
             "有效参数字 1"
@@ -675,7 +675,7 @@
           "information_strip": true
         },
         {
-          "row": 3,
+          "row": 2,
           "column": 1,
           "legend_labels": [
             "参数字 0 的低 16 位",
@@ -683,12 +683,13 @@
           ],
           "notes": [],
           "legend_columns": 2,
-          "information_strip": true
+          "information_strip": true,
+          "column_span": 2
         }
       ],
       "figure_size_inches": [
-        8.0,
-        9.583
+        8.4,
+        6.368
       ]
     },
     "runtime_aba": {

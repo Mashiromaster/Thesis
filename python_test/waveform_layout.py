@@ -40,15 +40,17 @@ def arrange(fig):
         groups[key].append(ax)
     grid = next(iter(fig.axes)).get_subplotspec().get_gridspec()
     rows, cols = grid.nrows, grid.ncols
-    assert all(b-a == 1 and d-c == 1 for a, b, c, d in groups), "Unexpected spanning subplot"
+    assert all(b-a == 1 for a, b, _, _ in groups), "Subplots spanning multiple rows are unsupported"
     width, original_height = fig.get_size_inches()
     left = .85
     right = .85 if any(len(axes)>1 for axes in groups.values()) else .22
     gap = .88 if cols>1 else 0.
-    panel_width = (width-left-right-gap*(cols-1))/cols
+    column_width = (width-left-right-gap*(cols-1))/cols
     fig.canvas.draw(); renderer = fig.canvas.get_renderer()
     plans = {}
     for key, axes in groups.items():
+        span = key[3]-key[2]
+        panel_width = span*column_width + (span-1)*gap
         handles, labels, notes = [], [], []
         for ax in axes:
             legend = ax.get_legend()
@@ -82,7 +84,7 @@ def arrange(fig):
         plans[key] = {"axes": axes, "handles": handles, "labels": labels,
                       "columns": columns, "legend_height": legend_height,
                       "notes": wrapped, "info_height": info_height,
-                      "data_height": data_height}
+                      "data_height": data_height, "panel_width": panel_width}
     row_data = [max(p["data_height"] for k, p in plans.items() if k[0] == r) for r in range(rows)]
     row_info = [max(p["info_height"] for k, p in plans.items() if k[0] == r) for r in range(rows)]
     title_space, label_space, row_gap, outer = .39, .53, .15, .10
@@ -96,7 +98,8 @@ def arrange(fig):
         info_top = bottom-label_space
         for key, p in plans.items():
             if key[0] != r: continue
-            x = left+key[2]*(panel_width+gap)
+            x = left+key[2]*(column_width+gap)
+            panel_width = p["panel_width"]
             for ax in p["axes"]:
                 ax.set_position((x/width, bottom/height, panel_width/width, row_data[r]/height))
                 data_axes.append(ax)
@@ -119,6 +122,8 @@ def arrange(fig):
             panel_reports.append({"row": r+1, "column": key[2]+1,
                 "legend_labels": p["labels"], "notes": [text for text, _, _ in p["notes"]],
                 "legend_columns": p["columns"], "information_strip": bool(p["info_height"])})
+            if key[3]-key[2] > 1:
+                panel_reports[-1]["column_span"] = key[3]-key[2]
         cursor = info_top-row_info[r]-row_gap
     fig.canvas.draw(); renderer = fig.canvas.get_renderer()
     for artist in information:

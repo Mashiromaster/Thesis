@@ -153,7 +153,7 @@
     "cases": [
       "parameter_ram256_atomic"
     ],
-    "png_sha256": "f5caf90ac7505e5d53a5977f70957bd8afdfa8204ee625576f778f18d1dae85d",
+    "png_sha256": "9907f978a821337b6376960b3952103258b9e59817cd6b7f270ca36538ffd05f",
     "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
     "evidence_root": "latest_revision/results"
   },

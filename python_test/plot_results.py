@@ -902,7 +902,7 @@ def parameter_ram():
     raw=[int(x,16) for x in d["rtl_ram_data_out"]]
     word0=np.array([x & 0xFFFFFFFF for x in raw])
     word1=np.array([(x >> 32) & 0xFFFFFFFF for x in raw])
-    fig,axes=plt.subplots(3,1,figsize=(8,8))
+    fig,axes=plt.subplot_mosaic([[0,1],[2,2]],figsize=(8.4,5.1),height_ratios=(1,.88))
     axes[0].step(times(d)[q],d["wen_in"][q],where="post",label="影子写入使能")
     axes[0].step(times(d)[q],d["wval_in"][q]+1.5,where="post",label="原子提交")
     axes[0].set_yticks([0,1.5],["写入","提交"]);axes[0].set_ylim(-.1,3)
@@ -914,11 +914,13 @@ def parameter_ram():
     style(axes[1],"(b) 两个有效参数字在提交后同时生效",ylabel="参数字 / $2^{16}$")
     axes[2].step(times(d)[q],(word0[q] & 65535),where="post",label="参数字 0 的低 16 位")
     axes[2].step(times(d)[q],word0[q] >> 16,where="post",label="参数字 0 的高 16 位")
-    axes[2].legend(ncol=1)
+    axes[2].legend(ncol=2)
     style(axes[2],"(c) 第二次提交仅更新掩码覆盖的低 16 位",ylabel="16 位字段数值")
     raw_changes=np.flatnonzero(np.diff(word0)!=0)+1
     first_change=next(n for n in raw_changes if n>=300)
-    for ax in axes: ax.axvline((first_change-160)*.004,color="0.5",linestyle=":")
+    for ax in axes.values():
+        ax.set_xticks(np.arange(.2,1.5,.2))
+        ax.axvline((first_change-160)*.004,color="0.5",linestyle=":",linewidth=.9)
     save(fig,"parameter_atomic","参数影子写入、原子提交与掩码更新",["parameter_ram256_atomic"])
 
 
