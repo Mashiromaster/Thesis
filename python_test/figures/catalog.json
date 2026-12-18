@@ -5,23 +5,16 @@
     "cases": [
       "generator_chain"
     ],
-    "png_sha256": "d88648f14e469f15c57f2b3f6b6ba02c14bcc24f4f1900b5b0b348960f3081c8"
+    "png_sha256": "9d7d8272ec4e4c05034936a9c2cbd3ff7844018e56c44dc303d8b87d7ea4e0ef"
   },
   {
     "id": "cordic_precision",
-    "title": "正向 CORDIC 正余弦输出与定点误差",
+    "title": "正、反向 CORDIC 的输出与定点误差",
     "cases": [
-      "cordic_sine"
-    ],
-    "png_sha256": "0514362cc0dcb88f863344b3c93d707d4f3c1bfb938fb339b73e5cab17ae4d23"
-  },
-  {
-    "id": "atan2_precision",
-    "title": "反向 CORDIC 相位解算与定点误差",
-    "cases": [
+      "cordic_sine",
       "cordic_atan2"
     ],
-    "png_sha256": "692edb2ed121055862c46f0fc541e42ff94bab595ecf657313758df59ea54a84"
+    "png_sha256": "3dfb111f9ca8ded7f6b1187ecf61dff29ed5471308b5ee8adf260d659faad245"
   },
   {
     "id": "dds_control",
@@ -30,7 +23,7 @@
       "dds_phase",
       "dds_feedback"
     ],
-    "png_sha256": "ac109919cc884b99e48c1667f8ac044a87a21d7f80ea36d9249014bcd157f0d4",
+    "png_sha256": "64c39a001a62c33303281e9ebc1896d25804ab37801ce569b696119ad4c42058",
     "time_basis": "original_simulation_sample_time_ns",
     "sample_time_ns": "4*n+3",
     "display": "post-step, signed 16-bit phase codes",
@@ -54,7 +47,7 @@
       "fir64_step",
       "fir64_multitone"
     ],
-    "png_sha256": "2822e77b3252312b36b0858b852cff9e615ff67eea1d91b57e8ade3da8746793"
+    "png_sha256": "d9eca4fbb26c644ecc530debfb88bbed70ce1aa8b9d541e9c3874d5ec4e5652c"
   },
   {
     "id": "iir_responses",
@@ -64,7 +57,7 @@
       "iir_lowpass_step",
       "iir_lowpass_multitone"
     ],
-    "png_sha256": "2c1ff7a6ddd99346f7874e28043e8ee8045d1f7f6a1994c29017d4ba0c258185"
+    "png_sha256": "88f0a2784f28e4ec23a0431da47f9a5cc3afedd0d4662a1fb1556ecea756b89e"
   },
   {
     "id": "mixer_response",
@@ -72,7 +65,7 @@
     "cases": [
       "mixer_tones"
     ],
-    "png_sha256": "a3d512ead90e6d22c3a4c8f3d3ea2e4780179bc4964dca3c4abfb26337687403"
+    "png_sha256": "9fbc829fea7bb435fabcff7732bd5dbf1f7341dd2aee8495cd2e9fa39b5aab52"
   },
   {
     "id": "linear_transform",
@@ -80,7 +73,7 @@
     "cases": [
       "linear_iq"
     ],
-    "png_sha256": "7f4a4665cc9a17fccab73adff98d649962520ddfde17cda292cc84505e7162fc"
+    "png_sha256": "0e618a29418bd23d8d78a9634b4631346feb9d3f12509c8fbc663a3d569edd9a"
   },
   {
     "id": "scaler_response",
@@ -89,7 +82,7 @@
       "scaler_limit",
       "sawtooth_scaler"
     ],
-    "png_sha256": "e65004a9c3133e52945a7b8f471609ffa467635a57676f491d3eca4aa1f82cf2"
+    "png_sha256": "e0ce7745cb601c851aaca191630b07c6c372516d9a996c8588a51326cdcddb66"
   },
   {
     "id": "phase_unwrap",
@@ -97,7 +90,7 @@
     "cases": [
       "phase_unwrap"
     ],
-    "png_sha256": "ef37adcb6ba5396ae9870d64ad414061b64c829281064cc0d5ffe3b437268e9a"
+    "png_sha256": "0b86a8c3ba38345db27729bc36e2d1ee26c8b24dd25eef000c5b0a939209fa62"
   },
   {
     "id": "pid_responses",
@@ -109,7 +102,7 @@
       "pid_leaky",
       "pid_saturation"
     ],
-    "png_sha256": "294eb0151fcf0499634b01b9404026810bd2585ab23c9f2e82c7b9c8eb80248e"
+    "png_sha256": "2f6a02e900fb2be5e72e5a3270dfbb6d9753511d4e8f636476ebf284738b602c"
   },
   {
     "id": "router_switch",
@@ -117,7 +110,7 @@
     "cases": [
       "router_switch"
     ],
-    "png_sha256": "a3b4b900ea924d5d5bfd5b85e129457874a46f61b9963d52c475a4e5b10f61d2",
+    "png_sha256": "35eb9fb70cb70e2cab4572af14fc0d0c4900792d808ea783f29bf6e899a0691a",
     "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
     "evidence_root": "latest_revision/results"
   },
@@ -127,7 +120,7 @@
     "cases": [
       "pdh_manual"
     ],
-    "png_sha256": "14996d374bcd9e068092b3d395e12c0c229b406c99cc9c375c19f303dd6f3973"
+    "png_sha256": "cc4b79f067672e4a0dbd1aef65b4bf3c4a2cf7b335120d411704b3dd00b8d901"
   },
   {
     "id": "pdh_auto",
@@ -136,7 +129,7 @@
       "pdh_auto",
       "pdh_events"
     ],
-    "png_sha256": "92abd9f3afcdff63fad0374555b69b2fb1e6ead58577f446eba4a2a4c3e61e46",
+    "png_sha256": "df2ccdce599f04760207096ccf5df9515b41176669b2da9e41934bb4232a8043",
     "time_basis": "original_simulation_sample_time_ns"
   },
   {
@@ -145,7 +138,7 @@
     "cases": [
       "scalo_calibration"
     ],
-    "png_sha256": "c96335468095bfbdab7dbad9520b6afa1e95df6bfe69590830b8c8eff6ea7ea1"
+    "png_sha256": "b70ae6ad96b6faaf2cfd6f7f9951e502a4db081caea88661c205a12340cbcf3d"
   },
   {
     "id": "parameter_atomic",
@@ -153,7 +146,7 @@
     "cases": [
       "parameter_ram256_atomic"
     ],
-    "png_sha256": "9907f978a821337b6376960b3952103258b9e59817cd6b7f270ca36538ffd05f",
+    "png_sha256": "7cbad2322ad851b47862236ecfb9d0f8282e8d4968770d2ed8c69eb0651d9c95",
     "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
     "evidence_root": "latest_revision/results"
   },
@@ -164,7 +157,7 @@
       "runtime_aba",
       "runtime_propagation"
     ],
-    "png_sha256": "a256f44cbfa7c316dc99b1f7d1922ce4f4d2aa1ee335d8cbe5c690b9c86fdf3e",
+    "png_sha256": "8fd6f8561a604070fb2abc1d435c4d0a449014d630fa3331d8a626959ad11a05",
     "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
     "evidence_root": "latest_revision/results"
   },
@@ -186,7 +179,7 @@
       "pdh_restart_fresh",
       "pdh_restart_reset"
     ],
-    "png_sha256": "5cf8917f5ac04b1f2b7e1f0b8103704fe8f07142feba35ab59cca9048e7b8c00"
+    "png_sha256": "7324624b5222330462a3e967ebfc6e460cd8103aa4eb5fbc1afbe09535caf192"
   },
   {
     "id": "scalo_cancel_boundary",
@@ -195,7 +188,7 @@
       "scalo_cancel_early",
       "scalo_cancel_locking"
     ],
-    "png_sha256": "51dee9c5ee1d23a0f3144e88435c8ca1fba263420e489abcf1e43b5c3b3f07e5"
+    "png_sha256": "0d1d2de262fc3d7ac4bfb10096a1ea1ecde7f5fbe7ec8f5be6ed822046bfdf21"
   },
   {
     "id": "iir_stability_boundary",
@@ -206,7 +199,7 @@
       "iir_long_10000000",
       "iir_unitroot_seeded"
     ],
-    "png_sha256": "2b5c7f8a9143f7c620f93bbd50443a85f9439e25fcb1094f9fd6b2759b52a2cd"
+    "png_sha256": "b57c5a98ad624928704e21cfe69adb2a815c6a1f047fd2df3d6db8ef2846cf1d"
   },
   {
     "id": "system_architecture",
@@ -223,7 +216,7 @@
     "cases": [
       "agent_gateway_layout"
     ],
-    "png_sha256": "061d493e2edd523cfb4d627dfb68b32ff4c9854eb4f3e2393824f995a86d0c6e",
+    "png_sha256": "fb0ade9b63656113e52fbf07580e435ff4a574440e289eb64d726ece4473d660",
     "evidence_type": "offline_canvas_topology"
   },
   {
@@ -241,7 +234,7 @@
     "cases": [
       "optical_workflow_reuse_layout"
     ],
-    "png_sha256": "d54aa1053021b1545681442316c37bb6dc7e7cc721f6f2ca14590adaf3720f28",
+    "png_sha256": "72c878a40ea7c4c3612632b840363822ce2a7ce75eee40e34cfaa177bbc53e71",
     "evidence_type": "offline_optical_routing"
   },
   {
@@ -250,7 +243,7 @@
     "cases": [
       "runtime_pi"
     ],
-    "png_sha256": "64c6b29a66ff4498190d5498ba1b25ea096169a25c4b87f3c7941e6cbe7539c3",
+    "png_sha256": "416f994bf949c0e94c3eaf5c5e0be7716ce3c76434227ee4c02c0253bcecb7fe",
     "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
     "evidence_root": "experiments/runtime_pi"
   },
@@ -260,7 +253,7 @@
     "cases": [
       "iir_fixed_point"
     ],
-    "png_sha256": "b9f4cb70da44d3c25ab35ce4b330b6eb75c21f4d1d58ab5075155f071438001f",
+    "png_sha256": "79e1405cbf4ddc9a4f91462346b02f3937dcb80e59a9017bb7c7d0ddb0a939d7",
     "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
     "evidence_root": "experiments/iir_fixed_point"
   },
@@ -270,7 +263,7 @@
     "cases": [
       "scalo_study"
     ],
-    "png_sha256": "dd1165da47e17932c9018e498175e4e586bdb01360f89d7161e6536532f2005c",
+    "png_sha256": "dcde182fd2a4b3ff586719bbdca5ba454b745396d23a41fbe92f6411d16dbb56",
     "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
     "evidence_root": "experiments/scalo_study"
   },
@@ -280,7 +273,7 @@
     "cases": [
       "pdh_closed_loop"
     ],
-    "png_sha256": "6d8731bc85a439edfaece846d768916ffa2ad1c8ce271a109ea8f67cdf27bbf4",
+    "png_sha256": "699afa7dadebee10f3de975e7da42215b07e0d249b10ba35f05cd4dd5ecad77c",
     "evidence_type": "nonlinear_numerical_plant",
     "evidence_root": "experiments/pdh_closed_loop"
   },
@@ -290,7 +283,7 @@
     "cases": [
       "pdh_closed_loop"
     ],
-    "png_sha256": "e6af119e0428ddaa28c42d635f705718beed072396a6b07c401088faac4a12a4",
+    "png_sha256": "cc55d0280f761dd98596b47a1aa8e2b2d16043d2949727c1814ae10c95a55834",
     "evidence_type": "linearized_and_nonlinear_numerical_plant",
     "evidence_root": "experiments/pdh_closed_loop"
   },
@@ -318,7 +311,7 @@
     "cases": [
       "module_reuse_layout"
     ],
-    "png_sha256": "89741007d66750eae0b8bb28e057cd17337f456034ebdfe6e3d8e7503c43a69c",
+    "png_sha256": "6fbacfce48897c8b3e38447ddb484989fca30ae0e0d6d3e89a9b69f1f61a26da",
     "evidence_type": "archived_workflow_comparison"
   },
   {
@@ -327,7 +320,7 @@
     "cases": [
       "module_interface_layout"
     ],
-    "png_sha256": "57aa3d6572f6bae894dde194fe07138788fe7d68fdd310f6767fe358bde4fc61",
+    "png_sha256": "140733b10fc3a0ef4a26bd157868e73c06a95d55e7a7c5cb5532e159a37132a1",
     "evidence_type": "module_interface"
   },
   {
@@ -336,7 +329,7 @@
     "cases": [
       "frontend_composite_layout"
     ],
-    "png_sha256": "f9a0af8bbe4e89518d5175312d1b06cc4765d8f1797cb5b9f4bacbcdcdd703e7",
+    "png_sha256": "041ec85d82777ef4f1093fe790d9c28cfe253c99547d718f1d01acb89083fb50",
     "evidence_type": "offline_qt_composite"
   },
   {

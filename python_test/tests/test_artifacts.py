@@ -306,7 +306,7 @@ class SimulationEvidence(unittest.TestCase):
 
     def test_figures_have_sources_and_export_formats(self):
         catalog=json.loads((ROOT/"figures/catalog.json").read_text())
-        self.assertEqual(len(catalog),36)
+        self.assertEqual(len(catalog),35)
         for entry in catalog:
             for ext in ("png","svg","pdf"):
                 self.assertGreater((ROOT/"figures"/(entry["id"]+"."+ext)).stat().st_size,1000)
@@ -328,6 +328,26 @@ class SimulationEvidence(unittest.TestCase):
         self.assertLess(contents.index("参考文献"),contents.index("附录 A"))
         self.assertLess(contents.index("附录 A"),contents.index("附录 B"))
 
+    def test_figure_captions_match_subpanels(self):
+        text = (ROOT.parent / "毕业论文初稿" / "全文.md").read_text()
+        pairs = re.findall(r"(?m)^!\[[^\n]*\]\(\.\./python_test/figures/(\w+)\.png\)\n\n(图 \d+\.\d+ [^\n]+)$", text)
+        catalog = {entry["id"]: entry for entry in json.loads((ROOT/"figures/catalog.json").read_text())}
+        self.assertCountEqual([name for name, _ in pairs], catalog.keys())
+        self.assertEqual(catalog["cordic_precision"]["cases"], ["cordic_sine", "cordic_atan2"])
+        layouts = json.loads((ROOT/"reports/waveform_layout.json").read_text())["figures"]
+        for name, caption in pairs:
+            svg = (ROOT/"figures"/(name+".svg")).read_text()
+            panels = re.findall(r"<!-- \(([a-z])\) ", svg)
+            self.assertEqual(panels, list("abcdefghijklmnopqrstuvwxyz"[:len(panels)]), name)
+            self.assertEqual(re.findall(r"\*\*（([a-z])）\*\* ", caption), panels, name)
+            if name in layouts:
+                layout = layouts[name]
+                self.assertTrue(layout["legend_and_subcaption_below_plot"], name)
+                self.assertEqual(len(layout["panels"]), len(panels), name)
+        for name in ("cordic_precision", "runtime_pi"):
+            self.assertEqual([(p["row"],p["column"]) for p in layouts[name]["panels"]],
+                             [(1,1), (1,2), (2,1), (2,2)])
+
     def test_manuscript_keeps_revision_metadata_in_reproduction_notes(self):
         text = (ROOT.parent / "毕业论文初稿" / "全文.md").read_text()
         # Figure paths are shared with the reproduction material. Hardware
@@ -346,7 +366,7 @@ class SimulationEvidence(unittest.TestCase):
         report=audit_manuscript()
         self.assertTrue(report["passed"],report["errors"])
         self.assertEqual(report["keyword_counts"], {"关键词": 5, "KEY WORDS": 5})
-        self.assertEqual(report["figure_count"],36)
+        self.assertEqual(report["figure_count"],35)
         self.assertEqual(report["numbered_tables"],29)
         design = next((ROOT.parent/"毕业论文初稿").glob("第四章_*.md")).read_text()
         methods = design.partition("### 4.2.1 ")[2].partition("### 4.2.3 ")[0]

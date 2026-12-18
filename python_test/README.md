@@ -100,7 +100,7 @@ python3 python_test/plot_results.py
 | `data/*.vcd.gz` | 仿真器直接生成的原始 VCD，gzip 无损压缩，可供 GTKWave 打开 |
 | `reports/*.json` | 比较样本数、差异、独立数学检查和原始数据校验和 |
 | `reports/*.log.gz` | 原始仿真命令和仿真器日志 |
-| `figures/` | 36 组 PNG、SVG、PDF 图件及来源清单（25 组波形／数值图、9 张架构、接线或流程图、2 张离线界面图） |
+| `figures/` | 35 组 PNG、SVG、PDF 图件及来源清单（24 组波形／数值图、9 张架构、接线或流程图、2 张离线界面图） |
 
 CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大于 64 位的总线为完整十六进制字符串，64 位控制总线使用精确整数。参数总线以 `parameter_id` 关联同名 `*_parameters.json`。`X` 原样保留初始化期间的不定值。
 
@@ -110,7 +110,7 @@ CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大
 
 ## 论文插图
 
-波形与数值图由 `waveform_layout.py` 为每个子图单独预留图例和说明区域。图例、暂停/复位说明、标定时刻与误差统计放在横轴标题下方；绘图区只保留数据曲线、阴影和事件标线。导出时按实际字体边界检查说明与绘图区、标题、坐标轴标签及其他说明是否重叠，25 幅图的结果保存在 [波形排版检查](reports/waveform_layout.json)。PNG、SVG 与 PDF 共用布局，重新运行 `plot_results.py` 即可从归档数据复现。
+波形与数值图由 `waveform_layout.py` 在各分图下方放置图例和居中的分图短标题。同一行的短标题对齐。采样条件、阴影与虚线的含义及结果说明集中写在论文中整幅图下方的编号图注内，按分图顺序排列。导出时检查图例和短标题是否遮挡绘图区、坐标轴或相邻分图，24 幅图的结果保存在[波形排版检查](reports/waveform_layout.json)。PNG、SVG 与 PDF 共用布局，重新运行 `plot_results.py` 即可从归档数据复现。
 
 系统总图、智能体网关图与 PDH 接线图由 `academic_diagrams.py` 统一排版，采用 156 mm 原始印刷宽度、至少 8 pt 图内文字、正交连线和按方框边界计算的端点。全图图题保留在正文图片下方；图内仅保留功能标签、分层标记及必要子图说明。导出前检查真实字体边界、连线穿字和方框重叠，结果见 `reports/system_architecture_layout.json` 与 `reports/pdh_wiring_layout.json`。PNG、SVG、PDF 使用同一布局，PDF 以其原始宽度插入论文。
 

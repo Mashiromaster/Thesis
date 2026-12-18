@@ -1,7 +1,7 @@
 {
   "passed": true,
   "print_width_mm": 156,
-  "print_height_mm": 118.95,
+  "print_height_mm": 109.2,
   "minimum_font_pt": 8.0,
   "caption_location": "Numbered caption in manuscript below image; no global title inside artwork.",
   "chapter_labels": "omitted consistently",

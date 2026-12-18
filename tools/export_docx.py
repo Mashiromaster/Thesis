@@ -5,6 +5,7 @@ import argparse
 from io import BytesIO
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 
@@ -15,6 +16,36 @@ from docx.oxml.ns import qn
 from docx.shared import Emu, Pt
 
 from sync_thesis import DISPLAY_MATH, ROOT, THESIS, generated, split_equation
+
+
+def format_figures(doc):
+    """Keep each inline figure with the single numbered caption from Markdown."""
+    paragraphs = doc.paragraphs
+    for index, image in enumerate(paragraphs):
+        if not image._p.xpath(".//w:drawing"):
+            continue
+        if index + 1 == len(paragraphs) or not re.match(r"图 (?:\d+|[A-Z])\.\d+\s", paragraphs[index+1].text):
+            raise ValueError(f"Missing figure caption after paragraph {index+1}")
+        image.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        image.paragraph_format.keep_with_next = True
+        image.paragraph_format.first_line_indent = Pt(0)
+        image.paragraph_format.space_after = Pt(3)
+        caption = paragraphs[index+1]
+        caption.style = "Image Caption"
+        fmt = caption.paragraph_format
+        fmt.keep_together = True
+        fmt.keep_with_next = False
+        fmt.first_line_indent = Pt(0)
+        fmt.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        fmt.space_before = Pt(0)
+        fmt.space_after = Pt(6)
+        fmt.line_spacing = Pt(15)
+        runs = caption.runs
+        for i, run in enumerate(runs):
+            run.font.size = Pt(10.5)
+            run.italic = False
+            if i and run.text == " " and re.fullmatch("（[a-z]）", runs[i-1].text):
+                run.text = "\u00a0"
 
 
 def render(source):
@@ -35,11 +66,14 @@ def render(source):
     if not pandoc:
         from pypandoc import get_pandoc_path
         pandoc = get_pandoc_path()
+    # A paragraph below each image already carries its caption. Keep alt text
+    # accessible without printing it as a second, unnumbered caption.
     raw = subprocess.check_output(
-        [pandoc, "--from=markdown", "--to=docx", "--fail-if-warnings", f"--resource-path={THESIS}"],
+        [pandoc, "--from=markdown-implicit_figures", "--to=docx", "--fail-if-warnings", f"--resource-path={THESIS}"],
         input=text.encode("utf-8"),
     )
     doc = Document(BytesIO(raw))
+    format_figures(doc)
     style = json.loads((ROOT/"literature/pku_reference_style.json").read_text())
     section = doc.sections[0]
     for key, value in style["page_setup_emu"].items():

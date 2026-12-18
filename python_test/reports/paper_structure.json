@@ -47,41 +47,36 @@
     },
     {
       "number": "2.6",
-      "path": "../python_test/figures/atan2_precision.png",
-      "file": "第二章_硬件架构与数字控制实现.md"
-    },
-    {
-      "number": "2.7",
       "path": "../python_test/figures/mixer_response.png",
       "file": "第二章_硬件架构与数字控制实现.md"
     },
     {
-      "number": "2.8",
+      "number": "2.7",
       "path": "../python_test/figures/fir_responses.png",
       "file": "第二章_硬件架构与数字控制实现.md"
     },
     {
-      "number": "2.9",
+      "number": "2.8",
       "path": "../python_test/figures/iir_responses.png",
       "file": "第二章_硬件架构与数字控制实现.md"
     },
     {
-      "number": "2.10",
+      "number": "2.9",
       "path": "../python_test/figures/pid_responses.png",
       "file": "第二章_硬件架构与数字控制实现.md"
     },
     {
-      "number": "2.11",
+      "number": "2.10",
       "path": "../python_test/figures/linear_transform.png",
       "file": "第二章_硬件架构与数字控制实现.md"
     },
     {
-      "number": "2.12",
+      "number": "2.11",
       "path": "../python_test/figures/scaler_response.png",
       "file": "第二章_硬件架构与数字控制实现.md"
     },
     {
-      "number": "2.13",
+      "number": "2.12",
       "path": "../python_test/figures/phase_unwrap.png",
       "file": "第二章_硬件架构与数字控制实现.md"
     },
@@ -191,9 +186,9 @@
       "file": "第五章_实验设计与验证.md"
     }
   ],
-  "figure_count": 36,
+  "figure_count": 35,
   "numbered_tables": 29,
-  "visual_references": 205,
+  "visual_references": 199,
   "research_traceability": {
     "RQ1": {
       "question": "1.3",

@@ -10,21 +10,13 @@
 
 对应依据：[generator_chain](../reports/generator_chain.json)
 
-## 正向 CORDIC 正余弦输出与定点误差
+## 正、反向 CORDIC 的输出与定点误差
 
-![正向 CORDIC 正余弦输出与定点误差](cordic_precision.png)
+![正、反向 CORDIC 的输出与定点误差](cordic_precision.png)
 
 [PNG](cordic_precision.png) · [SVG](cordic_precision.svg) · [PDF](cordic_precision.pdf)
 
-对应依据：[cordic_sine](../reports/cordic_sine.json)
-
-## 反向 CORDIC 相位解算与定点误差
-
-![反向 CORDIC 相位解算与定点误差](atan2_precision.png)
-
-[PNG](atan2_precision.png) · [SVG](atan2_precision.svg) · [PDF](atan2_precision.pdf)
-
-对应依据：[cordic_atan2](../reports/cordic_atan2.json)
+对应依据：[cordic_sine](../reports/cordic_sine.json)、[cordic_atan2](../reports/cordic_atan2.json)
 
 ## 相位累加器的暂停、复位与反馈调节
 

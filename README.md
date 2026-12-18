@@ -23,7 +23,7 @@
 
 ## 模块仿真与论文插图
 
-[`python_test/`](python_test/README.md) 保存原始 RTL 快照、Python 定点模型、VHDL 测试平台、逐周期激励、CSV 数据、VCD 波形和 36 组 PNG/SVG/PDF 图件。82 个基准场景覆盖 13 类核心模块、8 档参数存储器及信号发生链路，结果见 [RTL 复跑结果](python_test/latest_revision/results/rtl_replay.json)。
+[`python_test/`](python_test/README.md) 保存原始 RTL 快照、Python 定点模型、VHDL 测试平台、逐周期激励、CSV 数据、VCD 波形和 35 组 PNG/SVG/PDF 图件。82 个基准场景覆盖 13 类核心模块、8 档参数存储器及信号发生链路，结果见 [RTL 复跑结果](python_test/latest_revision/results/rtl_replay.json)。
 
 [带积分的运行时重配](python_test/experiments/runtime_pi/README.md) 单列三组同版 RTL 对照：恒 FIR、切换并保留积分、切换且显式复位。用 `python3 python_test/runtime_pi.py --check` 从归档波形复核数据与报告；这组三个工况不并入 82 个基准场景。
 
@@ -58,7 +58,7 @@ python3 tools/sync_thesis.py --check
 
 中英文摘要各列 5 个关键词，目录从第一章起列。图、表和独立公式按章分别编号，如图 1.1、表 2.1 和式（1.3）。附录按字母分别编号，如表 B.1 和式（A-1）。独立公式在结束的 `$$` 前单列 `\qquad\text{(1.3)}`，多行推导共用一个编号。GitHub 预览将编号放在公式右侧。避免使用 `\tag`，它在 GitHub 的浏览器预览中可能使公式逐字符竖排。增删公式后需核对同章后续编号和正文引用。
 
-导出 Word 初稿时，使用 `python3 tools/export_docx.py 论文.docx`。脚本需安装 `python-docx`，并使用本机 Pandoc 或 Python 包 `pypandoc_binary`。它按北大模板版心设置居中和右对齐制表位，保留可编辑的 Word 公式与右端括号编号。直接使用 Pandoc 可能丢失编号。封面、目录页码、页眉和全文分页仍需按学校模板排版。
+导出 Word 初稿时，使用 `python3 tools/export_docx.py 论文.docx`。脚本需安装 `python-docx`，并使用本机 Pandoc 或 Python 包 `pypandoc_binary`。它按北大模板版心设置居中和右对齐制表位，保留可编辑的 Word 公式与右端括号编号。每幅图只使用正文中的一段编号图注，图片与对应图注保持同页。直接使用 Pandoc 可能丢失编号。封面、目录页码、页眉和全文分页仍需按学校模板排版。
 
 历史版本围绕“运行时重配如何支持不同光学控制流程”修订，修改建议对应关系见[修订与证据索引](python_test/paper_audit/README.md)。82 场景在临时目录复跑通过，归档 CSV 逐字节一致；A→B→A 补充实验另完成 16,320 次端口比对。PDH 实际接线和自动流程波形已按归档配置与原始时标修正。
 

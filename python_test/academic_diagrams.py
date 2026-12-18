@@ -147,10 +147,10 @@ def research_roadmap_figure():
 
 def optical_reuse_figure():
     """The four coloured output edges are the two source-selection tasks."""
-    d = Diagram(122)
-    d.text(80, 118, "(a) PDH 激光稳频：分离解调误差与反射功率", size=9.2)
-    d.text(80, 64, "(b) 双光梳本振校准：提取拍频信号的正交分量", size=9.2)
-    d.ax.plot([2, 158], [70, 70], color="#A5B8C5", lw=.5)
+    d = Diagram(112)
+    d.text(80, 67.5, "(a) PDH 激光稳频", size=9.2)
+    d.text(80, 4, "(b) 双光梳本振校准", size=9.2)
+    d.ax.plot([2, 158], [62.5, 62.5], color="#A5B8C5", lw=.5)
 
     def branch(key, y, ordinal, inputs, blocks):
         d.box(key, 47, y-9, 54, 18, f"混频滤波 UCMP{ordinal}\n{blocks}", PALE_GREEN, GREEN)
@@ -184,7 +184,6 @@ def optical_reuse_figure():
     d.edge(("sin", "right"), ("phase", "left"), via=((109, 45), (109, 53.5)))
     for x, y, c in ((42, 94, BLUE), (42, 32, BLUE), (109, 45, "#3F3F3F")):
         d.ax.plot(x, y, "o", ms=2.8, color=c, zorder=4)
-    d.text(80, 4, "绿色框为同一复合模块的不同调用，橙色箭头为智能体需要补接的信号", size=8.1)
     return d.fig, d.check()
 
 
@@ -231,10 +230,10 @@ def module_reuse_figure():
     """Compare the two configured processing paths, omitting monitor outputs."""
     d = Diagram(132)
     for key, y, heading, refs in (
-        ("phase", 96, "(a) 相位反馈　两条支路共用一个振荡器", ("正弦参考", "余弦参考")),
-        ("dual", 31, "(b) 双路控制　两条支路分别设置参考频率", ("参考信号 1", "参考信号 2")),
+        ("phase", 101, "(a) 相位反馈", ("正弦参考", "余弦参考")),
+        ("dual", 36, "(b) 双路控制", ("参考信号 1", "参考信号 2")),
     ):
-        d.text(80, y+31, heading, size=9.1)
+        d.text(80, y-32, heading, size=9.1)
         d.box(key+"_input", 3, y-8, 22, 16, "探测信号\n采样值", "#F4F4F4")
         if key == "phase":
             d.box("angle", 84, y-13, 16, 26, "反正切\n运算器", PALE_GREEN, border=GREEN)
@@ -269,8 +268,8 @@ def module_reuse_figure():
 
 def frontend_composite_figure():
     """Show which ports and parameters survive encapsulation and reuse."""
-    d = Diagram(108)
-    d.text(80, 103.5, "(a) 自定义组合工作台中的支路定义", size=9)
+    d = Diagram(103)
+    d.text(80, 59, "(a) 解调反馈支路的封装", size=9)
     d.ax.add_patch(Rectangle((29, 64), 99, 26, facecolor="#F8FAFC", edgecolor=BLUE,
                              linewidth=.7, linestyle=(0, (4, 2)), zorder=0))
     d.box("detector", 3, 80, 20, 8, "探测信号", border=BLUE)
@@ -290,17 +289,17 @@ def frontend_composite_figure():
         d.edge((left, "right"), (right, "left"), color=color)
     d.text(86.5, 67.5, "PI 交点频率", 8, GREEN)
     d.text(111.5, 67.5, "缩放系数", 8, GREEN)
-    d.ax.plot([3, 157], [59, 59], color="#B6C4CA", linewidth=.6)
-    d.text(80, 54, "(b) 主画布上两次调用同一复合模块", size=9)
-    d.box("adc", 3, 21, 25, 12, "探测信号\n输入 A", PALE_BLUE, BLUE)
+    d.ax.plot([3, 157], [54, 54], color="#B6C4CA", linewidth=.6)
+    d.text(80, 3.5, "(b) 同一支路的双路复用", size=9)
+    d.box("adc", 3, 25, 25, 12, "探测信号\n输入 A", PALE_BLUE, BLUE)
     for i, sign in enumerate((1, -1), 1):
-        key, mid = str(i), 27+sign*12
+        key, mid = str(i), 31+sign*12
         d.box("ref"+key, 35, mid-9-4, 27, 8, "正弦参考 "+key, PALE_ORANGE, ORANGE)
         d.box("branch"+key, 73, mid-7, 47, 14, "解调反馈支路 "+key, PALE_GREEN, GREEN)
         d.box("out"+key, 132, mid-5, 25, 10, "输出 "+"AB"[i-1], border=GREEN)
         signal_y = mid+3
         d.edge(("adc", "right", .5+sign*.25), ("branch"+key, "left", 10/14),
-               via=((31, 27+sign*3), (31, signal_y)), color=BLUE)
+               via=((31, 31+sign*3), (31, signal_y)), color=BLUE)
         d.edge(("ref"+key, "right"), ("branch"+key, "left", 4/14),
                via=((67, mid-9), (67, mid-3)), color=ORANGE)
         d.edge(("branch"+key, "right"), ("out"+key, "left"), color=GREEN)
@@ -338,7 +337,6 @@ def module_interface_figure():
     d.box("outputs", 129, 10, 28, 21, "输出端口\n16 位数据\n1 位控制", PALE_GREEN, border=GREEN)
     d.edge(("inputs", "right"), ("core", "left"), color=GREEN)
     d.edge(("core", "right"), ("outputs", "left"), color=GREEN)
-    d.text(80, 4, "数据与控制端口按功能设置，图中位宽均指单个端口。", size=8.0)
     return d.fig, d.check()
 
 
@@ -407,11 +405,10 @@ def agent_figure(observed):
     assert sorted(observed["nodes"]) == sorted(d.nodes)
     assert sorted(observed["edges"]) == sorted([e["source"][0], e["ports"][0],
                                                e["target"][0], e["ports"][1]] for e in d.edges)
-    d.ax.plot([4, 14], [8, 8], color=BLUE, linewidth=.9)
-    d.text(24, 8, "数据连接", size=8.1)
-    d.ax.plot([37, 47], [8, 8], color=GREEN, linewidth=.9, linestyle=(0, (4, 2.5)))
-    d.text(57, 8, "控制连接", size=8.1)
-    d.text(114, 8, "待接板卡端口　探测输入、调制输出、执行器输出", size=8.1)
+    d.ax.plot([50, 60], [8, 8], color=BLUE, linewidth=.9)
+    d.text(70, 8, "数据连接", size=8.1)
+    d.ax.plot([84, 94], [8, 8], color=GREEN, linewidth=.9, linestyle=(0, (4, 2.5)))
+    d.text(104, 8, "控制连接", size=8.1)
     return d.fig, d.check()
 
 

@@ -1,1188 +1,1047 @@
 {
   "passed": true,
-  "scope": "Waveform legends and explanatory text are placed in separate strips outside data axes; diagram artwork is handled separately.",
-  "figure_count": 25,
+  "scope": "Legends and short subcaptions appear below each plot. Explanations are in the numbered manuscript caption.",
+  "figure_count": 24,
   "figures": {
     "generator_chain": {
       "passed": true,
-      "legend_and_notes_outside_plot": true,
-      "information_items_checked": 4,
+      "legend_and_subcaption_below_plot": true,
+      "information_items_checked": 6,
       "panels": [
         {
           "row": 1,
           "column": 1,
+          "subcaption": "(a) 正交参考信号",
           "legend_labels": [
             "正弦输出",
             "余弦输出"
           ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
+          "legend_columns": 2
         },
         {
           "row": 2,
           "column": 1,
+          "subcaption": "(b) 扫描锯齿波",
           "legend_labels": [
-            "四倍频相位经缩放及偏置"
+            "扫描输出"
           ],
-          "notes": [],
-          "legend_columns": 1,
-          "information_strip": true
+          "legend_columns": 1
         },
         {
           "row": 3,
           "column": 1,
+          "subcaption": "(c) 相位输出及暂停控制",
           "legend_labels": [
             "常规相位",
             "四倍频相位"
           ],
-          "notes": [
-            "灰色区间：暂停 400 ns（3.760–4.160 μs）"
-          ],
-          "legend_columns": 2,
-          "information_strip": true
+          "legend_columns": 2
         }
       ],
       "figure_size_inches": [
         8.0,
-        9.807
+        9.373
       ]
     },
     "cordic_precision": {
       "passed": true,
-      "legend_and_notes_outside_plot": true,
-      "information_items_checked": 2,
+      "legend_and_subcaption_below_plot": true,
+      "information_items_checked": 7,
       "panels": [
         {
           "row": 1,
           "column": 1,
+          "subcaption": "(a) 正向 CORDIC 的正弦与余弦输出",
           "legend_labels": [
             "RTL 正弦",
             "RTL 余弦"
           ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
+          "legend_columns": 2
         },
         {
-          "row": 2,
-          "column": 1,
+          "row": 1,
+          "column": 2,
+          "subcaption": "(b) 正向 CORDIC 的幅度误差",
           "legend_labels": [
             "正弦误差",
             "余弦误差"
           ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        }
-      ],
-      "figure_size_inches": [
-        8.0,
-        7.088
-      ]
-    },
-    "atan2_precision": {
-      "passed": true,
-      "legend_and_notes_outside_plot": true,
-      "information_items_checked": 1,
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "legend_labels": [
-            "数学 atan2",
-            "RTL 相位"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
+          "legend_columns": 2
         },
         {
           "row": 2,
           "column": 1,
+          "subcaption": "(c) 反向 CORDIC 的四象限相位重建",
+          "legend_labels": [
+            "atan2 参考值",
+            "RTL 相位"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "subcaption": "(d) 反向 CORDIC 的模相位误差",
           "legend_labels": [],
-          "notes": [],
-          "legend_columns": 1,
-          "information_strip": false
+          "legend_columns": 1
         }
       ],
       "figure_size_inches": [
-        8.0,
-        6.579
+        9.6,
+        6.958
       ]
     },
     "dds_control": {
       "passed": true,
-      "legend_and_notes_outside_plot": true,
-      "information_items_checked": 3,
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "legend_labels": [
-            "常规相位",
-            "四倍频相位"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        },
-        {
-          "row": 2,
-          "column": 1,
-          "legend_labels": [
-            "暂停",
-            "自动复位"
-          ],
-          "notes": [
-            "暂停：3.603–4.003 μs（400 ns）；自动复位：6.003–6.067 μs（64 ns）"
-          ],
-          "legend_columns": 2,
-          "information_strip": true
-        },
-        {
-          "row": 3,
-          "column": 1,
-          "legend_labels": [],
-          "notes": [],
-          "legend_columns": 1,
-          "information_strip": false
-        }
-      ],
-      "figure_size_inches": [
-        8.0,
-        9.385
-      ]
-    },
-    "fir_responses": {
-      "passed": true,
-      "legend_and_notes_outside_plot": true,
-      "information_items_checked": 4,
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "legend_labels": [
-            "16 抽头",
-            "32 抽头",
-            "64 抽头"
-          ],
-          "notes": [],
-          "legend_columns": 3,
-          "information_strip": true
-        },
-        {
-          "row": 1,
-          "column": 2,
-          "legend_labels": [
-            "16 抽头",
-            "32 抽头",
-            "64 抽头"
-          ],
-          "notes": [],
-          "legend_columns": 3,
-          "information_strip": true
-        },
-        {
-          "row": 2,
-          "column": 1,
-          "legend_labels": [
-            "16 抽头 RTL",
-            "32 抽头 RTL",
-            "64 抽头 RTL"
-          ],
-          "notes": [],
-          "legend_columns": 3,
-          "information_strip": true
-        },
-        {
-          "row": 2,
-          "column": 2,
-          "legend_labels": [
-            "多频输入",
-            "64 抽头输出"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        }
-      ],
-      "figure_size_inches": [
-        10.0,
-        7.908
-      ]
-    },
-    "iir_responses": {
-      "passed": true,
-      "legend_and_notes_outside_plot": true,
-      "information_items_checked": 3,
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "legend_labels": [
-            "量化系数浮点参考",
-            "RTL"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        },
-        {
-          "row": 1,
-          "column": 2,
-          "legend_labels": [],
-          "notes": [],
-          "legend_columns": 1,
-          "information_strip": false
-        },
-        {
-          "row": 2,
-          "column": 1,
-          "legend_labels": [
-            "量化系数理论值",
-            "RTL 冲激响应"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        },
-        {
-          "row": 2,
-          "column": 2,
-          "legend_labels": [
-            "多频输入",
-            "RTL 低通输出"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        }
-      ],
-      "figure_size_inches": [
-        10.0,
-        7.928
-      ]
-    },
-    "mixer_response": {
-      "passed": true,
-      "legend_and_notes_outside_plot": true,
-      "information_items_checked": 2,
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "legend_labels": [
-            "输入 A",
-            "输入 B",
-            "混频输出"
-          ],
-          "notes": [],
-          "legend_columns": 3,
-          "information_strip": true
-        },
-        {
-          "row": 2,
-          "column": 1,
-          "legend_labels": [
-            "差频 1.953125 MHz",
-            "和频 29.296875 MHz"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        }
-      ],
-      "figure_size_inches": [
-        8.0,
-        6.858
-      ]
-    },
-    "linear_transform": {
-      "passed": true,
-      "legend_and_notes_outside_plot": true,
-      "information_items_checked": 2,
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "legend_labels": [
-            "输入 A",
-            "输入 B"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        },
-        {
-          "row": 2,
-          "column": 1,
-          "legend_labels": [
-            "变换输出 A",
-            "变换输出 B"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        }
-      ],
-      "figure_size_inches": [
-        8.0,
-        6.858
-      ]
-    },
-    "scaler_response": {
-      "passed": true,
-      "legend_and_notes_outside_plot": true,
-      "information_items_checked": 2,
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "legend_labels": [
-            "输入",
-            "增益 2、偏置 1200、限幅输出"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        },
-        {
-          "row": 2,
-          "column": 1,
-          "legend_labels": [
-            "相位斜坡",
-            "增益 0.5、偏置 2000"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        }
-      ],
-      "figure_size_inches": [
-        8.0,
-        6.858
-      ]
-    },
-    "phase_unwrap": {
-      "passed": true,
-      "legend_and_notes_outside_plot": true,
-      "information_items_checked": 1,
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "legend_labels": [
-            "模 2π 相位输入",
-            "有界解卷绕输出"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        },
-        {
-          "row": 2,
-          "column": 1,
-          "legend_labels": [],
-          "notes": [],
-          "legend_columns": 1,
-          "information_strip": false
-        }
-      ],
-      "figure_size_inches": [
-        8.0,
-        6.579
-      ]
-    },
-    "pid_responses": {
-      "passed": true,
-      "legend_and_notes_outside_plot": true,
+      "legend_and_subcaption_below_plot": true,
       "information_items_checked": 5,
       "panels": [
         {
           "row": 1,
           "column": 1,
+          "subcaption": "(a) DDS 相位暂停、恢复与自动复位",
           "legend_labels": [
-            "误差输入",
-            "RTL 反馈输出"
+            "常规相位",
+            "四倍频相位"
           ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        },
-        {
-          "row": 1,
-          "column": 2,
-          "legend_labels": [
-            "误差输入",
-            "RTL 反馈输出"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
+          "legend_columns": 2
         },
         {
           "row": 2,
           "column": 1,
+          "subcaption": "(b) 暂停与复位信号",
           "legend_labels": [
-            "误差输入",
-            "RTL 反馈输出"
+            "暂停",
+            "自动复位"
           ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        },
-        {
-          "row": 2,
-          "column": 2,
-          "legend_labels": [
-            "误差输入",
-            "RTL 反馈输出"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
+          "legend_columns": 2
         },
         {
           "row": 3,
           "column": 1,
+          "subcaption": "(c) 反馈调节下的辅助相位增量",
           "legend_labels": [],
-          "notes": [],
-          "legend_columns": 1,
-          "information_strip": false
-        },
-        {
-          "row": 3,
-          "column": 2,
-          "legend_labels": [
-            "误差输入",
-            "RTL 限幅输出"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
+          "legend_columns": 1
         }
       ],
       "figure_size_inches": [
-        10.0,
-        10.262
+        8.0,
+        9.01
       ]
     },
-    "router_switch": {
+    "fir_responses": {
       "passed": true,
-      "legend_and_notes_outside_plot": true,
-      "information_items_checked": 2,
+      "legend_and_subcaption_below_plot": true,
+      "information_items_checked": 8,
       "panels": [
         {
           "row": 1,
           "column": 1,
+          "subcaption": "(a) 冲激响应",
+          "legend_labels": [
+            "16 抽头",
+            "32 抽头",
+            "64 抽头"
+          ],
+          "legend_columns": 3
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "subcaption": "(b) 阶跃响应与直流增益",
+          "legend_labels": [
+            "16 抽头",
+            "32 抽头",
+            "64 抽头"
+          ],
+          "legend_columns": 3
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "subcaption": "(c) 幅频响应",
+          "legend_labels": [
+            "16 抽头 RTL",
+            "32 抽头 RTL",
+            "64 抽头 RTL"
+          ],
+          "legend_columns": 3
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "subcaption": "(d) 多频输入与滤波输出",
+          "legend_labels": [
+            "多频输入",
+            "64 抽头输出"
+          ],
+          "legend_columns": 2
+        }
+      ],
+      "figure_size_inches": [
+        10.0,
+        7.708
+      ]
+    },
+    "iir_responses": {
+      "passed": true,
+      "legend_and_subcaption_below_plot": true,
+      "information_items_checked": 7,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "subcaption": "(a) 冲激响应",
+          "legend_labels": [
+            "量化系数浮点参考",
+            "RTL"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "subcaption": "(b) 阶跃响应",
+          "legend_labels": [],
+          "legend_columns": 1
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "subcaption": "(c) 幅频响应",
+          "legend_labels": [
+            "量化系数理论值",
+            "RTL 冲激响应"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "subcaption": "(d) 多频输入与滤波输出",
+          "legend_labels": [
+            "多频输入",
+            "RTL 低通输出"
+          ],
+          "legend_columns": 2
+        }
+      ],
+      "figure_size_inches": [
+        10.0,
+        7.728
+      ]
+    },
+    "mixer_response": {
+      "passed": true,
+      "legend_and_subcaption_below_plot": true,
+      "information_items_checked": 4,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "subcaption": "(a) 双音输入与混频输出",
+          "legend_labels": [
+            "输入 A",
+            "输入 B",
+            "混频输出"
+          ],
+          "legend_columns": 3
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "subcaption": "(b) 混频输出频谱",
+          "legend_labels": [
+            "差频 1.953125 MHz",
+            "和频 29.296875 MHz"
+          ],
+          "legend_columns": 2
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        6.658
+      ]
+    },
+    "linear_transform": {
+      "passed": true,
+      "legend_and_subcaption_below_plot": true,
+      "information_items_checked": 4,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "subcaption": "(a) 二维输入信号",
+          "legend_labels": [
+            "输入 A",
+            "输入 B"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "subcaption": "(b) 旋转后的输出分量",
+          "legend_labels": [
+            "变换输出 A",
+            "变换输出 B"
+          ],
+          "legend_columns": 2
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        6.658
+      ]
+    },
+    "scaler_response": {
+      "passed": true,
+      "legend_and_subcaption_below_plot": true,
+      "information_items_checked": 4,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "subcaption": "(a) 缩放、偏置与正负限幅",
+          "legend_labels": [
+            "输入",
+            "限幅输出"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "subcaption": "(b) 扫描锯齿波的幅度与偏置映射",
+          "legend_labels": [
+            "相位斜坡",
+            "扫描输出"
+          ],
+          "legend_columns": 2
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        6.658
+      ]
+    },
+    "phase_unwrap": {
+      "passed": true,
+      "legend_and_subcaption_below_plot": true,
+      "information_items_checked": 3,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "subcaption": "(a) 相位跳变消除及输出饱和",
+          "legend_labels": [
+            "模 2π 相位输入",
+            "有界解卷绕输出"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "subcaption": "(b) 外部自动复位",
+          "legend_labels": [],
+          "legend_columns": 1
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        6.439
+      ]
+    },
+    "pid_responses": {
+      "passed": true,
+      "legend_and_subcaption_below_plot": true,
+      "information_items_checked": 11,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "subcaption": "(a) 比例响应",
+          "legend_labels": [
+            "误差输入",
+            "RTL 反馈输出"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "subcaption": "(b) 积分响应",
+          "legend_labels": [
+            "误差输入",
+            "RTL 反馈输出"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "subcaption": "(c) 微分响应",
+          "legend_labels": [
+            "误差输入",
+            "RTL 反馈输出"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "subcaption": "(d) 漏积分响应",
+          "legend_labels": [
+            "误差输入",
+            "RTL 反馈输出"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "subcaption": "(e) 积分限幅与反向恢复",
+          "legend_labels": [],
+          "legend_columns": 1
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "subcaption": "(f) 总输出限幅",
+          "legend_labels": [
+            "误差输入",
+            "RTL 限幅输出"
+          ],
+          "legend_columns": 2
+        }
+      ],
+      "figure_size_inches": [
+        10.0,
+        10.042
+      ]
+    },
+    "router_switch": {
+      "passed": true,
+      "legend_and_subcaption_below_plot": true,
+      "information_items_checked": 3,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "subcaption": "(a) 路由源切换、保持与禁用",
           "legend_labels": [
             "源通道 0",
             "源通道 1",
             "源通道 63",
             "目标通道 0"
           ],
-          "notes": [
-            "切换源 1：1.416–2.440 μs；保持：2.440–3.464 μs；禁用：3.464–4.488 μs；源 63：4.488–5.360 μs"
-          ],
-          "legend_columns": 3,
-          "information_strip": true
+          "legend_columns": 3
         },
         {
           "row": 2,
           "column": 1,
+          "subcaption": "(b) 布尔控制信号的独立路由",
           "legend_labels": [],
-          "notes": [],
-          "legend_columns": 1,
-          "information_strip": false
+          "legend_columns": 1
         }
       ],
       "figure_size_inches": [
         8.0,
-        6.977
+        6.623
       ]
     },
     "pdh_manual": {
       "passed": true,
-      "legend_and_notes_outside_plot": true,
-      "information_items_checked": 2,
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "legend_labels": [
-            "判定输入（仿真激励）",
-            "捕获阈值",
-            "失锁阈值"
-          ],
-          "notes": [],
-          "legend_columns": 3,
-          "information_strip": true
-        },
-        {
-          "row": 2,
-          "column": 1,
-          "legend_labels": [],
-          "notes": [],
-          "legend_columns": 1,
-          "information_strip": false
-        },
-        {
-          "row": 3,
-          "column": 1,
-          "legend_labels": [
-            "PID 控制",
-            "混频器控制",
-            "扫描控制"
-          ],
-          "notes": [],
-          "legend_columns": 3,
-          "information_strip": true
-        }
-      ],
-      "figure_size_inches": [
-        8.0,
-        8.899
-      ]
-    },
-    "pdh_auto": {
-      "passed": true,
-      "legend_and_notes_outside_plot": true,
-      "information_items_checked": 6,
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "legend_labels": [
-            "判定输入（仿真激励）",
-            "捕获阈值",
-            "失锁阈值"
-          ],
-          "notes": [],
-          "legend_columns": 3,
-          "information_strip": true
-        },
-        {
-          "row": 2,
-          "column": 1,
-          "legend_labels": [
-            "saw_input：实际回扫检测输入",
-            "RTL 检出的扫描边界"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        },
-        {
-          "row": 3,
-          "column": 1,
-          "legend_labels": [
-            "捕获门限：400 周期",
-            "失锁门限：3200 周期"
-          ],
-          "notes": [
-            "绿色虚线：时间标定完成，22.227 μs"
-          ],
-          "legend_columns": 2,
-          "information_strip": true
-        },
-        {
-          "row": 4,
-          "column": 1,
-          "legend_labels": [
-            "PID 控制",
-            "混频器控制",
-            "扫描控制"
-          ],
-          "notes": [
-            "紫色虚线：PID 接管，37.015 μs"
-          ],
-          "legend_columns": 3,
-          "information_strip": true
-        }
-      ],
-      "figure_size_inches": [
-        8.4,
-        11.954
-      ]
-    },
-    "scalo_calibration": {
-      "passed": true,
-      "legend_and_notes_outside_plot": true,
-      "information_items_checked": 2,
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "legend_labels": [
-            "单周期相位差",
-            "滑动窗累加值 / 256"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        },
-        {
-          "row": 2,
-          "column": 1,
-          "legend_labels": [],
-          "notes": [],
-          "legend_columns": 1,
-          "information_strip": false
-        },
-        {
-          "row": 3,
-          "column": 1,
-          "legend_labels": [
-            "校准计数器",
-            "PID 复位"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        }
-      ],
-      "figure_size_inches": [
-        8.0,
-        9.17
-      ]
-    },
-    "parameter_atomic": {
-      "passed": true,
-      "legend_and_notes_outside_plot": true,
-      "information_items_checked": 3,
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "legend_labels": [
-            "影子写入使能",
-            "原子提交"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        },
-        {
-          "row": 1,
-          "column": 2,
-          "legend_labels": [
-            "有效参数字 0",
-            "有效参数字 1"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        },
-        {
-          "row": 2,
-          "column": 1,
-          "legend_labels": [
-            "参数字 0 的低 16 位",
-            "参数字 0 的高 16 位"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true,
-          "column_span": 2
-        }
-      ],
-      "figure_size_inches": [
-        8.4,
-        6.368
-      ]
-    },
-    "runtime_aba": {
-      "passed": true,
-      "legend_and_notes_outside_plot": true,
-      "information_items_checked": 7,
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "legend_labels": [
-            "持续运行的 FIR 分支",
-            "持续运行的 IIR 分支",
-            "路由后的 PID 输出"
-          ],
-          "notes": [
-            "A→B→A：高亮区间 2.507–4.747 μs 为 B（IIR→PID），其余时段为 A（FIR→PID）。"
-          ],
-          "legend_columns": 3,
-          "information_strip": true
-        },
-        {
-          "row": 2,
-          "column": 1,
-          "legend_labels": [
-            "有效配置字：1=FIR，2=IIR（623）"
-          ],
-          "notes": [],
-          "legend_columns": 1,
-          "information_strip": true
-        },
-        {
-          "row": 3,
-          "column": 1,
-          "legend_labels": [
-            "提交（620）",
-            "布尔路由标记（626）"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        },
-        {
-          "row": 4,
-          "column": 1,
-          "legend_labels": [
-            "FIR 源（对齐两级寄存）",
-            "IIR 源（对齐两级寄存）",
-            "实际 PID 输入（626）",
-            "周期 626：输入 24 ns",
-            "周期 630：PID 输出 40 ns",
-            "周期 632：监测口 48 ns"
-          ],
-          "notes": [],
-          "legend_columns": 3,
-          "information_strip": true
-        },
-        {
-          "row": 5,
-          "column": 1,
-          "legend_labels": [
-            "切换前 A",
-            "切回后 A（周期对齐）"
-          ],
-          "notes": [
-            "128 点对齐窗口最大差值：0 LSB"
-          ],
-          "legend_columns": 2,
-          "information_strip": true
-        }
-      ],
-      "figure_size_inches": [
-        8.5,
-        15.112
-      ]
-    },
-    "pdh_restart_boundary": {
-      "passed": true,
-      "legend_and_notes_outside_plot": true,
-      "information_items_checked": 4,
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "legend_labels": [
-            "命令值：2（自动）/ 0（撤销）",
-            "标定完成位 measurement_done"
-          ],
-          "notes": [
-            "虚线：第 11000 周期重启。完成位沿用上一轮高电平，第 13473 周期清零后未再置位。"
-          ],
-          "legend_columns": 2,
-          "information_strip": true
-        },
-        {
-          "row": 2,
-          "column": 1,
-          "legend_labels": [
-            "保留参数：400 周期",
-            "复位后未获得新门限"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        },
-        {
-          "row": 3,
-          "column": 1,
-          "legend_labels": [
-            "保留旧门限",
-            "首次启动：450 周期",
-            "复位后重启：450 周期"
-          ],
-          "notes": [],
-          "legend_columns": 3,
-          "information_strip": true
-        }
-      ],
-      "figure_size_inches": [
-        8.5,
-        9.478
-      ]
-    },
-    "scalo_cancel_boundary": {
-      "passed": true,
-      "legend_and_notes_outside_plot": true,
-      "information_items_checked": 3,
-      "panels": [
-        {
-          "row": 1,
-          "column": 1,
-          "legend_labels": [
-            "校准阶段撤销（710）",
-            "LOCKING 阶段撤销（900）"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
-        },
-        {
-          "row": 2,
-          "column": 1,
-          "legend_labels": [
-            "校准阶段撤销（710）",
-            "LOCKING 阶段撤销（900）"
-          ],
-          "notes": [
-            "虚线：第 829 周期释放反馈，距偏置更新 129 周期。"
-          ],
-          "legend_columns": 2,
-          "information_strip": true
-        }
-      ],
-      "figure_size_inches": [
-        8.5,
-        7.003
-      ]
-    },
-    "iir_stability_boundary": {
-      "passed": true,
-      "legend_and_notes_outside_plot": true,
+      "legend_and_subcaption_below_plot": true,
       "information_items_checked": 5,
       "panels": [
         {
           "row": 1,
           "column": 1,
+          "subcaption": "(a) 功率判定支路的合成输入及阈值",
           "legend_labels": [
-            "并联支路 1",
-            "并联支路 2"
+            "判定输入（仿真激励）",
+            "捕获阈值",
+            "失锁阈值"
           ],
-          "notes": [
-            "1 kHz：两支路 D(1)=0，存在单位根。"
-          ],
-          "legend_columns": 2,
-          "information_strip": true
-        },
-        {
-          "row": 1,
-          "column": 2,
-          "legend_labels": [
-            "支路 1",
-            "支路 2"
-          ],
-          "notes": [],
-          "legend_columns": 2,
-          "information_strip": true
+          "legend_columns": 3
         },
         {
           "row": 2,
           "column": 1,
+          "subcaption": "(b) 连续过阈计数",
+          "legend_labels": [],
+          "legend_columns": 1
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "subcaption": "(c) 状态机控制信号",
           "legend_labels": [
-            "支路 1 递归状态",
-            "支路 2 递归状态",
-            "16 位输出",
-            "阶跃 / 零输入"
+            "PID 控制",
+            "混频器控制",
+            "扫描控制"
           ],
-          "notes": [],
-          "legend_columns": 3,
-          "information_strip": true
+          "legend_columns": 3
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        8.739
+      ]
+    },
+    "pdh_auto": {
+      "passed": true,
+      "legend_and_subcaption_below_plot": true,
+      "information_items_checked": 8,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "subcaption": "(a) 判定输入与幅度标定阈值",
+          "legend_labels": [
+            "判定输入（仿真激励）",
+            "捕获阈值",
+            "失锁阈值"
+          ],
+          "legend_columns": 3
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "subcaption": "(b) 扫描输入与回扫事件",
+          "legend_labels": [
+            "扫描相位",
+            "RTL 检出的扫描边界"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "subcaption": "(c) 时间标定结果",
+          "legend_labels": [
+            "捕获计数门限",
+            "失锁计数门限"
+          ],
+          "legend_columns": 2
         },
         {
           "row": 2,
           "column": 2,
+          "subcaption": "(d) 扫描保持与 PID 接管",
           "legend_labels": [
-            "支路 1 递归状态",
-            "支路 2 递归状态",
-            "16 位输出",
-            "阶跃 / 零输入"
+            "PID 控制",
+            "混频器控制",
+            "扫描控制"
           ],
-          "notes": [],
-          "legend_columns": 3,
-          "information_strip": true
+          "legend_columns": 3
         }
       ],
       "figure_size_inches": [
-        10.0,
-        8.547
+        9.6,
+        6.941
       ]
     },
-    "runtime_pi": {
+    "scalo_calibration": {
       "passed": true,
-      "legend_and_notes_outside_plot": true,
+      "legend_and_subcaption_below_plot": true,
+      "information_items_checked": 5,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "subcaption": "(a) 带确定性扰动的频差估计",
+          "legend_labels": [
+            "单周期相位差",
+            "滑动窗累加值 / 256"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "subcaption": "(b) 锁定触发后的偏置更新与清零",
+          "legend_labels": [],
+          "legend_columns": 1
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "subcaption": "(c) 校准计数与反馈复位",
+          "legend_labels": [
+            "校准计数器",
+            "PID 复位"
+          ],
+          "legend_columns": 2
+        }
+      ],
+      "figure_size_inches": [
+        8.0,
+        9.01
+      ]
+    },
+    "parameter_atomic": {
+      "passed": true,
+      "legend_and_subcaption_below_plot": true,
+      "information_items_checked": 6,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "subcaption": "(a) 影子写入与统一提交",
+          "legend_labels": [
+            "影子写入使能",
+            "原子提交"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "subcaption": "(b) 两个参数字的生效时刻",
+          "legend_labels": [
+            "有效参数字 0",
+            "有效参数字 1"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "subcaption": "(c) 掩码写入前后的高、低位字段",
+          "legend_labels": [
+            "参数字 0 的低 16 位",
+            "参数字 0 的高 16 位"
+          ],
+          "legend_columns": 2,
+          "column_span": 2
+        }
+      ],
+      "figure_size_inches": [
+        8.4,
+        6.168
+      ]
+    },
+    "runtime_aba": {
+      "passed": true,
+      "legend_and_subcaption_below_plot": true,
       "information_items_checked": 10,
       "panels": [
         {
           "row": 1,
           "column": 1,
+          "subcaption": "(a) FIR 与 IIR 的往返切换",
           "legend_labels": [
-            "输入源切换",
-            "自动复位窗口"
+            "持续运行的 FIR 分支",
+            "持续运行的 IIR 分支",
+            "路由后的 PID 输出"
           ],
-          "notes": [
-            "仅显式复位组在每次切换时复位 16 拍。"
+          "legend_columns": 3,
+          "column_span": 2
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "subcaption": "(b) 配置字生效",
+          "legend_labels": [
+            "有效源编号"
           ],
-          "legend_columns": 2,
-          "information_strip": true
+          "legend_columns": 1
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "subcaption": "(c) 布尔通路的标记传播",
+          "legend_labels": [
+            "提交信号",
+            "布尔路由标记"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "subcaption": "(d) PID 输入、输出与监测口的传播时序",
+          "legend_labels": [
+            "FIR 源",
+            "IIR 源",
+            "实际 PID 输入",
+            "PID 输入切换",
+            "PID 输出",
+            "监测口"
+          ],
+          "legend_columns": 3
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "subcaption": "(e) 往返切换前后的同相位输出",
+          "legend_labels": [
+            "切换前 A",
+            "切回后 A（周期对齐）"
+          ],
+          "legend_columns": 2
+        }
+      ],
+      "figure_size_inches": [
+        9.8,
+        9.295
+      ]
+    },
+    "pdh_restart_boundary": {
+      "passed": true,
+      "legend_and_subcaption_below_plot": true,
+      "information_items_checked": 6,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "subcaption": "(a) 重启命令与标定完成标志",
+          "legend_labels": [
+            "自动锁定命令",
+            "标定完成标志"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "subcaption": "(b) 旧时间门限保留与复位对照",
+          "legend_labels": [
+            "保留原参数",
+            "复位后重启"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "subcaption": "(c) 不同初态下的反馈使能",
+          "legend_labels": [
+            "保留旧门限",
+            "首次启动",
+            "复位后重启"
+          ],
+          "legend_columns": 3
+        }
+      ],
+      "figure_size_inches": [
+        8.5,
+        9.053
+      ]
+    },
+    "scalo_cancel_boundary": {
+      "passed": true,
+      "legend_and_subcaption_below_plot": true,
+      "information_items_checked": 4,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "subcaption": "(a) 两组锁定命令",
+          "legend_labels": [
+            "校准态撤销",
+            "锁定态撤销"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "subcaption": "(b) PID 复位电平",
+          "legend_labels": [
+            "校准态撤销",
+            "锁定态撤销"
+          ],
+          "legend_columns": 2
+        }
+      ],
+      "figure_size_inches": [
+        8.5,
+        6.588
+      ]
+    },
+    "iir_stability_boundary": {
+      "passed": true,
+      "legend_and_subcaption_below_plot": true,
+      "information_items_checked": 8,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "subcaption": "(a) 截止频率与量化后最大极点模",
+          "legend_labels": [
+            "并联支路 1",
+            "并联支路 2"
+          ],
+          "legend_columns": 2
         },
         {
           "row": 1,
           "column": 2,
+          "subcaption": "(b) 非零初态下的零输入响应",
+          "legend_labels": [
+            "支路 1",
+            "支路 2"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "subcaption": "(c) 1 kHz 低通的阶跃与零输入响应",
+          "legend_labels": [
+            "支路 1 递归状态",
+            "支路 2 递归状态",
+            "16 位输出",
+            "阶跃 / 零输入"
+          ],
+          "legend_columns": 3
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "subcaption": "(d) 10 MHz 低通的阶跃与零输入响应",
+          "legend_labels": [
+            "支路 1 递归状态",
+            "支路 2 递归状态",
+            "16 位输出",
+            "阶跃 / 零输入"
+          ],
+          "legend_columns": 3
+        }
+      ],
+      "figure_size_inches": [
+        10.0,
+        8.132
+      ]
+    },
+    "runtime_pi": {
+      "passed": true,
+      "legend_and_subcaption_below_plot": true,
+      "information_items_checked": 8,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "subcaption": "(a) 路由切换与自动复位窗口",
+          "legend_labels": [
+            "输入源切换",
+            "自动复位窗口"
+          ],
+          "legend_columns": 2
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "subcaption": "(b) 积分状态的演化",
           "legend_labels": [
             "恒 A 组",
             "积分保留组",
             "显式复位组"
           ],
-          "notes": [
-            "恒 A 组始终选用 FIR。积分寄存器值除以 2²⁴ 后折算为输出码。"
-          ],
-          "legend_columns": 3,
-          "information_strip": true
+          "legend_columns": 3
         },
         {
           "row": 2,
           "column": 1,
+          "subcaption": "(c) 首次切换的监测输出",
           "legend_labels": [
             "积分保留组",
             "显式复位组"
           ],
-          "notes": [
-            "阴影为门控区间，橙色虚线标出复位组首个非零样本（112 ns）。",
-            "门控开始时，两组输出分别变化 −795 和 −5825 码。"
-          ],
-          "legend_columns": 2,
-          "information_strip": true
+          "legend_columns": 2
         },
         {
           "row": 2,
           "column": 2,
+          "subcaption": "(d) 切回 FIR 后的监测输出差",
           "legend_labels": [
             "积分保留组 − 恒 A 组"
           ],
-          "notes": [
-            "两组 PID 输入在 128 点窗口内逐拍一致。",
-            "受积分历史影响，保留组的输出比恒 A 组低 12–13 LSB。"
-          ],
-          "legend_columns": 1,
-          "information_strip": true
+          "legend_columns": 1
         }
       ],
       "figure_size_inches": [
         9.2,
-        7.503
+        6.729
       ]
     },
     "iir_fixed_point": {
       "passed": true,
-      "legend_and_notes_outside_plot": true,
+      "legend_and_subcaption_below_plot": true,
       "information_items_checked": 6,
       "panels": [
         {
           "row": 1,
           "column": 1,
+          "subcaption": "(a) 原型与两种系数构造方法的幅频响应",
           "legend_labels": [
             "Butterworth 原型",
             "多项式分解法（浮点）",
             "共轭极点法（量化）"
           ],
-          "notes": [
-            "多项式分解法量化后前馈字全零，故略去其对数幅度曲线。竖虚线标出设计截止频率。"
-          ],
-          "legend_columns": 3,
-          "information_strip": true
+          "legend_columns": 3
         },
         {
           "row": 2,
           "column": 1,
+          "subcaption": "(b) 小信号输入下的输出偏差",
           "legend_labels": [
             "量化系数·实数运算",
             "实际 RTL 输出"
           ],
-          "notes": [
-            "基波幅值接近参考值。橙色虚线标出定点运算引入的平均偏差，约为 -194 码。"
-          ],
-          "legend_columns": 2,
-          "information_strip": true
+          "legend_columns": 2
         },
         {
           "row": 3,
           "column": 1,
+          "subcaption": "(c) 各项误差的均方根值",
           "legend_labels": [
             "系数舍入",
             "内部乘加与递归",
             "输出取位"
           ],
-          "notes": [
-            "浮点构造误差在这三个工况均小于 10⁻⁶ LSB，未画入对数轴。"
-          ],
-          "legend_columns": 3,
-          "information_strip": true
+          "legend_columns": 3
         }
       ],
       "figure_size_inches": [
         8.0,
-        9.751
+        8.888
       ]
     },
     "scalo_accuracy_convergence": {
       "passed": true,
-      "legend_and_notes_outside_plot": true,
+      "legend_and_subcaption_below_plot": true,
       "information_items_checked": 6,
       "panels": [
         {
           "row": 1,
           "column": 1,
+          "subcaption": "(a) 触发时刻与本振校正量",
           "legend_labels": [
-            "本拍若触发可写入的校正码",
+            "可写入的校正码",
             "提前触发",
             "窗填满后触发"
           ],
-          "notes": [
-            "竖虚线：第 417 拍，首次可用满窗。提前触发仅写入 −89 码，满窗后不会自动补偿。"
-          ],
-          "legend_columns": 3,
-          "information_strip": true
+          "legend_columns": 3
         },
         {
           "row": 2,
           "column": 1,
+          "subcaption": "(b) 重复校准后的残余步进",
           "legend_labels": [
             "初始 +2048 码/拍",
             "初始 −2048 码/拍"
           ],
-          "notes": [
-            "三条虚线为三次触发；正向残差到 0，负向停在 −1 码/拍。纵轴在 ±1 外为对数刻度。"
-          ],
-          "legend_columns": 2,
-          "information_strip": true
+          "legend_columns": 2
         },
         {
           "row": 3,
           "column": 1,
+          "subcaption": "(c) 重触发与反馈交接",
           "legend_labels": [
             "仅触发一次",
             "校准中重触发",
             "两组均解除反馈复位"
           ],
-          "notes": [
-            "第二次写入后只剩 79 拍；从首次触发至解除复位仍是 129 拍。"
-          ],
-          "legend_columns": 3,
-          "information_strip": true
+          "legend_columns": 3
         }
       ],
       "figure_size_inches": [
         8.0,
-        9.819
+        8.955
       ]
     },
     "pdh_optical_loop": {
       "passed": true,
-      "legend_and_notes_outside_plot": true,
+      "legend_and_subcaption_below_plot": true,
       "information_items_checked": 6,
       "panels": [
         {
           "row": 1,
           "column": 1,
+          "subcaption": "(a) 反射功率与同步解调误差",
           "legend_labels": [
             "5% 线性误差范围",
             "反射直流功率",
             "捕获功率门限",
             "同步解调误差"
           ],
-          "notes": [
-            "灰区仅为近零点斜率的适用范围，不等于功率捕获区间。"
-          ],
-          "legend_columns": 3,
-          "information_strip": true
+          "legend_columns": 3
         },
         {
           "row": 2,
           "column": 1,
+          "subcaption": "(b) 扫描捕获与反馈交接",
           "legend_labels": [
             "失谐容差",
-            "保持扫描偏置，不反馈",
-            "保持扫描偏置，PI 闭环",
+            "开环",
+            "PI 闭环",
             "PID 解除复位",
             "首次满足锁定判据"
           ],
-          "notes": [
-            "两组解除复位的时刻相同；锁定按真实失谐进入容差并持续至少 60 μs 判定。"
-          ],
-          "legend_columns": 3,
-          "information_strip": true
+          "legend_columns": 3
         },
         {
           "row": 3,
           "column": 1,
+          "subcaption": "(c) 频率阶跃后的失谐响应",
           "legend_labels": [
             "失谐容差",
-            "保持扫描偏置，不反馈",
-            "保持扫描偏置，PI 闭环",
+            "开环",
+            "PI 闭环",
             "频率阶跃"
           ],
-          "notes": [
-            "对照组仍保留扫描偏置；图中不是实验测得的频率噪声。"
-          ],
-          "legend_columns": 3,
-          "information_strip": true
+          "legend_columns": 3
         }
       ],
       "figure_size_inches": [
         8.0,
-        10.72
+        9.846
       ]
     },
     "pdh_loop_boundaries": {
       "passed": true,
-      "legend_and_notes_outside_plot": true,
+      "legend_and_subcaption_below_plot": true,
       "information_items_checked": 6,
       "panels": [
         {
           "row": 1,
           "column": 1,
+          "subcaption": "(a) 开环幅频响应",
           "legend_labels": [
-            "两组幅值重合"
+            "开环增益"
           ],
-          "notes": [
-            "竖虚线：离散小信号模型的交越约 2.03 kHz。"
-          ],
-          "legend_columns": 1,
-          "information_strip": true
+          "legend_columns": 1
         },
         {
           "row": 2,
           "column": 1,
+          "subcaption": "(b) 不同延迟下的开环相频响应",
           "legend_labels": [
             "3.2 μs 延迟",
             "250 μs 延迟"
           ],
-          "notes": [
-            "相位裕度属于假设执行器与链路；不用于报告板级带宽。"
-          ],
-          "legend_columns": 2,
-          "information_strip": true
+          "legend_columns": 2
         },
         {
           "row": 3,
           "column": 1,
+          "subcaption": "(c) 延迟和残余幅度调制对失谐的影响",
           "legend_labels": [
             "标称闭环",
             "长延迟",
             "等效 RAM 偏置"
           ],
-          "notes": [
-            "长延迟组持续振荡；RAM 组的误差均值与标称组相近，但真实失谐不同。"
-          ],
-          "legend_columns": 3,
-          "information_strip": true
+          "legend_columns": 3
         }
       ],
       "figure_size_inches": [
         8.0,
-        10.1
+        9.227
       ]
     }
   }
