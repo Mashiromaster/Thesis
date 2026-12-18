@@ -29,7 +29,7 @@
 ## 论文方法与复现资料索引
 
 - 第二、三章采用[串口请求帧格式](latest_revision/sources/python%20control/qt_bus.py)及[模块驱动的读写次序](latest_revision/sources/python%20control/module.py)计算请求发送时间。图 3.2 和表 3.2 的依据为[双路复用对照](reports/frontend_reuse.json)。
-- 第四章的 PDH 方案包括[光路与控制接线图](experiments/pdh-design/references/pdh-layout.md)、[连接清单](experiments/pdh-design/references/pdh-route.json)和[技能说明](experiments/pdh-design/SKILL.md)。[方案选择](reports/agent_skill_selection.json)与[分步调频](reports/pdh_replay.json)分别对应表 4.3 和表 4.4。后者的累加器甲、乙分别对应 `ACCM` 和 `ACC2`。
+- 第四章的 PDH 方案包括[光路与控制接线图](experiments/pdh-design/references/pdh-layout.md)、[连接清单](experiments/pdh-design/references/pdh-route.json)和[技能说明](experiments/pdh-design/SKILL.md)。[方案选择](reports/agent_skill_selection.json)与[分步调频](reports/pdh_replay.json)分别对应表 4.1 和表 4.2。后者的累加器甲、乙分别对应 `ACCM` 和 `ACC2`。
 - 第 5.2 节采用 `setup_pdh` 和 `setup_sclo` 作为[参考路由](reports/optical_routes.json)。全局布尔端口的[编号起点](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/python%20control/port_numbers.py#L3-L5)有 64 和 96 两种约定，比较时以模块、方向和模块内序号为准。实际接线方法见[搭建程序](optical_routes.py)。
 - 第 5.3 节的反向 CORDIC 边界对照见[边界输入波形](latest_revision/results/data/inv_trigonometric_buf_for_io.csv)和[反向 CORDIC 内核](latest_revision/sources/modules/inv_trigonometric/inv_trigonometric.vhdl#L110-L130)。FIR 基准用 `firwin` 设计，多项式分解对照用 `residuez` 求留数。图 5.6 的定量依据见[积分状态记录](reports/runtime_pi.json)。
 - 第 5.4、5.5 节分别对应 [PDH 数值模型及逐拍回放](reports/pdh_closed_loop.json)和 [SCALO 数字本振耦合](reports/scalo_study.json)。RTL 功能仿真使用 GHDL 6.0.0。[复现环境与基准数据](latest_revision/README.md)列出不同寄存结构下的周期参考。[第五章验证索引](reports/chapter5_evidence.json)区分各组数据的来源与适用范围。
@@ -217,7 +217,7 @@ dc=/path/to/DClocking
 
 [图 4.1](figures/agent_reuse.png)说明智能体如何使用工具和实验技能。[图 4.2](figures/agent_gateway.png)依据离线画布生成，保留 10 个节点、9 条数值连接和 2 条控制连接。配套的 [PDH 实验技能](experiments/pdh-design/SKILL.md)包括[光路与控制接线图](experiments/pdh-design/references/pdh-layout.md)和[端口清单](experiments/pdh-design/references/pdh-route.json)。清单用信号用途标识模块，可适应不同的实例分配。
 
-表 4.3 的[方案选择试验](agent_skill_selection.py)使用[固定的操作说明和指令](experiments/pdh-design-cases.json)。在论文仓库根目录使用能导入 PySide6 和 mcp 的 Python 环境。需安装 Ollama 并已缓存与离线评价清单摘要相符的 `qwen2.5:1.5b-instruct` 模型，`dc` 指向含提交 `4b1c77a` 的 DClocking 仓库。
+表 4.1 的[方案选择试验](agent_skill_selection.py)使用[固定的操作说明和指令](experiments/pdh-design-cases.json)。在论文仓库根目录使用能导入 PySide6 和 mcp 的 Python 环境。需安装 Ollama 并已缓存与离线评价清单摘要相符的 `qwen2.5:1.5b-instruct` 模型，`dc` 指向含提交 `4b1c77a` 的 DClocking 仓库。
 
 ```sh
 dc=/path/to/DClocking
@@ -225,9 +225,9 @@ python3 -B python_test/agent_skill_selection.py "$dc" --models "$HOME/.ollama/mo
 diff -u python_test/reports/agent_skill_selection.json /tmp/agent_skill_selection.json
 ```
 
-模型只收到当前指令和三项操作说明。固定随机种子与温度，每条指令遍历六种排列。程序将实际选择交给断开设备的空白 Qt 画布。选择 PDH 时按端口清单生成内部连接，选择混频滤波时创建一个复合模块，选择只读时保持画布不变。每次读取实际画布，只有相同选择的画布结果逐项相同，才在[记录](reports/agent_skill_selection.json)中按选项合并存储。模型没有参与逐条选端口，也没有控制板卡。运行 `python3 -B tools/chapter5_evidence.py --check` 可由原始回复还原表 4.3，核对图 4.2 的端点、端口与参考线路。
+模型只收到当前指令和三项操作说明。固定随机种子与温度，每条指令遍历六种排列。程序将实际选择交给断开设备的空白 Qt 画布。选择 PDH 时按端口清单生成内部连接，选择混频滤波时创建一个复合模块，选择只读时保持画布不变。每次读取实际画布，只有相同选择的画布结果逐项相同，才在[记录](reports/agent_skill_selection.json)中按选项合并存储。模型没有参与逐条选端口，也没有控制板卡。运行 `python3 -B tools/chapter5_evidence.py --check` 可由原始回复还原表 4.1，核对图 4.2 的端点、端口与参考线路。
 
-表 4.4 和第 5.6.1 节的[离线复现](reports/pdh_replay.json)使用预设程序直接读取清单。以含下述提交的 DClocking 仓库为 `dc`，在论文仓库根目录执行。实测环境为 Python 3.13、PySide6 6.12.0 和 mcp 2.2.0。Python 环境需能加载 Qt 的 offscreen 插件。
+表 4.2 和第 5.6.1 节的[离线复现](reports/pdh_replay.json)使用预设程序直接读取清单。以含下述提交的 DClocking 仓库为 `dc`，在论文仓库根目录执行。实测环境为 Python 3.13、PySide6 6.12.0 和 mcp 2.2.0。Python 环境需能加载 Qt 的 offscreen 插件。
 
 ```sh
 dc=/path/to/DClocking

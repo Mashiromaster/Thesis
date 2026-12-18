@@ -175,7 +175,7 @@ def pdh_template_check(template_path, diagram_path, replay_path):
 
 
 def skill_selection_check():
-    """Recompute Table 4.3 from the shuffled menus and check the port pairs in Fig. 4.2."""
+    """Recompute Table 4.1 from the shuffled menus and check the port pairs in Fig. 4.2."""
     plan_path = "experiments/pdh-design-cases.json"
     plan = read(plan_path)
     run = read("reports/agent_skill_selection.json")
@@ -200,7 +200,7 @@ def skill_selection_check():
     chapter4 = next(CHAPTER.parent.glob("第四章_*.md")).read_text()
     require("S1", "> " + plan["tasks"][1]["prompt"] in chapter4,
             "Skill selection prompt differs from the example in Section 4.2.2")
-    cells = chapter4.partition("\n表 4.3 ")[2].split("\n\n")[1].splitlines()[2:]
+    cells = chapter4.partition("\n表 4.1 ")[2].split("\n\n")[1].splitlines()[2:]
     totals = {k: sum(c[i] for task, c in zip(targets, counts) if task == k) for i, k in enumerate(options)}
     require("S1", counts == [[int(c) for c in line.split("|")[2:-1]] for line in cells]
             and totals == dict(zip(options, [12, 9, 5])), "Skill selection counts disagree with Section 4.3")
