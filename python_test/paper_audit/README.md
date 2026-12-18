@@ -24,7 +24,7 @@
 | FIR 群时延与 UGF 估算 | §2.4.3、§2.6、§5.3.3、§5.7.1 | 对称 64 抽头 126 ns；完整相频响应不重复计入；明确 −90° 非延迟相位和 45° 裕度假设 |
 | ADC/SINAD | §2.4.1、§5.7.1 | AD9680 为 14 位，理想 SNR 86.0 dB，ENOB 由 SINAD 算出 |
 | 交互调参与模拟回读 | 图 3.1、图 3.3–3.4、§5.2.2 | [64 项前端软件测试](../latest_revision/results/software_suite.log)覆盖参数交互、量化回读、冲突与快照隔离，计入软件全集 |
-| 复合模块与参数映射 | 图 3.2、表 3.2、§5.2.2 | [双路复用记录](../reports/frontend_reuse.json)单列离线画布和模拟总线，未计入 64 项读写测试 |
+| 复合模块与参数映射 | 图 3.2、表 3.1、§5.2.2 | [双路复用记录](../reports/frontend_reuse.json)单列离线画布和模拟总线，未计入 64 项读写测试 |
 | Qt 串口 | §3.3.1 | 主窗口 QSerialPort→QtSerial；旧 env.py→uart.MySerial/pyserial |
 | PDH 归档接线与交接 | 图 5.7、§5.4.1 | [15 条路由核对](../reports/pdh_configuration.json)，功率、误差与执行器路径分开 |
 | PDH 波形解释力 | 图 5.8、图 5.9，§5.4.2 | 修正 sig_in 标签，增加 saw_input、扫描边界及[标定/接管事件](../reports/pdh_events.json) |

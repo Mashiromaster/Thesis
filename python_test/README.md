@@ -28,7 +28,7 @@
 
 ## 论文方法与复现资料索引
 
-- 第二、三章采用[串口请求帧格式](latest_revision/sources/python%20control/qt_bus.py)及[模块驱动的读写次序](latest_revision/sources/python%20control/module.py)计算请求发送时间。图 3.2 和表 3.2 的依据为[双路复用对照](reports/frontend_reuse.json)。
+- 第二、三章采用[串口请求帧格式](latest_revision/sources/python%20control/qt_bus.py)及[模块驱动的读写次序](latest_revision/sources/python%20control/module.py)计算请求发送时间。图 3.2 和表 3.1 的依据为[双路复用对照](reports/frontend_reuse.json)。
 - 第四章的 PDH 方案包括[光路与控制接线图](experiments/pdh-design/references/pdh-layout.md)、[连接清单](experiments/pdh-design/references/pdh-route.json)和[技能说明](experiments/pdh-design/SKILL.md)。[方案选择](reports/agent_skill_selection.json)与[分步调频](reports/pdh_replay.json)分别对应表 4.1 和表 4.2。后者的累加器甲、乙分别对应 `ACCM` 和 `ACC2`。
 - 第 5.2 节采用 `setup_pdh` 和 `setup_sclo` 作为[参考路由](reports/optical_routes.json)。全局布尔端口的[编号起点](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/python%20control/port_numbers.py#L3-L5)有 64 和 96 两种约定，比较时以模块、方向和模块内序号为准。实际接线方法见[搭建程序](optical_routes.py)。
 - 第 5.3 节的反向 CORDIC 边界对照见[边界输入波形](latest_revision/results/data/inv_trigonometric_buf_for_io.csv)和[反向 CORDIC 内核](latest_revision/sources/modules/inv_trigonometric/inv_trigonometric.vhdl#L110-L130)。FIR 基准用 `firwin` 设计，多项式分解对照用 `residuez` 求留数。图 5.6 的定量依据见[积分状态记录](reports/runtime_pi.json)。

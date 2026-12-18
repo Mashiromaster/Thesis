@@ -185,7 +185,7 @@ class SimulationEvidence(unittest.TestCase):
         package = (ROOT/"latest_revision/sources/packages/mypak.vhdl").read_text()
         addresses = dict(re.findall(r"constant BUS_(\w+)_ADDR\s*:.*?to_unsigned\((\d+),", package))
         chapter = (ROOT.parent/"毕业论文初稿/第三章_上位机软件设计.md").read_text()
-        table = re.search(r"^表 3\.2 [^\n]+\n\n((?:\|[^\n]+\n)+)", chapter, re.M)[1]
+        table = re.search(r"^表 3\.1 [^\n]+\n\n((?:\|[^\n]+\n)+)", chapter, re.M)[1]
         rows = table.splitlines()[2:]
         self.assertEqual(len(rows), 2)
         self.assertEqual(replay["exposed_parameters"], ["pi_corner", "scale"])
@@ -347,7 +347,7 @@ class SimulationEvidence(unittest.TestCase):
         self.assertTrue(report["passed"],report["errors"])
         self.assertEqual(report["keyword_counts"], {"关键词": 5, "KEY WORDS": 5})
         self.assertEqual(report["figure_count"],36)
-        self.assertEqual(report["numbered_tables"],31)
+        self.assertEqual(report["numbered_tables"],30)
         design = next((ROOT.parent/"毕业论文初稿").glob("第四章_*.md")).read_text()
         methods = design.partition("### 4.2.1 ")[2].partition("### 4.2.3 ")[0]
         self.assertIn("### 4.2.2 ", methods)
