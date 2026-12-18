@@ -33,7 +33,7 @@
 - 第 5.2 节采用 `setup_pdh` 和 `setup_sclo` 作为[参考路由](reports/optical_routes.json)。全局布尔端口的[编号起点](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/python%20control/port_numbers.py#L3-L5)有 64 和 96 两种约定，比较时以模块、方向和模块内序号为准。实际接线方法见[搭建程序](optical_routes.py)。
 - 第 5.3 节的反向 CORDIC 边界对照见[边界输入波形](latest_revision/results/data/inv_trigonometric_buf_for_io.csv)和[反向 CORDIC 内核](latest_revision/sources/modules/inv_trigonometric/inv_trigonometric.vhdl#L110-L130)。FIR 基准用 `firwin` 设计，多项式分解对照用 `residuez` 求留数。图 5.6 的定量依据见[积分状态记录](reports/runtime_pi.json)。
 - 第 5.4、5.5 节分别对应 [PDH 数值模型及逐拍回放](reports/pdh_closed_loop.json)和 [SCALO 数字本振耦合](reports/scalo_study.json)。RTL 功能仿真使用 GHDL 6.0.0。[复现环境与基准数据](latest_revision/README.md)列出不同寄存结构下的周期参考。[第五章验证索引](reports/chapter5_evidence.json)区分各组数据的来源与适用范围。
-- 表 5.12 中的两组对照分别见[累加器调参与清空画布的对照](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/tests/test_harness_qt_e2e.py#L170-L241)和[实时画布权限试验](reports/agent_interfaces.json)。表 5.13 依据[独立只读请求](latest_revision/results/mcp_stdio.json)。表 5.14、表 5.15 的位置参数与具名参数分别对应[离线试验](experiments/agent_offline_v1/README.md)的位置数组和具名对象。表 5.16 的逐轮结果见[关键输入接线](reports/optical_completion.json)。
+- 表 5.11 中的两组对照分别见[累加器调参与清空画布的对照](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/tests/test_harness_qt_e2e.py#L170-L241)和[实时画布权限试验](reports/agent_interfaces.json)。表 5.12 依据[独立只读请求](latest_revision/results/mcp_stdio.json)。表 5.13、表 5.14 的位置参数与具名参数分别对应[离线试验](experiments/agent_offline_v1/README.md)的位置数组和具名对象。表 5.15 的逐轮结果见[关键输入接线](reports/optical_completion.json)。
 
 [软件测试全集](latest_revision/results/software_suite.json)在 macOS、Python 3.14、PySide6 6.11.1 和 Qt 离屏模式下运行。536 项中 524 项通过，11 项跳过，1 项未通过。64 项前端调参与采集检查及 19 项受控运行时集成检查已计入全集。未通过项涉及 MCP 依赖声明所在的文件，具体原因与跳过项见[环境及测试说明](latest_revision/README.md#结果与统计单位)。这些测试与模型配置试验分别统计。
 
@@ -189,7 +189,7 @@ python3 -m unittest discover -s python_test/tests -v
 
 图 5.1 与表 5.1 对照[四套离线配置](reports/optical_routes.json)。脚本读取两个版本的端口定义与配置函数，在 Qt 工作台内保存同一“混频滤波”定义，在独立画布上通过工具网关搭建基础模块版和封装版。板边端口通过 Qt 模拟接入，路由记录按“源、目的”排列，上传前截取。核对范围为接线，未加载实验用滤波系数或接入光学对象。
 
-表 5.16 的[局部接线记录](reports/optical_completion.json)独立于原 12 项模型任务。以每个封装版的 13 条已有路由为起点，按实际入边概括候选支路，模型仅为两个待接输入各选一个来源。两个列表分别正排和倒排，回复字段的枚举顺序固定，允许重复选源。按原目的端顺序执行请求。每种次序使用种子 41、42、43，在两种应用上合计 24 轮。相同任务的顺序对照不能当作 24 种独立设计。
+表 5.15 的[局部接线记录](reports/optical_completion.json)独立于原 12 项模型任务。以每个封装版的 13 条已有路由为起点，按实际入边概括候选支路，模型仅为两个待接输入各选一个来源。两个列表分别正排和倒排，回复字段的枚举顺序固定，允许重复选源。按原目的端顺序执行请求。每种次序使用种子 41、42、43，在两种应用上合计 24 轮。相同任务的顺序对照不能当作 24 种独立设计。
 
 在论文仓库根目录执行以下命令。`dc` 指向包含提交 `f2116d4` 与 PySide6 环境的 DClocking 仓库。前两条 Python 命令可直接复核存档和重绘图。后两条在临时目录生成单独记录，模型试验使用本机 Ollama 缓存中的 `qwen2.5:1.5b-instruct`，服务仅监听本机回环地址。不同模型权重、运行库和硬件可能影响回答。
 
@@ -237,7 +237,7 @@ diff -u python_test/reports/pdh_replay.json /tmp/pdh_replay.json
 
 脚本导出固定提交，调用进程内 MCP 客户端和服务端，将请求交给 Qt 主线程执行。第一次创建 10 个基础节点，通过工具连接 11 条内部连线，模拟人工补接 4 条板卡连线。程序读取画布并将连接按用途写入临时文件。第二次读取该文件，反向分配两个累加器。两组均以 4 MHz 参考频率、1 kHz 扫描频率和单位倍率为初始条件，沿三角函数运算器的相位输入确定调节对象，依次调至 6、8、10 MHz，逐次核对画布后等待 1 s 再执行下一步。另在隔离的空白画布上恢复第二组配置，故意沿用第一组的旧实例名。这组反例仅用于验证错选分支时缓存仍可与请求相符。每组结束后立即停止。串口访问被禁用，路由提交被拦截，设参仅更新本地缓存。未启动常驻服务，未调用语言模型，也未测量定时精度。
 
-上述方案选择与模板复现采用 DClocking 的 `FPGA_Agent` 分支提交 `4b1c77a84d4e904642195ad7b66ef0aa493562f9`。[接口检查记录](reports/agent_interfaces.json)保留测试名称、跳过原因、环境版本和测试文件的 SHA-256。表 5.12 中的画布写权限对照来自此处的模拟画布试验。表 5.13 的独立协议请求、软件全集及离线模型试验按各自的验证条件分别统计。
+上述方案选择与模板复现采用 DClocking 的 `FPGA_Agent` 分支提交 `4b1c77a84d4e904642195ad7b66ef0aa493562f9`。[接口检查记录](reports/agent_interfaces.json)保留测试名称、跳过原因、环境版本和测试文件的 SHA-256。表 5.11 中的画布写权限对照来自此处的模拟画布试验。表 5.12 的独立协议请求、软件全集及离线模型试验按各自的验证条件分别统计。
 
 | 设计环节 | 实现依据与核对内容 |
 | --- | --- |
@@ -275,7 +275,7 @@ python3 -B python_test/plot_results.py --only frontend_figures
 python3 -B python_test/plot_results.py --only frontend_composite
 ```
 
-第 5.2.2 节的片内参数更新与读回时序来自[参数存储器仿真](latest_revision/results/data/parameter_ram256_atomic.csv)，属于已有 RTL 基准集。该节的前端读写结果和表 5.2 取自[软件全集日志](latest_revision/results/software_suite.log)中的四组测试。使用上述提交的干净工作目录，从 DClocking 根目录复跑这 64 项软件测试。测试使用内存总线与模拟回调，既不连接板卡，也不测量串口延迟。
+第 5.2.2 节的片内参数更新与读回时序来自[参数存储器仿真](latest_revision/results/data/parameter_ram256_atomic.csv)，属于已有 RTL 基准集。该节的前端读写结果（含 PDH 手动捕获阈值的模拟回读对照）取自[软件全集日志](latest_revision/results/software_suite.log)中的四组测试。使用上述提交的干净工作目录，从 DClocking 根目录复跑这 64 项软件测试。测试使用内存总线与模拟回调，既不连接板卡，也不测量串口延迟。
 
 ```sh
 cd "$dc"

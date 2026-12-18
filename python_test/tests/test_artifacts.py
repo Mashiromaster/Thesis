@@ -347,7 +347,7 @@ class SimulationEvidence(unittest.TestCase):
         self.assertTrue(report["passed"],report["errors"])
         self.assertEqual(report["keyword_counts"], {"关键词": 5, "KEY WORDS": 5})
         self.assertEqual(report["figure_count"],36)
-        self.assertEqual(report["numbered_tables"],30)
+        self.assertEqual(report["numbered_tables"],29)
         design = next((ROOT.parent/"毕业论文初稿").glob("第四章_*.md")).read_text()
         methods = design.partition("### 4.2.1 ")[2].partition("### 4.2.3 ")[0]
         self.assertIn("### 4.2.2 ", methods)

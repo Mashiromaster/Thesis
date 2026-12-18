@@ -74,7 +74,7 @@ def parameter_readback(report_path, data_path):
 
 
 def optical_checks():
-    """Recalculate Tables 5.1 and 5.16 from recorded routes and raw model outputs."""
+    """Recalculate Tables 5.1 and 5.15 from recorded routes and raw model outputs."""
     routes, completion = read("reports/optical_routes.json"), read("reports/optical_completion.json")
     profile = read("experiments/agent_offline_v1/manifest.json")["model_profiles"]["local_model"]
     require("A3", routes["commit"] == completion["commit"] == PINNED and
@@ -128,7 +128,7 @@ def optical_checks():
             "Canvas or routing counts differ from Table 5.1")
     require("S1", trials["pdh"]["correct_by_order"] == [0,1,0,3] and
             trials["sclo"]["correct_by_order"] == [3,0,0,3] and trials["sclo"]["followed_list"] == 12,
-            "Order effect differs from Table 5.16")
+            "Order effect differs from Table 5.15")
     return shared, counts, trials
 
 
@@ -485,7 +485,7 @@ def audit():
         require(question, checked == covered and all(any(k == v or k.startswith(v+".") for k in checked)
                                                       for v in listed), "Missing or extra section in Section 5.1")
     for n, expected in (("5.1", [[*map(str, row[:4]), "15/15"] for row in canvas_counts]),
-                        ("5.16", [[f"{a}/3", f"{b}/3"] for a, b in zip(
+                        ("5.15", [[f"{a}/3", f"{b}/3"] for a, b in zip(
                             completions["pdh"]["correct_by_order"], completions["sclo"]["correct_by_order"])]
                          + [["4/12", "6/12"]])):
         cells = text.partition("\n表 "+n+" ")[2].split("\n\n")[1].splitlines()[2:]
