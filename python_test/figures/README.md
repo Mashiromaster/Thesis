@@ -1,6 +1,6 @@
 # 论文图件与数据索引
 
-正文插图收录在[插图清单](catalog.json)，供逐拍核对的其他图件列在文末。两张前端界面图由离线 Qt 控件生成。
+正文插图收录在[插图清单](catalog.json)，供逐拍核对的其他图件列在文末。三张前端界面图由离线 Qt 控件生成。
 
 ## DDS 正弦、余弦与扫描锯齿波的 RTL 仿真
 
@@ -145,6 +145,14 @@
 [PNG](frontend_pid.png) · [SVG](frontend_pid.svg) · [PDF](frontend_pid.pdf)
 
 离线界面示例，见[生成脚本](../render_frontend.py)与[单路解调反馈接线](../reports/frontend_demod_wiring.json)。
+
+## FIR 低通滤波器的设计界面与幅频响应预览
+
+![FIR 低通滤波器的设计界面与幅频响应预览](frontend_fir.png)
+
+[PNG](frontend_fir.png) · [SVG](frontend_fir.svg) · [PDF](frontend_fir.pdf)
+
+离线设计预览，见[生成脚本](../render_frontend.py)与[量化系数和预览指标](../reports/frontend_fir_design.json)。
 
 ## 相位反馈与双路控制中的模块复用
 

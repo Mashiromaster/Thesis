@@ -181,6 +181,15 @@
     "source": "render_frontend.py"
   },
   {
+    "id": "frontend_fir",
+    "title": "FIR 低通滤波器的设计界面与幅频响应预览",
+    "cases": [],
+    "png_sha256": "995fd2030185f249e162d57cd568a9c3bc73e0405ab6cd1354ba82882bd83b1e",
+    "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+    "evidence_type": "offline_qt_preview",
+    "source": "render_frontend.py"
+  },
+  {
     "id": "module_reuse",
     "title": "相位反馈与双路控制中的模块复用",
     "cases": [

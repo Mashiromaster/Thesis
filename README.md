@@ -23,7 +23,7 @@
 
 ## 模块仿真与论文插图
 
-[`python_test/`](python_test/README.md) 保存原始 RTL 快照、Python 定点模型、VHDL 测试平台、逐周期激励、CSV 数据、VCD 波形和[24 张生成插图](python_test/figures/README.md)。另有 [12 组核对图件](python_test/figures/verification_catalog.json)供复核。82 个基准场景覆盖 13 类核心模块、8 档参数存储器及信号发生链路，结果见 [RTL 复跑结果](python_test/latest_revision/results/rtl_replay.json)。
+[`python_test/`](python_test/README.md) 保存原始 RTL 快照、Python 定点模型、VHDL 测试平台、逐周期激励、CSV 数据、VCD 波形和[25 张生成插图](python_test/figures/README.md)。另有 [12 组核对图件](python_test/figures/verification_catalog.json)供复核。82 个基准场景覆盖 13 类核心模块、8 档参数存储器及信号发生链路，结果见 [RTL 复跑结果](python_test/latest_revision/results/rtl_replay.json)。
 
 [带积分的运行时重配](python_test/experiments/runtime_pi/README.md) 单列三组同版 RTL 对照：恒 FIR、切换并保留积分、切换且显式复位。用 `python3 python_test/runtime_pi.py --check` 从归档波形复核数据与报告；这组三个工况不并入 82 个基准场景。
 
@@ -33,7 +33,7 @@
 
 [PDH 理论调研和数学闭环](python_test/experiments/pdh_closed_loop/README.md) 包含光腔复包络、分离的功率／误差支路、执行器，以及原版采样门控的独立 RTL 回放。仿真结果不作为物理光路实测。
 
-[前端配置与模拟回读](毕业论文初稿/第三章_上位机软件设计.md)通过[双路复用示例](python_test/figures/frontend_composite.png)说明复合模块的端口与参数映射，用两张 Qt 离线界面图展示接线和交互调参。[离线复现记录](python_test/reports/frontend_reuse.json)列出两条支路重载前后的实例、路由与模拟总线访问。第 5.2.2 节通过[参数存储器波形](python_test/latest_revision/results/data/parameter_ram256_atomic.csv)核对片内提交和读回时序，并依据[软件测试日志](python_test/latest_revision/results/software_suite.log)分析其中 64 项前端测试，已计入软件全集。实机通信时延和光学性能另行评价。
+[前端配置与模拟回读](毕业论文初稿/第三章_上位机软件设计.md)通过[双路复用示例](python_test/figures/frontend_composite.png)说明复合模块的端口与参数映射，用三张 Qt 离线界面图展示接线、PID 调参与 [FIR 滤波器设计](python_test/figures/frontend_fir.png)。[离线复现记录](python_test/reports/frontend_reuse.json)列出两条支路重载前后的实例、路由与模拟总线访问。第 5.2.2 节通过[参数存储器波形](python_test/latest_revision/results/data/parameter_ram256_atomic.csv)核对片内提交和读回时序，并依据[软件测试日志](python_test/latest_revision/results/software_suite.log)分析其中 64 项前端测试，已计入软件全集。实机通信时延和光学性能另行评价。
 
 [两项实验的通路对照](python_test/reports/optical_routes.json)比较逐个放置基础模块与调用同一“混频滤波”支路的结果。四套离线画布各产生 15 条与参考一致的选源请求。[局部接线试验](python_test/reports/optical_completion.json)从每项实验中留出两个输入，分别调换候选信号源与待接输入的列举顺序，单独评价本地模型的选择。
 

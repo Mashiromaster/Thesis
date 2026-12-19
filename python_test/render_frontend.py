@@ -183,11 +183,84 @@ def print_layout(window):
         edge.setPath(line if sign == 1 else line.toReversed())
 
 
+def render_fir(window, layout, output):
+    """Open Fig. 3.1's FIR inspector and compare the preview with driver words."""
+    from module import ModuleFIRFilter as FIRDriver
+    import qt_filter_designer as filters
+    from qt_module import ModuleFIRFilter
+
+    fir, = (item for item in window.scene.items() if isinstance(item, ModuleFIRFilter))
+    window.scene.clearSelection()
+    fir.setSelected(True)
+    window._open_param_panel(fir)
+    layout()
+    workbench = window.findChild(filters.FIRDesignerWidget).open_expanded_window()
+    layout()
+    workbench.setFixedSize(990, 616)
+    workbench.setFocus()
+    editor = workbench._designer
+    editor.setStyleSheet(editor.styleSheet().replace("10px", "14px") +
+                         "QLabel, QLineEdit, QComboBox, QPushButton { font-size: 15px; }")
+    editor._editors["freq_sample"].setText("250MHz")
+    editor._editors["freq_pass"].setText("1MHz")
+    designs = []
+    # Finish on the 10 MHz stopband, 64-tap example shown in the figure.
+    for taps, stop_mhz, weight in ((64, 9, 2), (16, 10, 1), (32, 10, 1), (64, 10, 1)):
+        editor._editors["freq_stop"].setText(f"{stop_mhz}MHz")
+        editor._editors["weight"].setText(str(weight))
+        combo = editor._taps_combo
+        combo.setCurrentIndex(combo.findData(taps))
+        layout()
+        specs = editor._collect_specs()
+        if specs != dict(freq_sample=250e6, freq_pass=1e6, freq_stop=stop_mhz * 1e6,
+                         weight=weight, taps=taps):
+            raise RuntimeError("Unexpected filter specifications")
+        result = editor.design_result()
+        if result is None:
+            if taps != 32 or editor._apply_btn.isEnabled():
+                raise RuntimeError(editor._status_label.text())
+            designs.append({**specs, "rejection": editor._status_label.text()})
+            continue
+        # Independently run the production driver on a mock bus. The GUI
+        # preview uses signed codes, the driver sends 24-bit words.
+        bus = Mock()
+        FIRDriver(bus, fir.name).design_lowpass(**specs)
+        writes = [call.args[1:] for call in bus.write.call_args_list]
+        expected = [(i, code & 0xffffff, True) for i, code in enumerate(result["coefficient_words"])]
+        expected += [({16: 66, 32: 65, 64: 64}[taps], int(result["normalization"] * 8191), True),
+                     (67, taps - 1, False)]
+        if writes != expected or not editor._apply_btn.isEnabled():
+            raise RuntimeError("FIR preview and driver disagree")
+        designs.append({key: result[key] for key in (
+            *specs, "coefficient_words", "normalization", "passband_ripple_db",
+            "stopband_attenuation_db", "group_delay_seconds")})
+    # Print layout only. Keep the last frequency label inside the frame
+    # and the two band labels clear of the response curve.
+    class AxisFont(filters.QFont):
+        def setPointSize(self, size):
+            super().setPointSize(9 if size == 6 else size)
+
+    class AxisPainter(filters.QPainter):
+        def drawText(self, rect, flags, text):
+            if text in ("FP", "FS"):
+                rect = rect.translated(0, -18)
+            elif text == "dB":
+                rect = rect.translated(-17, -2)
+            elif text.endswith("Hz"):
+                rect = rect.translated(-13 if text == "125MHz" else 0, 4)
+            super().drawText(rect, flags, text)
+
+    with patch.object(filters, "QFont", AxisFont), patch.object(filters, "QPainter", AxisPainter):
+        save(workbench, output / "frontend_fir")
+    return {"response_points": len(result["frequencies_hz"]), "designs": designs}
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("dclocking", type=Path)
     cli.add_argument("--output", type=Path, required=True)
     cli.add_argument("--wiring", type=Path, help="Save the offline wiring diagram without device parameters")
+    cli.add_argument("--fir-report", type=Path, help="Save the FIR preview results for Fig. 3.4")
     args = cli.parse_args()
     args.output = args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=True)
@@ -255,6 +328,12 @@ def main():
                 save(response._canvas, args.output / "frontend_pid")
             if "pi_corner" not in response._canvas.interactive_handle_positions():
                 raise RuntimeError("PI handle was not rendered")
+            report = render_fir(window, layout, args.output)
+            if args.fir_report:
+                report.update(source_commit=tasks["source_commit"], evidence_type="offline_qt_preview")
+                args.fir_report.parent.mkdir(parents=True, exist_ok=True)
+                args.fir_report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+                                           encoding="utf-8")
         if host.violations:
             raise RuntimeError("Unexpected serial access attempt")
         if args.wiring:

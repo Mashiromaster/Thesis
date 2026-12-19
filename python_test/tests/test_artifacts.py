@@ -326,11 +326,46 @@ class SimulationEvidence(unittest.TestCase):
             self.assertEqual(named["events"], [])
             self.assertEqual([o["finish"] for o in named["model_outputs"]], ["length", "length"])
 
+    def test_frontend_fir_preview_from_signed_coefficients(self):
+        report = json.loads((ROOT/"reports/frontend_fir_design.json").read_text())
+        commit = json.loads((ROOT/"agent_offline_eval/tasks.json").read_text())["source_commit"]
+        self.assertEqual(report["source_commit"], commit)
+        points = report["response_points"]
+        self.assertEqual(points, 768)
+        metrics = {}
+        for design in report["designs"]:
+            n = design["taps"]
+            fs = design["freq_sample"]
+            self.assertEqual((fs, design["freq_pass"]), (250e6, 1e6))
+            key = (n, design["freq_stop"], design["weight"])
+            if n == 32:
+                self.assertIn("0.724", design["rejection"])
+                self.assertNotIn("coefficient_words", design)
+                metrics[key] = None
+                continue
+            words = design["coefficient_words"]
+            self.assertEqual(len(words), n)
+            self.assertEqual(words, words[::-1])
+            self.assertTrue(all(-2**23 <= code < 2**23 for code in words))
+            self.assertAlmostEqual(design["group_delay_seconds"], (n-1)/(2*fs), places=14)
+            # Remove the common linear phase and calculate the response directly.
+            amps = [abs(sum(c * math.cos(math.pi*k*(i-(n-1)/2)/points)
+                            for i, c in enumerate(words))) for k in range(points)]
+            band = [a for k, a in enumerate(amps) if k*fs/(2*points) <= design["freq_pass"]]
+            stop = [a for k, a in enumerate(amps) if k*fs/(2*points) >= design["freq_stop"]]
+            ripple = 20*math.log10(max(band)/min(band))
+            attenuation = 20*math.log10(max(band)/max(stop))
+            self.assertAlmostEqual(ripple, design["passband_ripple_db"])
+            self.assertAlmostEqual(attenuation, design["stopband_attenuation_db"])
+            metrics[key] = (round(ripple, 2), round(attenuation, 1))
+        self.assertEqual(metrics, {(64, 10e6, 1): (0.12, 42.7), (16, 10e6, 1): (0.07, 10.6),
+                                   (32, 10e6, 1): None, (64, 9e6, 2): (0.25, 42.5)})
+
     def test_figures_have_sources_and_export_formats(self):
         catalog=json.loads((ROOT/"figures/catalog.json").read_text())
         extra = json.loads((ROOT/"figures/verification_catalog.json").read_text())
-        self.assertEqual((len(catalog), len(extra)), (24, 12))
-        self.assertEqual(len({e["id"] for e in catalog + extra}), 36)
+        self.assertEqual((len(catalog), len(extra)), (25, 12))
+        self.assertEqual(len({e["id"] for e in catalog + extra}), 37)
         for entry in catalog + extra:
             for ext in ("png","svg","pdf"):
                 self.assertGreater((ROOT/"figures"/(entry["id"]+"."+ext)).stat().st_size,1000)
@@ -481,7 +516,7 @@ class SimulationEvidence(unittest.TestCase):
         report=audit_manuscript()
         self.assertTrue(report["passed"],report["errors"])
         self.assertEqual(report["keyword_counts"], {"关键词": 5, "KEY WORDS": 5})
-        self.assertEqual(report["figure_count"],26)
+        self.assertEqual(report["figure_count"],27)
         self.assertEqual(report["numbered_tables"],18)
         design = next((ROOT.parent/"毕业论文初稿").glob("第四章_*.md")).read_text()
         methods = design.partition("### 4.2.1 ")[2].partition("### 4.2.3 ")[0]
@@ -503,7 +538,7 @@ class SimulationEvidence(unittest.TestCase):
         hardware = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("2.")]
         self.assertEqual(hardware[:4], ["module_reuse", "module_interface", "generator_chain", "cordic_precision"])
         frontend = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("3.")]
-        self.assertEqual(frontend, ["frontend_demod", "frontend_composite", "frontend_pid"])
+        self.assertEqual(frontend, ["frontend_demod", "frontend_composite", "frontend_pid", "frontend_fir"])
         agent = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("4.")]
         self.assertEqual(agent, ["agent_reuse", "agent_gateway"])
         self.assertEqual(report["appendices"],2)

@@ -100,7 +100,7 @@ python3 python_test/plot_results.py
 | `data/*.vcd.gz` | 仿真器直接生成的原始 VCD，gzip 无损压缩，可供 GTKWave 打开 |
 | `reports/*.json` | 比较样本数、差异、独立数学检查和原始数据校验和 |
 | `reports/*.log.gz` | 原始仿真命令和仿真器日志 |
-| `figures/` | [24 张生成插图](figures/catalog.json)及[12 组补充核对图件](figures/verification_catalog.json)，均提供 PNG、SVG、PDF |
+| `figures/` | [25 张生成插图](figures/catalog.json)及[12 组补充核对图件](figures/verification_catalog.json)，均提供 PNG、SVG、PDF |
 
 CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大于 64 位的总线为完整十六进制字符串，64 位控制总线使用精确整数。参数总线以 `parameter_id` 关联同名 `*_parameters.json`。`X` 原样保留初始化期间的不定值。
 
@@ -116,7 +116,7 @@ CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大
 
 图 2.1 根据 `setup_pll` 和 `setup_duallock` 的实际接线对比相位反馈和双路控制，仅画出主通路。图 2.2 根据顶层与模块源码说明统一封装。两图可用 `python3 python_test/plot_results.py --only hardware_architecture` 重新生成。
 
-第二章比较信号发生、CORDIC 运算、混频、滤波与积分响应。第三章以两张前端界面图和一张复合模块图说明交互调参与封装复用。第四章用智能体交互图和 PDH 内部接线图说明如何从实验目标生成控制线路。第五章保留通路对照、IIR 数值分析、往返切换、PDH 接线与闭环响应、SCALO 校准残差。正文和各章使用相同的相对路径。
+第二章比较信号发生、CORDIC 运算、混频、滤波与积分响应。第三章以三张前端界面图和一张复合模块图说明连线、交互调参、滤波器设计与封装复用。第四章用智能体交互图和 PDH 内部接线图说明如何从实验目标生成控制线路。第五章保留通路对照、IIR 数值分析、往返切换、PDH 接线与闭环响应、SCALO 校准残差。正文和各章使用相同的相对路径。
 
 仿真时钟用于定义离散时间轴。图中的数字码、逻辑状态与定点误差来自 RTL 功能仿真；板级相位噪声、模拟转换器噪声和光学稳频性能按论文相应的实验测量条件评价。
 
@@ -267,13 +267,15 @@ python3 -B -m unittest -v tests.test_harness_runtime_integration tests.test_harn
 
 [图 3.3](figures/frontend_pid.png)展示由图 3.1 右侧 PID 参数计算的幅频响应。出图时隐藏左侧导航栏，固定原生连线配色，放大端口小字，调整板卡 A 通道连线的折点以避开文字，并将响应曲线的纵轴单位下移以避开最高刻度。PDF、SVG 内嵌高清界面截图。
 
+[图 3.4](figures/frontend_fir.png)展示图 3.1 中 FIR 节点的低通设计窗口。出图时采用 MHz 输入频率，放大字体并调整坐标标注间距。[设计记录](reports/frontend_fir_design.json)保留三组有效设计的有符号系数码和一组未通过归一化范围检查的设置。脚本将预览系数与驱动在模拟总线上写入的各参数字逐一比对。通带纹波与阻带抑制按 768 个等间隔频点计算，预览曲线另用对数频率网格绘制，均为离线结果。
+
 [图 3.2](figures/frontend_composite.png)是依据[离线画布记录](reports/frontend_reuse.json)绘制的示意图。`frontend_reuse.py` 在实际 Qt 工作台上定义解调反馈支路，记录两次调用、第三次调用的资源检查、调参及整图重载。模拟回调截取路由和参数请求，再将首次调参请求交给使用内存总线的 PID 驱动。记录中的连线按“源、目的”排列。两次创建与文件重载的实例分配顺序可能不同，核对时按各支路的参考信号、输出通道及参数逐项比较。此例未配置完整滤波器系数或实际执行器，未测量控制输出，也未计入既有软件测试总数。
 
 在论文仓库根目录运行下列命令。`dc` 指向含提交 `f2116d4d99a91e940784ed300508ca394c7a79ab` 与 PySide6 环境的 DClocking 仓库。脚本将该版本导出至临时目录，执行时禁止访问串口。不同平台的系统字体和 Qt 版本可能影响像素排列。
 
 ```sh
 dc=/path/to/DClocking
-"$dc/.venv/bin/python" -B python_test/render_frontend.py "$dc" --output python_test/figures --wiring python_test/reports/frontend_demod_wiring.json
+"$dc/.venv/bin/python" -B python_test/render_frontend.py "$dc" --output python_test/figures --wiring python_test/reports/frontend_demod_wiring.json --fir-report python_test/reports/frontend_fir_design.json
 python3 -B python_test/plot_results.py --only frontend_figures
 "$dc/.venv/bin/python" -B python_test/frontend_reuse.py "$dc" --output python_test/reports/frontend_reuse.json
 python3 -B python_test/plot_results.py --only frontend_composite

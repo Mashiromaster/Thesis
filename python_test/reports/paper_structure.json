@@ -8,7 +8,7 @@
     "KEY WORDS": 5
   },
   "numbered_equations": 69,
-  "equation_references": 82,
+  "equation_references": 85,
   "figures": [
     {
       "number": "1.1",
@@ -73,6 +73,11 @@
     {
       "number": "3.3",
       "path": "../python_test/figures/frontend_pid.png",
+      "file": "第三章_上位机软件设计.md"
+    },
+    {
+      "number": "3.4",
+      "path": "../python_test/figures/frontend_fir.png",
       "file": "第三章_上位机软件设计.md"
     },
     {
@@ -141,9 +146,9 @@
       "file": "第五章_实验设计与验证.md"
     }
   ],
-  "figure_count": 26,
+  "figure_count": 27,
   "numbered_tables": 18,
-  "visual_references": 158,
+  "visual_references": 164,
   "research_traceability": {
     "F1": {
       "design": [

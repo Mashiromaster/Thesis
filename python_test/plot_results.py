@@ -880,7 +880,8 @@ def frontend_figures():
     """Register native Qt exports without requiring Qt to rebuild the plots."""
     commit = json.loads((ROOT/"agent_offline_eval/tasks.json").read_text())["source_commit"]
     for name, title in (("frontend_demod", "可视化前端中从输入通道 A 到输出通道 A 的解调反馈支路"),
-                        ("frontend_pid", "PID 参数面板的幅频响应预览与交点调节")):
+                        ("frontend_pid", "PID 参数面板的幅频响应预览与交点调节"),
+                        ("frontend_fir", "FIR 低通滤波器的设计界面与幅频响应预览")):
         png = ROOT/"figures"/(name+".png")
         if not all(png.with_suffix(ext).is_file() for ext in (".png", ".svg", ".pdf")):
             raise FileNotFoundError(f"Run render_frontend.py first to export {name}")
@@ -913,10 +914,12 @@ def make_all(selected=None):
     for path, entries in ((catalog, manuscript), (supplement, verification)):
         path.write_text(json.dumps(entries, ensure_ascii=False, indent=2)+"\n")
     gallery = ["# 论文图件与数据索引", "",
-               "正文插图收录在[插图清单](catalog.json)，供逐拍核对的其他图件列在文末。两张前端界面图由离线 Qt 控件生成。", ""]
+               "正文插图收录在[插图清单](catalog.json)，供逐拍核对的其他图件列在文末。三张前端界面图由离线 Qt 控件生成。", ""]
     for entry in manuscript:
         name=entry["id"]
-        if entry.get("evidence_type") == "offline_qt_preview":
+        if name == "frontend_fir":
+            basis = "离线设计预览，见[生成脚本](../render_frontend.py)与[量化系数和预览指标](../reports/frontend_fir_design.json)。"
+        elif entry.get("evidence_type") == "offline_qt_preview":
             basis = "离线界面示例，见[生成脚本](../render_frontend.py)与[单路解调反馈接线](../reports/frontend_demod_wiring.json)。"
         else:
             sources = []
