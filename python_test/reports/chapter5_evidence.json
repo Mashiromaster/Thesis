@@ -487,7 +487,7 @@
     "experiments/agent_offline_v1/trials.jsonl.gz": "6857b71c5f7e6dbf395e9a48ff03cf0029296c264756c09407a2d6184d8ef180",
     "experiments/pdh-design-cases.json": "2d90e8046bbdc1eeb50fd1c131fd2b7f3491ced534d5df412aef030dd7189967",
     "experiments/pdh-design/SKILL.md": "20cfa68d9551bcb3b62b1dcdc02eb11cd370ec7eb8b6d3637b32f84ec17273bb",
-    "experiments/pdh-design/references/pdh-layout.md": "927cc329e1790dab9870d956404069e7008d197da719c60a3afb4bf2281054a2",
+    "experiments/pdh-design/references/pdh-layout.md": "0f062a14a8f1955810717bac6937536f97ad3a403936dfa4bdcad14769db5aac",
     "experiments/pdh-design/references/pdh-route.json": "7af9222a8623d3af06647eba38b6756a96aadb994cb46b288f0a0d615c3a3613",
     "frontend_reuse.py": "3ff1c35c5d9908bbe1b858184e85f0df09cdef2229d6076be73d364ab30d6409",
     "latest_revision/results/data/parameter_ram256_atomic.csv": "20c533696c4fe7a0d9860804973b338b88c5d9d4c2251e229db7ae37d984968c",

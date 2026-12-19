@@ -14,6 +14,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Emu, Pt
+from docx.text.paragraph import Paragraph
 
 from sync_thesis import DISPLAY_MATH, ROOT, THESIS, generated, split_equation
 
@@ -48,6 +49,45 @@ def format_figures(doc):
                 run.text = "\u00a0"
 
 
+def format_tables(doc, width):
+    """Keep a numbered caption and the rows of a short data table on one page."""
+    for table in doc.tables:
+        previous = table._tbl.getprevious()
+        if previous is None or previous.tag != qn("w:p"):
+            raise ValueError("Missing table caption")
+        caption = Paragraph(previous, table._parent)
+        if not re.match(r"表 (?:\d+|[A-Z])\.\d+\s", caption.text):
+            raise ValueError(f"Expected table caption, got {caption.text!r}")
+        fmt = caption.paragraph_format
+        fmt.keep_together = fmt.keep_with_next = True
+        fmt.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        fmt.first_line_indent = Pt(0)
+        fmt.space_after = Pt(3)
+        for run in caption.runs:
+            run.font.size = Pt(10.5)
+        # Pandoc infers widths from Markdown separators, even for long Chinese labels.
+        # Allow narrower numeric columns and count inline equations as visible text.
+        weights = []
+        for column in table.columns:
+            texts = ["".join(c._tc.xpath(".//w:t/text() | .//m:t/text()")) for c in column.cells]
+            longest = max(sum(0.55 if ch.isascii() else 1 for ch in text) for text in texts)
+            weights.append(1.2 + min(10, max(3, longest)))
+        for column, weight in zip(table.columns, weights):
+            column.width = Emu(round(width * weight / sum(weights)))
+            for cell in column.cells:
+                cell.width = column.width
+        for index, row in enumerate(table.rows):
+            for cell in row.cells:
+                for paragraph in cell.paragraphs:
+                    fmt = paragraph.paragraph_format
+                    fmt.keep_together = True
+                    fmt.keep_with_next = index < len(table.rows) - 1
+                    fmt.space_before = fmt.space_after = Pt(2)
+                    fmt.line_spacing = 1.1
+                    for run in paragraph.runs:
+                        run.font.size = Pt(10.5)
+
+
 def render(source):
     # Keep the preview number out of OMML. Word positions it at the right tab stop.
     numbers = []
@@ -79,6 +119,7 @@ def render(source):
     for key, value in style["page_setup_emu"].items():
         setattr(section, key, Emu(value))
     width = section.page_width - section.left_margin - section.right_margin
+    format_tables(doc, width)
     displays = [p for p in doc.paragraphs if p._p.find(qn("m:oMathPara")) is not None]
     if len(displays) != len(numbers):
         raise ValueError(f"Pandoc converted {len(displays)} of {len(numbers)} display equations")

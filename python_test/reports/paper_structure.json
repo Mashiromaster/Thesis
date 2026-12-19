@@ -8,7 +8,7 @@
     "KEY WORDS": 5
   },
   "numbered_equations": 69,
-  "equation_references": 77,
+  "equation_references": 79,
   "figures": [
     {
       "number": "1.1",
@@ -122,8 +122,8 @@
     }
   ],
   "figure_count": 22,
-  "numbered_tables": 28,
-  "visual_references": 170,
+  "numbered_tables": 17,
+  "visual_references": 141,
   "research_traceability": {
     "RQ1": {
       "question": "1.3",
@@ -228,7 +228,7 @@
     60,
     61
   ],
-  "explicit_section_references": 53,
+  "explicit_section_references": 57,
   "chapter5_evidence_chains": 10,
   "errors": []
 }

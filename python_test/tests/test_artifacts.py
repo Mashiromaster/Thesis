@@ -379,12 +379,61 @@ class SimulationEvidence(unittest.TestCase):
         for number, line in enumerate(text.splitlines(), 1):
             self.assertNotRegex(line, metadata, f"全文.md:{number}")
 
+    def test_chapter5_numerical_tables_match_recordings(self):
+        chapter = (ROOT.parent/"毕业论文初稿/第五章_实验设计与验证.md").read_text()
+        tables = dict(re.findall(r"^表 (5\.\d+) [^\n]+\n\n((?:\|[^\n]+\n)+)", chapter, re.M))
+
+        def rows(number):
+            return [[cell.strip() for cell in line.strip("|").split("|")]
+                    for line in tables[number].splitlines()[2:]]
+
+        def report(name):
+            return json.loads((ROOT/"reports"/f"{name}.json").read_text())
+
+        simulations = ("cordic_full_scale", "cordic_atan2", "fir16_impulse", "fir32_impulse",
+                       "fir64_impulse", "iir_lowpass_impulse", "iir_lowpass_step", "iir_lowpass_multitone")
+        errors = []
+        for name in simulations:
+            check, = report(name)["analytic_checks"].values()
+            errors.append(f"{check['max_error_lsb']:.3f}")
+        self.assertEqual([row[-1] for row in rows("5.2")], errors)
+
+        cases = report("pdh_closed_loop")["cases"]
+        conditions = {"标称闭环": "nominal", "开环": "open_loop", "解调反相": "wrong_phase",
+                      "长延迟": "long_delay", "等效 RAM": "ram_bias", "行程受限": "range_limit"}
+        expected = {}
+        for label, name in conditions.items():
+            mean = cases[name]["tail_mean_hz"] / 1000
+            rms = cases[name]["tail_rms_hz"] / 1000
+            expected[label] = [round(v, 3) for v in (mean, rms, math.sqrt(rms**2 - mean**2))]
+        self.assertEqual({label: [float(v.replace("−", "-")) for v in values]
+                          for label, *values in rows("5.7")}, expected)
+
+        trials = report("agent_offline_eval")["by_task_local_model"]
+        groups = {
+            "搭建与修改通路": ("sine_10mhz", "pdh_internal", "insert_fir", "retune_target", "accept_phase"),
+            "拒绝无效配置": ("reject_third_pid", "reject_boolean", "negative_frequency"),
+            "澄清调频对象": ("clarify_target",),
+            "离线查询设备值": ("live_read_offline",),
+            "识别板卡端口限制": ("unsupported_border",),
+            "清空请求被拒": ("declined_clear",),
+        }
+        counts = {}
+        for label, tasks in groups.items():
+            counts[label] = []
+            for model in ("local_model", "local_model_named"):
+                records = [trials[model][task] for task in tasks]
+                total = sum(r["attempted"] for r in records)
+                for measure in ("canvas_correct", "passed"):
+                    counts[label].append(f"{sum(r[measure] for r in records)}/{total}")
+        self.assertEqual({label: values for label, *values in rows("5.8")}, counts)
+
     def test_core_questions_link_methods_validation_and_conclusion(self):
         report=audit_manuscript()
         self.assertTrue(report["passed"],report["errors"])
         self.assertEqual(report["keyword_counts"], {"关键词": 5, "KEY WORDS": 5})
         self.assertEqual(report["figure_count"],22)
-        self.assertEqual(report["numbered_tables"],28)
+        self.assertEqual(report["numbered_tables"],17)
         design = next((ROOT.parent/"毕业论文初稿").glob("第四章_*.md")).read_text()
         methods = design.partition("### 4.2.1 ")[2].partition("### 4.2.3 ")[0]
         self.assertIn("### 4.2.2 ", methods)
@@ -396,6 +445,9 @@ class SimulationEvidence(unittest.TestCase):
         calibration = chapter.partition("### 5.5.2 ")[2].partition("## 5.6 ")[0]
         self.assertIn("图 5.8", calibration)
         self.assertNotRegex(calibration, r"(?m)^\s*\|")
+        tooling = chapter.partition("### 5.6.1 ")[2].partition("### 5.6.2 ")[0]
+        self.assertIn("只读 MCP 服务", tooling)
+        self.assertNotRegex(tooling, r"(?m)^\s*\|")
         self.assertEqual(report["chapter5_evidence_chains"],10)
         intro = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("1.")]
         self.assertEqual(intro, ["system_architecture"])
