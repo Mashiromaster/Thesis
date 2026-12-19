@@ -2,7 +2,7 @@
   "passed": true,
   "chapters": 6,
   "appendices": 2,
-  "sections": 74,
+  "sections": 75,
   "keyword_counts": {
     "关键词": 5,
     "KEY WORDS": 5
@@ -358,7 +358,7 @@
     60,
     61
   ],
-  "explicit_section_references": 67,
+  "explicit_section_references": 69,
   "chapter5_evidence_chains": 13,
   "errors": []
 }
