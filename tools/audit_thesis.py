@@ -191,7 +191,7 @@ def audit():
             errors.append(f"Section 6.1 omits the findings for {row['id']}")
         traceability[row["id"]] = {"design": row["design_sections"], "validation": validation, "conclusion": "6.1"}
     for name,text in generated().items():
-        if (THESIS/name).read_text()!=text: errors.append(f"Generated manuscript is stale: {name}")
+        if not (THESIS/name).is_file() or (THESIS/name).read_text()!=text: errors.append(f"Generated manuscript is stale: {name}")
     catalog=json.loads((THESIS.parent/"python_test/figures/catalog.json").read_text())
     expected = {"../python_test/figures/"+x["id"]+".png" for x in catalog}
     lab = json.loads((THESIS.parent/"python_test/lab_observations.json").read_text())

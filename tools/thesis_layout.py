@@ -12,6 +12,8 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Emu, Pt, RGBColor
 from docx.text.paragraph import Paragraph
 
+from thesis_tables import OUTER_RULE, HEADER_RULE
+
 LATIN = "Times New Roman"
 SONG, HEI = "宋体", "黑体"
 
@@ -104,12 +106,12 @@ def manuscript(doc):
             block(p, Align.CENTER, before=6, spacing=1.0).keep_with_next = True
         elif p.style.name == "Image Caption" or (p._p.getnext() is not None and p._p.getnext().tag == qn("w:tbl")):
             pic = p.style.name == "Image Caption"
-            fmt = block(p, Align.CENTER, before=6 if pic else 12, after=12 if pic else 6, spacing=1.0)
+            fmt = block(p, Align.CENTER, before=6 if pic else 12, after=12 if pic else 10, spacing=1.0)
             fmt.keep_together, fmt.keep_with_next = True, not pic
             # The separator can occupy its own run in the Pandoc document.
             pos = re.match(r"^[图表] \d+\.\d+", t).end()
             for r in p.runs:
-                font(r, 11)
+                font(r, 12 if not pic and r.text.isascii() else 11, bold=False if not pic else None)
                 if 0 <= pos < len(r.text):
                     r.text = r.text[:pos] + "　" + r.text[pos+1:]
                 pos -= len(r.text)
@@ -142,7 +144,8 @@ def manuscript(doc):
             fmt.left_indent = fmt.right_indent = Pt(24)
             fmt.keep_together = True
         else:
-            fmt = block(p, indent=24)
+            follows_table = p._p.getprevious() is not None and p._p.getprevious().tag == qn("w:tbl")
+            fmt = block(p, indent=24, before=9 if follows_table else 0)
             if p._p.xpath(".//m:oMath"):
                 fmt.line_spacing_rule = WD_LINE_SPACING.AT_LEAST
             if t.endswith(("为", "得", "有", "如下", "表示为", "得到")):
@@ -153,37 +156,72 @@ def manuscript(doc):
                 if re.fullmatch(r"\[\d+(?:[-,，]\d+)*\]", r.text):
                     r.font.superscript = True
 
-    for table in doc.tables:
+
+def format_tables(doc, width, specs):
+    """Typeset only the native data tables, before adding the official cover."""
+    if len(doc.tables) != len(specs):
+        raise ValueError("The number of source tables differs from the Word document")
+    for table, spec in zip(doc.tables, specs):
+        previous = table._tbl.getprevious()
+        if previous is None or previous.tag != qn("w:p"):
+            raise ValueError(f"Missing caption for table {spec.number}")
+        caption = Paragraph(previous, table._parent)
+        if caption.text != spec.caption.replace("　", " ", 1):
+            raise ValueError(f"Unexpected table caption: {caption.text!r}")
+        if (len(table.rows), len(table.columns)) != (len(spec.rows), len(spec.rows[0])):
+            raise ValueError(f"Cell count changed during conversion of table {spec.number}")
+
+        size, widths = spec.measure(Emu(width).pt)
         table.alignment = WD_TABLE_ALIGNMENT.CENTER
         table.autofit = False
-        pr = table._tbl.tblPr
-        for el in pr.xpath("./w:tblBorders | ./w:tblStyle"):
-            pr.remove(el)
+        for col, points in zip(table.columns, widths):
+            col.width = Pt(points)
+            for cell in col.cells:
+                cell.width = col.width
+
+        props = table._tbl.tblPr
+        for el in props.xpath("./w:tblBorders | ./w:tblStyle | ./w:tblCellMar | ./w:tblLook"):
+            props.remove(el)
+        table_width = props.find(qn("w:tblW"))
+        table_width.set(qn("w:type"), "dxa")
+        table_width.set(qn("w:w"), str(sum(col.width.twips for col in table.columns)))
         borders = node("tblBorders")
         for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
-            borders.append(node(edge, val="single" if edge in ("top", "bottom") else "nil", sz=10, color="000000"))
-        pr.append(borders)
+            if edge in ("top", "bottom"):
+                borders.append(node(edge, val="single", sz=round(8*OUTER_RULE), color="000000"))
+            else:
+                borders.append(node(edge, val="nil"))
+        props.find(qn("w:tblLayout")).addprevious(borders)
         margins = node("tblCellMar")
-        for edge in ("left", "right"):
-            margins.append(node(edge, w=42, type="dxa"))
-        pr.append(margins)
+        for edge in ("top", "left", "bottom", "right"):
+            margins.append(node(edge, w=0, type="dxa"))
+        props.append(margins)
+        last = len(table.rows)-1
         for i, row in enumerate(table.rows):
-            row._tr.get_or_add_trPr().append(node("cantSplit"))
+            trpr = row._tr.get_or_add_trPr()
+            for el in trpr.xpath("./w:tblHeader | ./w:cantSplit"):
+                trpr.remove(el)
+            trpr.append(node("cantSplit"))
             if i == 0:
-                row._tr.get_or_add_trPr().append(node("tblHeader"))
-            for c in row.cells:
-                c.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+                trpr.append(node("tblHeader"))
+            pitch = 17 if row._tr.xpath(".//m:oMath") else 1.2*size
+            for j, cell in enumerate(row.cells):
+                tcpr = cell._tc.get_or_add_tcPr()
+                for el in tcpr.xpath("./w:tcBorders | ./w:shd | ./w:tcMar"):
+                    tcpr.remove(el)
                 if i == 0:
                     edges = node("tcBorders")
-                    edges.append(node("bottom", val="single", sz=5, color="000000"))
-                    c._tc.get_or_add_tcPr().append(edges)
-                for p in c.paragraphs:
+                    edges.append(node("bottom", val="single", sz=round(8*HEADER_RULE), color="000000"))
+                    tcpr.append(edges)
+                cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+                for p in cell.paragraphs:
                     p.style = "Normal"
-                    fmt = block(p, Align.CENTER, before=3, after=3, spacing=1.0)
+                    fmt = block(p, Align.CENTER if j else Align.LEFT, before=3 if i<2 else 0,
+                                after=3 if i in (0,last) else 0, spacing=pitch)
                     fmt.keep_together = True
-                    fmt.keep_with_next = i < len(table.rows)-1
+                    fmt.keep_with_next = i != last
                     for r in p.runs:
-                        font(r, 11, bold=False)
+                        font(r, size, bold=False)
 
 
 def cover(doc, title, template, data):

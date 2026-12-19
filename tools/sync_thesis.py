@@ -5,6 +5,8 @@ import argparse
 from pathlib import Path
 import re
 
+from thesis_tables import preview_tables
+
 ROOT=Path(__file__).resolve().parents[1]
 THESIS=ROOT/"毕业论文初稿"
 CHAPTERS=["第一章_绪论.md","第二章_硬件架构与数字控制实现.md","第三章_上位机软件设计.md","第四章_Agent辅助设计系统.md","第五章_实验设计与验证.md","第六章_总结与展望.md"]
@@ -27,8 +29,14 @@ def split_equation(body):
 def generated():
     toc=["# 目录",""]
     body=[*CHAPTERS,"参考文献.md",*APPENDICES.values(),"致谢.md"]
+    files = {}
     for file in body:
-        for line in (THESIS/file).read_text().splitlines():
+        source = (THESIS/file).read_text()
+        rendered, previews = preview_tables(source)
+        if source != rendered:
+            files[file] = rendered
+        files.update(previews)
+        for line in rendered.splitlines():
             if line.startswith("# "):
                 toc += ["## "+line[2:],""]
             elif line.startswith("## "):
@@ -39,8 +47,10 @@ def generated():
             toc.append("")
     contents="\n".join(toc)
     parts=["摘要.md","目录.md","主要符号对照表.md",*body]
-    full="# 基于 FPGA 的智能微纳光学控制系统\n\n"+"\n\n".join((contents if p=="目录.md" else (THESIS/p).read_text()).strip() for p in parts)+"\n"
-    return {"目录.md":contents,"全文.md":full}
+    files["目录.md"] = contents
+    text = (files[p] if p in files else (THESIS/p).read_text() for p in parts)
+    files["全文.md"] = "# 基于 FPGA 的智能微纳光学控制系统\n\n" + "\n\n".join(p.strip() for p in text) + "\n"
+    return files
 
 
 def main():
@@ -50,11 +60,13 @@ def main():
     stale=[]
     for name,text in generated().items():
         path=THESIS/name
-        if path.read_text()!=text:
+        if not path.is_file() or path.read_text()!=text:
             if args.check: stale.append(name)
-            else: path.write_text(text)
+            else:
+                path.parent.mkdir(exist_ok=True)
+                path.write_text(text)
     if stale: parser.exit(1,"Out of sync: "+", ".join(stale)+"\n")
-    print("Contents and complete manuscript are synchronized.")
+    print("Contents, table previews and complete manuscript are synchronized.")
 
 
 if __name__=="__main__": main()

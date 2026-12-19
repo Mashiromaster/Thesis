@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="466" height="218" viewBox="0 0 291.24 136.40" role="img" aria-labelledby="caption">
+<title id="caption">表 5.10　不同列举顺序下两条关键连线均正确的轮次</title>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="black" text-anchor="middle" font-family="Times New Roman, Times, Songti SC, SimSun, Noto Serif CJK SC, serif">
+<text x="145.62" y="16" font-size="11">表 5.10　不同列举顺序下两条关键连线均正确的轮次</text>
+<line x1="6.00" x2="285.24" y1="30.00" y2="30.00" stroke="black" stroke-width="1.5"/>
+<line x1="6.00" x2="285.24" y1="51.40" y2="51.40" stroke="black" stroke-width="1.0"/>
+<line x1="6.00" x2="285.24" y1="130.40" y2="130.40" stroke="black" stroke-width="1.5"/>
+<g font-size="12" transform="translate(0 44.78)">
+<text x="6.00" text-anchor="start">候选信号源</text>
+<text x="102.00">待接输入</text>
+<text x="163.62">PDH 稳频</text>
+<text x="240.24">双光梳本振校准</text>
+</g>
+<g font-size="12" transform="translate(0 66.18)">
+<text x="6.00" text-anchor="start">原序</text>
+<text x="102.00">原序</text>
+<text x="163.62">0/3</text>
+<text x="240.24">3/3</text>
+</g>
+<g font-size="12" transform="translate(0 80.58)">
+<text x="6.00" text-anchor="start">原序</text>
+<text x="102.00">逆序</text>
+<text x="163.62">1/3</text>
+<text x="240.24">0/3</text>
+</g>
+<g font-size="12" transform="translate(0 94.98)">
+<text x="6.00" text-anchor="start">逆序</text>
+<text x="102.00">原序</text>
+<text x="163.62">0/3</text>
+<text x="240.24">0/3</text>
+</g>
+<g font-size="12" transform="translate(0 109.38)">
+<text x="6.00" text-anchor="start">逆序</text>
+<text x="102.00">逆序</text>
+<text x="163.62">3/3</text>
+<text x="240.24">3/3</text>
+</g>
+<g font-size="12" transform="translate(0 123.78)">
+<text x="6.00" text-anchor="start">合计</text>
+<text x="102.00">四种组合</text>
+<text x="163.62">4/12</text>
+<text x="240.24">6/12</text>
+</g>
+</g>
+</svg>

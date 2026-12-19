@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="605" height="241" viewBox="0 0 377.88 150.80" role="img" aria-labelledby="caption">
+<title id="caption">表 2.4　不同缓冲配置下模块输出相对参考值的采样索引偏移</title>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="black" text-anchor="middle" font-family="Times New Roman, Times, Songti SC, SimSun, Noto Serif CJK SC, serif">
+<text x="188.94" y="16" font-size="11">表 2.4　不同缓冲配置下模块输出相对参考值的采样索引偏移</text>
+<line x1="6.00" x2="371.88" y1="30.00" y2="30.00" stroke="black" stroke-width="1.5"/>
+<line x1="6.00" x2="371.88" y1="51.40" y2="51.40" stroke="black" stroke-width="1.0"/>
+<line x1="6.00" x2="371.88" y1="144.80" y2="144.80" stroke="black" stroke-width="1.5"/>
+<g font-size="12" transform="translate(0 44.78)">
+<text x="6.00" text-anchor="start">模块</text>
+<text x="155.88">参考值</text>
+<text x="239.88">无缓冲（拍）</text>
+<text x="326.88">双端缓冲（拍）</text>
+</g>
+<g font-size="12" transform="translate(0 66.18)">
+<text x="6.00" text-anchor="start">信号路由（一跳）</text>
+<text x="155.88">所选源的样本</text>
+<text x="239.88">1</text>
+<text x="326.88">—</text>
+</g>
+<g font-size="12" transform="translate(0 80.58)">
+<text x="6.00" text-anchor="start">FIR，16 抽头</text>
+<text x="155.88">离散卷积</text>
+<text x="239.88">4</text>
+<text x="326.88">6</text>
+</g>
+<g font-size="12" transform="translate(0 94.98)">
+<text x="6.00" text-anchor="start">FIR，32 或 64 抽头</text>
+<text x="155.88">离散卷积</text>
+<text x="239.88">5</text>
+<text x="326.88">7</text>
+</g>
+<g font-size="12" transform="translate(0 109.38)">
+<text x="6.00" text-anchor="start">正向 CORDIC</text>
+<text x="155.88">正弦与余弦</text>
+<text x="239.88">10</text>
+<text x="326.88">12</text>
+</g>
+<g font-size="12" transform="translate(0 123.78)">
+<text x="6.00" text-anchor="start">反向 CORDIC</text>
+<text x="155.88">四象限相角</text>
+<text x="239.88">11</text>
+<text x="326.88">13</text>
+</g>
+<g font-size="12" transform="translate(0 138.18)">
+<text x="6.00" text-anchor="start">PID，仅比例项</text>
+<text x="155.88">比例校正量</text>
+<text x="239.88">3</text>
+<text x="326.88">—</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="451" height="241" viewBox="0 0 282.00 150.80" role="img" aria-labelledby="caption">
+<title id="caption">表 2.2　片内总线的请求与响应字段</title>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="black" text-anchor="middle" font-family="Times New Roman, Times, Songti SC, SimSun, Noto Serif CJK SC, serif">
+<text x="141.00" y="16" font-size="11">表 2.2　片内总线的请求与响应字段</text>
+<line x1="6.00" x2="276.00" y1="30.00" y2="30.00" stroke="black" stroke-width="1.5"/>
+<line x1="6.00" x2="276.00" y1="51.40" y2="51.40" stroke="black" stroke-width="1.0"/>
+<line x1="6.00" x2="276.00" y1="144.80" y2="144.80" stroke="black" stroke-width="1.5"/>
+<g font-size="12" transform="translate(0 44.78)">
+<text x="6.00" text-anchor="start">方向</text>
+<text x="66.00">字段</text>
+<text x="132.00">位宽（位）</text>
+<text x="222.00">取值或内容</text>
+</g>
+<g font-size="12" transform="translate(0 66.18)">
+<text x="6.00" text-anchor="start">请求</text>
+<text x="66.00">写入数据</text>
+<text x="132.00">32</text>
+<text x="222.00">参数字或写掩码</text>
+</g>
+<g font-size="12" transform="translate(0 80.58)">
+<text x="6.00" text-anchor="start">请求</text>
+<text x="66.00">字地址</text>
+<text x="132.00">7</text>
+<text x="222.00">0–127</text>
+</g>
+<g font-size="12" transform="translate(0 94.98)">
+<text x="6.00" text-anchor="start">请求</text>
+<text x="66.00">模块号</text>
+<text x="132.00">6</text>
+<text x="222.00">1–63（0 保留）</text>
+</g>
+<g font-size="12" transform="translate(0 109.38)">
+<text x="6.00" text-anchor="start">请求</text>
+<text x="66.00">命令字</text>
+<text x="132.00">5</text>
+<text x="222.00">操作类型及操作码</text>
+</g>
+<g font-size="12" transform="translate(0 123.78)">
+<text x="6.00" text-anchor="start">响应</text>
+<text x="66.00">响应数据</text>
+<text x="132.00">32</text>
+<text x="222.00">参数字或状态字</text>
+</g>
+<g font-size="12" transform="translate(0 138.18)">
+<text x="6.00" text-anchor="start">响应</text>
+<text x="66.00">响应状态</text>
+<text x="132.00">3</text>
+<text x="222.00">001 确认，111 出错</text>
+</g>
+</g>
+</svg>

@@ -28,7 +28,9 @@ for(const file of fs.readdirSync(root).filter(x=>x.endsWith('.md')&&(x.startsWit
   errors.push({file,displays,numbers:labels.length,error:'Display equation number rendering mismatch'});
  const expected=formulas.length;
  if(rendered!==expected||html.includes('katex-error'))errors.push({file,expected,rendered,error:'Markdown math rendering mismatch'});
- results.push({file,math_expressions:expected,rendered,numbered_displays:labels.length,images:(html.match(/<img /g)||[]).length});
+ const table_previews=(html.match(/<img src="tables\//g)||[]).length;
+ const images=(html.match(/<img /g)||[]).length-table_previews;
+ results.push({file,math_expressions:expected,rendered,numbered_displays:labels.length,images,table_previews});
 }
 const report={results,errors};
 fs.writeFileSync(path.join(__dirname,'..','python_test','reports','thesis_math.json'),JSON.stringify(report,null,2)+'\n');

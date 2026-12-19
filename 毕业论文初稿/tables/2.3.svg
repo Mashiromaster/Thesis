@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="499" height="356" viewBox="0 0 312.00 222.80" role="img" aria-labelledby="caption">
+<title id="caption">表 2.3　片内总线命令类型与操作编码</title>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="black" text-anchor="middle" font-family="Times New Roman, Times, Songti SC, SimSun, Noto Serif CJK SC, serif">
+<text x="156.00" y="16" font-size="11">表 2.3　片内总线命令类型与操作编码</text>
+<line x1="6.00" x2="306.00" y1="30.00" y2="30.00" stroke="black" stroke-width="1.5"/>
+<line x1="6.00" x2="306.00" y1="51.40" y2="51.40" stroke="black" stroke-width="1.0"/>
+<line x1="6.00" x2="306.00" y1="216.80" y2="216.80" stroke="black" stroke-width="1.5"/>
+<g font-size="12" transform="translate(0 44.78)">
+<text x="6.00" text-anchor="start">操作类型</text>
+<text x="84.00">高 2 位</text>
+<text x="138.00">低 3 位</text>
+<text x="237.00">功能</text>
+</g>
+<g font-size="12" transform="translate(0 66.18)">
+<text x="6.00" text-anchor="start">控制</text>
+<text x="84.00">00</text>
+<text x="138.00">010</text>
+<text x="237.00">解除内核复位</text>
+</g>
+<g font-size="12" transform="translate(0 80.58)">
+<text x="6.00" text-anchor="start">控制</text>
+<text x="84.00">00</text>
+<text x="138.00">011</text>
+<text x="237.00">使内核复位</text>
+</g>
+<g font-size="12" transform="translate(0 94.98)">
+<text x="6.00" text-anchor="start">控制</text>
+<text x="84.00">00</text>
+<text x="138.00">100</text>
+<text x="237.00">解除参数存储器复位</text>
+</g>
+<g font-size="12" transform="translate(0 109.38)">
+<text x="6.00" text-anchor="start">控制</text>
+<text x="84.00">00</text>
+<text x="138.00">101</text>
+<text x="237.00">使参数存储器复位</text>
+</g>
+<g font-size="12" transform="translate(0 123.78)">
+<text x="6.00" text-anchor="start">写入</text>
+<text x="84.00">01</text>
+<text x="138.00">000</text>
+<text x="237.00">写入并提交</text>
+</g>
+<g font-size="12" transform="translate(0 138.18)">
+<text x="6.00" text-anchor="start">写入</text>
+<text x="84.00">01</text>
+<text x="138.00">001</text>
+<text x="237.00">仅写入影子存储区</text>
+</g>
+<g font-size="12" transform="translate(0 152.58)">
+<text x="6.00" text-anchor="start">写入</text>
+<text x="84.00">01</text>
+<text x="138.00">100</text>
+<text x="237.00">按掩码写入并提交</text>
+</g>
+<g font-size="12" transform="translate(0 166.98)">
+<text x="6.00" text-anchor="start">写入</text>
+<text x="84.00">01</text>
+<text x="138.00">101</text>
+<text x="237.00">按掩码仅写入影子存储区</text>
+</g>
+<g font-size="12" transform="translate(0 181.38)">
+<text x="6.00" text-anchor="start">读取</text>
+<text x="84.00">10</text>
+<text x="138.00">000</text>
+<text x="237.00">读取有效参数字</text>
+</g>
+<g font-size="12" transform="translate(0 195.78)">
+<text x="6.00" text-anchor="start">读取</text>
+<text x="84.00">10</text>
+<text x="138.00">100</text>
+<text x="237.00">读取内核状态字</text>
+</g>
+<g font-size="12" transform="translate(0 210.18)">
+<text x="6.00" text-anchor="start">自定义</text>
+<text x="84.00">11</text>
+<text x="138.00">模块定义</text>
+<text x="237.00">专用操作</text>
+</g>
+</g>
+</svg>

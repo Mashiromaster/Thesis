@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="403" viewBox="0 0 456.00 251.60" role="img" aria-labelledby="caption">
+<title id="caption">表 2.1　基础硬件模块的功能、实例分配与可连接端口</title>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="black" text-anchor="middle" font-family="Times New Roman, Times, Songti SC, SimSun, Noto Serif CJK SC, serif">
+<text x="228.00" y="16" font-size="11">表 2.1　基础硬件模块的功能、实例分配与可连接端口</text>
+<line x1="6.00" x2="450.00" y1="30.00" y2="30.00" stroke="black" stroke-width="1.5"/>
+<line x1="6.00" x2="450.00" y1="51.40" y2="51.40" stroke="black" stroke-width="1.0"/>
+<line x1="6.00" x2="450.00" y1="245.60" y2="245.60" stroke="black" stroke-width="1.5"/>
+<g font-size="12" transform="translate(0 44.78)">
+<text x="6.00" text-anchor="start">功能</text>
+<text x="156.00">基础模块</text>
+<text x="240.00">实例数</text>
+<text x="312.00">数据输入／输出</text>
+<text x="405.00">控制输入／输出</text>
+</g>
+<g font-size="12" transform="translate(0 66.18)">
+<text x="6.00" text-anchor="start">相位与波形生成</text>
+<text x="156.00">相位累加器</text>
+<text x="240.00">2</text>
+<text x="312.00">2／2</text>
+<text x="405.00">3／0</text>
+</g>
+<g font-size="12" transform="translate(0 80.58)">
+<text x="6.00" text-anchor="start">相位与波形生成</text>
+<text x="156.00">三角函数运算器</text>
+<text x="240.00">4</text>
+<text x="312.00">1／2</text>
+<text x="405.00">0／0</text>
+</g>
+<g font-size="12" transform="translate(0 94.98)">
+<text x="6.00" text-anchor="start">频率变换</text>
+<text x="156.00">混频器</text>
+<text x="240.00">4</text>
+<text x="312.00">2／1</text>
+<text x="405.00">0／0</text>
+</g>
+<g font-size="12" transform="translate(0 109.38)">
+<text x="6.00" text-anchor="start">数字滤波</text>
+<text x="156.00">FIR 滤波器</text>
+<text x="240.00">4</text>
+<text x="312.00">1／1</text>
+<text x="405.00">0／0</text>
+</g>
+<g font-size="12" transform="translate(0 123.78)">
+<text x="6.00" text-anchor="start">数字滤波</text>
+<text x="156.00">IIR 滤波器</text>
+<text x="240.00">4</text>
+<text x="312.00">1／1</text>
+<text x="405.00">0／0</text>
+</g>
+<g font-size="12" transform="translate(0 138.18)">
+<text x="6.00" text-anchor="start">相位测量</text>
+<text x="156.00">四象限反正切运算器</text>
+<text x="240.00">2</text>
+<text x="312.00">2／1</text>
+<text x="405.00">0／0</text>
+</g>
+<g font-size="12" transform="translate(0 152.58)">
+<text x="6.00" text-anchor="start">相位测量</text>
+<text x="156.00">相位解卷绕模块</text>
+<text x="240.00">1</text>
+<text x="312.00">1／1</text>
+<text x="405.00">1／0</text>
+</g>
+<g font-size="12" transform="translate(0 166.98)">
+<text x="6.00" text-anchor="start">反馈控制</text>
+<text x="156.00">PID 控制器</text>
+<text x="240.00">2</text>
+<text x="312.00">1／1</text>
+<text x="405.00">1／0</text>
+</g>
+<g font-size="12" transform="translate(0 181.38)">
+<text x="6.00" text-anchor="start">信号调理</text>
+<text x="156.00">二维线性变换器</text>
+<text x="240.00">2</text>
+<text x="312.00">2／2</text>
+<text x="405.00">0／0</text>
+</g>
+<g font-size="12" transform="translate(0 195.78)">
+<text x="6.00" text-anchor="start">信号调理</text>
+<text x="156.00">缩放器</text>
+<text x="240.00">4</text>
+<text x="312.00">1／1</text>
+<text x="405.00">0／0</text>
+</g>
+<g font-size="12" transform="translate(0 210.18)">
+<text x="6.00" text-anchor="start">时序控制</text>
+<text x="156.00">通用状态机</text>
+<text x="240.00">1</text>
+<text x="312.00">4／4</text>
+<text x="405.00">0／4</text>
+</g>
+<g font-size="12" transform="translate(0 224.58)">
+<text x="6.00" text-anchor="start">扫描与捕获</text>
+<text x="156.00">PDH 状态机</text>
+<text x="240.00">1</text>
+<text x="312.00">2／0</text>
+<text x="405.00">0／3</text>
+</g>
+<g font-size="12" transform="translate(0 238.98)">
+<text x="6.00" text-anchor="start">本振校准</text>
+<text x="156.00">SCALO 状态机</text>
+<text x="240.00">2</text>
+<text x="312.00">1／1</text>
+<text x="405.00">0／1</text>
+</g>
+</g>
+</svg>

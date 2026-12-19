@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="734" height="143" viewBox="0 0 458.87 89.60" role="img" aria-labelledby="caption">
+<title id="caption">表 3.1　双路控制配置重载前后的实例分配（离线示例）</title>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="black" text-anchor="middle" font-family="Times New Roman, Times, Songti SC, SimSun, Noto Serif CJK SC, serif">
+<text x="229.44" y="16" font-size="11">表 3.1　双路控制配置重载前后的实例分配（离线示例）</text>
+<line x1="6.00" x2="452.87" y1="30.00" y2="30.00" stroke="black" stroke-width="1.5"/>
+<line x1="6.00" x2="452.87" y1="50.20" y2="50.20" stroke="black" stroke-width="1.0"/>
+<line x1="6.00" x2="452.87" y1="83.60" y2="83.60" stroke="black" stroke-width="1.5"/>
+<g font-size="11" transform="translate(0 43.84)">
+<text x="6.00" text-anchor="start">支路</text>
+<text x="64.52">参考信号</text>
+<text x="123.04">输出通道</text>
+<text x="204.93">首次分配的模块地址</text>
+<text x="319.83">重载后分配的模块地址</text>
+<text x="416.45">PI 交点设定值</text>
+</g>
+<g font-size="11" transform="translate(0 64.04)">
+<text x="6.00" text-anchor="start">1</text>
+<text x="64.52">正弦参考 1</text>
+<text x="123.04">A</text>
+<text x="204.93">8、7、6、4</text>
+<text x="319.83">14、13、18、9</text>
+<text x="416.45">1,000 Hz</text>
+</g>
+<g font-size="11" transform="translate(0 77.24)">
+<text x="6.00" text-anchor="start">2</text>
+<text x="64.52">正弦参考 2</text>
+<text x="123.04">B</text>
+<text x="204.93">14、13、18、9</text>
+<text x="319.83">8、7、6、4</text>
+<text x="416.45">303.564 Hz</text>
+</g>
+</g>
+</svg>

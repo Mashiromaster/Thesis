@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="677" height="195" viewBox="0 0 423.24 122.00" role="img" aria-labelledby="caption">
+<title id="caption">表 5.1　两类光学通路在不同搭建方式下的离线配置结果</title>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="black" text-anchor="middle" font-family="Times New Roman, Times, Songti SC, SimSun, Noto Serif CJK SC, serif">
+<text x="211.62" y="16" font-size="11">表 5.1　两类光学通路在不同搭建方式下的离线配置结果</text>
+<line x1="6.00" x2="417.24" y1="30.00" y2="30.00" stroke="black" stroke-width="1.5"/>
+<line x1="6.00" x2="417.24" y1="51.40" y2="51.40" stroke="black" stroke-width="1.0"/>
+<line x1="6.00" x2="417.24" y1="116.00" y2="116.00" stroke="black" stroke-width="1.5"/>
+<g font-size="12" transform="translate(0 44.78)">
+<text x="6.00" text-anchor="start">实验</text>
+<text x="93.24">搭建方式</text>
+<text x="147.24">节点数</text>
+<text x="201.24">内部连线</text>
+<text x="267.24">节点间连线</text>
+<text x="333.24">板卡连线</text>
+<text x="390.24">路由匹配</text>
+</g>
+<g font-size="12" transform="translate(0 66.18)">
+<text x="6.00" text-anchor="start">PDH 稳频</text>
+<text x="93.24">逐个连接</text>
+<text x="147.24">10</text>
+<text x="201.24">0</text>
+<text x="267.24">11</text>
+<text x="333.24">4</text>
+<text x="390.24">15/15</text>
+</g>
+<g font-size="12" transform="translate(0 80.58)">
+<text x="6.00" text-anchor="start">PDH 稳频</text>
+<text x="93.24">调用 1 次</text>
+<text x="147.24">9</text>
+<text x="201.24">1</text>
+<text x="267.24">10</text>
+<text x="333.24">4</text>
+<text x="390.24">15/15</text>
+</g>
+<g font-size="12" transform="translate(0 94.98)">
+<text x="6.00" text-anchor="start">本振校准</text>
+<text x="93.24">逐个连接</text>
+<text x="147.24">10</text>
+<text x="201.24">0</text>
+<text x="267.24">12</text>
+<text x="333.24">3</text>
+<text x="390.24">15/15</text>
+</g>
+<g font-size="12" transform="translate(0 109.38)">
+<text x="6.00" text-anchor="start">本振校准</text>
+<text x="93.24">调用 2 次</text>
+<text x="147.24">8</text>
+<text x="201.24">2</text>
+<text x="267.24">10</text>
+<text x="333.24">3</text>
+<text x="390.24">15/15</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="596" height="241" viewBox="0 0 372.24 150.80" role="img" aria-labelledby="caption">
+<title id="caption">表 5.7　不同工况下 PDH 光腔模型的失谐统计量（2.4–4 ms，单位为 kHz）</title>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="black" text-anchor="middle" font-family="Times New Roman, Times, Songti SC, SimSun, Noto Serif CJK SC, serif">
+<text x="186.12" y="16" font-size="11">表 5.7　不同工况下 PDH 光腔模型的失谐统计量（2.4–4 ms，单位为 kHz）</text>
+<line x1="66.18" x2="306.06" y1="30.00" y2="30.00" stroke="black" stroke-width="1.5"/>
+<line x1="66.18" x2="306.06" y1="51.40" y2="51.40" stroke="black" stroke-width="1.0"/>
+<line x1="66.18" x2="306.06" y1="144.80" y2="144.80" stroke="black" stroke-width="1.5"/>
+<g font-size="12" transform="translate(0 44.78)">
+<text x="66.18" text-anchor="start">工况</text>
+<text x="152.64">均值</text>
+<text x="201.12">RMS</text>
+<text x="264.84">去均值后 RMS</text>
+</g>
+<g font-size="12" transform="translate(0 66.18)">
+<text x="66.18" text-anchor="start">标称闭环</text>
+<text x="152.64">−0.531</text>
+<text x="201.12">0.890</text>
+<text x="264.84">0.714</text>
+</g>
+<g font-size="12" transform="translate(0 80.58)">
+<text x="66.18" text-anchor="start">开环</text>
+<text x="152.64">−4.478</text>
+<text x="201.12">5.532</text>
+<text x="264.84">3.248</text>
+</g>
+<g font-size="12" transform="translate(0 94.98)">
+<text x="66.18" text-anchor="start">解调反相</text>
+<text x="152.64">−4.478</text>
+<text x="201.12">5.532</text>
+<text x="264.84">3.248</text>
+</g>
+<g font-size="12" transform="translate(0 109.38)">
+<text x="66.18" text-anchor="start">长延迟</text>
+<text x="152.64">+9.190</text>
+<text x="201.12">63.726</text>
+<text x="264.84">63.060</text>
+</g>
+<g font-size="12" transform="translate(0 123.78)">
+<text x="66.18" text-anchor="start">等效 RAM</text>
+<text x="152.64">+18.523</text>
+<text x="201.12">18.539</text>
+<text x="264.84">0.765</text>
+</g>
+<g font-size="12" transform="translate(0 138.18)">
+<text x="66.18" text-anchor="start">行程受限</text>
+<text x="152.64">+13.372</text>
+<text x="201.12">13.761</text>
+<text x="264.84">3.248</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="537" height="195" viewBox="0 0 335.40 122.00" role="img" aria-labelledby="caption">
+<title id="caption">表 5.6　积分保留与显式复位对换路瞬态和返回后偏差的影响</title>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="black" text-anchor="middle" font-family="Times New Roman, Times, Songti SC, SimSun, Noto Serif CJK SC, serif">
+<text x="167.70" y="16" font-size="11">表 5.6　积分保留与显式复位对换路瞬态和返回后偏差的影响</text>
+<line x1="6.00" x2="329.40" y1="30.00" y2="30.00" stroke="black" stroke-width="1.5"/>
+<line x1="6.00" x2="329.40" y1="51.40" y2="51.40" stroke="black" stroke-width="1.0"/>
+<line x1="6.00" x2="329.40" y1="116.00" y2="116.00" stroke="black" stroke-width="1.5"/>
+<g font-size="12" transform="translate(0 44.78)">
+<text x="6.00" text-anchor="start">观测量</text>
+<text x="201.48">积分保留组</text>
+<text x="283.44">显式复位组</text>
+</g>
+<g font-size="12" transform="translate(0 66.18)">
+<text x="6.00" text-anchor="start">第 628 拍输出变化（码）</text>
+<text x="201.48">−795</text>
+<text x="283.44">−5,825</text>
+</g>
+<g font-size="12" transform="translate(0 80.58)">
+<text x="6.00" text-anchor="start">第 1,188 拍输出变化（码）</text>
+<text x="201.48">+252</text>
+<text x="283.44">−11,773</text>
+</g>
+<g font-size="12" transform="translate(0 94.98)">
+<text x="6.00" text-anchor="start">PID 输入最大绝对差（LSB）</text>
+<text x="201.48">0</text>
+<text x="283.44">0</text>
+</g>
+<g font-size="12" transform="translate(0 109.38)">
+<text x="6.00" text-anchor="start">监测输出差范围（LSB）</text>
+<text x="201.48">−13 至 −12</text>
+<text x="283.44">−5,035 至 −5,034</text>
+</g>
+</g>
+</svg>

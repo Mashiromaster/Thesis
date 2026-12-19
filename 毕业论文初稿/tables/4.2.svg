@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="607" height="172" viewBox="0 0 379.68 107.60" role="img" aria-labelledby="caption">
+<title id="caption">表 4.2　实例分配与调节对象对两路频率设定值的影响（离线画布）</title>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="black" text-anchor="middle" font-family="Times New Roman, Times, Songti SC, SimSun, Noto Serif CJK SC, serif">
+<text x="189.84" y="16" font-size="11">表 4.2　实例分配与调节对象对两路频率设定值的影响（离线画布）</text>
+<line x1="6.00" x2="373.68" y1="30.00" y2="30.00" stroke="black" stroke-width="1.5"/>
+<line x1="6.00" x2="373.68" y1="51.40" y2="51.40" stroke="black" stroke-width="1.0"/>
+<line x1="6.00" x2="373.68" y1="101.60" y2="101.60" stroke="black" stroke-width="1.5"/>
+<g font-size="12" transform="translate(0 44.78)">
+<text x="6.00" text-anchor="start">实例分配</text>
+<text x="102.00">选择依据</text>
+<text x="174.00">调节对象</text>
+<text x="247.92">调制参考频率</text>
+<text x="332.76">扫描频率</text>
+</g>
+<g font-size="12" transform="translate(0 66.18)">
+<text x="6.00" text-anchor="start">初始</text>
+<text x="102.00">参考信号来源</text>
+<text x="174.00">累加器甲</text>
+<text x="247.92">6、8、10 MHz</text>
+<text x="332.76">1 kHz</text>
+</g>
+<g font-size="12" transform="translate(0 80.58)">
+<text x="6.00" text-anchor="start">交换</text>
+<text x="102.00">参考信号来源</text>
+<text x="174.00">累加器乙</text>
+<text x="247.92">6、8、10 MHz</text>
+<text x="332.76">1 kHz</text>
+</g>
+<g font-size="12" transform="translate(0 94.98)">
+<text x="6.00" text-anchor="start">交换</text>
+<text x="102.00">原实例名</text>
+<text x="174.00">累加器甲</text>
+<text x="247.92">4 MHz</text>
+<text x="332.76">6、8、10 MHz</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="722" height="186" viewBox="0 0 451.23 116.00" role="img" aria-labelledby="caption">
+<title id="caption">表 5.4　不同截止频率和输入幅度下的 IIR 误差分解（RMS，单位为输出 LSB）</title>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="black" text-anchor="middle" font-family="Times New Roman, Times, Songti SC, SimSun, Noto Serif CJK SC, serif">
+<text x="225.62" y="16" font-size="11">表 5.4　不同截止频率和输入幅度下的 IIR 误差分解（RMS，单位为输出 LSB）</text>
+<line x1="6.00" x2="445.23" y1="30.00" y2="30.00" stroke="black" stroke-width="1.5"/>
+<line x1="6.00" x2="445.23" y1="50.20" y2="50.20" stroke="black" stroke-width="1.0"/>
+<line x1="6.00" x2="445.23" y1="110.00" y2="110.00" stroke="black" stroke-width="1.5"/>
+<g font-size="11" transform="translate(0 43.84)">
+<text x="6.00" text-anchor="start">配置与输入峰值</text>
+<text x="197.73">浮点实现</text>
+<text x="252.73">系数舍入</text>
+<text x="313.23">递归与乘加</text>
+<text x="373.73">输出取位</text>
+<text x="423.23">总误差</text>
+</g>
+<g font-size="11" transform="translate(0 64.04)">
+<text x="6.00" text-anchor="start">10 MHz，共用字，8,192 码</text>
+<text x="197.73">&lt;10⁻⁶</text>
+<text x="252.73">0.00115</text>
+<text x="313.23">0.0100</text>
+<text x="373.73">0.591</text>
+<text x="423.23">0.600</text>
+</g>
+<g font-size="11" transform="translate(0 77.24)">
+<text x="6.00" text-anchor="start">50 kHz，多项式分解法，8,192 码</text>
+<text x="197.73">4,096.34</text>
+<text x="252.73">2.116</text>
+<text x="313.23">0</text>
+<text x="373.73">0</text>
+<text x="423.23">4,096.11</text>
+</g>
+<g font-size="11" transform="translate(0 90.44)">
+<text x="6.00" text-anchor="start">50 kHz，共轭极点法，8,192 码</text>
+<text x="197.73">&lt;10⁻⁶</text>
+<text x="252.73">16.61</text>
+<text x="313.23">192.63</text>
+<text x="373.73">0.576</text>
+<text x="423.23">193.77</text>
+</g>
+<g font-size="11" transform="translate(0 103.64)">
+<text x="6.00" text-anchor="start">50 kHz，共轭极点法，128 码</text>
+<text x="197.73">&lt;10⁻⁶</text>
+<text x="252.73">0.260</text>
+<text x="313.23">193.54</text>
+<text x="373.73">0.576</text>
+<text x="423.23">194.04</text>
+</g>
+</g>
+</svg>

@@ -10,12 +10,14 @@ import re
 from statistics import median
 import sys
 import unittest
+import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT.parent/"tools"))
 from audit_thesis import audit as audit_manuscript, front_matter, manuscript_equations, manuscript_tables
 from check_github_math import compare as compare_github_math
+from thesis_tables import data_tables, plain_tables, preview_tables
 from cases import SPECS,all_cases
 from models import MODELS
 from models.fixed import signed,unsigned
@@ -329,6 +331,33 @@ class SimulationEvidence(unittest.TestCase):
         contents=(thesis/"目录.md").read_text()
         self.assertLess(contents.index("参考文献"),contents.index("附录 A"))
         self.assertLess(contents.index("附录 A"),contents.index("附录 B"))
+
+    def test_table_previews_preserve_rows_and_three_rules(self):
+        thesis = ROOT.parent / "毕业论文初稿"
+        full = (thesis / "全文.md").read_text()
+        synced, previews = preview_tables(full)
+        self.assertEqual(synced, full)
+        raw = plain_tables(full)
+        self.assertNotIn('src="tables/', raw)
+        specs = list(data_tables(raw))
+        self.assertEqual(len(specs), 18)
+        self.assertEqual(set(previews), {t.path for t in specs})
+        ns = {"s": "http://www.w3.org/2000/svg"}
+        for spec in specs:
+            with self.subTest(table=spec.number):
+                svg = ET.parse(thesis / spec.path)
+                self.assertEqual(svg.findtext("s:title", namespaces=ns), spec.caption)
+                rules = svg.findall(".//s:line", ns)
+                self.assertEqual([float(l.get("stroke-width")) for l in rules], [1.5, 1, 1.5])
+                self.assertTrue(all(l.get("y1") == l.get("y2") for l in rules))
+                group = svg.find("s:g", ns)
+                self.assertEqual(group.get("text-anchor"), "middle")
+                rows = group.findall("s:g", ns)
+                self.assertEqual(tuple(tuple(c.text for c in row) for row in rows), spec.rows)
+                for row in rows:
+                    self.assertEqual(row[0].get("text-anchor"), "start")
+                    self.assertEqual(row[0].get("x"), rules[0].get("x1"))
+                    self.assertTrue(all(c.get("text-anchor", "middle") == "middle" for c in row[1:]))
 
     def test_figure_captions_match_subpanels(self):
         text = (ROOT.parent / "毕业论文初稿" / "全文.md").read_text()
