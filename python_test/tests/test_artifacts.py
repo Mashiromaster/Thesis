@@ -384,7 +384,7 @@ class SimulationEvidence(unittest.TestCase):
         self.assertTrue(report["passed"],report["errors"])
         self.assertEqual(report["keyword_counts"], {"关键词": 5, "KEY WORDS": 5})
         self.assertEqual(report["figure_count"],22)
-        self.assertEqual(report["numbered_tables"],29)
+        self.assertEqual(report["numbered_tables"],28)
         design = next((ROOT.parent/"毕业论文初稿").glob("第四章_*.md")).read_text()
         methods = design.partition("### 4.2.1 ")[2].partition("### 4.2.3 ")[0]
         self.assertIn("### 4.2.2 ", methods)
@@ -393,6 +393,9 @@ class SimulationEvidence(unittest.TestCase):
         plan = chapter.partition("## 5.1 ")[2].partition("## 5.2 ")[0]
         self.assertNotRegex(plan, r"(?m)^\s*\|")
         self.assertIn("\n表 5.1 两类光学通路在不同搭建方式下的离线配置结果\n", chapter)
+        calibration = chapter.partition("### 5.5.2 ")[2].partition("## 5.6 ")[0]
+        self.assertIn("图 5.8", calibration)
+        self.assertNotRegex(calibration, r"(?m)^\s*\|")
         self.assertEqual(report["chapter5_evidence_chains"],10)
         intro = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("1.")]
         self.assertEqual(intro, ["system_architecture"])
