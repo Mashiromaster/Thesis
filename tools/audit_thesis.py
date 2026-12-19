@@ -159,9 +159,10 @@ def audit():
         if number not in equations: errors.append(f"{name}:{line}: missing equation {number}")
 
     intro,conclusion=chapter_text[CHAPTERS[0]],chapter_text[CHAPTERS[5]]
-    overview = intro.partition("## 1.5 论文主要工作及章节安排\n")[2]
-    if re.findall(r"^第([一二三四五六])章", overview, re.M) != list("一二三四五六"):
-        errors.append("Section 1.5 needs an ordered chapter outline")
+    summary = intro.partition("## 1.5 本章小结\n")[2].split("\n[^", 1)[0].strip()
+    listed_chapters = re.findall(r"^第[一二三四五六]章", summary, re.M)
+    if not summary or len(listed_chapters) > 1 or re.search(r"^(?:[（(]\d+[）)]|\d+[.、]|[-*] )", summary, re.M):
+        errors.append("Section 1.5 should summarize the introduction in prose without a chapter list")
     if "通用" not in intro.partition("## 1.1 ")[0] or "可视化前端" not in intro.partition("## 1.1 ")[0]:
         errors.append("State the general optical control objective in the introduction")
     for name in CHAPTERS[1:5]:
