@@ -240,7 +240,7 @@ def audit():
     base = replay["baseline"]
     require("F1", replay["source_commit"] == PINNED and replay["passed"] and
             base["cases"] == base["passed"] == 82, "Pinned 82-scenario baseline no longer matches")
-    add("F1", ["2.2.1", "2.5"], ["5.3.1"], [replay_path],
+    add("F1", ["2.2", "2.5"], ["5.3.1"], [replay_path],
         {"scenarios": base["cases"], "output_samples": base["compared_port_samples"],
          "register_samples": base["compared_internal_samples"]}, "仅归档 RTL 的功能与定点实现。")
 
@@ -267,7 +267,7 @@ def audit():
     require("R1", aba["source_commit"] == PINNED and aba["passed"] and propagation["passed"] and
             delays == [[12,24,40,48]]*2 and aba["A_return_max_error_lsb"] == 0,
             "Commit propagation or periodic P-only return no longer matches")
-    add("R1", ["2.2.2", "2.3.1", "3.1"], ["5.3.3"], [aba_path, propagation_path],
+    add("R1", ["2.2", "2.3.1", "3.1"], ["5.3.3"], [aba_path, propagation_path],
         {"port_samples": aba["compared_port_samples"], "delay_ns": delays,
          "p_only_return_peak_lsb": aba["A_return_max_error_lsb"]}, "片内、持续运行支路；不含串口或转换链。")
 
@@ -427,7 +427,7 @@ def audit():
             edit["trace"] == [["read", "PIDC", 0, 65536], ["write", "PIDC", 1, 215889],
                               ["read", "PIDC", 0, 65536], ["read", "PIDC", 1, 215889]] and
             round(edit["readback_hz"], 5) == 1000.00184, "Unexpected offline PID replay")
-    add("U1", ["2.2.2", "3.2", "3.3", "3.4"], ["5.2.2"],
+    add("U1", ["2.2", "3.2", "3.3", "3.4"], ["5.2.2"],
         [*route_files, ram_report, ram_trace, software_path, log_path, reuse_path, "frontend_reuse.py",
          "latest_revision/sources/python control/module_general_state_machine.py",
          "latest_revision/sources/python control/qt_ui_mainwindow.py",
