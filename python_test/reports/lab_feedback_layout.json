@@ -1,0 +1,473 @@
+{
+  "passed": true,
+  "print_width_mm": 156,
+  "print_height_mm": 91.65,
+  "minimum_font_pt": 9.0,
+  "caption_location": "Numbered caption in manuscript below image; no global title inside artwork.",
+  "chapter_labels": "omitted consistently",
+  "checks": {
+    "text_within_node_boxes": true,
+    "node_boxes_disjoint": true,
+    "connector_lines_clear_of_text": true,
+    "connectors_outside_box_interiors": true,
+    "named_ports_on_exact_box_boundaries": true,
+    "orthogonal_connectors": true
+  },
+  "nodes": {
+    "ring0": {
+      "bounds": [
+        3,
+        61.5,
+        26,
+        13
+      ],
+      "text": "DFB 激光器"
+    },
+    "ring1": {
+      "bounds": [
+        35,
+        61.5,
+        26,
+        13
+      ],
+      "text": "电光调制"
+    },
+    "ring2": {
+      "bounds": [
+        67,
+        61.5,
+        26,
+        13
+      ],
+      "text": "螺旋微腔"
+    },
+    "ring3": {
+      "bounds": [
+        99,
+        61.5,
+        26,
+        13
+      ],
+      "text": "透射光强\n探测"
+    },
+    "ring4": {
+      "bounds": [
+        131,
+        61.5,
+        26,
+        13
+      ],
+      "text": "同步解调\n与反馈"
+    },
+    "comb0": {
+      "bounds": [
+        3,
+        16.5,
+        26,
+        13
+      ],
+      "text": "两套光梳"
+    },
+    "comb1": {
+      "bounds": [
+        35,
+        16.5,
+        26,
+        13
+      ],
+      "text": "梳齿拍频\n探测与放大"
+    },
+    "comb2": {
+      "bounds": [
+        67,
+        16.5,
+        26,
+        13
+      ],
+      "text": "下变频\n约 70 MHz"
+    },
+    "comb3": {
+      "bounds": [
+        99,
+        16.5,
+        26,
+        13
+      ],
+      "text": "数字八分频\n约 8.75 MHz"
+    },
+    "comb4": {
+      "bounds": [
+        131,
+        16.5,
+        26,
+        13
+      ],
+      "text": "锁相与\n反馈调节"
+    },
+    "ref": {
+      "bounds": [
+        75,
+        80,
+        35,
+        9
+      ],
+      "text": "调制参考"
+    },
+    "microwave": {
+      "bounds": [
+        61,
+        35,
+        38,
+        9
+      ],
+      "text": "3.7 GHz 微波源"
+    },
+    "attenuator": {
+      "bounds": [
+        61,
+        1,
+        38,
+        10
+      ],
+      "text": "外接 20 dB 衰减器"
+    }
+  },
+  "connections": [
+    {
+      "source": [
+        "ring0",
+        "right"
+      ],
+      "target": [
+        "ring1",
+        "left"
+      ],
+      "points": [
+        [
+          29,
+          68.0
+        ],
+        [
+          35,
+          68.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "ring1",
+        "right"
+      ],
+      "target": [
+        "ring2",
+        "left"
+      ],
+      "points": [
+        [
+          61,
+          68.0
+        ],
+        [
+          67,
+          68.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "ring2",
+        "right"
+      ],
+      "target": [
+        "ring3",
+        "left"
+      ],
+      "points": [
+        [
+          93,
+          68.0
+        ],
+        [
+          99,
+          68.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "ring3",
+        "right"
+      ],
+      "target": [
+        "ring4",
+        "left"
+      ],
+      "points": [
+        [
+          125,
+          68.0
+        ],
+        [
+          131,
+          68.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "comb0",
+        "right"
+      ],
+      "target": [
+        "comb1",
+        "left"
+      ],
+      "points": [
+        [
+          29,
+          23.0
+        ],
+        [
+          35,
+          23.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "comb1",
+        "right"
+      ],
+      "target": [
+        "comb2",
+        "left"
+      ],
+      "points": [
+        [
+          61,
+          23.0
+        ],
+        [
+          67,
+          23.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "comb2",
+        "right"
+      ],
+      "target": [
+        "comb3",
+        "left"
+      ],
+      "points": [
+        [
+          93,
+          23.0
+        ],
+        [
+          99,
+          23.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "comb3",
+        "right"
+      ],
+      "target": [
+        "comb4",
+        "left"
+      ],
+      "points": [
+        [
+          125,
+          23.0
+        ],
+        [
+          131,
+          23.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "ref",
+        "left"
+      ],
+      "target": [
+        "ring1",
+        "top"
+      ],
+      "points": [
+        [
+          75,
+          84.5
+        ],
+        [
+          48,
+          84.5
+        ],
+        [
+          48.0,
+          74.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "ref",
+        "right"
+      ],
+      "target": [
+        "ring4",
+        "top"
+      ],
+      "points": [
+        [
+          110,
+          84.5
+        ],
+        [
+          144,
+          84.5
+        ],
+        [
+          144.0,
+          74.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "ring4",
+        "bottom"
+      ],
+      "target": [
+        "ring0",
+        "bottom"
+      ],
+      "points": [
+        [
+          144.0,
+          61.5
+        ],
+        [
+          144,
+          54
+        ],
+        [
+          16,
+          54
+        ],
+        [
+          16.0,
+          61.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "microwave",
+        "bottom"
+      ],
+      "target": [
+        "comb2",
+        "top"
+      ],
+      "points": [
+        [
+          80.0,
+          35
+        ],
+        [
+          80.0,
+          29.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "comb4",
+        "bottom"
+      ],
+      "target": [
+        "attenuator",
+        "right"
+      ],
+      "points": [
+        [
+          144.0,
+          16.5
+        ],
+        [
+          144,
+          6
+        ],
+        [
+          99,
+          6.0
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    },
+    {
+      "source": [
+        "attenuator",
+        "left"
+      ],
+      "target": [
+        "comb0",
+        "bottom"
+      ],
+      "points": [
+        [
+          61,
+          6.0
+        ],
+        [
+          16,
+          6
+        ],
+        [
+          16.0,
+          16.5
+        ]
+      ],
+      "dashed": false,
+      "both_directions": false
+    }
+  ],
+  "evidence_type": "laboratory_setup",
+  "evidence": [
+    "lab_observations.json"
+  ]
+}

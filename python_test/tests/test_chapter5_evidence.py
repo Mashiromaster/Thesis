@@ -15,8 +15,11 @@ class Chapter5Evidence(unittest.TestCase):
         report = ledger.audit()
         self.assertEqual(report, json.loads(ledger.REPORT.read_text()))
         self.assertEqual([e["id"] for e in report["chains"]],
-                         ["F1", "F2", "R1", "R2", "A1", "A2", "A3", "U1", "S1", "S2"])
+                         ["F1", "F2", "R1", "R2", "A1", "A2", "A3", "A4", "L1", "L2", "U1", "S1", "S2"])
         observations = {row["id"]: row["observations"] for row in report["chains"]}
+        self.assertEqual(observations["L1"]["plot"]["free_minus_FPGA_dB"], 38)
+        self.assertEqual(observations["L2"]["integral_increase_percent"], 20)
+        self.assertEqual(observations["A4"]["unique_links"], 58)
         ram = observations["U1"]["baseline_parameter_ram"]
         self.assertEqual(ram["update_cycle"] - ram["commit_cycle"], 3)
         self.assertEqual(ram["word_zero_readback_cycle"] - ram["update_cycle"], 1)
@@ -27,7 +30,7 @@ class Chapter5Evidence(unittest.TestCase):
         self.assertEqual(selection["correct_by_target"], {"pdh-design": 12, "mix-filter": 9, "view": 5})
         self.assertEqual((selection["prompts"], selection["trials"]), (6, 36))
         self.assertEqual({row["domain"] for row in report["unmeasured"]},
-                         {"实现时序及资源", "板级", "光学闭环", "人机任务与新 RTL"})
+                         {"实现时序及资源", "板级", "独立频率稳定度", "人机任务与新 RTL"})
         self.assertTrue(all(row["status"] == "not_measured_here" for row in report["unmeasured"]))
 
     def test_skill_selection_rejects_changed_decisions_or_connections(self):
@@ -104,8 +107,8 @@ class Chapter5Evidence(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "U1"):
                 ledger.audit()
 
-    def test_frontend_evidence_cannot_be_attributed_to_the_agent(self):
-        text = ledger.CHAPTER.read_text().replace("（RQ2）", "（RQ3）")
+    def test_experiment_plan_cannot_omit_configuration_comparison(self):
+        text = ledger.CHAPTER.read_text().replace("第 5.7.3 节", "第 5.6 节")
         with patch.object(ledger, "CHAPTER", wraps=ledger.CHAPTER) as chapter:
             chapter.read_text.return_value = text
             with self.assertRaisesRegex(ValueError, r"Section 5\.1"):
@@ -115,7 +118,7 @@ class Chapter5Evidence(unittest.TestCase):
         text = ledger.CHAPTER.read_text().replace("第 5.2.2 节", "第 5.2.1 节")
         with patch.object(ledger, "CHAPTER", wraps=ledger.CHAPTER) as chapter:
             chapter.read_text.return_value = text
-            with self.assertRaisesRegex(ValueError, "RQ2"):
+            with self.assertRaisesRegex(ValueError, r"Section 5\.1"):
                 ledger.audit()
 
     def test_optical_comparison_detects_duplicate_output_or_missing_source(self):

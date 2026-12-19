@@ -1,0 +1,44 @@
+{
+  "images": [
+    {
+      "path": "实验图/微腔稳频装置.jpeg",
+      "page": 22,
+      "source": "项目报告",
+      "sha256": "83e8804e0187bbf30fce51e9c31674d742680207e53809e7586cafe8d9308227"
+    },
+    {
+      "path": "实验图/激光相位噪声对照.png",
+      "page": 23,
+      "source": "项目报告",
+      "sha256": "8fc712fc9ac67ddf8f1f93d461eaac0267fa71d95f9b44b1d6c852534a6c89b0"
+    }
+  ],
+  "transmission_setup": {
+    "source": "透射端稳频调试记录",
+    "drive_mA": 200,
+    "monitor_uW_approx": 5,
+    "peak_V_approx": 1.5,
+    "delayed_self_heterodyne_uW": 100,
+    "scope": "独立调试工况，不作相噪对照图的采集参数"
+  },
+  "single_beat": {
+    "source": "双光梳单自由度锁定记录",
+    "pump_currents_mA": [
+      254.3,
+      454
+    ],
+    "microwave_GHz": 3.7,
+    "IF_MHz_approx": 70,
+    "division": 8,
+    "filter": "IIR",
+    "input_gain_dB": 3,
+    "P_gain_dB": -27,
+    "output_gain_dB": 0,
+    "external_attenuation_dB": 20,
+    "PI_corner_kHz": {
+      "lock": 15,
+      "lost": 18
+    },
+    "scope": "两次设定的观察，不给出临界值或闭环带宽"
+  }
+}

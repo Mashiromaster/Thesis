@@ -114,34 +114,68 @@ class Diagram:
 
 
 def research_roadmap_figure():
-    d = Diagram(116)
-    d.box("aim", 3, 103, 154, 10, "基于 FPGA 的智能微纳光学控制系统", "#F4F4F4", size=9.5)
-    columns = (
-        ("rq1", 3, PALE_BLUE, BLUE, "RQ1　统一接口的硬件模块",
-         "如何用同一组硬件模块\n构建不同的控制通路？",
-         "统一参数访问与端口规范\n分别配置数据和控制连接",
-         "模块运算精度与切换时序\n积分保留与复位对照"),
-        ("rq2", 55.5, PALE_GREEN, GREEN, "RQ2　可视化组合与封装复用",
-         "如何复用局部通路\n并在线调整硬件参数？",
-         "保存内部连线和默认参数\n指定外部端口与可调参数",
-         "复合模块的保存与恢复\n参数写入与回读核对"),
-        ("rq3", 108, PALE_ORANGE, ORANGE, "RQ3　智能体辅助复杂系统设计",
-         "如何依据实验目标设计\n多条相互关联的通路？",
-         "选用基础模块与复合模块\n检查资源、端口和参数",
-         "离线搭建与修改控制通路\n核对操作过程和最终配置"),
-    )
-    for key, x, fill, color, title, question, method, evidence in columns:
-        heading = d.box(key, x, 87, 49, 9, title, color, border=color)
-        heading.text.set_color("white")
-        d.box(key+"_question", x, 71, 49, 15, question, fill, border=color)
-        d.box(key+"_method", x, 47, 49, 16, method, fill, border=color)
-        d.box(key+"_evidence", x, 23, 49, 16, evidence, border=color)
-        d.edge(("aim", "bottom", (x+24.5-3)/154), (key, "top"), color=color)
-        d.edge((key+"_question", "bottom"), (key+"_method", "top"), color=color)
-        d.edge((key+"_method", "bottom"), (key+"_evidence", "top"), color=color)
-    d.box("applications", 3, 3, 154, 14,
-          "平台通用性验证　对照同一组硬件模块在两类光学任务中的连接与功能\n"
-          "PDH 激光稳频的闭环失谐抑制　　　　双光梳本振校准后的残余频偏", "#F4F4F4")
+    """Signal paths for direct detection, synchronous detection, and phase tracking."""
+    d = Diagram(91)
+    for y, label in ((86, "光功率稳定"), (60, "相敏检测与反馈"), (34, "相位跟踪")):
+        d.text(3, y, label, 9.5, BLUE, "left")
+    for y in (66, 40):
+        d.ax.plot((3, 157), (y, y), color="#A5B8C5", lw=.55)
+    # The same horizontal positions represent the same kinds of operations.
+    for k, y, source, error, out in (
+            ("power", 74, "光功率信号", "与设定值比较", "调节光功率"),
+            ("sync", 48, "调制信号响应", "与设定值比较", "调节激光频率"),
+            ("phase", 16, "拍频信号", "相位解算\n与解卷绕", "调节相位")):
+        d.box(k, 3, y-5, 26, 10, source, PALE_BLUE, BLUE, 9)
+        d.box(k+"err", 84, y-7, 27, 14, error, PALE_GREEN, GREEN, 9)
+        d.box(k+"pid", 116, y-5, 13, 10, "PID", PALE_ORANGE, ORANGE, 9)
+        d.box(k+"out", 134, y-5, 23, 10, out, size=9)
+        d.edge((k+"err", "right"), (k+"pid", "left"))
+        d.edge((k+"pid", "right"), (k+"out", "left"))
+        if k == "power":
+            d.box(k+"lp", 58, y-5, 21, 10, "低通滤波", PALE_GREEN, GREEN, 9)
+            d.edge((k, "right"), (k+"lp", "left"))
+            d.edge((k+"lp", "right"), (k+"err", "left"))
+            continue
+        arms = (("sin", 0, "同步混频"),) if k == "sync" else (
+            ("sin", 7, "正弦混频"), ("cos", -7, "余弦混频"))
+        for arm, dy, title in arms:
+            key = k+arm
+            d.box(key, 34, y+dy-5, 19, 10, title, PALE_BLUE, BLUE, 9)
+            d.box(key+"lp", 58, y+dy-5, 21, 10, "低通滤波", PALE_GREEN, GREEN, 9)
+            left = [(31.5, y), (31.5, y+dy)] if dy else []
+            right = [(81.5, y+dy), (81.5, y+dy/2)] if dy else []
+            d.edge((k, "right"), (key, "left"), left)
+            d.edge((key, "right"), (key+"lp", "left"))
+            d.edge((key+"lp", "right"), (k+"err", "left", .5+dy/28), right)
+    return d.fig, d.check()
+
+
+def lab_feedback_figure():
+    """Show the measured optical paths separately from the reference simulations."""
+    d = Diagram(94)
+    d.text(3, 89, "螺旋微腔稳频", 9.5, BLUE, "left")
+    d.text(3, 43, "双光梳单自由度锁定", 9.5, BLUE, "left")
+    d.ax.plot((3, 157), (48, 48), color="#A5B8C5", lw=.55)
+    for row, y, signals in (
+        ("ring", 68, ("DFB 激光器", "电光调制", "螺旋微腔", "透射光强\n探测", "同步解调\n与反馈")),
+        ("comb", 23, ("两套光梳", "梳齿拍频\n探测与放大", "下变频\n约 70 MHz", "数字八分频\n约 8.75 MHz", "锁相与\n反馈调节")),
+    ):
+        for i, label in enumerate(signals):
+            color = [(PALE_BLUE, BLUE), ("white", "#535353"), ("white", "#535353"),
+                     (PALE_GREEN, GREEN), (PALE_ORANGE, ORANGE)][i]
+            d.box(row+str(i), 3+i*32, y-6.5, 26, 13, label, *color, size=9)
+            if i:
+                d.edge((row+str(i-1), "right"), (row+str(i), "left"))
+    d.box("ref", 75, 80, 35, 9, "调制参考", PALE_BLUE, BLUE, 9)
+    d.edge(("ref", "left"), ("ring1", "top"), [(48, 84.5)], BLUE)
+    d.edge(("ref", "right"), ("ring4", "top"), [(144, 84.5)], BLUE)
+    d.edge(("ring4", "bottom"), ("ring0", "bottom"), [(144, 54), (16, 54)], ORANGE)
+    d.text(80, 57.5, "叠加扫描偏置后调节激光频率", 9, ORANGE)
+    d.box("microwave", 61, 35, 38, 9, "3.7 GHz 微波源", PALE_BLUE, BLUE, 9)
+    d.edge(("microwave", "bottom"), ("comb2", "top"), color=BLUE)
+    d.box("attenuator", 61, 1, 38, 10, "外接 20 dB 衰减器", size=9)
+    d.edge(("comb4", "bottom"), ("attenuator", "right"), [(144, 6)], ORANGE)
+    d.edge(("attenuator", "left"), ("comb0", "bottom"), [(16, 6)], ORANGE)
     return d.fig, d.check()
 
 

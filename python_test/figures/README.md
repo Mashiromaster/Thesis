@@ -178,6 +178,22 @@
 
 对应依据：[agent_reuse_layout](../reports/agent_reuse_layout.json)
 
+## 光功率稳定、相敏检测与相位跟踪的控制通路
+
+![光功率稳定、相敏检测与相位跟踪的控制通路](research_roadmap.png)
+
+[PNG](research_roadmap.png) · [SVG](research_roadmap.svg) · [PDF](research_roadmap.pdf)
+
+对应依据：[research_roadmap_layout](../reports/research_roadmap_layout.json)
+
+## 螺旋微腔与双光梳实验的信号通路
+
+![螺旋微腔与双光梳实验的信号通路](lab_feedback.png)
+
+[PNG](lab_feedback.png) · [SVG](lab_feedback.svg) · [PDF](lab_feedback.pdf)
+
+对应依据：[lab_feedback_layout](../reports/lab_feedback_layout.json)
+
 ## 补充核对图件
 
 以下图件仅供复核，数据来源见[核对清单](verification_catalog.json)。
@@ -194,4 +210,3 @@
 - 固定 RTL 中 A→B→A 拓扑切换与配置回读　[PNG](runtime_aba.png) · [SVG](runtime_aba.svg) · [PDF](runtime_aba.pdf)
 - PDH 二次启动的旧门限保留及复位对照　[PNG](pdh_restart_boundary.png) · [SVG](pdh_restart_boundary.svg) · [PDF](pdh_restart_boundary.pdf)
 - SCALO 校准中撤销与锁定后撤销的差异　[PNG](scalo_cancel_boundary.png) · [SVG](scalo_cancel_boundary.svg) · [PDF](scalo_cancel_boundary.pdf)
-- 研究问题、技术路线与验证依据　[PNG](research_roadmap.png) · [SVG](research_roadmap.svg) · [PDF](research_roadmap.pdf)

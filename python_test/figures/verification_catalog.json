@@ -116,14 +116,5 @@
       "scalo_cancel_locking"
     ],
     "png_sha256": "0d1d2de262fc3d7ac4bfb10096a1ea1ecde7f5fbe7ec8f5be6ed822046bfdf21"
-  },
-  {
-    "id": "research_roadmap",
-    "title": "研究问题、技术路线与验证依据",
-    "cases": [
-      "research_roadmap_layout"
-    ],
-    "png_sha256": "0d086e22447b06a124e5ea2ee9601e7fe618f89c55f9e7de677062ce47267d6d",
-    "evidence_type": "research_framework"
   }
 ]

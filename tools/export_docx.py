@@ -88,7 +88,11 @@ def format_tables(doc, width):
                         run.font.size = Pt(10.5)
 
 
-def render(source):
+def render(source, template=None, data=None, cache=None):
+    from thesis_layout import layout
+    # Build the printed contents from headings, omitting the static Markdown list.
+    source = re.sub(r"(?ms)^# 目录\n.*?(?=^# 主要符号对照表)", "# 目录\n\n", source)
+    source = source.replace("\n---\n", "\n")
     # Keep the preview number out of OMML. Word positions it at the right tab stop.
     numbers = []
 
@@ -146,16 +150,25 @@ def render(source):
         label = paragraph.add_run(f"\t({number})")
         label.font.name = style["latin_font"]
         label.font.size = Pt(12)
+    layout(doc, width, template, data, cache)
     return doc
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--template", type=Path, help="PKU 2024 master's form converted to .docx")
+    parser.add_argument("--metadata", type=Path, help="Local cover metadata JSON")
+    parser.add_argument("--pages-from", type=Path, help="Cache the contents from a first-pass PDF")
     args = parser.parse_args()
+    if bool(args.template) != bool(args.metadata):
+        parser.error("Provide --template and --metadata together")
     if args.output.suffix.lower() != ".docx":
         parser.error("Specify a .docx output path")
     files = generated()
     if any((THESIS/name).read_text() != text for name, text in files.items()):
         parser.error("Run tools/sync_thesis.py before exporting")
-    render(files["全文.md"]).save(args.output)
+    from thesis_layout import cache_from_pdf
+    data = json.loads(args.metadata.read_text()) if args.metadata else None
+    cache = cache_from_pdf(args.pages_from) if args.pages_from else None
+    render(files["全文.md"], args.template, data, cache).save(args.output)

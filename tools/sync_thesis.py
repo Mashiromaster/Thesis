@@ -26,7 +26,7 @@ def split_equation(body):
 
 def generated():
     toc=["# 目录",""]
-    body=[*CHAPTERS,"参考文献.md",*APPENDICES.values()]
+    body=[*CHAPTERS,"参考文献.md",*APPENDICES.values(),"致谢.md"]
     for file in body:
         for line in (THESIS/file).read_text().splitlines():
             if line.startswith("# "):
@@ -38,7 +38,7 @@ def generated():
         if toc[-1]:
             toc.append("")
     contents="\n".join(toc)
-    parts=["摘要.md","目录.md",*body]
+    parts=["摘要.md","目录.md","主要符号对照表.md",*body]
     full="# 基于 FPGA 的智能微纳光学控制系统\n\n"+"\n\n".join((contents if p=="目录.md" else (THESIS/p).read_text()).strip() for p in parts)+"\n"
     return {"目录.md":contents,"全文.md":full}
 

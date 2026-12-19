@@ -3,7 +3,6 @@
   "chains": [
     {
       "id": "F1",
-      "research_question": "RQ1",
       "design_sections": [
         "2.2.1",
         "2.5"
@@ -23,7 +22,6 @@
     },
     {
       "id": "F2",
-      "research_question": "RQ1",
       "design_sections": [
         "2.5.2",
         "3.3.3"
@@ -45,7 +43,6 @@
     },
     {
       "id": "R1",
-      "research_question": "RQ1",
       "design_sections": [
         "2.2.2",
         "2.3.1",
@@ -80,7 +77,6 @@
     },
     {
       "id": "R2",
-      "research_question": "RQ1",
       "design_sections": [
         "2.3.1",
         "2.5.3"
@@ -101,7 +97,6 @@
     },
     {
       "id": "A1",
-      "research_question": "RQ1",
       "design_sections": [
         "1.4.1",
         "2.3.2",
@@ -132,7 +127,6 @@
     },
     {
       "id": "A2",
-      "research_question": "RQ1",
       "design_sections": [
         "1.4.2",
         "2.3.2"
@@ -173,7 +167,6 @@
     },
     {
       "id": "A3",
-      "research_question": "RQ1",
       "design_sections": [
         "2.1",
         "2.3.1"
@@ -211,8 +204,168 @@
       "limitation": "对照 A1、A2 和源码，不是第三项应用实验。"
     },
     {
+      "id": "A4",
+      "design_sections": [
+        "1.3",
+        "2.1",
+        "3.2"
+      ],
+      "verification_sections": [
+        "5.7.3"
+      ],
+      "evidence": [
+        "paper_audit/sources/env.py"
+      ],
+      "observations": {
+        "configurations": {
+          "setup_pll": [
+            10,
+            15,
+            0,
+            2,
+            1
+          ],
+          "setup_duallock": [
+            12,
+            14,
+            0,
+            2,
+            2
+          ],
+          "setup_pdh": [
+            10,
+            15,
+            2,
+            1,
+            1
+          ],
+          "setup_sclo": [
+            10,
+            15,
+            1,
+            2,
+            1
+          ],
+          "setup_sclodpllpid": [
+            20,
+            30,
+            2,
+            4,
+            1
+          ]
+        },
+        "common_instances": [
+          "ACC",
+          "FIR",
+          "FIR2",
+          "MIXER",
+          "PID",
+          "SCALER",
+          "TRI"
+        ],
+        "common_links": [
+          [
+            "MIXER_OUT",
+            "FIR_IN"
+          ]
+        ],
+        "unique_instances": 24,
+        "unique_links": 58
+      },
+      "limitation": "按工程配置中实际接线统计，共用实例不要求参数相同。"
+    },
+    {
+      "id": "L1",
+      "design_sections": [
+        "1.4.1",
+        "3.4"
+      ],
+      "verification_sections": [
+        "5.4.4"
+      ],
+      "evidence": [
+        "lab_observations.json",
+        "../tools/lab_readout.py"
+      ],
+      "observations": {
+        "setup": {
+          "source": "透射端稳频调试记录",
+          "drive_mA": 200,
+          "monitor_uW_approx": 5,
+          "peak_V_approx": 1.5,
+          "delayed_self_heterodyne_uW": 100,
+          "scope": "独立调试工况，不作相噪对照图的采集参数"
+        },
+        "plot": {
+          "offset_Hz": [
+            14,
+            16
+          ],
+          "plot_columns": 10,
+          "estimated_dBc_per_Hz": {
+            "free": -11,
+            "Moku": -40,
+            "FPGA": -49
+          },
+          "free_minus_FPGA_dB": 38
+        },
+        "images": [
+          {
+            "path": "实验图/微腔稳频装置.jpeg",
+            "page": 22,
+            "source": "项目报告",
+            "sha256": "83e8804e0187bbf30fce51e9c31674d742680207e53809e7586cafe8d9308227"
+          },
+          {
+            "path": "实验图/激光相位噪声对照.png",
+            "page": 23,
+            "source": "项目报告",
+            "sha256": "8fc712fc9ac67ddf8f1f93d461eaac0267fa71d95f9b44b1d6c852534a6c89b0"
+          }
+        ]
+      },
+      "limitation": "透射端独立调试记录与相噪图分列。图读值只代表指定局部频段。"
+    },
+    {
+      "id": "L2",
+      "design_sections": [
+        "1.4.2",
+        "2.5.3"
+      ],
+      "verification_sections": [
+        "5.5.3"
+      ],
+      "evidence": [
+        "lab_observations.json"
+      ],
+      "observations": {
+        "setup": {
+          "source": "双光梳单自由度锁定记录",
+          "pump_currents_mA": [
+            254.3,
+            454
+          ],
+          "microwave_GHz": 3.7,
+          "IF_MHz_approx": 70,
+          "division": 8,
+          "filter": "IIR",
+          "input_gain_dB": 3,
+          "P_gain_dB": -27,
+          "output_gain_dB": 0,
+          "external_attenuation_dB": 20,
+          "PI_corner_kHz": {
+            "lock": 15,
+            "lost": 18
+          },
+          "scope": "两次设定的观察，不给出临界值或闭环带宽"
+        },
+        "nominal_divided_MHz": 8.75,
+        "integral_increase_percent": 20.0
+      },
+      "limitation": "单个泵浦梳齿拍频的稳定观测。转折频率与闭环带宽分开。"
+    },
+    {
       "id": "U1",
-      "research_question": "RQ2",
       "design_sections": [
         "2.2.2",
         "3.2",
@@ -292,7 +445,6 @@
     },
     {
       "id": "S1",
-      "research_question": "RQ3",
       "design_sections": [
         "3.2",
         "4.1",
@@ -451,7 +603,6 @@
     },
     {
       "id": "S2",
-      "research_question": "RQ3",
       "design_sections": [
         "4.2.3"
       ],
@@ -478,6 +629,7 @@
     }
   ],
   "evidence_sha256": {
+    "../tools/lab_readout.py": "d950855cf0af052f93615fe6de30ce4f1c820a69e3400a7f83a5589fb1bc47e6",
     "agent_offline_eval/host.py": "0d805e94162c9158f39c6e0bff74606b7dc6e493f16546fb2382e091628fe699",
     "agent_offline_eval/local.py": "01add5206a7fff4d6dc399c196771c2825421e33f6c259e4a0833f3e133c6a74",
     "agent_offline_eval/tasks.json": "359847425cf0c3bfa053f3f1ebf123278aa7f31c1b4324bdb39ffc9bcba13bd8",
@@ -490,6 +642,7 @@
     "experiments/pdh-design/references/pdh-layout.md": "0f062a14a8f1955810717bac6937536f97ad3a403936dfa4bdcad14769db5aac",
     "experiments/pdh-design/references/pdh-route.json": "7af9222a8623d3af06647eba38b6756a96aadb994cb46b288f0a0d615c3a3613",
     "frontend_reuse.py": "3ff1c35c5d9908bbe1b858184e85f0df09cdef2229d6076be73d364ab30d6409",
+    "lab_observations.json": "cd3fbf0d388fc16f8520739a78da1328f4f8aeca114c413acc378a2e8595fc32",
     "latest_revision/results/data/parameter_ram256_atomic.csv": "20c533696c4fe7a0d9860804973b338b88c5d9d4c2251e229db7ae37d984968c",
     "latest_revision/results/mcp_stdio.json": "5490f63e7ae5ce97f13080991544bc909ae9dc75819a1d3d76139b9abb6f500c",
     "latest_revision/results/reports/parameter_ram256_atomic.json": "af966c881b34cd51470730ec2f01c94efa35cac877e26089130cfdd5a58ce99b",
@@ -540,7 +693,7 @@
       "status": "not_measured_here"
     },
     {
-      "domain": "光学闭环",
+      "domain": "独立频率稳定度",
       "protocol_sections": [
         "5.7.2"
       ],

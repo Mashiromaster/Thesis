@@ -25,7 +25,7 @@ WAVEFORM_LAYOUTS={}
 # Retain the individual diagnostic plots for reproducibility, separately
 # from the numbered figures. Partial rebuilds must preserve both sets.
 SUPPLEMENTARY = {
-    "research_roadmap", "router_switch", "linear_transform", "scaler_response",
+    "router_switch", "linear_transform", "scaler_response",
     "phase_unwrap", "parameter_atomic", "dds_control", "runtime_aba", "pdh_manual",
     "pdh_auto", "pdh_restart_boundary", "scalo_calibration", "scalo_cancel_boundary",
 }
@@ -571,18 +571,19 @@ def research_overview():
     from academic_diagrams import research_roadmap_figure
 
     diagrams = (
-        (research_roadmap_figure, "research_roadmap", "研究问题、技术路线与验证依据",
-         {"evidence_type": "research_framework",
-          "evidence": ["latest_revision/results/rtl_replay.json",
-                       "latest_revision/results/reports/runtime_aba.json",
-                       "reports/runtime_pi.json", "reports/pdh_auto.json", "reports/pdh_closed_loop.json",
-                       "reports/scalo_calibration.json", "reports/scalo_study.json",
-                       "latest_revision/results/data/parameter_ram256_atomic.csv",
-                       "latest_revision/results/software_suite.json", "latest_revision/results/software_suite.log",
-                       "latest_revision/results/mcp_stdio.json",
-                       "reports/agent_offline_eval.json"]}),
+        (research_roadmap_figure, "research_roadmap", "光功率稳定、相敏检测与相位跟踪的控制通路",
+         {"evidence_type": "control_path_design",
+          "evidence": ["paper_audit/sources/env.py", "paper_audit/sources/port_numbers.py",
+                       "latest_revision/sources/Top.vhdl"]}),
     )
     save_diagrams(diagrams)
+
+
+def laboratory_paths():
+    from academic_diagrams import lab_feedback_figure
+
+    save_diagrams([(lab_feedback_figure, "lab_feedback", "螺旋微腔与双光梳实验的信号通路",
+                    {"evidence_type": "laboratory_setup", "evidence": ["lab_observations.json"]})])
 
 
 def optical_workflows():
@@ -893,7 +894,7 @@ def make_all(selected=None):
     configure()
     CATALOG.clear()
     WAVEFORM_LAYOUTS.clear()
-    functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,pdh_optical_loop,scalo,scalo_accuracy_convergence,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,hardware_architecture,agent_gateway,research_overview,optical_workflows,frontend_figures,frontend_composite,agent_reuse)
+    functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,pdh_optical_loop,scalo,scalo_accuracy_convergence,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,hardware_architecture,agent_gateway,research_overview,optical_workflows,frontend_figures,frontend_composite,agent_reuse,laboratory_paths)
     catalog = ROOT/"figures/catalog.json"
     supplement = ROOT/"figures/verification_catalog.json"
     previous = []

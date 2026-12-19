@@ -158,17 +158,19 @@ def audit():
     for number,name,line in equation_references:
         if number not in equations: errors.append(f"{name}:{line}: missing equation {number}")
 
-    # The same three questions should appear in the introduction, validation and conclusion.
     intro,conclusion=chapter_text[CHAPTERS[0]],chapter_text[CHAPTERS[5]]
-    summary = intro.partition("## 1.5 本章小结\n")[2].split("\n[^", 1)[0].strip()
-    if not summary or re.search(r"^(?:#{1,6}\s|\s*\|)", summary, re.M):
-        errors.append("End chapter 1 with a prose summary in section 1.5, without subheadings or tables")
-    # The introduction poses all three questions in prose.
-    question="1.3"
-    methods=re.search(rf"^## {re.escape(question)} [^\n]+\n(.*?)(?=^## )",intro,re.M | re.S)
-    labels = ["RQ1","RQ2","RQ3"]
-    if not methods or re.findall(r"^（(RQ\d+)）[^\n]+？$",methods[1],re.M)!=labels:
-        errors.append(f"Section {question} must introduce RQ1, RQ2 and RQ3 in order as questions")
+    overview = intro.partition("## 1.5 论文主要工作及章节安排\n")[2]
+    if re.findall(r"^第([一二三四五六])章", overview, re.M) != list("一二三四五六"):
+        errors.append("Section 1.5 needs an ordered chapter outline")
+    if "通用" not in intro.partition("## 1.1 ")[0] or "可视化前端" not in intro.partition("## 1.1 ")[0]:
+        errors.append("State the general optical control objective in the introduction")
+    for name in CHAPTERS[1:5]:
+        if not re.search(r"^## \d+\.\d+ 本章小结$", chapter_text[name], re.M):
+            errors.append(f"{name}: missing summary")
+    if "## 6.1 总结\n" not in conclusion or "## 6.2 展望\n" not in conclusion:
+        errors.append("Chapter 6 should integrate findings before the outlook")
+    if re.search(r"\bRQ\d+", "\n".join(chapter_text.values())):
+        errors.append("Unexpected question label in manuscript")
 
     chains=[]
     try:
@@ -179,42 +181,21 @@ def audit():
     except (OSError, ValueError, KeyError) as exc:
         errors.append(f"Chapter 5 evidence: {exc}")
 
-    # Use the evidence index checked against section 5.1. Only collapse a
-    # section's subsections when they all address the same research question.
-    owners = {}
+    findings = conclusion.partition("## 6.1 总结\n")[2].partition("## 6.2 ")[0]
+    cited = set(re.findall(r"第 (5\.\d+(?:\.\d+)?) 节", findings))
+    traceability = {}
     for row in chains:
-        for ref in row["verification_sections"]:
-            owners.setdefault(".".join(ref.split(".")[:2]), set()).add(row["research_question"])
-    # Chapter 6 reports the three contributions and then compares applications.
-    # Citations in the outlook do not count as evidence for a conclusion.
-    findings = re.findall(r"^#{2,3} (6\.1\.\d+|6\.2) [^\n]+\n(.*?)(?=^#{1,3} |\Z)", conclusion, re.M | re.S)
-    cited = {number: set(re.findall(r"第\s*(5\.\d+(?:\.\d+)?)\s*节", body))
-             for number, body in findings}
-    traceability={}
-    for design, label in enumerate(labels, 2):
-        chapter = CHAPTERS[design-1]
-        if f"（{label}）" not in chapter_text[chapter].split("\n## ", 1)[0]:
-            errors.append(f"{chapter} must introduce {label}")
-        rows = [row for row in chains if row["research_question"] == label]
-        validation = []
-        for row in rows:
-            for ref in row["verification_sections"]:
-                parent = ".".join(ref.split(".")[:2])
-                section = parent if len(owners[parent]) == 1 else ref
-                if section not in validation:
-                    validation.append(section)
-        if "1.5" not in sections or not validation:
-            errors.append(f"Missing contribution or validation section: {label}")
-        answers = [number for number, refs in cited.items() if refs.intersection(validation)]
-        for section in validation:
-            if not any(section in refs for refs in cited.values()):
-                errors.append(f"No conclusion cites validation section {section} for {label}")
-        traceability[label] = {"question": question, "design": design,
-            "contribution": "1.5", "validation": validation, "conclusion": answers}
+        validation = row["verification_sections"]
+        if any(not any(section == ref or section.startswith(ref+".") for ref in cited) for section in validation):
+            errors.append(f"Section 6.1 omits the findings for {row['id']}")
+        traceability[row["id"]] = {"design": row["design_sections"], "validation": validation, "conclusion": "6.1"}
     for name,text in generated().items():
         if (THESIS/name).read_text()!=text: errors.append(f"Generated manuscript is stale: {name}")
     catalog=json.loads((THESIS.parent/"python_test/figures/catalog.json").read_text())
-    if {Path(x["path"]).stem for x in figures}!={x["id"] for x in catalog}:
+    expected = {"../python_test/figures/"+x["id"]+".png" for x in catalog}
+    lab = json.loads((THESIS.parent/"python_test/lab_observations.json").read_text())
+    expected.update(x["path"] for x in lab["images"])
+    if {x["path"] for x in figures} != expected or len(figures) != len(expected):
         errors.append("Manuscript figure paths differ from the figure catalog")
     report={"passed":not errors,"chapters":len(CHAPTERS),"appendices":len(APPENDICES),"sections":len(sections),
       "keyword_counts":counts,"numbered_equations":len(equations),"equation_references":len(equation_references),

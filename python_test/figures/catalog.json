@@ -215,5 +215,23 @@
     ],
     "png_sha256": "68ee718a6b02807e4063fd8d9a7e813686e7fac88f4b5fecb6194fea4a478446",
     "evidence_type": "design_overview"
+  },
+  {
+    "id": "research_roadmap",
+    "title": "光功率稳定、相敏检测与相位跟踪的控制通路",
+    "cases": [
+      "research_roadmap_layout"
+    ],
+    "png_sha256": "53ea596d09edf90ced427f5480e148fd7846cc45ef8bb5717835b9fe580dfa21",
+    "evidence_type": "control_path_design"
+  },
+  {
+    "id": "lab_feedback",
+    "title": "螺旋微腔与双光梳实验的信号通路",
+    "cases": [
+      "lab_feedback_layout"
+    ],
+    "png_sha256": "5a6061ea36c081fe14a43e625b82cde543f8c3c2798904a7ed48f3a8d142f6a4",
+    "evidence_type": "laboratory_setup"
   }
 ]

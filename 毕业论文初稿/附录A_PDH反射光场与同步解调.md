@@ -57,3 +57,5 @@ $$
 式（A-6）的前两项构成用于判定捕获条件的直流背景。将反射功率与 $\sin(\Omega t)$ 相乘并作周期平均时，仅最后一项有非零贡献，因 $\sin^2(\Omega t)$ 的周期平均值为 $1/2$，所得基带分量为 $P_0 J_0(\beta)J_1(\beta)\thinspace\mathrm{Im}\thinspace Q(\omega)$。按式（1.6）归一化即得 $\epsilon_{\mathrm{opt}}$。在这一近似下， $J_0(\beta)J_1(\beta)$ 在 $\beta\approx1.08$ 附近取极大值<sup>[16]</sup>。
 
 若两侧边带均满足 $F(\omega\pm\Omega)\approx-1$，式（A-5）给出 $\mathrm{Im}\thinspace Q(\omega)\approx-2\thinspace\mathrm{Im}\thinspace F(\omega)$。代入式（1.7）的近共振展开，得到式（1.8）的鉴频斜率。解调参考存在相位偏差时，余弦分量也会进入基带，因而需要在实际解调相位下标定斜率。
+
+对第 5.4.4 节的透射端，只需将式（A-5）中的三个反射系数分别换为对应频率处的复振幅透射系数。载波与两侧边带的拍频关系仍成立，式（1.7）所用的对称腔反射系数展开则仅适用于原模型。实际解调相位应根据透射端扫频结果选取。

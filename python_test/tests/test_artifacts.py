@@ -307,8 +307,8 @@ class SimulationEvidence(unittest.TestCase):
     def test_figures_have_sources_and_export_formats(self):
         catalog=json.loads((ROOT/"figures/catalog.json").read_text())
         extra = json.loads((ROOT/"figures/verification_catalog.json").read_text())
-        self.assertEqual((len(catalog), len(extra)), (22, 13))
-        self.assertEqual(len({e["id"] for e in catalog + extra}), 35)
+        self.assertEqual((len(catalog), len(extra)), (24, 12))
+        self.assertEqual(len({e["id"] for e in catalog + extra}), 36)
         for entry in catalog + extra:
             for ext in ("png","svg","pdf"):
                 self.assertGreater((ROOT/"figures"/(entry["id"]+"."+ext)).stat().st_size,1000)
@@ -322,8 +322,8 @@ class SimulationEvidence(unittest.TestCase):
             text=(thesis/filename).read_text()
             for target in re.findall(r"!\[[^\]]*\]\(([^)]+)\)",text):
                 self.assertTrue((thesis/target).is_file(),target)
-        parts=["摘要.md","目录.md","第一章_绪论.md","第二章_硬件架构与数字控制实现.md","第三章_上位机软件设计.md","第四章_Agent辅助设计系统.md","第五章_实验设计与验证.md","第六章_总结与展望.md","参考文献.md",
-               "附录A_PDH反射光场与同步解调.md","附录B_板级与光学性能测量方案.md"]
+        parts=["摘要.md","目录.md","主要符号对照表.md","第一章_绪论.md","第二章_硬件架构与数字控制实现.md","第三章_上位机软件设计.md","第四章_Agent辅助设计系统.md","第五章_实验设计与验证.md","第六章_总结与展望.md","参考文献.md",
+               "附录A_PDH反射光场与同步解调.md","附录B_板级与光学性能测量方案.md","致谢.md"]
         expected="# 基于 FPGA 的智能微纳光学控制系统\n\n"+"\n\n".join((thesis/f).read_text().strip() for f in parts)+"\n"
         self.assertEqual((thesis/"全文.md").read_text(),expected)
         contents=(thesis/"目录.md").read_text()
@@ -432,8 +432,8 @@ class SimulationEvidence(unittest.TestCase):
         report=audit_manuscript()
         self.assertTrue(report["passed"],report["errors"])
         self.assertEqual(report["keyword_counts"], {"关键词": 5, "KEY WORDS": 5})
-        self.assertEqual(report["figure_count"],22)
-        self.assertEqual(report["numbered_tables"],17)
+        self.assertEqual(report["figure_count"],26)
+        self.assertEqual(report["numbered_tables"],18)
         design = next((ROOT.parent/"毕业论文初稿").glob("第四章_*.md")).read_text()
         methods = design.partition("### 4.2.1 ")[2].partition("### 4.2.3 ")[0]
         self.assertIn("### 4.2.2 ", methods)
@@ -443,14 +443,14 @@ class SimulationEvidence(unittest.TestCase):
         self.assertNotRegex(plan, r"(?m)^\s*\|")
         self.assertIn("\n表 5.1 两类光学通路在不同搭建方式下的离线配置结果\n", chapter)
         calibration = chapter.partition("### 5.5.2 ")[2].partition("## 5.6 ")[0]
-        self.assertIn("图 5.8", calibration)
+        self.assertIn("图 5.10", calibration)
         self.assertNotRegex(calibration, r"(?m)^\s*\|")
         tooling = chapter.partition("### 5.6.1 ")[2].partition("### 5.6.2 ")[0]
         self.assertIn("只读 MCP 服务", tooling)
         self.assertNotRegex(tooling, r"(?m)^\s*\|")
-        self.assertEqual(report["chapter5_evidence_chains"],10)
+        self.assertEqual(report["chapter5_evidence_chains"],13)
         intro = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("1.")]
-        self.assertEqual(intro, ["system_architecture"])
+        self.assertEqual(intro, ["system_architecture", "research_roadmap"])
         hardware = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("2.")]
         self.assertEqual(hardware[:4], ["module_reuse", "module_interface", "generator_chain", "cordic_precision"])
         frontend = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("3.")]
@@ -459,20 +459,14 @@ class SimulationEvidence(unittest.TestCase):
         self.assertEqual(agent, ["agent_reuse", "agent_gateway"])
         self.assertEqual(report["appendices"],2)
         self.assertEqual(report["numbered_equations"],69)
-        self.assertEqual({record["question"] for record in report["research_traceability"].values()}, {"1.3"})
-        self.assertEqual({record["contribution"] for record in report["research_traceability"].values()}, {"1.5"})
-        roadmap = json.loads((ROOT/"reports/research_roadmap_layout.json").read_text())["nodes"]
-        for label, title, design, validation, conclusion in (
-            ("RQ1", "统一接口的硬件模块", 2, ["5.3","5.4","5.5","5.2.1"], ["6.1.1","6.2"]),
-            ("RQ2", "可视化组合与封装复用", 3, ["5.2.2"], ["6.1.2","6.2"]),
-            ("RQ3", "智能体辅助复杂系统设计", 4, ["5.6"], ["6.1.3"]),
-        ):
-            with self.subTest(question=label):
-                self.assertEqual(roadmap[label.lower()]["text"].split(), [label, title])
-                record = report["research_traceability"][label]
-                self.assertEqual(record["design"], design)
-                self.assertEqual(record["validation"], validation)
-                self.assertEqual(record["conclusion"], conclusion)
+        evidence = report["research_traceability"]
+        self.assertEqual({record["conclusion"] for record in evidence.values()}, {"6.1"})
+        self.assertEqual(evidence["L1"]["validation"], ["5.4.4"])
+        self.assertEqual(evidence["L2"]["validation"], ["5.5.3"])
+        self.assertEqual(evidence["A4"]["validation"], ["5.7.3"])
+        self.assertTrue(all(row["design"] and row["validation"] for row in evidence.values()))
+        self.assertEqual([f["number"] for f in report["figures"] if f["path"].startswith("实验图/")],
+                         ["5.8", "5.9"])
 
     def test_table_without_caption_is_reported_even_at_chapter_end(self):
         body = ["| 名称 | 值 |", "| :--- | ---: |", "| 输入 | 1 |"]
@@ -518,7 +512,7 @@ class SimulationEvidence(unittest.TestCase):
             self.assertEqual(not errors, valid)
 
     def test_new_diagrams_are_layout_checked_and_traceable(self):
-        for name in ("system_architecture", "research_roadmap", "optical_workflow_reuse",
+        for name in ("system_architecture", "research_roadmap", "lab_feedback", "optical_workflow_reuse",
                      "module_reuse", "module_interface", "frontend_composite", "agent_reuse"):
             with self.subTest(diagram=name):
                 report=json.loads((ROOT/"reports"/(name+"_layout.json")).read_text())
