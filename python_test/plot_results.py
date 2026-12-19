@@ -879,7 +879,7 @@ def frontend_composite():
 def frontend_figures():
     """Register native Qt exports without requiring Qt to rebuild the plots."""
     commit = json.loads((ROOT/"agent_offline_eval/tasks.json").read_text())["source_commit"]
-    for name, title in (("frontend_pdh", "可视化前端的 PDH 局部通路与 PID 参数面板"),
+    for name, title in (("frontend_demod", "可视化前端中从输入通道 A 到输出通道 A 的解调反馈支路"),
                         ("frontend_pid", "PID 参数面板的幅频响应预览与交点调节")):
         png = ROOT/"figures"/(name+".png")
         if not all(png.with_suffix(ext).is_file() for ext in (".png", ".svg", ".pdf")):
@@ -917,7 +917,7 @@ def make_all(selected=None):
     for entry in manuscript:
         name=entry["id"]
         if entry.get("evidence_type") == "offline_qt_preview":
-            basis = "离线界面示例，见[生成脚本](../render_frontend.py)与[画布定义](../agent_offline_eval/tasks.json)。"
+            basis = "离线界面示例，见[生成脚本](../render_frontend.py)与[单路解调反馈接线](../reports/frontend_demod_wiring.json)。"
         else:
             sources = []
             for case in entry["cases"]:

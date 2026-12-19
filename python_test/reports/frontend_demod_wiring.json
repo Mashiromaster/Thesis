@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "mode": "Free Mode",
+  "nodes": [
+    {
+      "name": "TRIG",
+      "component_name": "三角函数运算器",
+      "index": 0,
+      "pos": {
+        "x": 119.0,
+        "y": 179.0
+      }
+    },
+    {
+      "name": "ACCM",
+      "component_name": "累加器",
+      "index": 0,
+      "pos": {
+        "x": -136.0,
+        "y": 149.0
+      }
+    },
+    {
+      "name": "LOW",
+      "component_name": "布尔值：否",
+      "index": 0,
+      "pos": {
+        "x": -80.0,
+        "y": -201.0
+      }
+    },
+    {
+      "name": "SCLR",
+      "component_name": "线性缩放器",
+      "index": 0,
+      "pos": {
+        "x": 339.0,
+        "y": -72.0
+      }
+    },
+    {
+      "name": "PIDC",
+      "component_name": "PID控制器",
+      "index": 0,
+      "pos": {
+        "x": 113.0,
+        "y": -72.0
+      }
+    },
+    {
+      "name": "FIRF",
+      "component_name": "FIR滤波器",
+      "index": 0,
+      "pos": {
+        "x": -113.0,
+        "y": -54.0
+      }
+    },
+    {
+      "name": "MIXR",
+      "component_name": "混频器",
+      "index": 0,
+      "pos": {
+        "x": -339.0,
+        "y": -54.0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "src": {
+        "kind": "node",
+        "node_name": "LOW",
+        "component_name": "布尔值：否",
+        "module_index": 0,
+        "node_key": "布尔值：否@0",
+        "port_type": "out",
+        "index": 0
+      },
+      "dst": {
+        "kind": "node",
+        "node_name": "PIDC",
+        "component_name": "PID控制器",
+        "module_index": 0,
+        "node_key": "PID控制器@0",
+        "port_type": "in",
+        "index": 0
+      }
+    },
+    {
+      "src": {
+        "kind": "node",
+        "node_name": "SCLR",
+        "component_name": "线性缩放器",
+        "module_index": 0,
+        "node_key": "线性缩放器@0",
+        "port_type": "out",
+        "index": 0
+      },
+      "dst": {
+        "kind": "border",
+        "port_type": "in",
+        "index": 0,
+        "name": "Border_in_0"
+      }
+    },
+    {
+      "src": {
+        "kind": "node",
+        "node_name": "PIDC",
+        "component_name": "PID控制器",
+        "module_index": 0,
+        "node_key": "PID控制器@0",
+        "port_type": "out",
+        "index": 0
+      },
+      "dst": {
+        "kind": "node",
+        "node_name": "SCLR",
+        "component_name": "线性缩放器",
+        "module_index": 0,
+        "node_key": "线性缩放器@0",
+        "port_type": "in",
+        "index": 0
+      }
+    },
+    {
+      "src": {
+        "kind": "node",
+        "node_name": "FIRF",
+        "component_name": "FIR滤波器",
+        "module_index": 0,
+        "node_key": "FIR滤波器@0",
+        "port_type": "out",
+        "index": 0
+      },
+      "dst": {
+        "kind": "node",
+        "node_name": "PIDC",
+        "component_name": "PID控制器",
+        "module_index": 0,
+        "node_key": "PID控制器@0",
+        "port_type": "in",
+        "index": 1
+      }
+    },
+    {
+      "src": {
+        "kind": "node",
+        "node_name": "MIXR",
+        "component_name": "混频器",
+        "module_index": 0,
+        "node_key": "混频器@0",
+        "port_type": "out",
+        "index": 0
+      },
+      "dst": {
+        "kind": "node",
+        "node_name": "FIRF",
+        "component_name": "FIR滤波器",
+        "module_index": 0,
+        "node_key": "FIR滤波器@0",
+        "port_type": "in",
+        "index": 0
+      }
+    },
+    {
+      "src": {
+        "kind": "node",
+        "node_name": "TRIG",
+        "component_name": "三角函数运算器",
+        "module_index": 0,
+        "node_key": "三角函数运算器@0",
+        "port_type": "out",
+        "index": 0
+      },
+      "dst": {
+        "kind": "node",
+        "node_name": "MIXR",
+        "component_name": "混频器",
+        "module_index": 0,
+        "node_key": "混频器@0",
+        "port_type": "in",
+        "index": 1
+      }
+    },
+    {
+      "src": {
+        "kind": "node",
+        "node_name": "ACCM",
+        "component_name": "累加器",
+        "module_index": 0,
+        "node_key": "累加器@0",
+        "port_type": "out",
+        "index": 1
+      },
+      "dst": {
+        "kind": "node",
+        "node_name": "TRIG",
+        "component_name": "三角函数运算器",
+        "module_index": 0,
+        "node_key": "三角函数运算器@0",
+        "port_type": "in",
+        "index": 0
+      }
+    },
+    {
+      "src": {
+        "kind": "border",
+        "port_type": "out",
+        "index": 0,
+        "name": "Border_out_0"
+      },
+      "dst": {
+        "kind": "node",
+        "node_name": "MIXR",
+        "component_name": "混频器",
+        "module_index": 0,
+        "node_key": "混频器@0",
+        "port_type": "in",
+        "index": 0
+      }
+    }
+  ]
+}

@@ -181,6 +181,26 @@ class SimulationEvidence(unittest.TestCase):
         self.assertFalse(kinds)
         self.assertFalse(inventory)
 
+    def test_frontend_demodulation_wiring_from_input_a_to_output_a(self):
+        config = json.loads((ROOT/"reports/frontend_demod_wiring.json").read_text())
+        self.assertEqual(config["mode"], "Free Mode")
+        self.assertCountEqual([n["name"] for n in config["nodes"]],
+                              ["MIXR", "FIRF", "PIDC", "SCLR", "ACCM", "TRIG", "LOW"])
+
+        def port(ref):
+            return (ref["name"] if ref["kind"] == "border" else ref["node_name"], ref["index"])
+
+        self.assertCountEqual([(port(e["src"]), port(e["dst"])) for e in config["edges"]], [
+            (("Border_out_0", 0), ("MIXR", 0)),
+            (("ACCM", 1), ("TRIG", 0)),
+            (("TRIG", 0), ("MIXR", 1)),
+            (("MIXR", 0), ("FIRF", 0)),
+            (("FIRF", 0), ("PIDC", 1)),
+            (("LOW", 0), ("PIDC", 0)),
+            (("PIDC", 0), ("SCLR", 0)),
+            (("SCLR", 0), ("Border_in_0", 0)),
+        ])
+
     def test_frontend_composite_bindings_match_table_and_routes(self):
         # Check the saved logical branch and its reallocated hardware separately.
         replay = json.loads((ROOT/"reports/frontend_reuse.json").read_text())
@@ -483,7 +503,7 @@ class SimulationEvidence(unittest.TestCase):
         hardware = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("2.")]
         self.assertEqual(hardware[:4], ["module_reuse", "module_interface", "generator_chain", "cordic_precision"])
         frontend = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("3.")]
-        self.assertEqual(frontend, ["frontend_pdh", "frontend_composite", "frontend_pid"])
+        self.assertEqual(frontend, ["frontend_demod", "frontend_composite", "frontend_pid"])
         agent = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("4.")]
         self.assertEqual(agent, ["agent_reuse", "agent_gateway"])
         self.assertEqual(report["appendices"],2)

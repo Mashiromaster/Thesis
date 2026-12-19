@@ -62,7 +62,7 @@
     },
     {
       "number": "3.1",
-      "path": "../python_test/figures/frontend_pdh.png",
+      "path": "../python_test/figures/frontend_demod.png",
       "file": "第三章_上位机软件设计.md"
     },
     {
@@ -143,7 +143,7 @@
   ],
   "figure_count": 26,
   "numbered_tables": 18,
-  "visual_references": 155,
+  "visual_references": 158,
   "research_traceability": {
     "F1": {
       "design": [

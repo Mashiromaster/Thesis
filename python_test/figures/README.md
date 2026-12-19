@@ -130,13 +130,13 @@
 
 对应依据：[pdh_closed_loop](../reports/pdh_closed_loop.json)
 
-## 可视化前端的 PDH 局部通路与 PID 参数面板
+## 可视化前端中从输入通道 A 到输出通道 A 的解调反馈支路
 
-![可视化前端的 PDH 局部通路与 PID 参数面板](frontend_pdh.png)
+![可视化前端中从输入通道 A 到输出通道 A 的解调反馈支路](frontend_demod.png)
 
-[PNG](frontend_pdh.png) · [SVG](frontend_pdh.svg) · [PDF](frontend_pdh.pdf)
+[PNG](frontend_demod.png) · [SVG](frontend_demod.svg) · [PDF](frontend_demod.pdf)
 
-离线界面示例，见[生成脚本](../render_frontend.py)与[画布定义](../agent_offline_eval/tasks.json)。
+离线界面示例，见[生成脚本](../render_frontend.py)与[单路解调反馈接线](../reports/frontend_demod_wiring.json)。
 
 ## PID 参数面板的幅频响应预览与交点调节
 
@@ -144,7 +144,7 @@
 
 [PNG](frontend_pid.png) · [SVG](frontend_pid.svg) · [PDF](frontend_pid.pdf)
 
-离线界面示例，见[生成脚本](../render_frontend.py)与[画布定义](../agent_offline_eval/tasks.json)。
+离线界面示例，见[生成脚本](../render_frontend.py)与[单路解调反馈接线](../reports/frontend_demod_wiring.json)。
 
 ## 相位反馈与双路控制中的模块复用
 

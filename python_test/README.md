@@ -263,7 +263,9 @@ python3 -B -m unittest -v tests.test_harness_runtime_integration tests.test_harn
 
 ## 前端图件与读写验证
 
-[图 3.1](figures/frontend_pdh.png)从 `pdh_internal` 任务的目标图中取出两个 FIR、PDH 状态机和 PID 控制器的三个连接。实际 Qt 画布运行在离线模式，脚本通过工具网关预置直接增益码与对应物理量。[图 3.3](figures/frontend_pid.png)显示由同一组参数计算的 PID 幅频响应。为使图件可重复，脚本固定原生线条色板的选色，并在导出时下移纵轴单位，避开最高刻度。PDF、SVG 内嵌高清界面截图。
+[图 3.1](figures/frontend_demod.png)展示 Qt 前端中的单路解调反馈。板卡输入 A 和片内正弦参考分别接入混频器的 A、B 两端。混频结果依次经过 FIR、PID 和线性缩放器后送至板卡输出 A。布尔常量“否”使 PID 的复位请求保持低电平。脚本使用真实的端口检查和路由编码，在模拟总线上核对 7 条数据连线和 1 条控制连线。可在离线前端加载[接线示例](reports/frontend_demod_wiring.json)，其中只保存节点位置和端口连接，不含设备参数。
+
+[图 3.3](figures/frontend_pid.png)展示由图 3.1 右侧 PID 参数计算的幅频响应。出图时隐藏左侧导航栏，固定原生连线配色，放大端口小字，调整板卡 A 通道连线的折点以避开文字，并将响应曲线的纵轴单位下移以避开最高刻度。PDF、SVG 内嵌高清界面截图。
 
 [图 3.2](figures/frontend_composite.png)是依据[离线画布记录](reports/frontend_reuse.json)绘制的示意图。`frontend_reuse.py` 在实际 Qt 工作台上定义解调反馈支路，记录两次调用、第三次调用的资源检查、调参及整图重载。模拟回调截取路由和参数请求，再将首次调参请求交给使用内存总线的 PID 驱动。记录中的连线按“源、目的”排列。两次创建与文件重载的实例分配顺序可能不同，核对时按各支路的参考信号、输出通道及参数逐项比较。此例未配置完整滤波器系数或实际执行器，未测量控制输出，也未计入既有软件测试总数。
 
@@ -271,7 +273,7 @@ python3 -B -m unittest -v tests.test_harness_runtime_integration tests.test_harn
 
 ```sh
 dc=/path/to/DClocking
-"$dc/.venv/bin/python" -B python_test/render_frontend.py "$dc" --output python_test/figures
+"$dc/.venv/bin/python" -B python_test/render_frontend.py "$dc" --output python_test/figures --wiring python_test/reports/frontend_demod_wiring.json
 python3 -B python_test/plot_results.py --only frontend_figures
 "$dc/.venv/bin/python" -B python_test/frontend_reuse.py "$dc" --output python_test/reports/frontend_reuse.json
 python3 -B python_test/plot_results.py --only frontend_composite

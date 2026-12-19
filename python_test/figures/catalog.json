@@ -163,10 +163,10 @@
     "evidence_root": "experiments/pdh_closed_loop"
   },
   {
-    "id": "frontend_pdh",
-    "title": "可视化前端的 PDH 局部通路与 PID 参数面板",
+    "id": "frontend_demod",
+    "title": "可视化前端中从输入通道 A 到输出通道 A 的解调反馈支路",
     "cases": [],
-    "png_sha256": "86462382a42543ad048839e10e7736232b5fbf931e201c3cc974d3b1c01a5d56",
+    "png_sha256": "51ecc49de5ece4f92ea1ebea902a9c1eef35e8d3a9156653d0463af6786ce7b4",
     "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
     "evidence_type": "offline_qt_preview",
     "source": "render_frontend.py"

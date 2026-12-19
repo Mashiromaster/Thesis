@@ -3,8 +3,8 @@
 Run with the DClocking Python environment:
     python -B python_test/render_frontend.py /path/to/DClocking --output /tmp/qt-figures
 
-The offline gateway stages a four-node subset of pdh_internal with illustrative
-PID settings. No model, serial connection, or optical data is involved.
+The main window connects input A to output A via the demodulation and
+feedback branch in Fig. 3.2(a). The router uses a memory bus, never a device.
 SVG and PDF contain the same high-resolution screen capture as the PNG.
 """
 import argparse
@@ -12,14 +12,17 @@ import hashlib
 import json
 import math
 import os
-from unittest.mock import patch
+from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import Mock, patch
 
 from agent_offline_eval.host import QtHost, export_pinned
 
 HERE = Path(__file__).resolve().parent
-POSITIONS = {"FIRF": (-120, 117), "FIR2": (-120, -124), "PIDC": (120, 99), "PDHS": (120, -102)}
+# Source and destination numbers in the two 64-port matrices (Chapter 2).
+DATA_ROUTES = [(56, 12), (37, 4), (2, 13), (16, 11), (15, 10), (14, 5), (5, 56)]
+CONTROL_ROUTES = [(62, 1)]
 
 
 def save(widget, path):
@@ -54,29 +57,88 @@ def save(widget, path):
     print(path.name, image.size(), hashlib.sha256(path.with_suffix(".png").read_bytes()).hexdigest())
 
 
-def configure(canvas, goal):
+@contextmanager
+def check_routes(window):
+    """Verify the router writes for both interactive wiring and file reload."""
+    from module_signal_router import ModuleSignalRouter
+
+    # Start with enabled destinations and no active sources. Let the production
+    # router encode and upload into a mock bus, including both output-hold phases.
+    bus = Mock()
+    bus.read.return_value = bytes.fromhex("40404040")
+    router = ModuleSignalRouter(bus)
+    with patch.object(window, "_ensure_router", return_value=router):
+        yield
+
+    # Check the actual written words, including both board ports. A source and
+    # a destination with the same number are distinct endpoints.
+    words = [0x40404040] * 32
+    for call in bus.write.call_args_list:
+        _, address, data, _ = call.args
+        words[address] = data
+    encoded = b"".join(word.to_bytes(4, "little") for word in words)
+    expected = {dst: src for src, dst in DATA_ROUTES}
+    expected.update({64+dst: src for src, dst in CONTROL_ROUTES})
+    if encoded != bytes(0x40 | expected.get(i, 0) for i in range(128)):
+        raise RuntimeError("Unexpected route bytes for the input A to output A example")
+
+
+def wire_branch(window):
+    """Use the editor's actual node factories, port checks and connection events."""
+    from PySide6.QtCore import QPointF
+    from qt_module import SINGenerator
+
+    view, scene = window.view, window.scene
+    view.centerOn(0, 0)
+    view.update_border_ports()
+
+    def add(kind, x, y):
+        node = view.module_factory[kind](kind, view._alloc_index(kind), QPointF(x, y))
+        view._apply_mode_to_node(node)
+        scene.addItem(node)
+        return node
+
+    def connect(src, dst, color):
+        # Choose reproducible colours from the UI palette instead of using object IDs.
+        src.line_color = src.COLOR_POOL[color]
+        if not scene.create_connection(src, dst):
+            raise RuntimeError("Demodulation branch connection rejected")
+        return True
+
+    mixer = add("混频器", -339, -54)
+    fir = add("FIR滤波器", -113, -54)
+    pid = add("PID控制器", 113, -72)
+    scaler = add("线性缩放器", 339, -72)
+    low = add("布尔值：否", -80, -201)
+    with check_routes(window):
+        connect(scene.left_ports[0], mixer.in_ports[0], 1)
+        acc, trig = SINGenerator.create_sub_modules(
+            scene, QPointF(-136, 149), view._alloc_index, lambda a, b: connect(a, b, 15))
+        for port in (acc.out_ports[0], trig.out_ports[1]):
+            port.line_color = port.COLOR_POOL[18]
+        trig.setPos(119, 179)
+        connect(trig.out_ports[0], mixer.in_ports[1], 3)
+        connect(mixer.out_ports[0], fir.in_ports[0], 1)
+        connect(fir.out_ports[0], pid.in_ports[1], 8)
+        connect(pid.out_ports[0], scaler.in_ports[0], 5)
+        connect(scaler.out_ports[0], scene.right_ports[0], 2)
+        connect(low.out_ports[0], pid.in_ports[0], 4)
+
+    return pid
+
+
+def configure(canvas):
     def stage(*action):
         result = canvas.call(list(action))
         if result["status"] != "local_staged" or result["state"]["serial_open"]:
             raise RuntimeError(f"Unexpected status in offline example: {result['detail']}")
 
     window = canvas.window
-    for name, kind in goal["add_nodes"].items():
-        if name in POSITIONS:
-            stage("create", kind)
-    nodes = {item.name: item for item in window.scene.items() if isinstance(item, canvas.host.node)}
-    for name, node in nodes.items():
-        node.setPos(*POSITIONS[name])
-        # The stock UI allocates colours using transient object addresses.
-        # Use fixed entries of the same palette solely for reproducible printing.
-        start = {"FIRF": 5, "FIR2": 1, "PIDC": 3, "PDHS": 15}[name]
-        for port in node.out_ports:
-            port.line_color = port.COLOR_POOL[start + port.index]
-    edges = [e for e in goal["add_edges"] if e[0] in nodes and e[2] in nodes]
-    for edge in edges:
-        stage("connect", *edge)
-    if len(edges) != 3 or sorted(edges) != canvas.snapshot()["edges"]:
-        raise RuntimeError("Unexpected PDH connections")
+    window.workspace_splitter.setSizes([1162, 420])
+    pid = wire_branch(window)
+    state = canvas.snapshot()
+    if len(state["edges"]) != 8 or state["serial_open"]:
+        raise RuntimeError("Unexpected offline canvas")
 
     # Staging a raw parameter offline does not query the device for derived
     # values. Specify both views using the documented fixed-point conversion.
@@ -94,26 +156,42 @@ def configure(canvas, goal):
     for name, value in params.items():
         stage("set", "PIDC", name, value)
     window.mode_combo.setCurrentText("Free Mode")
-    pid = nodes["PIDC"]
     pid.setSelected(True)
     window._open_param_panel(pid)
     window.set_log_expanded(False)
-    window.workspace_splitter.setSizes([775, 420])
-    window.view.scale_factor = 1.12
-    window.view.scale(1.12, 1.12)
-    window.view.centerOn(0, 0)
-    window.view.update_border_ports()
+
+
+def print_layout(window):
+    """Bend the two board leads around the channel labels for the printed figure."""
+    from PySide6.QtGui import QPainterPath
+
+    view, scene = window.view, window.scene
+    view.centerOn(0, 0)
+    view.update_border_ports()
+    for port in scene.left_ports + scene.right_ports:
+        port.moveBy(9 if port.port_type == "out" else -9, 0)
+    for sign, terminal in ((1, scene.left_ports[0]), (-1, scene.right_ports[0])):
+        edge, = terminal.connections
+        end = edge.end_port if sign == 1 else edge.start_port
+        a, b = terminal.scenePos(), end.scenePos()
+        turn = b.x() - sign * 52
+        line = QPainterPath(a)
+        line.lineTo(a.x(), a.y() + 23)
+        line.lineTo(turn, a.y() + 23)
+        line.lineTo(turn, b.y())
+        line.lineTo(b)
+        edge.setPath(line if sign == 1 else line.toReversed())
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("dclocking", type=Path)
     cli.add_argument("--output", type=Path, required=True)
+    cli.add_argument("--wiring", type=Path, help="Save the offline wiring diagram without device parameters")
     args = cli.parse_args()
     args.output = args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=True)
     tasks = json.loads((HERE / "agent_offline_eval/tasks.json").read_text(encoding="utf-8"))
-    goal = next(t["goal"] for t in tasks["tasks"] if t["id"] == "pdh_internal")
     with TemporaryDirectory() as storage:
         root = Path(storage)
         for key in ("HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME",
@@ -130,14 +208,33 @@ def main():
 
         with host.canvas(root / "settings", "frontend-example") as canvas:
             window = canvas.window
-            window.resize(1260, 799)
+            window.left_rail.hide()  # The application navigation is outside the figure.
+            window.resize(1582, 810)
             window.show()
             layout()
-            configure(canvas, goal)
+            configure(canvas)
             layout()
             window.setFocus()
             layout()
-            save(window, args.output / "frontend_pdh")
+            if args.wiring:
+                edges = canvas.snapshot()["edges"]
+                config = window._build_config_dict()
+                config.pop("saved_at")
+                # This is a wiring example, not an actuator or filter preset.
+                for node in config["nodes"]:
+                    del node["direct_params"], node["special_methods"]
+                args.wiring.parent.mkdir(parents=True, exist_ok=True)
+                args.wiring.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print_layout(window)
+            import qt_module
+
+            # Increase the small port labels by one point on paper.
+            class NodeFont(qt_module.QFont):
+                def setPointSize(self, size):
+                    super().setPointSize(9 if size == 8 else size)
+
+            with patch.object(qt_module, "QFont", NodeFont):
+                save(window, args.output / "frontend_demod")
 
             inspector = window.findChild(PIDParamCanvas)
             response = inspector.open_expanded_window()
@@ -160,6 +257,16 @@ def main():
                 raise RuntimeError("PI handle was not rendered")
         if host.violations:
             raise RuntimeError("Unexpected serial access attempt")
+        if args.wiring:
+            from PySide6.QtWidgets import QFileDialog
+
+            with host.canvas(root / "reload", "frontend-reload") as replay:
+                with (patch.object(QFileDialog, "getOpenFileName", return_value=(str(args.wiring), "")),
+                      check_routes(replay.window)):
+                    replay.window.load_configuration()
+                state = replay.snapshot()
+                if state["edges"] != edges or state["serial_open"] or host.violations:
+                    raise RuntimeError("Unexpected wiring or serial access on reload")
 
 
 if __name__ == "__main__":
