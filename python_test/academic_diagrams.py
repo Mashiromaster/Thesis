@@ -413,56 +413,47 @@ def agent_figure(observed):
 
 
 def pdh_figure():
-    d = Diagram(122)
+    d = Diagram(98)
     for key, x, text, color in (("accm", 3, "ACCM\n调制相位", PURPLE),
                                ("cordic", 25, "CORDIC\n正弦参考", PURPLE),
                                ("eom", 47, "OUTPUT_C\nEOM 驱动", PURPLE)):
-        d.box(key, x, 103, 19, 13, text, border=color, size=8.0)
+        d.box(key, x, 79, 19, 13, text, border=color, size=8.0)
     chain = [("input", "INPUT_C\n探测器采样", BLUE), ("mixer", "MIXER\n同步解调", BLUE),
              ("fir", "FIR\n误差低通", BLUE), ("pid", "PID\n反馈校正", BLUE),
              ("linear", "LTRN\n线性叠加", ORANGE),
              ("scaler", "SCALER\n增益／偏置\n输出限幅", ORANGE),
              ("output", "OUTPUT_B\n执行器驱动", ORANGE)]
     for index, (key, text, color) in enumerate(chain):
-        d.box(key, 3+22*index, 72, 19, 15, text, border=color, size=8.0)
+        d.box(key, 3+22*index, 48, 19, 15, text, border=color, size=8.0)
     d.edge(("accm", "right"), ("cordic", "left"), color=PURPLE)
     d.edge(("cordic", "right"), ("eom", "left"), color=PURPLE)
     d.edge(("cordic", "bottom"), ("mixer", "top"), color=PURPLE,
-           label="调制参考", label_at=(45, 95))
+           label="调制参考", label_at=(45, 71))
     for a, b in zip(chain, chain[1:]):
         d.edge((a[0], "right"), (b[0], "left"), color=b[2])
-    d.box("power_fir", 25, 44, 19, 14, "FIR2\n功率低通", border=GREEN, size=8.0)
-    d.box("fsm", 58, 44, 23, 14, "PDH FSM\n捕获与交接", border=GREEN, size=8.0)
-    d.box("scan", 91, 32, 19, 14, "ACC2\n独立扫描相位", border=ORANGE, size=8.0)
-    d.edge(("input", "bottom"), ("power_fir", "left"), via=((12.5, 51),),
-           color=GREEN, label="功率判定支路", label_at=(25, 63))
+    d.box("power_fir", 25, 20, 19, 14, "FIR2\n功率低通", border=GREEN, size=8.0)
+    d.box("fsm", 58, 20, 23, 14, "PDH FSM\n捕获与交接", border=GREEN, size=8.0)
+    d.box("scan", 91, 8, 19, 14, "ACC2\n独立扫描相位", border=ORANGE, size=8.0)
+    d.edge(("input", "bottom"), ("power_fir", "left"), via=((12.5, 27),),
+           color=GREEN, label="功率判定支路", label_at=(25, 39))
     d.edge(("power_fir", "right"), ("fsm", "left"), color=GREEN,
-           label="功率输入", label_at=(51, 54))
+           label="功率输入", label_at=(51, 30))
     d.edge(("scan", "top"), ("linear", "bottom"), color=ORANGE,
-           label="扫描／保持值", label_at=(113, 62))
+           label="扫描／保持值", label_at=(113, 38))
     d.edge(("scan", "bottom", .24), ("fsm", "bottom", .33),
-           via=((95.56, 28), (65.59, 28)), color=ORANGE,
-           label="扫描输入", label_at=(80, 31))
+           via=((95.56, 4), (65.59, 4)), color=ORANGE,
+           label="扫描输入", label_at=(80, 7))
     d.edge(("fsm", "top", .8), ("pid", "bottom"),
-           via=((76.4, 65), (78.5, 65)), color=GREEN, dashed=True,
-           label="PID 复位", label_at=(67, 66))
+           via=((76.4, 41), (78.5, 41)), color=GREEN, dashed=True,
+           label="PID 复位", label_at=(67, 42))
     d.edge(("fsm", "right"), ("scan", "left"),
-           via=((86, 51), (86, 39)), color=GREEN, dashed=True,
-           label="扫描暂停", label_at=(86, 61))
+           via=((86, 27), (86, 15)), color=GREEN, dashed=True,
+           label="扫描暂停", label_at=(86, 37))
     # A compact line-style key, not a duplicate global figure title.
-    d.ax.plot([116, 124], [111, 111], color="#3F3F3F", linewidth=.9)
-    d.ax.plot([116, 124], [105, 105], color="#3F3F3F", linewidth=.9, linestyle=(0, (4, 2.5)))
-    d.text(127, 111, "数据路径", size=8.0, align="left")
-    d.text(127, 105, "控制路径", size=8.0, align="left")
-    d.text(80, 23, "(a) 数据与控制连接", size=8.5)
-    cards = [("manual", "手动启动：00→01\n功率阈值与连续计数"),
-             ("automatic", "自动启动：00→10\n扫描边界\n幅度与时间标定"),
-             ("handover", "进入锁定\nPID 使能／扫描暂停"),
-             ("exit", "失锁退出\n持续计数与命令条件")]
-    for index, (key, label) in enumerate(cards):
-        d.box(key, 3+40*index, 5, 35, 13, label,
-              fill=PALE_GREEN if index<2 else PALE_ORANGE, size=8.0)
-    d.text(80, 1.7, "(b) 状态交接条件", size=8.5)
+    d.ax.plot([116, 124], [87, 87], color="#3F3F3F", linewidth=.9)
+    d.ax.plot([116, 124], [81, 81], color="#3F3F3F", linewidth=.9, linestyle=(0, (4, 2.5)))
+    d.text(127, 87, "数据路径", size=8.0, align="left")
+    d.text(127, 81, "控制路径", size=8.0, align="left")
     report = d.check()
     report["data_route_count"] = sum(not edge["dashed"] for edge in d.edges)
     report["control_route_count"] = sum(edge["dashed"] for edge in d.edges)

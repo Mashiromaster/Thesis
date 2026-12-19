@@ -22,6 +22,14 @@ COLORS=["#17659A","#D36A2C","#368062","#9B477E"]
 CATALOG=[]
 WAVEFORM_LAYOUTS={}
 
+# Retain the individual diagnostic plots for reproducibility, separately
+# from the numbered figures. Partial rebuilds must preserve both sets.
+SUPPLEMENTARY = {
+    "research_roadmap", "router_switch", "linear_transform", "scaler_response",
+    "phase_unwrap", "parameter_atomic", "dds_control", "runtime_aba", "pdh_manual",
+    "pdh_auto", "pdh_restart_boundary", "scalo_calibration", "scalo_cancel_boundary",
+}
+
 
 def configure():
     preferred=["Arial Unicode MS","Noto Sans CJK SC","Microsoft YaHei","SimHei","DejaVu Sans"]
@@ -78,7 +86,7 @@ def spectrum(x,fs=250.0):
 
 def generators():
     d=load("generator_chain");t=times(d);q=slice(160,2100)
-    fig,axes=plt.subplots(3,1,figsize=(8,8))
+    fig,axes=plt.subplots(1,2,figsize=(9.6,2.9))
     for key,label in (("rtl_sine_out","正弦输出"),("rtl_cosine_out","余弦输出")):
         axes[0].plot(t[q],d[key][q],label=label)
     axes[0].legend(ncol=2,loc="upper right")
@@ -86,10 +94,6 @@ def generators():
     axes[1].plot(t[q],d["rtl_sawtooth_out"][q],label="扫描输出")
     style(axes[1],"(b) 扫描锯齿波")
     axes[1].legend(loc="upper right")
-    axes[2].plot(t[q],d["rtl_phase_out"][q],label="常规相位")
-    axes[2].plot(t[q],d["rtl_fast_phase_out"][q],alpha=.65,label="四倍频相位")
-    axes[2].legend(ncol=2,loc="upper right")
-    style(axes[2],"(c) 相位输出及暂停控制",ylabel="有符号相位码")
     for ax in axes:
         ax.axvspan((1100-160)*.004,(1200-160)*.004,color="0.85",alpha=.8)
         ax.set_xlim(t[q.start],t[q.stop-1])
@@ -322,24 +326,17 @@ def scaler_unwrap():
 
 
 def pid():
-    fig,axes=plt.subplots(3,2,figsize=(10,9))
-    titles={"proportional":"比例响应","integral":"积分响应","derivative":"微分响应","leaky":"漏积分响应"}
-    for ax,kind in zip(axes.flat,titles):
-        d=load("pid_"+kind);q=slice(200,1750)
-        ax.plot(times(d)[q],d["error_in"][q],color="0.65",label="误差输入")
-        ax.plot(times(d)[q],d["rtl_feedback_out"][q],label="RTL 反馈输出")
-        style(ax,f"({chr(97+list(titles).index(kind))}) {titles[kind]}")
-        ax.legend(fontsize=8)
-    d=load("pid_saturation");q=slice(200,1750)
-    axes[2,0].plot(times(d)[q],d["vcd_integral"][q]/2**24,label="积分器状态")
-    axes[2,0].axhline(16000,color="0.5",linestyle=":")
-    axes[2,0].axhline(-16000,color="0.5",linestyle=":")
-    style(axes[2,0],"(e) 积分限幅与反向恢复",ylabel="积分项 / 输出等效码")
-    axes[2,1].plot(times(d)[q],d["error_in"][q],color="0.65",label="误差输入")
-    axes[2,1].plot(times(d)[q],d["rtl_feedback_out"][q],label="RTL 限幅输出")
-    style(axes[2,1],"(f) 总输出限幅")
-    axes[2,1].legend(fontsize=8)
-    save(fig,"pid_responses","PID 各通路、漏积分及抗积分饱和响应",["pid_"+x for x in (*titles,"saturation")])
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.0), sharey=True)
+    cases = ["pid_integral", "pid_leaky"]
+    for ax, case, caption in zip(axes, cases, ("(a) 普通积分器", "(b) 漏积分器")):
+        d = load(case)
+        q = slice(200, 1750)
+        ax.plot(times(d)[q], d["error_in"][q], color="0.65", label="误差输入")
+        ax.plot(times(d)[q], d["rtl_feedback_out"][q], label="反馈输出")
+        ax.tick_params(axis="y", labelleft=True)
+        style(ax, caption)
+        ax.legend()
+    save(fig, "pid_responses", "相同误差输入下普通积分器与漏积分器的响应", cases)
 
 
 def router():
@@ -413,21 +410,38 @@ def pdh():
     CATALOG[-1]["time_basis"]="original_simulation_sample_time_ns"
 
 
-def runtime_reconfiguration():
-    d=load("runtime_aba");r=json.loads((LATEST/"reports/runtime_aba.json").read_text())
+def draw_proportional(overview, detail, d, detail_caption):
+    """Use the same time windows for the paper and the pure-P diagnostic plot."""
+    r=json.loads((LATEST/"reports/runtime_aba.json").read_text())
     event=json.loads((LATEST/"reports/runtime_propagation.json").read_text())["events"][0]
     t=d["time_ns"]/1000;q=slice(300,1700)
+    overview.plot(t[q],d["rtl_fir"][q],label="持续运行的 FIR 分支",color=".7",linewidth=.8)
+    overview.plot(t[q],d["rtl_iir"][q],label="持续运行的 IIR 分支",color=COLORS[2],alpha=.5,linewidth=.8)
+    overview.plot(t[q],d["rtl_monitor"][q],label="路由后的 PID 输出",color=COLORS[0],linewidth=1)
+    first,last=[e["router_effective_cycle"] for e in r["events"]]
+    overview.axvspan(t[first],t[last],color=COLORS[1],alpha=.1)
+    overview.legend(ncol=3,fontsize=8,loc="lower left")
+    style(overview,"(a) FIR 与 IIR 的往返切换",xlabel="仿真采样时间 / μs")
+    overview.set_xlim(t[q.start],t[q.stop-1]);overview.set_ylim(-13000,13000)
+    z=slice(594,640)
+    detail.step(t[z],np.roll(d["rtl_fir"],2)[z],where="post",label="FIR 源",color=".6",alpha=.7)
+    detail.step(t[z],np.roll(d["rtl_iir"],2)[z],where="post",label="IIR 源",color=COLORS[2],alpha=.7)
+    detail.step(t[z],d["rtl_pid_input"][z],where="post",label="实际 PID 输入",color=COLORS[0])
+    for key,label,color in (("pid_input","PID 输入切换",COLORS[1]),("pid","PID 输出",COLORS[2]),("monitor","监测口",COLORS[3])):
+        cycle=event[key]["first_new_cycle"]
+        detail.axvline(t[cycle],linestyle=":",color=color,linewidth=.7,label=label)
+    detail.legend(ncol=1,fontsize=8,loc="lower left")
+    style(detail,detail_caption,xlabel="仿真采样时间 / μs")
+    detail.set_xlim(t[z.start], t[z.stop-1])
+
+
+def runtime_reconfiguration():
+    d=load("runtime_aba")
+    t=d["time_ns"]/1000
     fig, panels = plt.subplot_mosaic([[0, 0], [1, 2], [3, 4]], figsize=(9.8, 7.6),
                                     height_ratios=(1.1, .78, 1.12))
     axes = list(panels.values())
-    axes[0].plot(t[q],d["rtl_fir"][q],label="持续运行的 FIR 分支",color=".7",linewidth=.8)
-    axes[0].plot(t[q],d["rtl_iir"][q],label="持续运行的 IIR 分支",color=COLORS[2],alpha=.5,linewidth=.8)
-    axes[0].plot(t[q],d["rtl_monitor"][q],label="路由后的 PID 输出",color=COLORS[0],linewidth=1)
-    first,last=[e["router_effective_cycle"] for e in r["events"]]
-    axes[0].axvspan(t[first],t[last],color=COLORS[1],alpha=.1)
-    axes[0].legend(ncol=3,fontsize=8,loc="lower left")
-    style(axes[0],"(a) FIR 与 IIR 的往返切换",xlabel="仿真采样时间 / μs")
-    axes[0].set_xlim(t[q.start],t[q.stop-1]);axes[0].set_ylim(-13000,13000)
+    draw_proportional(axes[0], axes[3], d, "(d) PID 输入、输出与监测口的传播时序")
     z=slice(594,640)
     sel=np.array([(int(x)>>16)&63 for x in d["rtl_route_word"]])
     axes[1].step(t[z],sel[z],where="post",label="有效源编号")
@@ -438,15 +452,7 @@ def runtime_reconfiguration():
     axes[2].step(t[z],d["rtl_control_marker"][z],where="post",label="布尔路由标记",color=COLORS[2])
     axes[2].set_ylim(-.1,1.55);axes[2].set_yticks([0,1]);axes[2].legend(ncol=2,fontsize=8,loc="upper left")
     style(axes[2],"(c) 布尔通路的标记传播",xlabel="仿真采样时间 / μs",ylabel="逻辑电平")
-    axes[3].step(t[z],np.roll(d["rtl_fir"],2)[z],where="post",label="FIR 源",color=".6",alpha=.7)
-    axes[3].step(t[z],np.roll(d["rtl_iir"],2)[z],where="post",label="IIR 源",color=COLORS[2],alpha=.7)
-    axes[3].step(t[z],d["rtl_pid_input"][z],where="post",label="实际 PID 输入",color=COLORS[0])
-    for key,label,color in (("pid_input","PID 输入切换",COLORS[1]),("pid","PID 输出",COLORS[2]),("monitor","监测口",COLORS[3])):
-        cycle=event[key]["first_new_cycle"]
-        axes[3].axvline(t[cycle],linestyle=":",color=color,linewidth=.7,label=label)
-    axes[3].legend(ncol=1,fontsize=8,loc="lower left")
-    style(axes[3],"(d) PID 输入、输出与监测口的传播时序",xlabel="仿真采样时间 / μs")
-    for axis in axes[1:4]: axis.set_xlim(t[z.start],t[z.stop-1])
+    for axis in axes[1:3]: axis.set_xlim(t[z.start],t[z.stop-1])
     idx=np.arange(384,512);local=(idx-384)*4
     axes[4].step(local,d["rtl_monitor"][idx],where="post",label="切换前 A")
     axes[4].step(local,d["rtl_monitor"][idx+1024],where="post",linestyle="--",label="切回后 A（周期对齐）")
@@ -461,8 +467,7 @@ def runtime_pi_reconfiguration():
 
     traces = {name: load_trace(ARCHIVE / f"{name}.csv.gz") for name in CASES}
     report = json.loads(REPORT.read_text())
-    transitions, result = report["transitions"], report["return_to_a"]
-    lo, hi = result["cycles"]
+    transitions = report["transitions"]
     t = (np.arange(len(traces["retain"])) * CLOCK_NS + SAMPLE_OFFSET_NS) / 1000
     labels = {"retain": "积分保留组", "reset": "显式复位组", "always_a": "恒 A 组"}
     colors = {"retain": COLORS[0], "reset": COLORS[1], "always_a": ".42"}
@@ -470,30 +475,23 @@ def runtime_pi_reconfiguration():
     def values(name, field, window):
         return np.array([r[field] for r in traces[name][window]])
 
-    fig, axes = plt.subplots(2, 2, figsize=(9.2, 5.9))
-    axes = axes.ravel()
+    fig, axes = plt.subplots(2, 2, figsize=(10.4, 6.4))
+    draw_proportional(axes[0, 0], axes[0, 1], load("runtime_aba"), "(b) 首次切换时的信号传播")
+    integral, monitor = axes[1]
     view = slice(320, 1480)
-    axes[0].step(t[view], values("retain", "marker", view), where="post", color=COLORS[0])
-    axes[0].set_yticks([0, 1], ["A · FIR", "B · IIR"])
-    axes[0].set_ylim(-.23, 1.23)
-    style(axes[0], "(a) 路由切换与自动复位窗口", ylabel="PI 输入源")
-    for axis in axes[:2]:
-        for event in transitions:
-            reset = axis.axvspan(t[event["reset_assert_cycle"]], t[event["reset_release_cycle"]],
-                                 color=COLORS[1], alpha=.15)
-            switch = axis.axvline(t[event["pid_input_cycle"]], linestyle=":", color=".46", linewidth=.8)
-        if axis is axes[0]:
-            axis.legend([switch, reset], ["输入源切换", "自动复位窗口"], ncol=2)
-        axis.set_xlim(t[view.start], t[view.stop-1])
-
+    for event in transitions:
+        integral.axvspan(t[event["reset_assert_cycle"]], t[event["reset_release_cycle"]],
+                         color=COLORS[1], alpha=.15)
+        integral.axvline(t[event["pid_input_cycle"]], linestyle=":", color=".46", linewidth=.8)
+    integral.set_xlim(t[view.start], t[view.stop-1])
     for name in ("always_a", "retain", "reset"):
-        axes[1].step(t[view], values(name, "integral", view)/2**24, where="post",
+        integral.step(t[view], values(name, "integral", view)/2**24, where="post",
                      label=labels[name], color=colors[name],
                      linestyle="--" if name == "always_a" else "-",
                      linewidth=.8 if name == "always_a" else 1.4,
                      zorder=3 if name == "always_a" else 2)
-    axes[1].legend(ncol=3)
-    style(axes[1], "(b) 积分状态的演化", ylabel="积分状态 / 输出等效码")
+    integral.legend(ncol=3)
+    style(integral, "(c) 积分状态的演化", xlabel="仿真采样时间 / μs", ylabel="积分状态 / 输出等效码")
 
     event = transitions[0]
     c = event["commit_cycle"]
@@ -501,30 +499,23 @@ def runtime_pi_reconfiguration():
     window = slice(c-8, c+46)
     sample_cycles = np.arange(window.start, window.stop)
     after_commit = (sample_cycles-c)*CLOCK_NS
-    axes[2].axvspan((start-c)*CLOCK_NS, (end-c)*CLOCK_NS, color=COLORS[1], alpha=.15)
+    monitor.axvspan((start-c)*CLOCK_NS, (end-c)*CLOCK_NS, color=COLORS[1], alpha=.15)
     for name in ("retain", "reset"):
-        axes[2].step(after_commit, values(name, "monitor", window), where="post",
+        monitor.step(after_commit, values(name, "monitor", window), where="post",
                      label=labels[name], color=colors[name])
-    axes[2].axvline((start-c)*CLOCK_NS, linestyle=":", color=".46", linewidth=.8)
-    axes[2].axvline(0, linestyle=":", color=".46", linewidth=.8)
+    monitor.axvline((start-c)*CLOCK_NS, linestyle=":", color=".46", linewidth=.8)
+    monitor.axvline(0, linestyle=":", color=".46", linewidth=.8)
     resumes = event["monitor_first_nonzero_after_gate_cycle"]
-    axes[2].axvline((resumes-c)*CLOCK_NS, linestyle=":", color=COLORS[1], linewidth=.8)
-    axes[2].legend(ncol=2)
-    style(axes[2], "(c) 首次切换的监测输出", xlabel="相对首次提交的时间 / ns", ylabel="监测输出 / 码")
+    monitor.axvline((resumes-c)*CLOCK_NS, linestyle=":", color=COLORS[1], linewidth=.8)
+    monitor.legend(ncol=2)
+    style(monitor, "(d) 首次切换的监测输出", xlabel="相对首次提交的时间 / ns", ylabel="监测输出 / 码")
 
-    returned = slice(lo, hi)
-    delta = values("retain", "monitor", returned) - values("always_a", "monitor", returned)
-    axes[3].step(t[returned], delta, where="post", color=COLORS[0],
-                 label="积分保留组 − 恒 A 组")
-    axes[3].legend()
-    if delta.max()-delta.min() < 4:
-        axes[3].set_yticks(np.unique(delta))
-        axes[3].set_ylim(delta.min()-.45, delta.max()+.45)
-    axes[3].set_xlim(t[lo], t[hi-1])
-    style(axes[3], "(d) 切回 FIR 后的监测输出差", ylabel="输出差 / LSB")
-    save(fig, "runtime_pi", "带积分状态的运行时重配与自动复位对照", ["runtime_pi"])
-    CATALOG[-1].update({"source_commit": report["source_commit"],
-                        "evidence_root": "experiments/runtime_pi"})
+    save(fig, "runtime_pi", "滤波支路往返切换时的信号传播与积分状态",
+         ["runtime_aba", "runtime_propagation", "runtime_pi"])
+    assert CATALOG[-1]["source_commit"] == report["source_commit"]
+    source = CATALOG[-1].pop("evidence_root")
+    CATALOG[-1]["panel_sources"] = {"a": source, "b": source,
+                                    "c": "experiments/runtime_pi", "d": "experiments/runtime_pi"}
 
 
 def boundary_figures():
@@ -562,28 +553,18 @@ def boundary_figures():
     style(axes[1],"(b) PID 复位电平",xlabel="时钟周期",ylabel="PID 复位（1=有效）")
     save(fig,"scalo_cancel_boundary","SCALO 校准中撤销与锁定后撤销的差异",["scalo_cancel_early","scalo_cancel_locking"])
     with (ROOT/"data/iir_pole_sweep.csv").open() as f: poles=list(csv.DictReader(f))
-    fig,axes=plt.subplots(2,2,figsize=(10,7.6))
+    fig,axes=plt.subplots(1,2,figsize=(9.7,3.3))
     for branch in (1,2):
         pp=[p for p in poles if int(p["branch"])==branch]
-        axes[0,0].semilogx([float(p["cutoff_hz"]) for p in pp],[float(p["maximum_pole_modulus"]) for p in pp],label=f"并联支路 {branch}")
-    axes[0,0].axhline(1,color=".4",linestyle=":");axes[0,0].legend(fontsize=8)
-    style(axes[0,0],"(a) 截止频率与量化后最大极点模",xlabel="截止频率 / Hz",ylabel="最大极点模")
-    for index,fc in enumerate((1000,10_000_000)):
-        d=load(f"iir_long_{fc}");stride=max(1,len(d["cycle"])//2500);z=slice(0,None,stride);t=d["time_ns"]/1e6
-        ax=axes[1,index]
-        for key,label in (("vcd_branch1_y0","支路 1 递归状态"),("vcd_branch2_y0","支路 2 递归状态")):
-            ax.plot(t[z],d[key][z]/2048,label=label)
-        ax.plot(t[z],d["rtl_sig_out"][z],linestyle="--",label="16 位输出",alpha=.8)
-        ax.plot(t[z],d["sig_in"][z],color=".65",linewidth=.7,label="阶跃 / 零输入")
-        ax.legend(fontsize=7)
-        frequency="1 kHz" if index==0 else "10 MHz"
-        style(ax,f"({'c' if index==0 else 'd'}) {frequency} 低通的阶跃与零输入响应",xlabel="采样时间 / ms",ylabel="等效输出码（状态 / 2048）")
+        axes[0].semilogx([float(p["cutoff_hz"]) for p in pp],[float(p["maximum_pole_modulus"]) for p in pp],label=f"并联支路 {branch}")
+    axes[0].axhline(1,color=".4",linestyle=":");axes[0].legend(fontsize=8)
+    style(axes[0],"(a) 截止频率与量化后最大极点模",xlabel="截止频率 / Hz",ylabel="最大极点模")
     d=load("iir_unitroot_seeded");z=slice(4096,None,32)
-    axes[0,1].plot(d["time_ns"][z]/1e6,d["vcd_branch1_y0"][z],label="支路 1")
-    axes[0,1].plot(d["time_ns"][z]/1e6,d["vcd_branch2_y0"][z],label="支路 2")
-    axes[0,1].legend(fontsize=8)
-    style(axes[0,1],"(b) 非零初态下的零输入响应",xlabel="采样时间 / ms",ylabel="递归状态 / 整数码")
-    save(fig,"iir_stability_boundary","IIR 量化极点与长阶跃、零输入状态",["iir_pole_sweep","iir_long_1000","iir_long_10000000","iir_unitroot_seeded"])
+    axes[1].plot(d["time_ns"][z]/1e6,d["vcd_branch1_y0"][z],label="支路 1")
+    axes[1].plot(d["time_ns"][z]/1e6,d["vcd_branch2_y0"][z],label="支路 2")
+    axes[1].legend(fontsize=8)
+    style(axes[1],"(b) 非零初态下的零输入响应",xlabel="采样时间 / ms",ylabel="递归状态 / 整数码")
+    save(fig,"iir_stability_boundary","IIR 滤波器的量化极点与零输入响应",["iir_pole_sweep","iir_unitroot_seeded"])
 
 
 def research_overview():
@@ -813,12 +794,12 @@ def scalo_accuracy_convergence():
         with gzip.open(ARCHIVE/f"{name}.csv.gz", "rt") as f:
             rows = list(csv.DictReader(f))
         return {key: np.array([int(row[key]) if row[key] else np.nan for row in rows])
-                for key in ("cycle", "diff", "sum", "bias")}
+                for key in ("cycle", "diff", "sum")}
 
     def time(cycles, origin):
         return (cycles-origin)*CLOCK_NS/1000
 
-    fig, axes = plt.subplots(3, 1, figsize=(8, 7.4))
+    fig, axes = plt.subplots(1, 2, figsize=(9.8, 3.5))
     reference = read_trace("steady_pos")
     view = slice(START, 744)
     candidates = np.r_[0, reference["sum"][:-1]]//report["fixed_divisor"]
@@ -855,20 +836,7 @@ def scalo_accuracy_convergence():
     style(ax, "(b) 重复校准后的残余步进",
           xlabel="距首次触发 / μs", ylabel="残余步进 /（码/拍）")
 
-    ax = axes[2]
-    view = slice(680, 900)
-    repeat = read_trace("retrigger")
-    ax.step(time(reference["cycle"][view], origin), reference["bias"][view], where="post",
-            color=COLORS[0], label="仅触发一次")
-    ax.step(time(repeat["cycle"][view], origin), repeat["bias"][view], where="post",
-            color=COLORS[1], linestyle="--", label="校准中重触发")
-    ax.axvline(time(cases["retrigger"]["feedback_release_cycles"][0], origin), linestyle=":",
-               color=".45", label="两组均解除反馈复位")
-    ax.set_yticks([-384, -192, 0])
-    ax.legend(ncol=3)
-    style(ax, "(c) 重触发与反馈交接",
-          xlabel="距首次触发 / μs", ylabel="本振偏置 / 码")
-    save(fig, "scalo_accuracy_convergence", "SCALO 窗口建立、重复校准与重触发边界", ["scalo_study"])
+    save(fig, "scalo_accuracy_convergence", "SCALO 的估计窗口与重复校准残差", ["scalo_study"])
     CATALOG[-1].update({"source_commit": report["source_commit"], "evidence_root": "experiments/scalo_study"})
 
 
@@ -926,31 +894,49 @@ def make_all(selected=None):
     CATALOG.clear()
     WAVEFORM_LAYOUTS.clear()
     functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,pdh_optical_loop,scalo,scalo_accuracy_convergence,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,hardware_architecture,agent_gateway,research_overview,optical_workflows,frontend_figures,frontend_composite,agent_reuse)
-    previous=json.loads((ROOT/"figures/catalog.json").read_text()) if selected else []
+    catalog = ROOT/"figures/catalog.json"
+    supplement = ROOT/"figures/verification_catalog.json"
+    previous = []
+    if selected:
+        for path in (catalog, supplement):
+            if path.is_file():
+                previous.extend(json.loads(path.read_text()))
     for fn in functions:
         if not selected or fn.__name__ in selected: fn()
     if selected:
         changed={entry["id"]:entry for entry in CATALOG}
         merged=[changed.pop(entry["id"],entry) for entry in previous]
         merged.extend(changed.values());CATALOG[:]=merged
-    (ROOT/"figures/catalog.json").write_text(json.dumps(CATALOG,ensure_ascii=False,indent=2)+"\n")
-    gallery=["# 论文图件与数据索引","","波形、仿真结果和结构图的来源见各图说明。两张前端图由离线 Qt 控件生成，PDF 和 SVG 内嵌高清截图。",""]
-    for entry in CATALOG:
+    manuscript = [entry for entry in CATALOG if entry["id"] not in SUPPLEMENTARY]
+    verification = [entry for entry in CATALOG if entry["id"] in SUPPLEMENTARY]
+    for path, entries in ((catalog, manuscript), (supplement, verification)):
+        path.write_text(json.dumps(entries, ensure_ascii=False, indent=2)+"\n")
+    gallery = ["# 论文图件与数据索引", "",
+               "正文插图收录在[插图清单](catalog.json)，供逐拍核对的其他图件列在文末。两张前端界面图由离线 Qt 控件生成。", ""]
+    for entry in manuscript:
         name=entry["id"]
         if entry.get("evidence_type") == "offline_qt_preview":
             basis = "离线界面示例，见[生成脚本](../render_frontend.py)与[画布定义](../agent_offline_eval/tasks.json)。"
         else:
-            basis = "对应依据："+"、".join(f"[{c}](../reports/{c}.json)" for c in entry["cases"])
+            sources = []
+            for case in entry["cases"]:
+                folder = "latest_revision/results/" if case in LATEST_CASES or case == "runtime_propagation" else ""
+                sources.append(f"[{case}](../{folder}reports/{case}.json)")
+            basis = "对应依据："+"、".join(sources)
         gallery += ["## "+entry["title"],"",f"![{entry['title']}]({name}.png)","",f"[PNG]({name}.png) · [SVG]({name}.svg) · [PDF]({name}.pdf)","",basis,""]
-    (ROOT/"figures/README.md").write_text("\n".join(gallery))
+    gallery += ["## 补充核对图件", "", "以下图件仅供复核，数据来源见[核对清单](verification_catalog.json)。", ""]
+    for entry in verification:
+        name = entry["id"]
+        gallery.append(f"- {entry['title']}　[PNG]({name}.png) · [SVG]({name}.svg) · [PDF]({name}.pdf)")
+    (ROOT/"figures/README.md").write_text("\n".join(gallery)+"\n")
     layout_path=ROOT/"reports/waveform_layout.json"
     if WAVEFORM_LAYOUTS:
         retained=json.loads(layout_path.read_text())["figures"] if selected and layout_path.exists() else {}
         retained.update(WAVEFORM_LAYOUTS)
         layout_path.write_text(json.dumps({"passed":all(x["passed"] for x in retained.values()),
-            "scope":"Legends and short subcaptions appear below each plot. Explanations are in the numbered manuscript caption.",
+            "scope":"Layout checks cover manuscript and supplementary plots. Manuscript explanations follow each numbered figure.",
             "figure_count":len(retained),"figures":retained},ensure_ascii=False,indent=2)+"\n")
-    print(f"Catalog contains {len(CATALOG)} figures in PNG, SVG and PDF")
+    print(f"{len(manuscript)} manuscript figures and {len(verification)} supplementary figures in PNG, SVG and PDF")
 
 
 if __name__=="__main__":

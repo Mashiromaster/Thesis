@@ -47,7 +47,7 @@ def parse_routes(source, name):
 
 
 def parameter_readback(report_path, data_path):
-    """Check Fig. 3.4 and the synchronous read port in the same baseline run."""
+    """Check multiword updates and the synchronous readback described in section 5.2.2."""
     report = read(report_path)
     data = EVIDENCE / data_path
     require("U1", report["passed"] and report["core"] == "parameter_ram_256" and

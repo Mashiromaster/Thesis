@@ -1,6 +1,6 @@
 # 论文图件与数据索引
 
-波形、仿真结果和结构图的来源见各图说明。两张前端图由离线 Qt 控件生成，PDF 和 SVG 内嵌高清截图。
+正文插图收录在[插图清单](catalog.json)，供逐拍核对的其他图件列在文末。两张前端界面图由离线 Qt 控件生成。
 
 ## DDS 正弦、余弦与扫描锯齿波的 RTL 仿真
 
@@ -17,14 +17,6 @@
 [PNG](cordic_precision.png) · [SVG](cordic_precision.svg) · [PDF](cordic_precision.pdf)
 
 对应依据：[cordic_sine](../reports/cordic_sine.json)、[cordic_atan2](../reports/cordic_atan2.json)
-
-## 相位累加器的暂停、复位与反馈调节
-
-![相位累加器的暂停、复位与反馈调节](dds_control.png)
-
-[PNG](dds_control.png) · [SVG](dds_control.svg) · [PDF](dds_control.pdf)
-
-对应依据：[dds_phase](../reports/dds_phase.json)、[dds_feedback](../reports/dds_feedback.json)
 
 ## 16、32 与 64 抽头 FIR 的时域和频域响应
 
@@ -50,85 +42,13 @@
 
 对应依据：[mixer_tones](../reports/mixer_tones.json)
 
-## 二维线性变换的输入与输出
+## 相同误差输入下普通积分器与漏积分器的响应
 
-![二维线性变换的输入与输出](linear_transform.png)
-
-[PNG](linear_transform.png) · [SVG](linear_transform.svg) · [PDF](linear_transform.pdf)
-
-对应依据：[linear_iq](../reports/linear_iq.json)
-
-## 缩放模块的限幅和锯齿波幅度控制
-
-![缩放模块的限幅和锯齿波幅度控制](scaler_response.png)
-
-[PNG](scaler_response.png) · [SVG](scaler_response.svg) · [PDF](scaler_response.pdf)
-
-对应依据：[scaler_limit](../reports/scaler_limit.json)、[sawtooth_scaler](../reports/sawtooth_scaler.json)
-
-## 相位解卷绕的模边界处理与复位
-
-![相位解卷绕的模边界处理与复位](phase_unwrap.png)
-
-[PNG](phase_unwrap.png) · [SVG](phase_unwrap.svg) · [PDF](phase_unwrap.pdf)
-
-对应依据：[phase_unwrap](../reports/phase_unwrap.json)
-
-## PID 各通路、漏积分及抗积分饱和响应
-
-![PID 各通路、漏积分及抗积分饱和响应](pid_responses.png)
+![相同误差输入下普通积分器与漏积分器的响应](pid_responses.png)
 
 [PNG](pid_responses.png) · [SVG](pid_responses.svg) · [PDF](pid_responses.pdf)
 
-对应依据：[pid_proportional](../reports/pid_proportional.json)、[pid_integral](../reports/pid_integral.json)、[pid_derivative](../reports/pid_derivative.json)、[pid_leaky](../reports/pid_leaky.json)、[pid_saturation](../reports/pid_saturation.json)
-
-## 动态信号路由的切换、保持、禁用及控制通道
-
-![动态信号路由的切换、保持、禁用及控制通道](router_switch.png)
-
-[PNG](router_switch.png) · [SVG](router_switch.svg) · [PDF](router_switch.pdf)
-
-对应依据：[router_switch](../reports/router_switch.json)
-
-## PDH 手动模式的持续判定与控制交接
-
-![PDH 手动模式的持续判定与控制交接](pdh_manual.png)
-
-[PNG](pdh_manual.png) · [SVG](pdh_manual.svg) · [PDF](pdh_manual.pdf)
-
-对应依据：[pdh_manual](../reports/pdh_manual.json)
-
-## PDH 自动标定、实际扫描输入与 PID 接管
-
-![PDH 自动标定、实际扫描输入与 PID 接管](pdh_auto.png)
-
-[PNG](pdh_auto.png) · [SVG](pdh_auto.svg) · [PDF](pdh_auto.pdf)
-
-对应依据：[pdh_auto](../reports/pdh_auto.json)、[pdh_events](../reports/pdh_events.json)
-
-## SCALO 相位差分、滑动窗估计与本振校准
-
-![SCALO 相位差分、滑动窗估计与本振校准](scalo_calibration.png)
-
-[PNG](scalo_calibration.png) · [SVG](scalo_calibration.svg) · [PDF](scalo_calibration.pdf)
-
-对应依据：[scalo_calibration](../reports/scalo_calibration.json)
-
-## 参数影子写入、原子提交与掩码更新
-
-![参数影子写入、原子提交与掩码更新](parameter_atomic.png)
-
-[PNG](parameter_atomic.png) · [SVG](parameter_atomic.svg) · [PDF](parameter_atomic.pdf)
-
-对应依据：[parameter_ram256_atomic](../reports/parameter_ram256_atomic.json)
-
-## 固定 RTL 中 A→B→A 拓扑切换与配置回读
-
-![固定 RTL 中 A→B→A 拓扑切换与配置回读](runtime_aba.png)
-
-[PNG](runtime_aba.png) · [SVG](runtime_aba.svg) · [PDF](runtime_aba.pdf)
-
-对应依据：[runtime_aba](../reports/runtime_aba.json)、[runtime_propagation](../reports/runtime_propagation.json)
+对应依据：[pid_integral](../reports/pid_integral.json)、[pid_leaky](../reports/pid_leaky.json)
 
 ## PDH 配置的功率判定、解调误差与执行器路径
 
@@ -138,29 +58,13 @@
 
 对应依据：[pdh_configuration](../reports/pdh_configuration.json)、[pdh_wiring_layout](../reports/pdh_wiring_layout.json)
 
-## PDH 二次启动的旧门限保留及复位对照
+## IIR 滤波器的量化极点与零输入响应
 
-![PDH 二次启动的旧门限保留及复位对照](pdh_restart_boundary.png)
-
-[PNG](pdh_restart_boundary.png) · [SVG](pdh_restart_boundary.svg) · [PDF](pdh_restart_boundary.pdf)
-
-对应依据：[pdh_restart_retained](../reports/pdh_restart_retained.json)、[pdh_restart_fresh](../reports/pdh_restart_fresh.json)、[pdh_restart_reset](../reports/pdh_restart_reset.json)
-
-## SCALO 校准中撤销与锁定后撤销的差异
-
-![SCALO 校准中撤销与锁定后撤销的差异](scalo_cancel_boundary.png)
-
-[PNG](scalo_cancel_boundary.png) · [SVG](scalo_cancel_boundary.svg) · [PDF](scalo_cancel_boundary.pdf)
-
-对应依据：[scalo_cancel_early](../reports/scalo_cancel_early.json)、[scalo_cancel_locking](../reports/scalo_cancel_locking.json)
-
-## IIR 量化极点与长阶跃、零输入状态
-
-![IIR 量化极点与长阶跃、零输入状态](iir_stability_boundary.png)
+![IIR 滤波器的量化极点与零输入响应](iir_stability_boundary.png)
 
 [PNG](iir_stability_boundary.png) · [SVG](iir_stability_boundary.svg) · [PDF](iir_stability_boundary.pdf)
 
-对应依据：[iir_pole_sweep](../reports/iir_pole_sweep.json)、[iir_long_1000](../reports/iir_long_1000.json)、[iir_long_10000000](../reports/iir_long_10000000.json)、[iir_unitroot_seeded](../reports/iir_unitroot_seeded.json)
+对应依据：[iir_pole_sweep](../reports/iir_pole_sweep.json)、[iir_unitroot_seeded](../reports/iir_unitroot_seeded.json)
 
 ## 基于 FPGA 的智能微纳光学控制系统总体架构
 
@@ -178,14 +82,6 @@
 
 对应依据：[agent_gateway_layout](../reports/agent_gateway_layout.json)
 
-## 研究问题、技术路线与验证依据
-
-![研究问题、技术路线与验证依据](research_roadmap.png)
-
-[PNG](research_roadmap.png) · [SVG](research_roadmap.svg) · [PDF](research_roadmap.pdf)
-
-对应依据：[research_roadmap_layout](../reports/research_roadmap_layout.json)
-
 ## PDH 与双光梳本振校准中的支路复用与关键接线
 
 ![PDH 与双光梳本振校准中的支路复用与关键接线](optical_workflow_reuse.png)
@@ -194,13 +90,13 @@
 
 对应依据：[optical_workflow_reuse_layout](../reports/optical_workflow_reuse_layout.json)
 
-## 带积分状态的运行时重配与自动复位对照
+## 滤波支路往返切换时的信号传播与积分状态
 
-![带积分状态的运行时重配与自动复位对照](runtime_pi.png)
+![滤波支路往返切换时的信号传播与积分状态](runtime_pi.png)
 
 [PNG](runtime_pi.png) · [SVG](runtime_pi.svg) · [PDF](runtime_pi.pdf)
 
-对应依据：[runtime_pi](../reports/runtime_pi.json)
+对应依据：[runtime_aba](../latest_revision/results/reports/runtime_aba.json)、[runtime_propagation](../latest_revision/results/reports/runtime_propagation.json)、[runtime_pi](../reports/runtime_pi.json)
 
 ## IIR 生成对照、递归截断与小信号偏差
 
@@ -210,9 +106,9 @@
 
 对应依据：[iir_fixed_point](../reports/iir_fixed_point.json)
 
-## SCALO 窗口建立、重复校准与重触发边界
+## SCALO 的估计窗口与重复校准残差
 
-![SCALO 窗口建立、重复校准与重触发边界](scalo_accuracy_convergence.png)
+![SCALO 的估计窗口与重复校准残差](scalo_accuracy_convergence.png)
 
 [PNG](scalo_accuracy_convergence.png) · [SVG](scalo_accuracy_convergence.svg) · [PDF](scalo_accuracy_convergence.pdf)
 
@@ -281,3 +177,21 @@
 [PNG](agent_reuse.png) · [SVG](agent_reuse.svg) · [PDF](agent_reuse.pdf)
 
 对应依据：[agent_reuse_layout](../reports/agent_reuse_layout.json)
+
+## 补充核对图件
+
+以下图件仅供复核，数据来源见[核对清单](verification_catalog.json)。
+
+- 相位累加器的暂停、复位与反馈调节　[PNG](dds_control.png) · [SVG](dds_control.svg) · [PDF](dds_control.pdf)
+- 二维线性变换的输入与输出　[PNG](linear_transform.png) · [SVG](linear_transform.svg) · [PDF](linear_transform.pdf)
+- 缩放模块的限幅和锯齿波幅度控制　[PNG](scaler_response.png) · [SVG](scaler_response.svg) · [PDF](scaler_response.pdf)
+- 相位解卷绕的模边界处理与复位　[PNG](phase_unwrap.png) · [SVG](phase_unwrap.svg) · [PDF](phase_unwrap.pdf)
+- 动态信号路由的切换、保持、禁用及控制通道　[PNG](router_switch.png) · [SVG](router_switch.svg) · [PDF](router_switch.pdf)
+- PDH 手动模式的持续判定与控制交接　[PNG](pdh_manual.png) · [SVG](pdh_manual.svg) · [PDF](pdh_manual.pdf)
+- PDH 自动标定、实际扫描输入与 PID 接管　[PNG](pdh_auto.png) · [SVG](pdh_auto.svg) · [PDF](pdh_auto.pdf)
+- SCALO 相位差分、滑动窗估计与本振校准　[PNG](scalo_calibration.png) · [SVG](scalo_calibration.svg) · [PDF](scalo_calibration.pdf)
+- 参数影子写入、原子提交与掩码更新　[PNG](parameter_atomic.png) · [SVG](parameter_atomic.svg) · [PDF](parameter_atomic.pdf)
+- 固定 RTL 中 A→B→A 拓扑切换与配置回读　[PNG](runtime_aba.png) · [SVG](runtime_aba.svg) · [PDF](runtime_aba.pdf)
+- PDH 二次启动的旧门限保留及复位对照　[PNG](pdh_restart_boundary.png) · [SVG](pdh_restart_boundary.svg) · [PDF](pdh_restart_boundary.pdf)
+- SCALO 校准中撤销与锁定后撤销的差异　[PNG](scalo_cancel_boundary.png) · [SVG](scalo_cancel_boundary.svg) · [PDF](scalo_cancel_boundary.pdf)
+- 研究问题、技术路线与验证依据　[PNG](research_roadmap.png) · [SVG](research_roadmap.svg) · [PDF](research_roadmap.pdf)

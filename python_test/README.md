@@ -31,7 +31,7 @@
 - 第二、三章采用[串口请求帧格式](latest_revision/sources/python%20control/qt_bus.py)及[模块驱动的读写次序](latest_revision/sources/python%20control/module.py)计算请求发送时间。图 3.2 和表 3.1 的依据为[双路复用对照](reports/frontend_reuse.json)。
 - 第四章的 PDH 方案包括[光路与控制接线图](experiments/pdh-design/references/pdh-layout.md)、[连接清单](experiments/pdh-design/references/pdh-route.json)和[技能说明](experiments/pdh-design/SKILL.md)。[方案选择](reports/agent_skill_selection.json)与[分步调频](reports/pdh_replay.json)分别对应表 4.1 和表 4.2。后者的累加器甲、乙分别对应 `ACCM` 和 `ACC2`。
 - 第 5.2 节采用 `setup_pdh` 和 `setup_sclo` 作为[参考路由](reports/optical_routes.json)。全局布尔端口的[编号起点](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/python%20control/port_numbers.py#L3-L5)有 64 和 96 两种约定，比较时以模块、方向和模块内序号为准。实际接线方法见[搭建程序](optical_routes.py)。
-- 第 5.3 节的反向 CORDIC 边界对照见[边界输入波形](latest_revision/results/data/inv_trigonometric_buf_for_io.csv)和[反向 CORDIC 内核](latest_revision/sources/modules/inv_trigonometric/inv_trigonometric.vhdl#L110-L130)。FIR 基准用 `firwin` 设计，多项式分解对照用 `residuez` 求留数。图 5.6 的定量依据见[积分状态记录](reports/runtime_pi.json)。
+- 第 5.3 节的反向 CORDIC 边界对照见[边界输入波形](latest_revision/results/data/inv_trigonometric_buf_for_io.csv)和[反向 CORDIC 内核](latest_revision/sources/modules/inv_trigonometric/inv_trigonometric.vhdl#L110-L130)。FIR 基准用 `firwin` 设计，多项式分解对照用 `residuez` 求留数。图 5.4 对照[纯比例切换](latest_revision/results/reports/runtime_aba.json)、[传播时序](latest_revision/results/reports/runtime_propagation.json)与[积分状态](reports/runtime_pi.json)。
 - 第 5.4、5.5 节分别对应 [PDH 数值模型及逐拍回放](reports/pdh_closed_loop.json)和 [SCALO 数字本振耦合](reports/scalo_study.json)。RTL 功能仿真使用 GHDL 6.0.0。[复现环境与基准数据](latest_revision/README.md)列出不同寄存结构下的周期参考。[第五章验证索引](reports/chapter5_evidence.json)区分各组数据的来源与适用范围。
 - 表 5.11 中的两组对照分别见[累加器调参与清空画布的对照](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/tests/test_harness_qt_e2e.py#L170-L241)和[实时画布权限试验](reports/agent_interfaces.json)。表 5.12 依据[独立只读请求](latest_revision/results/mcp_stdio.json)。表 5.13、表 5.14 的位置参数与具名参数分别对应[离线试验](experiments/agent_offline_v1/README.md)的位置数组和具名对象。表 5.15 的逐轮结果见[关键输入接线](reports/optical_completion.json)。
 
@@ -100,7 +100,7 @@ python3 python_test/plot_results.py
 | `data/*.vcd.gz` | 仿真器直接生成的原始 VCD，gzip 无损压缩，可供 GTKWave 打开 |
 | `reports/*.json` | 比较样本数、差异、独立数学检查和原始数据校验和 |
 | `reports/*.log.gz` | 原始仿真命令和仿真器日志 |
-| `figures/` | 35 组 PNG、SVG、PDF 图件及来源清单（24 组波形／数值图、9 张架构、接线或流程图、2 张离线界面图） |
+| `figures/` | [22 张正文插图](figures/catalog.json)及[13 组补充核对图件](figures/verification_catalog.json)，均提供 PNG、SVG、PDF |
 
 CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大于 64 位的总线为完整十六进制字符串，64 位控制总线使用精确整数。参数总线以 `parameter_id` 关联同名 `*_parameters.json`。`X` 原样保留初始化期间的不定值。
 
@@ -110,17 +110,17 @@ CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大
 
 ## 论文插图
 
-波形与数值图由 `waveform_layout.py` 在各分图下方放置图例和居中的分图短标题。同一行的短标题对齐。采样条件、阴影与虚线的含义及结果说明集中写在论文中整幅图下方的编号图注内，按分图顺序排列。导出时检查图例和短标题是否遮挡绘图区、坐标轴或相邻分图，24 幅图的结果保存在[波形排版检查](reports/waveform_layout.json)。PNG、SVG 与 PDF 共用布局，重新运行 `plot_results.py` 即可从归档数据复现。
+波形与数值图由 `waveform_layout.py` 在各分图下方放置图例和居中的分图短标题。同一行的短标题对齐。采样条件、阴影与虚线的含义及结果说明集中写在论文中整幅图下方的编号图注内，按分图顺序排列。导出时检查图例和短标题是否遮挡绘图区、坐标轴或相邻分图，12 张正文波形与数值图以及 12 张补充波形图的结果保存在[波形排版检查](reports/waveform_layout.json)。PNG、SVG 与 PDF 共用布局，重新运行 `plot_results.py` 即可从归档数据复现。
 
 系统总图、智能体网关图与 PDH 接线图由 `academic_diagrams.py` 统一排版，采用 156 mm 原始印刷宽度、至少 8 pt 图内文字、正交连线和按方框边界计算的端点。全图图题保留在正文图片下方；图内仅保留功能标签、分层标记及必要子图说明。导出前检查真实字体边界、连线穿字和方框重叠，结果见 `reports/system_architecture_layout.json` 与 `reports/pdh_wiring_layout.json`。PNG、SVG、PDF 使用同一布局，PDF 以其原始宽度插入论文。
 
 图 2.1 根据 `setup_pll` 和 `setup_duallock` 的实际接线对比相位反馈和双路控制，仅画出主通路。图 2.2 根据顶层与模块源码说明统一封装。两图可用 `python3 python_test/plot_results.py --only hardware_architecture` 重新生成。
 
-第二章另引用路由、信号发生、CORDIC、混频、FIR/IIR、PID 和辅助运算图；第三章引用两张界面图、复合模块示意图与参数原子提交图。第四章用智能体交互图和 PDH 内部接线图说明如何从实验目标生成控制线路。第五章引用 DDS 控制、A→B→A 切换、PDH 手动/自动过程、实际接线与 SCALO 图。全部引用采用仓库内相对路径，分章与 `全文.md` 使用相同图片。
+第二章比较信号发生、CORDIC 运算、混频、滤波与积分响应。第三章以两张前端界面图和一张复合模块图说明交互调参与封装复用。第四章用智能体交互图和 PDH 内部接线图说明如何从实验目标生成控制线路。第五章保留通路对照、IIR 数值分析、往返切换、PDH 接线与闭环响应、SCALO 校准残差。正文和各章使用相同的相对路径。
 
 仿真时钟用于定义离散时间轴。图中的数字码、逻辑状态与定点误差来自 RTL 功能仿真；板级相位噪声、模拟转换器噪声和光学稳频性能按论文相应的实验测量条件评价。
 
-图 5.2（`dds_control`）直接使用 CSV 中的原始采样时间 `time_ns / 1000`，两路相位按有符号码以阶梯线显示；（a）、（b）来自同一暂停/复位场景，（c）来自独立反馈场景。运行 `python3 python_test/audit_dds.py` 可复核相位增量、模关系、周期、暂停、复位以及 CSV 与 VCD 的一致性，结果保存在 `reports/dds_figure_audit.json`。
+第 5.3.1 节的[相位累加器补充波形](figures/dds_control.png)直接使用 CSV 中的原始采样时间 `time_ns / 1000`，两路相位按有符号码以阶梯线显示；（a）、（b）来自同一暂停/复位场景，（c）来自独立反馈场景。运行 `python3 python_test/audit_dds.py` 可复核相位增量、模关系、周期、暂停、复位以及 CSV 与 VCD 的一致性，结果保存在 `reports/dds_figure_audit.json`。
 
 ## 本轮补充验证与论文核对
 
@@ -131,10 +131,10 @@ CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大
 
 `runtime_aba.py` 保留独立测试平台、参数、激励、CSV、VCD 与日志。该补充集与 `summary.json` 的 82 场景分开统计；`reports/revision_validation.json` 汇总本轮从原始 RTL 重新运行的结果及归档 CSV 一致性。
 
-仅重画本轮图件可运行：
+重绘往返切换、PDH 接线和相关核对图件可运行以下命令。
 
 ```sh
-python3 python_test/plot_results.py --only pdh runtime_reconfiguration pdh_wiring
+python3 python_test/plot_results.py --only pdh runtime_reconfiguration runtime_pi_reconfiguration pdh_wiring
 python3 tools/audit_thesis.py
 ```
 
@@ -146,19 +146,19 @@ python3 tools/audit_thesis.py
 
 第 5.1 节说明三项研究问题的验证方法与评价指标。[机器可读证据索引](reports/chapter5_evidence.json)逐项绑定设计章节、第五章结果位置、数据来源、指标和结论边界，并把实现后时序、板级、光学及人机/新 RTL 的待测项目单列。运行 `python3 tools/chapter5_evidence.py --check` 可检查正文和归档是否一致。
 
-图 5.4 对比归档与共轭极点构造的离线 IIR 生成方法，用四组独立 RTL 仿真区分浮点分解、系数舍入、递归运算与输出取位误差。[报告](reports/iir_fixed_point.json) · [原始数据与复现步骤](experiments/iir_fixed_point/README.md)。运行 `python3 python_test/iir_experiment.py --check` 可从保留的波形重算指标；该补充组不计入 82 个基准场景。生成和筛查不改变上位机或 FPGA 行为。
+图 5.3 对比多项式分解法与共轭极点法生成的 IIR 系数，用四组独立 RTL 仿真区分浮点分解、系数舍入、递归运算与输出取位误差。[报告](reports/iir_fixed_point.json) · [原始数据与复现步骤](experiments/iir_fixed_point/README.md)。运行 `python3 python_test/iir_experiment.py --check` 可从保留的波形重算指标；该补充组不计入 82 个基准场景。生成和筛查不改变上位机或 FPGA 行为。
 
 ## PDH 数学对象与 FPGA 交接
 
-图 5.11、图 5.12 来自 [PDH 数学闭环与独立 RTL 回放](experiments/pdh_closed_loop/README.md)。[调研](experiments/pdh_closed_loop/PDH_理论与实验调研.md)给出光学鉴频与实验流程；[报告](reports/pdh_closed_loop.json)区分六组数学对象、基带定标、相位裕度与原版手动捕获门控的 4 ns 回放。运行 `python3 python_test/pdh_closed_loop.py --check` 可复核。没有上板、光学闭环实测或自动模式的数学整链试验。
+图 5.6、图 5.7 来自 [PDH 数学闭环与独立 RTL 回放](experiments/pdh_closed_loop/README.md)。[调研](experiments/pdh_closed_loop/PDH_理论与实验调研.md)给出光学鉴频与实验流程；[报告](reports/pdh_closed_loop.json)区分六组数学对象、基带定标、相位裕度与原版手动捕获门控的 4 ns 回放。运行 `python3 python_test/pdh_closed_loop.py --check` 可复核。没有上板、光学闭环实测或自动模式的数学整链试验。
 
 ## SCALO 数值精度与交接条件
 
-图 5.15 来自 [12 组 SCALO 补充对照](experiments/scalo_study/README.md)，使用 f2116d4 的原始状态机与累加器。[报告](reports/scalo_study.json) 区分直接相位输入与数字本振耦合、窗口建立与反馈释放，并记录量化、相位歧义、重触发和偏置回绕。运行 `python3 python_test/scalo_study.py --check` 可从归档激励和 VCD 重算；该组不并入 82 场景或旧边界场景。
+图 5.8 来自 [12 组 SCALO 补充对照](experiments/scalo_study/README.md)，使用 f2116d4 的原始状态机与累加器。[报告](reports/scalo_study.json) 区分直接相位输入与数字本振耦合、窗口建立与反馈释放，并记录量化、相位歧义、重触发和偏置回绕。运行 `python3 python_test/scalo_study.py --check` 可从归档激励和 VCD 重算；该组不并入 82 场景或旧边界场景。
 
 ## 带积分的运行时重配
 
-图 5.6 采用归档 f2116d4 RTL，比较「恒 FIR」「切换保留积分」「切换显式复位」。重新选中 FIR 后按同一时刻与恒 FIR 比较，并用积分轨迹解释残差。运行 `python3 python_test/runtime_pi.py --check` 可不启动 GHDL 复核三组 VCD、CSV 与指标；[复现说明](experiments/runtime_pi/README.md) 给出了隔离重跑方法。此实验不与纯比例往返、82 场景基准或九个历史边界场景合并计数。
+图 5.4（a）、（b）给出纯比例控制下的往返切换与传播延迟。（c）、（d）采用同一版 f2116d4 RTL，比较「恒 FIR」「切换保留积分」「切换显式复位」。重新选中 FIR 后按同一时刻与恒 FIR 比较，并用积分轨迹解释残差。运行 `python3 python_test/runtime_pi.py --check` 可不启动 GHDL 复核三组 VCD、CSV 与指标；[复现说明](experiments/runtime_pi/README.md) 给出了隔离重跑方法。此实验不与纯比例往返、82 场景基准或九个历史边界场景合并计数。
 
 ## 状态与数值边界复核
 
@@ -181,7 +181,7 @@ python3 -m unittest discover -s python_test/tests -v
 - `boundary_validation.json` 汇总 584720 次端口、1241224 次内部状态比对（其中 719936 次为 IIR 递归状态）。CSV、VCD、激励、参数和仿真日志均按场景原名保存。
 - `agent_contracts.json` 为执行归档 Python 方法的隔离源码合约检查，覆盖 5 项调用路径。它使用替身对象，不是模型效果、手动 GUI 用时或实际设备试验。
 
-三类补充测试均保留原始设计提交与数据哈希。运行 `boundary_validation.py --audit-only` 从已有数据重算报告；该步骤不重跑 RTL。图 1.1 为系统总体架构图，图 5.3、图 5.10 和图 5.14 分别对应 IIR 数值边界、PDH 重启与 SCALO 撤销。图 1.2 由 `plot_results.py --only research_overview` 生成，图 5.1 由 `plot_results.py --only optical_workflows` 生成。
+三类补充测试均保留原始设计提交与数据哈希。运行 `boundary_validation.py --audit-only` 从已有数据重算报告；该步骤不重跑 RTL。图 1.1 为系统总体架构图，图 5.2 对应 IIR 数值边界。第 5.4.2 节与第 5.5.2 节分别讨论 [PDH 重启](figures/pdh_restart_boundary.png)和 [SCALO 撤销命令](figures/scalo_cancel_boundary.png)的状态依赖。图 5.1 由 `plot_results.py --only optical_workflows` 生成。
 
 手动 GUI 与 Agent 的共同任务、成功等级和记录字段见 [对照协议](experiments/agent_gui_protocol.json)，尚无成对数据。[离线配置任务 v1](experiments/agent_offline_v1/README.md) 已完成 12 项网关参考和两个各 36 轮的本地模型条件，与受控运行时集成、MCP 测试分别统计。板级与光学性能的评价依据见第 5.7 节，详细测量方案见[附录 B](../毕业论文初稿/附录B_板级与光学性能测量方案.md)。
 

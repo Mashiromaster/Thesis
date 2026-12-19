@@ -1,0 +1,129 @@
+[
+  {
+    "id": "dds_control",
+    "title": "相位累加器的暂停、复位与反馈调节",
+    "cases": [
+      "dds_phase",
+      "dds_feedback"
+    ],
+    "png_sha256": "64c39a001a62c33303281e9ebc1896d25804ab37801ce569b696119ad4c42058",
+    "time_basis": "original_simulation_sample_time_ns",
+    "sample_time_ns": "4*n+3",
+    "display": "post-step, signed 16-bit phase codes",
+    "panels": {
+      "a": "dds_phase",
+      "b": "dds_phase",
+      "c": "dds_feedback"
+    }
+  },
+  {
+    "id": "linear_transform",
+    "title": "二维线性变换的输入与输出",
+    "cases": [
+      "linear_iq"
+    ],
+    "png_sha256": "0e618a29418bd23d8d78a9634b4631346feb9d3f12509c8fbc663a3d569edd9a"
+  },
+  {
+    "id": "scaler_response",
+    "title": "缩放模块的限幅和锯齿波幅度控制",
+    "cases": [
+      "scaler_limit",
+      "sawtooth_scaler"
+    ],
+    "png_sha256": "e0ce7745cb601c851aaca191630b07c6c372516d9a996c8588a51326cdcddb66"
+  },
+  {
+    "id": "phase_unwrap",
+    "title": "相位解卷绕的模边界处理与复位",
+    "cases": [
+      "phase_unwrap"
+    ],
+    "png_sha256": "0b86a8c3ba38345db27729bc36e2d1ee26c8b24dd25eef000c5b0a939209fa62"
+  },
+  {
+    "id": "router_switch",
+    "title": "动态信号路由的切换、保持、禁用及控制通道",
+    "cases": [
+      "router_switch"
+    ],
+    "png_sha256": "35eb9fb70cb70e2cab4572af14fc0d0c4900792d808ea783f29bf6e899a0691a",
+    "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+    "evidence_root": "latest_revision/results"
+  },
+  {
+    "id": "pdh_manual",
+    "title": "PDH 手动模式的持续判定与控制交接",
+    "cases": [
+      "pdh_manual"
+    ],
+    "png_sha256": "cc4b79f067672e4a0dbd1aef65b4bf3c4a2cf7b335120d411704b3dd00b8d901"
+  },
+  {
+    "id": "pdh_auto",
+    "title": "PDH 自动标定、实际扫描输入与 PID 接管",
+    "cases": [
+      "pdh_auto",
+      "pdh_events"
+    ],
+    "png_sha256": "df2ccdce599f04760207096ccf5df9515b41176669b2da9e41934bb4232a8043",
+    "time_basis": "original_simulation_sample_time_ns"
+  },
+  {
+    "id": "scalo_calibration",
+    "title": "SCALO 相位差分、滑动窗估计与本振校准",
+    "cases": [
+      "scalo_calibration"
+    ],
+    "png_sha256": "b70ae6ad96b6faaf2cfd6f7f9951e502a4db081caea88661c205a12340cbcf3d"
+  },
+  {
+    "id": "parameter_atomic",
+    "title": "参数影子写入、原子提交与掩码更新",
+    "cases": [
+      "parameter_ram256_atomic"
+    ],
+    "png_sha256": "7cbad2322ad851b47862236ecfb9d0f8282e8d4968770d2ed8c69eb0651d9c95",
+    "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+    "evidence_root": "latest_revision/results"
+  },
+  {
+    "id": "runtime_aba",
+    "title": "固定 RTL 中 A→B→A 拓扑切换与配置回读",
+    "cases": [
+      "runtime_aba",
+      "runtime_propagation"
+    ],
+    "png_sha256": "8fd6f8561a604070fb2abc1d435c4d0a449014d630fa3331d8a626959ad11a05",
+    "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+    "evidence_root": "latest_revision/results"
+  },
+  {
+    "id": "pdh_restart_boundary",
+    "title": "PDH 二次启动的旧门限保留及复位对照",
+    "cases": [
+      "pdh_restart_retained",
+      "pdh_restart_fresh",
+      "pdh_restart_reset"
+    ],
+    "png_sha256": "7324624b5222330462a3e967ebfc6e460cd8103aa4eb5fbc1afbe09535caf192"
+  },
+  {
+    "id": "scalo_cancel_boundary",
+    "title": "SCALO 校准中撤销与锁定后撤销的差异",
+    "cases": [
+      "scalo_cancel_early",
+      "scalo_cancel_locking"
+    ],
+    "png_sha256": "0d1d2de262fc3d7ac4bfb10096a1ea1ecde7f5fbe7ec8f5be6ed822046bfdf21"
+  },
+  {
+    "id": "research_roadmap",
+    "title": "研究问题、技术路线与验证依据",
+    "cases": [
+      "research_roadmap_layout"
+    ],
+    "png_sha256": "0d086e22447b06a124e5ea2ee9601e7fe618f89c55f9e7de677062ce47267d6d",
+    "evidence_type": "research_framework"
+  }
+]

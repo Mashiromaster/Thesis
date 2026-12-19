@@ -163,7 +163,7 @@ def audit():
     summary = intro.partition("## 1.5 本章小结\n")[2].split("\n[^", 1)[0].strip()
     if not summary or re.search(r"^(?:#{1,6}\s|\s*\|)", summary, re.M):
         errors.append("End chapter 1 with a prose summary in section 1.5, without subheadings or tables")
-    # The introduction poses the questions in prose, with the same labels as Fig. 1.2.
+    # The introduction poses all three questions in prose.
     question="1.3"
     methods=re.search(rf"^## {re.escape(question)} [^\n]+\n(.*?)(?=^## )",intro,re.M | re.S)
     labels = ["RQ1","RQ2","RQ3"]

@@ -1,12 +1,12 @@
 {
   "passed": true,
-  "scope": "Legends and short subcaptions appear below each plot. Explanations are in the numbered manuscript caption.",
+  "scope": "Layout checks cover manuscript and supplementary plots. Manuscript explanations follow each numbered figure.",
   "figure_count": 24,
   "figures": {
     "generator_chain": {
       "passed": true,
       "legend_and_subcaption_below_plot": true,
-      "information_items_checked": 6,
+      "information_items_checked": 4,
       "panels": [
         {
           "row": 1,
@@ -19,28 +19,18 @@
           "legend_columns": 2
         },
         {
-          "row": 2,
-          "column": 1,
+          "row": 1,
+          "column": 2,
           "subcaption": "(b) 扫描锯齿波",
           "legend_labels": [
             "扫描输出"
           ],
           "legend_columns": 1
-        },
-        {
-          "row": 3,
-          "column": 1,
-          "subcaption": "(c) 相位输出及暂停控制",
-          "legend_labels": [
-            "常规相位",
-            "四倍频相位"
-          ],
-          "legend_columns": 2
         }
       ],
       "figure_size_inches": [
-        8.0,
-        9.373
+        9.6,
+        3.512
       ]
     },
     "cordic_precision": {
@@ -356,69 +346,32 @@
     "pid_responses": {
       "passed": true,
       "legend_and_subcaption_below_plot": true,
-      "information_items_checked": 11,
+      "information_items_checked": 4,
       "panels": [
         {
           "row": 1,
           "column": 1,
-          "subcaption": "(a) 比例响应",
+          "subcaption": "(a) 普通积分器",
           "legend_labels": [
             "误差输入",
-            "RTL 反馈输出"
+            "反馈输出"
           ],
           "legend_columns": 2
         },
         {
           "row": 1,
           "column": 2,
-          "subcaption": "(b) 积分响应",
+          "subcaption": "(b) 漏积分器",
           "legend_labels": [
             "误差输入",
-            "RTL 反馈输出"
-          ],
-          "legend_columns": 2
-        },
-        {
-          "row": 2,
-          "column": 1,
-          "subcaption": "(c) 微分响应",
-          "legend_labels": [
-            "误差输入",
-            "RTL 反馈输出"
-          ],
-          "legend_columns": 2
-        },
-        {
-          "row": 2,
-          "column": 2,
-          "subcaption": "(d) 漏积分响应",
-          "legend_labels": [
-            "误差输入",
-            "RTL 反馈输出"
-          ],
-          "legend_columns": 2
-        },
-        {
-          "row": 3,
-          "column": 1,
-          "subcaption": "(e) 积分限幅与反向恢复",
-          "legend_labels": [],
-          "legend_columns": 1
-        },
-        {
-          "row": 3,
-          "column": 2,
-          "subcaption": "(f) 总输出限幅",
-          "legend_labels": [
-            "误差输入",
-            "RTL 限幅输出"
+            "反馈输出"
           ],
           "legend_columns": 2
         }
       ],
       "figure_size_inches": [
-        10.0,
-        10.042
+        9.6,
+        3.579
       ]
     },
     "router_switch": {
@@ -766,7 +719,7 @@
     "iir_stability_boundary": {
       "passed": true,
       "legend_and_subcaption_below_plot": true,
-      "information_items_checked": 8,
+      "information_items_checked": 4,
       "panels": [
         {
           "row": 1,
@@ -787,35 +740,11 @@
             "支路 2"
           ],
           "legend_columns": 2
-        },
-        {
-          "row": 2,
-          "column": 1,
-          "subcaption": "(c) 1 kHz 低通的阶跃与零输入响应",
-          "legend_labels": [
-            "支路 1 递归状态",
-            "支路 2 递归状态",
-            "16 位输出",
-            "阶跃 / 零输入"
-          ],
-          "legend_columns": 3
-        },
-        {
-          "row": 2,
-          "column": 2,
-          "subcaption": "(d) 10 MHz 低通的阶跃与零输入响应",
-          "legend_labels": [
-            "支路 1 递归状态",
-            "支路 2 递归状态",
-            "16 位输出",
-            "阶跃 / 零输入"
-          ],
-          "legend_columns": 3
         }
       ],
       "figure_size_inches": [
-        10.0,
-        8.132
+        9.7,
+        3.82
       ]
     },
     "runtime_pi": {
@@ -826,17 +755,32 @@
         {
           "row": 1,
           "column": 1,
-          "subcaption": "(a) 路由切换与自动复位窗口",
+          "subcaption": "(a) FIR 与 IIR 的往返切换",
           "legend_labels": [
-            "输入源切换",
-            "自动复位窗口"
+            "持续运行的 FIR 分支",
+            "持续运行的 IIR 分支",
+            "路由后的 PID 输出"
           ],
           "legend_columns": 2
         },
         {
           "row": 1,
           "column": 2,
-          "subcaption": "(b) 积分状态的演化",
+          "subcaption": "(b) 首次切换时的信号传播",
+          "legend_labels": [
+            "FIR 源",
+            "IIR 源",
+            "实际 PID 输入",
+            "PID 输入切换",
+            "PID 输出",
+            "监测口"
+          ],
+          "legend_columns": 3
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "subcaption": "(c) 积分状态的演化",
           "legend_labels": [
             "恒 A 组",
             "积分保留组",
@@ -846,27 +790,18 @@
         },
         {
           "row": 2,
-          "column": 1,
-          "subcaption": "(c) 首次切换的监测输出",
+          "column": 2,
+          "subcaption": "(d) 首次切换的监测输出",
           "legend_labels": [
             "积分保留组",
             "显式复位组"
           ],
           "legend_columns": 2
-        },
-        {
-          "row": 2,
-          "column": 2,
-          "subcaption": "(d) 切回 FIR 后的监测输出差",
-          "legend_labels": [
-            "积分保留组 − 恒 A 组"
-          ],
-          "legend_columns": 1
         }
       ],
       "figure_size_inches": [
-        9.2,
-        6.729
+        10.4,
+        7.273
       ]
     },
     "iir_fixed_point": {
@@ -915,7 +850,7 @@
     "scalo_accuracy_convergence": {
       "passed": true,
       "legend_and_subcaption_below_plot": true,
-      "information_items_checked": 6,
+      "information_items_checked": 4,
       "panels": [
         {
           "row": 1,
@@ -929,30 +864,19 @@
           "legend_columns": 3
         },
         {
-          "row": 2,
-          "column": 1,
+          "row": 1,
+          "column": 2,
           "subcaption": "(b) 重复校准后的残余步进",
           "legend_labels": [
             "初始 +2048 码/拍",
             "初始 −2048 码/拍"
           ],
           "legend_columns": 2
-        },
-        {
-          "row": 3,
-          "column": 1,
-          "subcaption": "(c) 重触发与反馈交接",
-          "legend_labels": [
-            "仅触发一次",
-            "校准中重触发",
-            "两组均解除反馈复位"
-          ],
-          "legend_columns": 3
         }
       ],
       "figure_size_inches": [
-        8.0,
-        8.955
+        9.8,
+        3.964
       ]
     },
     "pdh_optical_loop": {

@@ -306,8 +306,10 @@ class SimulationEvidence(unittest.TestCase):
 
     def test_figures_have_sources_and_export_formats(self):
         catalog=json.loads((ROOT/"figures/catalog.json").read_text())
-        self.assertEqual(len(catalog),35)
-        for entry in catalog:
+        extra = json.loads((ROOT/"figures/verification_catalog.json").read_text())
+        self.assertEqual((len(catalog), len(extra)), (22, 13))
+        self.assertEqual(len({e["id"] for e in catalog + extra}), 35)
+        for entry in catalog + extra:
             for ext in ("png","svg","pdf"):
                 self.assertGreater((ROOT/"figures"/(entry["id"]+"."+ext)).stat().st_size,1000)
             for case in entry["cases"]:
@@ -335,18 +337,33 @@ class SimulationEvidence(unittest.TestCase):
         self.assertCountEqual([name for name, _ in pairs], catalog.keys())
         self.assertEqual(catalog["cordic_precision"]["cases"], ["cordic_sine", "cordic_atan2"])
         layouts = json.loads((ROOT/"reports/waveform_layout.json").read_text())["figures"]
+        subpanels = {}
         for name, caption in pairs:
             svg = (ROOT/"figures"/(name+".svg")).read_text()
             panels = re.findall(r"<!-- \(([a-z])\) ", svg)
             self.assertEqual(panels, list("abcdefghijklmnopqrstuvwxyz"[:len(panels)]), name)
             self.assertEqual(re.findall(r"\*\*（([a-z])）\*\* ", caption), panels, name)
+            subpanels[caption.split()[1]] = panels
             if name in layouts:
                 layout = layouts[name]
                 self.assertTrue(layout["legend_and_subcaption_below_plot"], name)
                 self.assertEqual(len(layout["panels"]), len(panels), name)
+        for number, refs in re.findall(r"图 (\d+\.\d+)((?:、?（[a-z]）)+)", text):
+            for label in re.findall(r"（([a-z])）", refs):
+                self.assertIn(label, subpanels[number], f"图 {number}（{label}）")
         for name in ("cordic_precision", "runtime_pi"):
             self.assertEqual([(p["row"],p["column"]) for p in layouts[name]["panels"]],
                              [(1,1), (1,2), (2,1), (2,2)])
+
+    def test_gallery_separates_manuscript_and_diagnostic_plots(self):
+        gallery = ROOT / "figures"
+        primary = {e["id"] for e in json.loads((gallery / "catalog.json").read_text())}
+        extra = {e["id"] for e in json.loads((gallery / "verification_catalog.json").read_text())}
+        index = (gallery / "README.md").read_text()
+        self.assertCountEqual(re.findall(r"(?m)^!\[[^\]]*\]\((\w+)\.png\)$", index), primary)
+        self.assertCountEqual(re.findall(r"\[PNG\]\((\w+)\.png\)", index), primary | extra)
+        self.assertTrue({"pdh_restart_boundary", "scalo_cancel_boundary"} <= extra)
+        self.assertTrue(primary.isdisjoint(extra))
 
     def test_manuscript_keeps_revision_metadata_in_reproduction_notes(self):
         text = (ROOT.parent / "毕业论文初稿" / "全文.md").read_text()
@@ -366,7 +383,7 @@ class SimulationEvidence(unittest.TestCase):
         report=audit_manuscript()
         self.assertTrue(report["passed"],report["errors"])
         self.assertEqual(report["keyword_counts"], {"关键词": 5, "KEY WORDS": 5})
-        self.assertEqual(report["figure_count"],35)
+        self.assertEqual(report["figure_count"],22)
         self.assertEqual(report["numbered_tables"],29)
         design = next((ROOT.parent/"毕业论文初稿").glob("第四章_*.md")).read_text()
         methods = design.partition("### 4.2.1 ")[2].partition("### 4.2.3 ")[0]
@@ -378,11 +395,11 @@ class SimulationEvidence(unittest.TestCase):
         self.assertIn("\n表 5.1 两类光学通路在不同搭建方式下的离线配置结果\n", chapter)
         self.assertEqual(report["chapter5_evidence_chains"],10)
         intro = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("1.")]
-        self.assertEqual(intro, ["system_architecture", "research_roadmap"])
+        self.assertEqual(intro, ["system_architecture"])
         hardware = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("2.")]
-        self.assertEqual(hardware[:4], ["module_reuse", "module_interface", "router_switch", "generator_chain"])
+        self.assertEqual(hardware[:4], ["module_reuse", "module_interface", "generator_chain", "cordic_precision"])
         frontend = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("3.")]
-        self.assertEqual(frontend, ["frontend_pdh", "frontend_composite", "frontend_pid", "parameter_atomic"])
+        self.assertEqual(frontend, ["frontend_pdh", "frontend_composite", "frontend_pid"])
         agent = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("4.")]
         self.assertEqual(agent, ["agent_reuse", "agent_gateway"])
         self.assertEqual(report["appendices"],2)
