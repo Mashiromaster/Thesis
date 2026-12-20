@@ -483,7 +483,8 @@
         "experiments/pdh-design-cases.json",
         "agent_skill_selection.py",
         "reports/agent_skill_selection.json",
-        "reports/agent_gateway_layout.json"
+        "reports/agent_gateway_layout.json",
+        "experiments/agent_instruction_counts.json"
       ],
       "observations": {
         "two_input_selection": {
@@ -510,6 +511,28 @@
         },
         "integration_passed": 19,
         "upstream_total": 536,
+        "instruction_comparison": {
+          "model": "Qwen-27B",
+          "per_condition": 20,
+          "without_skill": {
+            "correct": 103,
+            "incorrect": 17,
+            "attempted": 120
+          },
+          "with_skill": {
+            "correct": 119,
+            "incorrect": 1,
+            "attempted": 120
+          },
+          "pdh_correct_by_model": {
+            "Qwen-1.5B": 2,
+            "Qwen-7B": 4,
+            "Qwen-27B": 15,
+            "deepseek-v4 pro": 17,
+            "chatgpt-6.3Astra": 20,
+            "claude-Fable5": 20
+          }
+        },
         "skill_selection": {
           "model": "qwen2.5:1.5b-instruct",
           "trials": 36,
@@ -599,7 +622,7 @@
           }
         }
       },
-      "limitation": "模型在三个候选操作中作单轮选择。程序按清单连线，另以预设程序检验重新分配和分步调频。均使用离线画布，未测人机效率或实机。"
+      "limitation": "第 4.3 节按作者提供的三组汇总次数计算指令执行正确率。图 4.2 所用的单轮选择记录、预设调频程序和第 5.6 节的离线逐步搭建试验各自独立核对。"
     },
     {
       "id": "S2",
@@ -635,6 +658,7 @@
     "agent_offline_eval/tasks.json": "359847425cf0c3bfa053f3f1ebf123278aa7f31c1b4324bdb39ffc9bcba13bd8",
     "agent_reuse.py": "062fc602c7db6997dfbec78437cc81b4484d6e973d24dc3497b614e96aa5286c",
     "agent_skill_selection.py": "3f468df80c33a6b104ec3e2492315b14022e3c2030ed88c68d52fedd84cb73ed",
+    "experiments/agent_instruction_counts.json": "7dc5a077077fc6bd20f7d8a0760d13a1d77ade96928429623fa6470119f5976c",
     "experiments/agent_offline_v1/manifest.json": "4f81234a3d7a9956647960bc1e79d17ac91f8f102e1807d783a96b047ad0cbc5",
     "experiments/agent_offline_v1/trials.jsonl.gz": "6857b71c5f7e6dbf395e9a48ff03cf0029296c264756c09407a2d6184d8ef180",
     "experiments/pdh-design-cases.json": "2d90e8046bbdc1eeb50fd1c131fd2b7f3491ced534d5df412aef030dd7189967",

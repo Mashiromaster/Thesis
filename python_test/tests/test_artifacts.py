@@ -395,7 +395,8 @@ class SimulationEvidence(unittest.TestCase):
         raw = plain_tables(full)
         self.assertNotIn('src="tables/', raw)
         specs = list(data_tables(raw))
-        self.assertEqual(len(specs), 18)
+        self.assertEqual(len(specs), 19)
+        self.assertEqual([t.number for t in specs if t.number.startswith("4.")], ["4.1", "4.2", "4.3"])
         self.assertEqual(set(previews), {t.path for t in specs})
         ns = {"s": "http://www.w3.org/2000/svg"}
         for spec in specs:
@@ -517,7 +518,7 @@ class SimulationEvidence(unittest.TestCase):
         self.assertTrue(report["passed"],report["errors"])
         self.assertEqual(report["keyword_counts"], {"关键词": 5, "KEY WORDS": 5})
         self.assertEqual(report["figure_count"],27)
-        self.assertEqual(report["numbered_tables"],18)
+        self.assertEqual(report["numbered_tables"],19)
         design = next((ROOT.parent/"毕业论文初稿").glob("第四章_*.md")).read_text()
         methods = design.partition("### 4.2.1 ")[2].partition("### 4.2.3 ")[0]
         self.assertIn("### 4.2.2 ", methods)

@@ -29,9 +29,39 @@ class Chapter5Evidence(unittest.TestCase):
         selection = observations["S1"]["skill_selection"]
         self.assertEqual(selection["correct_by_target"], {"pdh-design": 12, "mix-filter": 9, "view": 5})
         self.assertEqual((selection["prompts"], selection["trials"]), (6, 36))
+        comparison = observations["S1"]["instruction_comparison"]
+        self.assertEqual((comparison["model"], comparison["per_condition"]), ("Qwen-27B", 20))
+        self.assertEqual(comparison["without_skill"], {"correct": 103, "incorrect": 17, "attempted": 120})
+        self.assertEqual(comparison["with_skill"], {"correct": 119, "incorrect": 1, "attempted": 120})
+        self.assertEqual(comparison["pdh_correct_by_model"], {
+            "Qwen-1.5B": 2, "Qwen-7B": 4, "Qwen-27B": 15,
+            "deepseek-v4 pro": 17, "chatgpt-6.3Astra": 20, "claude-Fable5": 20,
+        })
         self.assertEqual({row["domain"] for row in report["unmeasured"]},
                          {"实现时序及资源", "板级", "独立频率稳定度", "人机任务与新 RTL"})
         self.assertTrue(all(row["status"] == "not_measured_here" for row in report["unmeasured"]))
+
+    def test_instruction_counts_and_percentages_must_match_all_three_tables(self):
+        original = Path.read_text
+        for before, after in (
+            ("| 搭建 PDH 实验光路 | 15 | 5 | 75 |", "| 搭建 PDH 实验光路 | 14 | 6 | 70 |"),
+            ("| 合计 | 119 | 1 | 99.17 | 13.33 |", "| 合计 | 119 | 1 | 99.17 | 13.34 |"),
+            ("| Qwen-27B | 15 | 5 | 75 |", "| Qwen-27B | 19 | 1 | 95 |"),
+        ):
+            def changed(path):
+                text = original(path)
+                return text.replace(before, after) if path.name.startswith("第四章_") else text
+
+            with self.subTest(row=before), patch.object(Path, "read_text", changed):
+                with self.assertRaisesRegex(ValueError, r"S1: Table 4\."):
+                    ledger.instruction_comparison_check()
+
+    def test_instruction_summary_rejects_missing_trial(self):
+        data = ledger.read(ledger.INSTRUCTION_COUNTS)
+        data["instructions"][0]["without_skill"]["incorrect"] -= 1
+        with patch.object(ledger, "read", return_value=data):
+            with self.assertRaisesRegex(ValueError, "Instruction counts inconsistent"):
+                ledger.instruction_comparison_check()
 
     def test_skill_selection_rejects_changed_decisions_or_connections(self):
         read = ledger.read

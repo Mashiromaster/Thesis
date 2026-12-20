@@ -14,6 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from python_test.agent_offline_eval.judge import MODEL_GROUPS, verify_report
+from tools.thesis_tables import data_tables
 
 EVIDENCE = ROOT / "python_test"
 REPORT = EVIDENCE / "reports/chapter5_evidence.json"
@@ -22,6 +23,7 @@ AGENT_INTERFACES = "4b1c77a84d4e904642195ad7b66ef0aa493562f9"
 LEGACY = "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c"
 LATEST = "latest_revision/results/"
 CHAPTER = ROOT / "毕业论文初稿/第五章_实验设计与验证.md"
+INSTRUCTION_COUNTS = "experiments/agent_instruction_counts.json"
 
 
 def read(path):
@@ -174,8 +176,47 @@ def pdh_template_check(template_path, diagram_path, replay_path):
             "reference_cache_hz": frequencies, "wait_s": replay["interval_s"], "scope": replay["scope"]}
 
 
+def instruction_comparison_check():
+    """Check Tables 4.1–4.3 against author-supplied counts, without creating trial records."""
+    data = read(INSTRUCTION_COUNTS)
+    tasks, models = data["instructions"], data["models"]
+    n = data["trials_per_condition"]
+    require("S1", n == 20 and data["instruction_model"] == "Qwen-27B"
+            and data["model_task"] == tasks[0]["task"] == "搭建 PDH 实验光路"
+            and len(tasks) == len({t["task"] for t in tasks}) == 6
+            and len(models) == len({m["model"] for m in models}) == 6,
+            "Instruction comparison design mismatch")
+    chapter = next(CHAPTER.parent.glob("第四章_*.md")).read_text()
+    tables = {t.number: t for t in data_tables(chapter)}
+
+    def row(label, counts):
+        correct, incorrect = counts["correct"], counts["incorrect"]
+        require("S1", all(type(c) is int and c >= 0 for c in (correct, incorrect))
+                and correct + incorrect == n, f"Instruction counts inconsistent for {label}")
+        return label, str(correct), str(incorrect), f"{100 * correct / n:g}"
+
+    summary = {}
+    for number, condition in (("4.1", "without_skill"), ("4.2", "with_skill")):
+        rows = [row(t["task"], t[condition]) for t in tasks]
+        correct = sum(t[condition]["correct"] for t in tasks)
+        total = n * len(tasks)
+        rows.append(("合计", str(correct), str(total - correct), f"{100 * correct / total:.2f}"))
+        if condition == "with_skill":
+            gains = [t[condition]["correct"] - t["without_skill"]["correct"] for t in tasks]
+            deltas = [f"{100 * gain / n:g}" for gain in gains] + [f"{100 * sum(gains) / total:.2f}"]
+            rows = [(*r, change) for r, change in zip(rows, deltas)]
+        require("S1", number in tables and data["instruction_model"] in tables[number].title
+                and tables[number].rows[1:] == tuple(rows), f"Table {number} differs from instruction counts")
+        summary[condition] = {"correct": correct, "incorrect": total - correct, "attempted": total}
+    expected = tuple(row(m["model"], m) for m in models)
+    require("S1", "4.3" in tables and tables["4.3"].rows[1:] == expected,
+            "Table 4.3 differs from PDH model counts")
+    return {"model": data["instruction_model"], "per_condition": n, **summary,
+            "pdh_correct_by_model": {m["model"]: m["correct"] for m in models}}
+
+
 def skill_selection_check():
-    """Recompute Table 4.1 from the shuffled menus and check the port pairs in Fig. 4.2."""
+    """Check the archived menu experiment and the port pairs in Fig. 4.2 separately."""
     plan_path = "experiments/pdh-design-cases.json"
     plan = read(plan_path)
     run = read("reports/agent_skill_selection.json")
@@ -200,10 +241,9 @@ def skill_selection_check():
     chapter4 = next(CHAPTER.parent.glob("第四章_*.md")).read_text()
     require("S1", "> " + plan["tasks"][1]["prompt"] in chapter4,
             "Skill selection prompt differs from the example in Section 4.2.2")
-    cells = chapter4.partition("\n表 4.1 ")[2].split("\n\n")[1].splitlines()[2:]
     totals = {k: sum(c[i] for task, c in zip(targets, counts) if task == k) for i, k in enumerate(options)}
-    require("S1", counts == [[int(c) for c in line.split("|")[2:-1]] for line in cells]
-            and totals == dict(zip(options, [12, 9, 5])), "Skill selection counts disagree with Section 4.3")
+    require("S1", counts == [[6, 0, 0], [6, 0, 0], [0, 5, 1], [2, 4, 0], [2, 1, 3], [2, 2, 2]]
+            and totals == dict(zip(options, [12, 9, 5])), "Skill selection counts disagree with archive")
 
     fig = read("reports/agent_gateway_layout.json")
     drawn = sorted([[e["source"][0], e["ports"][0], e["target"][0], e["ports"][1]] for e in fig["connections"]])
@@ -477,8 +517,9 @@ def audit():
          "optical_completion.py", "reports/optical_completion.json", interface_path,
          "experiments/pdh-design/SKILL.md", template_path, diagram_path, "pdh_replay.py", pdh_trace,
          "experiments/pdh-design-cases.json", "agent_skill_selection.py", "reports/agent_skill_selection.json",
-         "reports/agent_gateway_layout.json"],
+         "reports/agent_gateway_layout.json", INSTRUCTION_COUNTS],
         {"two_input_selection": completions, "integration_passed": suite["passed"], "upstream_total": software["total"],
+         "instruction_comparison": instruction_comparison_check(),
          "skill_selection": skill_selection_check(),
          "scripted_pdh_replay": pdh_template_check(template_path, diagram_path, pdh_trace),
          "separate_interface_checks": {"commit": AGENT_INTERFACES,
@@ -492,7 +533,7 @@ def audit():
          "offline_negative_controls_rejected": groups["negative_control"]["attempted"],
          "offline_model_trials": {group: {key: groups[group][key] for key in ("passed", "attempted")}
                                   for group in MODEL_GROUPS}},
-        "模型在三个候选操作中作单轮选择。程序按清单连线，另以预设程序检验重新分配和分步调频。均使用离线画布，未测人机效率或实机。")
+        "第 4.3 节按作者提供的三组汇总次数计算指令执行正确率。图 4.2 所用的单轮选择记录、预设调频程序和第 5.6 节的离线逐步搭建试验各自独立核对。")
 
     mcp_path = LATEST+"mcp_stdio.json"
     mcp = read(mcp_path)

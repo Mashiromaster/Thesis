@@ -1,0 +1,23 @@
+{
+  "source": "作者记录的三组智能体实验汇总，按指令或模型转录正确执行与错误执行次数。",
+  "source_sha256": "8f45245119f84e6cebad998fe9dd84f37e3636f7d544ead16c8ff26f562b4dd5",
+  "trials_per_condition": 20,
+  "instruction_model": "Qwen-27B",
+  "instructions": [
+    {"task": "搭建 PDH 实验光路", "without_skill": {"correct": 15, "incorrect": 5}, "with_skill": {"correct": 19, "incorrect": 1}},
+    {"task": "创建正弦波模块", "without_skill": {"correct": 19, "incorrect": 1}, "with_skill": {"correct": 20, "incorrect": 0}},
+    {"task": "创建混频滤波模块", "without_skill": {"correct": 18, "incorrect": 2}, "with_skill": {"correct": 20, "incorrect": 0}},
+    {"task": "创建相乘与低通运算模块", "without_skill": {"correct": 18, "incorrect": 2}, "with_skill": {"correct": 20, "incorrect": 0}},
+    {"task": "仅介绍 PDH 方案", "without_skill": {"correct": 16, "incorrect": 4}, "with_skill": {"correct": 20, "incorrect": 0}},
+    {"task": "仅解释滤波原理", "without_skill": {"correct": 17, "incorrect": 3}, "with_skill": {"correct": 20, "incorrect": 0}}
+  ],
+  "model_task": "搭建 PDH 实验光路",
+  "models": [
+    {"model": "Qwen-1.5B", "correct": 2, "incorrect": 18},
+    {"model": "Qwen-7B", "correct": 4, "incorrect": 16},
+    {"model": "Qwen-27B", "correct": 15, "incorrect": 5},
+    {"model": "deepseek-v4 pro", "correct": 17, "incorrect": 3},
+    {"model": "chatgpt-6.3Astra", "correct": 20, "incorrect": 0},
+    {"model": "claude-Fable5", "correct": 20, "incorrect": 0}
+  ]
+}
