@@ -807,31 +807,32 @@
     "iir_fixed_point": {
       "passed": true,
       "legend_and_subcaption_below_plot": true,
-      "information_items_checked": 6,
+      "information_items_checked": 8,
       "panels": [
         {
           "row": 1,
           "column": 1,
           "subcaption": "(a) 原型与两种系数构造方法的幅频响应",
           "legend_labels": [
-            "Butterworth 原型",
-            "多项式分解法（浮点）",
-            "共轭极点法（量化）"
+            "原型",
+            "多项式分解（浮点）",
+            "共轭极点（量化）"
+          ],
+          "legend_columns": 3
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "subcaption": "(b) 小信号输入下的输出偏差",
+          "legend_labels": [
+            "实数运算（量化系数）",
+            "RTL 输出",
+            "平均偏差"
           ],
           "legend_columns": 3
         },
         {
           "row": 2,
-          "column": 1,
-          "subcaption": "(b) 小信号输入下的输出偏差",
-          "legend_labels": [
-            "量化系数·实数运算",
-            "实际 RTL 输出"
-          ],
-          "legend_columns": 2
-        },
-        {
-          "row": 3,
           "column": 1,
           "subcaption": "(c) 各项误差的均方根值",
           "legend_labels": [
@@ -840,11 +841,22 @@
             "输出取位"
           ],
           "legend_columns": 3
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "subcaption": "(d) 撤去正弦激励后的零输入响应",
+          "legend_labels": [
+            "实数运算（量化系数）",
+            "RTL 输出",
+            "输入置零"
+          ],
+          "legend_columns": 3
         }
       ],
       "figure_size_inches": [
-        8.0,
-        8.888
+        10.4,
+        7.079
       ]
     },
     "scalo_accuracy_convergence": {
@@ -882,35 +894,35 @@
     "pdh_optical_loop": {
       "passed": true,
       "legend_and_subcaption_below_plot": true,
-      "information_items_checked": 6,
+      "information_items_checked": 8,
       "panels": [
         {
           "row": 1,
           "column": 1,
           "subcaption": "(a) 反射功率与同步解调误差",
           "legend_labels": [
-            "5% 线性误差范围",
+            "5% 线性区",
             "反射直流功率",
             "捕获功率门限",
             "同步解调误差"
           ],
-          "legend_columns": 3
+          "legend_columns": 2
         },
         {
-          "row": 2,
-          "column": 1,
+          "row": 1,
+          "column": 2,
           "subcaption": "(b) 扫描捕获与反馈交接",
           "legend_labels": [
             "失谐容差",
             "开环",
             "PI 闭环",
             "PID 解除复位",
-            "首次满足锁定判据"
+            "首次持续达标"
           ],
           "legend_columns": 3
         },
         {
-          "row": 3,
+          "row": 2,
           "column": 1,
           "subcaption": "(c) 频率阶跃后的失谐响应",
           "legend_labels": [
@@ -919,32 +931,36 @@
             "PI 闭环",
             "频率阶跃"
           ],
+          "legend_columns": 2
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "subcaption": "(d) 解调相位对反馈方向的影响",
+          "legend_labels": [
+            "标称 90°",
+            "反相 270°",
+            "开环",
+            "PID 解除复位",
+            "反相组复位"
+          ],
           "legend_columns": 3
         }
       ],
       "figure_size_inches": [
-        8.0,
-        9.846
+        10.8,
+        7.446
       ]
     },
     "pdh_loop_boundaries": {
       "passed": true,
       "legend_and_subcaption_below_plot": true,
-      "information_items_checked": 6,
+      "information_items_checked": 4,
       "panels": [
         {
           "row": 1,
           "column": 1,
-          "subcaption": "(a) 开环幅频响应",
-          "legend_labels": [
-            "开环增益"
-          ],
-          "legend_columns": 1
-        },
-        {
-          "row": 2,
-          "column": 1,
-          "subcaption": "(b) 不同延迟下的开环相频响应",
+          "subcaption": "(a) 不同延迟下的开环相频响应",
           "legend_labels": [
             "3.2 μs 延迟",
             "250 μs 延迟"
@@ -952,9 +968,9 @@
           "legend_columns": 2
         },
         {
-          "row": 3,
-          "column": 1,
-          "subcaption": "(c) 延迟和残余幅度调制对失谐的影响",
+          "row": 1,
+          "column": 2,
+          "subcaption": "(b) 延迟和残余幅度调制对失谐的影响",
           "legend_labels": [
             "标称闭环",
             "长延迟",
@@ -964,8 +980,8 @@
         }
       ],
       "figure_size_inches": [
-        8.0,
-        9.227
+        10.4,
+        3.733
       ]
     }
   }

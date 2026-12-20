@@ -6,7 +6,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from iir_experiment import ARCHIVE, REPORT, audit_archive
+from iir_design import FS, build_design
+from iir_experiment import ARCHIVE, CASES, REPORT, audit_archive, signals, trace_samples
 
 
 class IIRExperimentEvidence(unittest.TestCase):
@@ -45,6 +46,15 @@ class IIRExperimentEvidence(unittest.TestCase):
                 self.assertLess(observed, -150)
                 self.assertAlmostEqual(observed, case["predicted_internal_dc_bias_lsb"], delta=1)
                 self.assertTrue(all(b["branch_sum_wrap_samples"] == 0 for b in case["rounding_budget"]))
+
+    def test_zero_input_response_continues_the_small_signal_run(self):
+        case = CASES["zpk_50k_low"]
+        rows = trace_samples(ARCHIVE/"zpk_50k_low.vcd.gz", case.length)
+        self.assertEqual(case.tail*1e6/FS, 48)
+        self.assertTrue(all(row["x"] == 0 for row in rows[case.window[1]:]))
+        s = signals(case, rows, build_design(case.cutoff, FS, case.method))
+        self.assertLess(max(abs(s["fixed"][-512:])), .29)
+        self.assertEqual(set(s["rtl"][-512:]), {-40, -39})
 
 
 if __name__ == "__main__":

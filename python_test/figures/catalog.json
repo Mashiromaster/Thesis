@@ -124,11 +124,11 @@
   },
   {
     "id": "iir_fixed_point",
-    "title": "IIR 生成对照、递归截断与小信号偏差",
+    "title": "IIR 滤波器的定点误差与零输入响应",
     "cases": [
       "iir_fixed_point"
     ],
-    "png_sha256": "79e1405cbf4ddc9a4f91462346b02f3937dcb80e59a9017bb7c7d0ddb0a939d7",
+    "png_sha256": "33db2f0160ac9cdd9faf097ae39c3028fe1bba6c9be2c798ad48168dc4e1eb86",
     "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
     "evidence_root": "experiments/iir_fixed_point"
   },
@@ -144,21 +144,21 @@
   },
   {
     "id": "pdh_optical_loop",
-    "title": "PDH 光学鉴频、扫描交接与反馈对照",
+    "title": "PDH 鉴频、反馈交接与解调相位对照",
     "cases": [
       "pdh_closed_loop"
     ],
-    "png_sha256": "699afa7dadebee10f3de975e7da42215b07e0d249b10ba35f05cd4dd5ecad77c",
+    "png_sha256": "cd66c5528f884169af25d65084dbd39a3c6bcf961b387c52cf4f097e18d8eb0b",
     "evidence_type": "nonlinear_numerical_plant",
     "evidence_root": "experiments/pdh_closed_loop"
   },
   {
     "id": "pdh_loop_boundaries",
-    "title": "PDH 环路相位裕度与反例",
+    "title": "PDH 环路相频响应与失谐对照",
     "cases": [
       "pdh_closed_loop"
     ],
-    "png_sha256": "cc55d0280f761dd98596b47a1aa8e2b2d16043d2949727c1814ae10c95a55834",
+    "png_sha256": "93734c889fb874cab63dc74342190b9373b7fd4041c23d495674b300c063d0ab",
     "evidence_type": "linearized_and_nonlinear_numerical_plant",
     "evidence_root": "experiments/pdh_closed_loop"
   },

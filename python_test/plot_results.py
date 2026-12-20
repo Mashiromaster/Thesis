@@ -220,54 +220,66 @@ def iir_fixed_point_study():
     legacy = build_design(50_000, FS, "archived")
     ideal, _, fixed = responses(modern, f, FS)
     _, old, _ = responses(legacy, f, FS)
-    fig, axes = plt.subplots(3, 1, figsize=(8, 7.3))
+    fig, axes = plt.subplots(2, 2, figsize=(10.4, 6.4))
+    response, tone, errors, decay = axes.flat
     for h, label, color, line in (
-            (ideal, "Butterworth 原型", ".28", "-"),
-            (old, "多项式分解法（浮点）", COLORS[1], "-"),
-            (fixed, "共轭极点法（量化）", COLORS[0], "--")):
-        axes[0].semilogx(f/50_000, 20*np.log10(np.maximum(abs(h), 1e-6)),
-                        label=label, color=color, linestyle=line)
-    axes[0].axvline(1, color=".5", linestyle=":", linewidth=.8)
-    axes[0].set_ylim(-115, 5)
-    axes[0].legend(ncol=3)
-    style(axes[0], "(a) 原型与两种系数构造方法的幅频响应",
-          xlabel="相对截止频率", ylabel="幅度 / dB")
+            (ideal, "原型", ".28", "-"),
+            (old, "多项式分解（浮点）", COLORS[1], "-"),
+            (fixed, "共轭极点（量化）", COLORS[0], "--")):
+        response.semilogx(f/50_000, 20*np.log10(np.maximum(abs(h), 1e-6)),
+                          label=label, color=color, linestyle=line)
+    response.axvline(1, color=".5", linestyle=":", linewidth=.8)
+    response.set_ylim(-115, 5)
+    response.legend(ncol=3)
+    style(response, "(a) 原型与两种系数构造方法的幅频响应",
+          xlabel="频率与截止频率之比", ylabel="幅度 / dB")
 
     name = "zpk_50k_low"
     case = CASES[name]
     trace = trace_samples(ARCHIVE/(name+".vcd.gz"), case.length)
     s = signals(case, trace, modern)
     end = case.window[1]-VALID
-    view = slice(end-case.period, end)
-    relative_us = np.arange(case.period)*.004
-    axes[1].plot(relative_us, s["fixed"][view], label="量化系数·实数运算", color=COLORS[0])
-    axes[1].plot(relative_us, s["rtl"][view], label="实际 RTL 输出", color=COLORS[1])
+    # The real-valued reference and the RTL share the same input and time origin.
+    # Carry the filter states across the end of the driven interval.
+    for ax, first, stop, origin in ((tone, end-case.period, end, end-case.period),
+                                    (decay, end-case.period//2, end+case.tail, end)):
+        time_us = (np.arange(first, stop)-origin)*1e6/FS
+        ax.plot(time_us, s["fixed"][first:stop], label="实数运算（量化系数）", color=COLORS[0])
+        ax.plot(time_us, s["rtl"][first:stop], label="RTL 输出", color=COLORS[1])
+        ax.axhline(0, color=".55", linestyle=":", linewidth=.8)
+        ax.set_xlim(time_us[0], (stop-origin)*1e6/FS)
+        ax.set_ylim(-305, 110)
     mean = report["runtime"][name]["errors_lsb"]["arithmetic_total"]["mean"]
-    axes[1].axhline(mean, linestyle=":", color=COLORS[1], linewidth=.9)
-    axes[1].axhline(0, color=".55", linestyle=":", linewidth=.8)
-    axes[1].set_xlim(0, 20)
-    axes[1].legend(ncol=2)
-    style(axes[1], "(b) 小信号输入下的输出偏差",
-          xlabel="评价窗口最后一个周期内时间 / μs", ylabel="输出 / 码")
+    tone.axhline(mean, linestyle=":", color=COLORS[1], linewidth=1, label="平均偏差")
+    tone.set_xticks(np.arange(0, 21, 5))
+    tone.legend(ncol=3)
+    style(tone, "(b) 小信号输入下的输出偏差",
+          xlabel="评价窗口末周期内的时间 / μs", ylabel="输出 / 码")
 
     names = ("common_10m", "zpk_50k_high", "zpk_50k_low")
-    labels = ("10 MHz · 8192 码", "50 kHz · 8192 码", "50 kHz · 128 码")
+    labels = ("10 MHz，8192", "50 kHz，8192", "50 kHz，128")
     cases = [(key, label, marker) for key, label, marker in
              (("coefficient_rounding", "系数舍入", "D"),
               ("internal_arithmetic", "内部乘加与递归", "o"),
               ("output_conversion", "输出取位", "s"))]
     for index, (key, label, marker) in enumerate(cases):
         values = [report["runtime"][case]["errors_lsb"][key]["rms"] for case in names]
-        axes[2].scatter(np.arange(len(names))+(index-1)*.14, values,
-                        label=label, color=COLORS[index], marker=marker, zorder=3)
-    axes[2].set_yscale("log")
-    axes[2].set_xlim(-.55, 2.55)
-    axes[2].set_ylim(.0005, 400)
-    axes[2].set_xticks(np.arange(len(names)), labels)
-    axes[2].legend(ncol=3)
-    style(axes[2], "(c) 各项误差的均方根值",
-          xlabel="截止频率与输入峰值", ylabel="误差 RMS / LSB")
-    save(fig, "iir_fixed_point", "IIR 生成对照、递归截断与小信号偏差", ["iir_fixed_point"])
+        errors.scatter(np.arange(len(names))+(index-1)*.14, values,
+                       label=label, color=COLORS[index], marker=marker, zorder=3)
+    errors.set_yscale("log")
+    errors.set_xlim(-.55, 2.55)
+    errors.set_ylim(.0005, 400)
+    errors.set_xticks(np.arange(len(names)), labels)
+    errors.legend(ncol=3)
+    style(errors, "(c) 各项误差的均方根值",
+          xlabel="截止频率与输入峰值（码）", ylabel="误差 RMS / LSB")
+
+    decay.axvline(0, linestyle=":", color=".4", label="输入置零")
+    decay.set_xticks([-10, 0, 10, 20, 30, 40, 48])
+    decay.legend(ncol=3)
+    style(decay, "(d) 撤去正弦激励后的零输入响应",
+          xlabel="相对置零时刻的时间 / μs", ylabel="输出 / 码")
+    save(fig, "iir_fixed_point", "IIR 滤波器的定点误差与零输入响应", ["iir_fixed_point"])
     CATALOG[-1].update({"source_commit": report["source_commit"],
                         "evidence_root": "experiments/iir_fixed_point"})
 
@@ -693,17 +705,20 @@ def pdh_optical_loop():
     traces = read_trace_cases()
     p = DEFAULTS
     c = p.cavity
-    fig, axes = plt.subplots(3, 1, figsize=(8, 7.9))
+    fig, axes = plt.subplots(2, 2, figsize=(10.8, 6.4))
+    ax, capture, step, polarity = axes.flat
     x = np.linspace(-300e3, 300e3, 601)
     dc, error = detector_readings(c.reflected_tones(x), c.incident_watts, np.pi/2)
     span = report["optics"]["symmetric_linear_range_hz_at_5_percent"]/1000
-    ax = axes[0]
     right = ax.twinx()
-    ax.axvspan(-span, span, color=".83", alpha=.48, label="5% 线性误差范围")
+    ax.axvspan(-span, span, color=".83", alpha=.48, label="5% 线性区")
     ax.plot(x/1000, dc*1e6, color=COLORS[0], label="反射直流功率")
     ax.axhline(p.capture_watts*1e6, color=COLORS[0], linestyle=":", label="捕获功率门限")
     right.plot(x/1000, error*1e6, color=COLORS[1], label="同步解调误差")
     right.set_ylabel("解调误差 / μW")
+    right.spines["right"].set_visible(True)
+    ax.set_xlim(-300, 300)
+    ax.set_xticks(np.arange(-300, 301, 100))
     proxies, labels = ax.get_legend_handles_labels()
     extra, extra_labels = right.get_legend_handles_labels()
     ax.legend(proxies+extra, labels+extra_labels, ncol=2)
@@ -714,17 +729,17 @@ def pdh_optical_loop():
     gate = report["cases"]["nominal"]["first_enable_s"]
     qualified = report["cases"]["nominal"]["first_qualified_s"]
     for ax, interval, title in (
-            (axes[1], (0, 1.15), "(b) 扫描捕获与反馈交接"),
-            (axes[2], (1.16, 4), "(c) 频率阶跃后的失谐响应")):
+            (capture, (0, 1.15), "(b) 扫描捕获与反馈交接"),
+            (step, (1.16, 4), "(c) 频率阶跃后的失谐响应")):
         tol = p.true_lock_hz/1000
         ax.axhspan(-tol, tol, color=".83", alpha=.48, label="失谐容差")
         for name, label, color, line in picked:
             trace = traces[name]
             ax.plot(1000*trace["time_s"], trace["detuning_hz"]/1000, color=color,
                     linestyle=line, label=label)
-        if ax is axes[1]:
+        if ax is capture:
             ax.axvline(1000*gate, linestyle=":", color=".43", label="PID 解除复位")
-            ax.axvline(1000*qualified, linestyle="-.", color=COLORS[2], label="首次满足锁定判据")
+            ax.axvline(1000*qualified, linestyle="-.", color=COLORS[2], label="首次持续达标")
             ax.set_ylim(-145, 12)
         else:
             ax.axvline(1000*STEP_S, linestyle=":", color=".43", label="频率阶跃")
@@ -732,37 +747,51 @@ def pdh_optical_loop():
         ax.set_xlim(*interval)
         ax.legend(ncol=3)
         style(ax, title, "距扫描起点 / ms", "真实失谐 / kHz")
-    save(fig, "pdh_optical_loop", "PDH 光学鉴频、扫描交接与反馈对照", ["pdh_closed_loop"])
+    # Compare the two feedback polarities at the same scan bias, including
+    # the interval after the reversed loop has been disabled.
+    loss, = report["cases"]["wrong_phase"]["feedback_loss_events"]
+    for name, label, color, line in (("nominal", "标称 90°", COLORS[0], "-"),
+                                      ("wrong_phase", "反相 270°", COLORS[3], "-"),
+                                      ("open_loop", "开环", COLORS[1], "--")):
+        trace = traces[name]
+        polarity.plot(1000*trace["time_s"], trace["detuning_hz"]/1000,
+                      color=color, linestyle=line, label=label)
+    polarity.axvline(1000*gate, linestyle=":", color=".43", label="PID 解除复位")
+    polarity.axvline(1000*loss, linestyle="-.", color=COLORS[3], label="反相组复位")
+    polarity.set_xlim(.30, .80)
+    polarity.set_ylim(-155, 12)
+    polarity.legend(ncol=3)
+    style(polarity, "(d) 解调相位对反馈方向的影响", "距扫描起点 / ms", "真实失谐 / kHz")
+    save(fig, "pdh_optical_loop", "PDH 鉴频、反馈交接与解调相位对照", ["pdh_closed_loop"])
     CATALOG[-1].update({"evidence_type":"nonlinear_numerical_plant", "evidence_root":"experiments/pdh_closed_loop"})
 
-    fig, axes = plt.subplots(3, 1, figsize=(8, 7.8))
+    fig, (phase, transient) = plt.subplots(1, 2, figsize=(10.4, 3.2))
     f = np.geomspace(120., 6500., 500)
     nom, late = [loop_gain(f, PRESETS[name]) for name in ("nominal", "long_delay")]
     crossing = report["linear"]["nominal"]["crossover_hz"]/1000
-    axes[0].semilogx(f/1000, 20*np.log10(np.abs(nom)),
-                     color=COLORS[0], label="开环增益")
-    axes[0].axhline(0, color=".5", linestyle=":")
-    for ax in axes[:2]:
-        ax.axvline(crossing, linestyle=":", color=".42")
-    axes[0].legend()
-    style(axes[0], "(a) 开环幅频响应", "频率 / kHz", "环路增益 / dB")
-    axes[1].semilogx(f/1000, np.unwrap(np.angle(nom))*180/np.pi, color=COLORS[0], label="3.2 μs 延迟")
-    axes[1].semilogx(f/1000, np.unwrap(np.angle(late))*180/np.pi, color=COLORS[1], label="250 μs 延迟")
-    axes[1].axhline(-180, color=".5", linestyle=":")
-    axes[1].legend(ncol=2)
-    style(axes[1], "(b) 不同延迟下的开环相频响应", "频率 / kHz", "展开相位 / °")
+    phase.semilogx(f/1000, np.unwrap(np.angle(nom))*180/np.pi, color=COLORS[0], label="3.2 μs 延迟")
+    phase.semilogx(f/1000, np.unwrap(np.angle(late))*180/np.pi, color=COLORS[1],
+                   linestyle="--", label="250 μs 延迟")
+    phase.axvline(crossing, linestyle=":", color=".42")
+    phase.axhline(-180, color=".5", linestyle=":")
+    for idx, name in enumerate(("nominal", "long_delay")):
+        phase.plot(crossing, report["linear"][name]["phase_margin_deg"]-180,
+                   "o", color=COLORS[idx], markersize=4)
+    phase.set_xticks([.2, .5, 1, crossing, 5], ["0.2", "0.5", "1", f"{crossing:.3f}", "5"])
+    phase.legend(ncol=2)
+    style(phase, "(a) 不同延迟下的开环相频响应", "频率 / kHz", "展开相位 / °")
 
-    ax = axes[2]
     for name, label, color, line in (("nominal", "标称闭环", COLORS[0], "-"),
                                      ("long_delay", "长延迟", COLORS[1], "--"),
                                      ("ram_bias", "等效 RAM 偏置", COLORS[3], "-.")):
         trace = traces[name]
-        ax.plot(1000*trace["time_s"], trace["detuning_hz"]/1000, color=color, linestyle=line, label=label)
-    ax.set_xlim(.7, 4)
-    ax.set_ylim(-105, 130)
-    ax.legend(ncol=3)
-    style(ax, "(c) 延迟和残余幅度调制对失谐的影响", "距扫描起点 / ms", "真实失谐 / kHz")
-    save(fig, "pdh_loop_boundaries", "PDH 环路相位裕度与反例", ["pdh_closed_loop"])
+        transient.plot(1000*trace["time_s"], trace["detuning_hz"]/1000, color=color,
+                       linestyle=line, label=label)
+    transient.set_xlim(.7, 4)
+    transient.set_ylim(-115, 115)
+    transient.legend(ncol=3)
+    style(transient, "(b) 延迟和残余幅度调制对失谐的影响", "距扫描起点 / ms", "真实失谐 / kHz")
+    save(fig, "pdh_loop_boundaries", "PDH 环路相频响应与失谐对照", ["pdh_closed_loop"])
     CATALOG[-1].update({"evidence_type":"linearized_and_nonlinear_numerical_plant",
                         "evidence_root":"experiments/pdh_closed_loop"})
 

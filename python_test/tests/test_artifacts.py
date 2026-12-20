@@ -436,9 +436,13 @@ class SimulationEvidence(unittest.TestCase):
         for number, refs in re.findall(r"图 (\d+\.\d+)((?:、?（[a-z]）)+)", text):
             for label in re.findall(r"（([a-z])）", refs):
                 self.assertIn(label, subpanels[number], f"图 {number}（{label}）")
-        for name in ("cordic_precision", "runtime_pi"):
+        for name in ("cordic_precision", "runtime_pi", "iir_fixed_point", "pdh_optical_loop"):
             self.assertEqual([(p["row"],p["column"]) for p in layouts[name]["panels"]],
                              [(1,1), (1,2), (2,1), (2,2)])
+        boundaries = layouts["pdh_loop_boundaries"]["panels"]
+        self.assertEqual([(p["row"], p["column"]) for p in boundaries], [(1, 1), (1, 2)])
+        self.assertIn("相频响应", boundaries[0]["subcaption"])
+        self.assertIn("失谐", boundaries[1]["subcaption"])
 
     def test_gallery_separates_manuscript_and_diagnostic_plots(self):
         gallery = ROOT / "figures"

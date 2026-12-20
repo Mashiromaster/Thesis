@@ -98,9 +98,9 @@
 
 对应依据：[runtime_aba](../latest_revision/results/reports/runtime_aba.json)、[runtime_propagation](../latest_revision/results/reports/runtime_propagation.json)、[runtime_pi](../reports/runtime_pi.json)
 
-## IIR 生成对照、递归截断与小信号偏差
+## IIR 滤波器的定点误差与零输入响应
 
-![IIR 生成对照、递归截断与小信号偏差](iir_fixed_point.png)
+![IIR 滤波器的定点误差与零输入响应](iir_fixed_point.png)
 
 [PNG](iir_fixed_point.png) · [SVG](iir_fixed_point.svg) · [PDF](iir_fixed_point.pdf)
 
@@ -114,17 +114,17 @@
 
 对应依据：[scalo_study](../reports/scalo_study.json)
 
-## PDH 光学鉴频、扫描交接与反馈对照
+## PDH 鉴频、反馈交接与解调相位对照
 
-![PDH 光学鉴频、扫描交接与反馈对照](pdh_optical_loop.png)
+![PDH 鉴频、反馈交接与解调相位对照](pdh_optical_loop.png)
 
 [PNG](pdh_optical_loop.png) · [SVG](pdh_optical_loop.svg) · [PDF](pdh_optical_loop.pdf)
 
 对应依据：[pdh_closed_loop](../reports/pdh_closed_loop.json)
 
-## PDH 环路相位裕度与反例
+## PDH 环路相频响应与失谐对照
 
-![PDH 环路相位裕度与反例](pdh_loop_boundaries.png)
+![PDH 环路相频响应与失谐对照](pdh_loop_boundaries.png)
 
 [PNG](pdh_loop_boundaries.png) · [SVG](pdh_loop_boundaries.svg) · [PDF](pdh_loop_boundaries.pdf)
 

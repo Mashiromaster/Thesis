@@ -21,8 +21,13 @@ def arrange(fig):
     assert all(b-a == 1 for a, b, _, _ in groups), "Subplots spanning multiple rows are unsupported"
     width, original_height = fig.get_size_inches()
     left = .85
-    right = .85 if any(len(axes)>1 for axes in groups.values()) else .22
+    # Reserve room for a secondary y-axis in the gutter when its panel
+    # has a neighbour to the right, or in the outside margin otherwise.
+    twin_ends = {key[3] for key, axes in groups.items() if len(axes)>1}
+    right = .85 if cols in twin_ends else .22
     gap = .88 if cols>1 else 0.
+    if any(end < cols for end in twin_ends):
+        gap += .68
     column_width = (width-left-right-gap*(cols-1))/cols
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
@@ -44,7 +49,9 @@ def arrange(fig):
         legend_height = 0.
         columns = 1
         if handles:
-            for columns in range(min(3, len(handles)), 0, -1):
+            # Prefer two balanced rows to a three-plus-one key in a narrow panel.
+            max_columns = 2 if cols > 1 and len(handles) == 4 else 3
+            for columns in range(min(max_columns, len(handles)), 0, -1):
                 trial = Legend(axes[0], handles, labels, ncols=columns, **legend_style)
                 box = trial.get_window_extent(renderer)
                 if box.width <= panel_width*fig.dpi-6:

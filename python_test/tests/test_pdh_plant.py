@@ -11,7 +11,7 @@ from scipy.special import jv
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pdh_plant import (
     Cavity, Detector, PRESETS, DEFAULTS, characterize_optics, linear_metrics,
-    simulate, summarize, detector_readings,
+    simulate, summarize, detector_readings, loop_gain,
 )
 from pdh_closed_loop import REPORT, verify_archive
 
@@ -80,6 +80,33 @@ class PdhPlantTests(unittest.TestCase):
         fine = summarize(simulate(PRESETS["nominal"], dt=DEFAULTS.dt/2))
         self.assertLess(abs(coarse["tail_rms_hz"]-fine["tail_rms_hz"]), 80)
         self.assertLess(abs(coarse["first_enable_s"]-fine["first_enable_s"]), 4e-6)
+
+    def test_reversed_demodulation_changes_correction_after_the_same_handoff(self):
+        normal = simulate(PRESETS["nominal"])
+        reversed_phase = simulate(PRESETS["wrong_phase"])
+        active = np.flatnonzero(reversed_phase["controller_enable"])
+        start, stop = active[0], active[-1]+1
+        self.assertEqual(start, np.flatnonzero(normal["controller_enable"])[0])
+        np.testing.assert_allclose(reversed_phase["detuning_hz"][:start+1],
+                                   normal["detuning_hz"][:start+1])
+        above_loss = reversed_phase["power_code"] > DEFAULTS.power_code(DEFAULTS.loss_watts)
+        onset = np.flatnonzero(~above_loss[:stop])[-1]+1
+        self.assertAlmostEqual(reversed_phase["time_s"][onset]*1e6, 504.8)
+        self.assertAlmostEqual((stop-onset)*DEFAULTS.dt*1e6, 60.)
+        self.assertAlmostEqual(reversed_phase["time_s"][stop]*1e6, 564.8)
+        self.assertAlmostEqual(len(active)*DEFAULTS.dt*1e6, 215.6)
+        self.assertAlmostEqual(reversed_phase["detuning_hz"][start]/1000, -32.39, places=2)
+        self.assertAlmostEqual(reversed_phase["detuning_hz"][stop]/1000, -143.20, places=2)
+        self.assertLess(abs(normal["detuning_hz"][stop]), DEFAULTS.true_lock_hz)
+
+    def test_phase_plot_uses_a_common_unity_gain_crossing(self):
+        f = np.geomspace(120., 6500., 500)
+        gain = np.abs(loop_gain(f, PRESETS["nominal"]))
+        np.testing.assert_allclose(gain, np.abs(loop_gain(f, PRESETS["long_delay"])), rtol=1e-10)
+        self.assertTrue(np.all(np.diff(gain) < 0))
+        np.testing.assert_allclose(20*np.log10(gain[[0, -1]]), [23.29, -7.00], atol=.005)
+        for name in ("nominal", "long_delay"):
+            self.assertAlmostEqual(linear_metrics(PRESETS[name])["crossover_hz"]/1000, 2.032, places=3)
 
     def test_generated_waveforms_and_rtl_replay_have_same_evidence(self):
         stored = json.loads(REPORT.read_text())
