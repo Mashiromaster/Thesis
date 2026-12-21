@@ -1,0 +1,44 @@
+{
+  "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+  "task_digest": "bb67e0e527eec8dad207fa7ef15b7134b6cd8e1771549e1122c468c23022b225",
+  "offline_only": true,
+  "python": "3.14.6",
+  "pyside6": "6.11.1",
+  "platform": "darwin",
+  "module_catalog": "ACC: 累加器, IDs ACCM/ACC2, in 0:ERROR_IN/1:BIAS_IN/2:RESET/3:PAUSE/4:LF_RESET, out 0:SLOW_OUT/1:FAST_OUT\nTRIG: 三角函数运算器, IDs TRIG/TRI2/TRI3/TRI4, in 0:IN, out 0:SIN/1:COS\nPID: PID控制器, IDs PIDC/PID2, in 0:RESET/1:IN, out 0:OUT\nFIR: FIR滤波器, IDs FIRF/FIR2/FIR3/FIR4, in 0:IN, out 0:OUT\nMIX: 混频器, IDs MIXR/MIX2/MIX3/MIX4, in 0:IN_A/1:IN_B, out 0:OUT\nMATRIX: 线性变换器, IDs LTRN/LTR2, in 0:IN_A/1:IN_B, out 0:OUT_A/1:OUT_B\nSCALE: 线性缩放器, IDs SCLR/SCL2/SCL3/SCL4, in 0:IN, out 0:OUT\nPDH: PDH状态机, IDs PDHS, in 0:IN_POWER/1:IN_SCAN, out 0:PID_RESET_CTRL/1:MIXER_RESET_CTRL/2:SCAN_RESET_CTRL\nSINE: 正弦发生器组合件；占用一个 ACC 和一个 TRIG。",
+  "model": {
+    "name": "qwen3.8:27b",
+    "weights_digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+    "runtime": "Ollama 0.40.25",
+    "temperature": 0.15,
+    "context": 4096,
+    "max_output_tokens": 700,
+    "timeout_s_per_trial": 45,
+    "max_turns": 3,
+    "max_tool_calls": 32,
+    "adapter": "structured JSON batches on the frozen Qt gateway; not Harness/Native",
+    "think": false,
+    "preloaded": true,
+    "quantization": "Q4_K_M",
+    "action_format": "named",
+    "prompt_sha256": "708de77cc12e1efec9e9a743bdd0c32561b41526f9de57e1f479d6d3b86a7e69",
+    "schema_sha256": "8be357e7a953517fcea12122cfc86efa400aa2b1f187d01a878d31cf107a6a01"
+  },
+  "task": "pdh_internal",
+  "skill": false,
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "prompts": {
+    "routing": "在空画布搭建 PDH 内部配置骨架（不接板边 ADC/DAC，不设置参数）。第一累加器给三角模块相位，正弦送混频器第一输入；混频器输出进第一 FIR，第一 FIR 输出进 PID 误差口，PID 输出进线性变换 A。第二累加器慢相位同时送线性变换 B 和 PDH 扫描观测。线性变换 A 路输出进缩放器。第二 FIR 留作独立功率支路，输出送 PDH 功率判定。PDH 的 PID 复位接 PID 复位，扫描控制接第二累加器暂停，不要接累加器复位或混频器输入。"
+  },
+  "order": "seed",
+  "reference_defaults_sha256": "02d40a51474875913602ea04d080873da1d9cc23cd4e91f99d9efcd545aea130",
+  "phases": [
+    "先创建完成任务所需的全部模块。此步仅创建模块，等前端返回实例名后再接线。",
+    "根据前端返回的实际实例名和当前画布完成接线。若有遗漏先补齐模块。",
+    "按用户的原始要求检查当前画布。只提交仍需补充或纠正的操作。若已完成，动作数组留空。"
+  ]
+}

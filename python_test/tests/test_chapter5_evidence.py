@@ -37,6 +37,11 @@ class Chapter5Evidence(unittest.TestCase):
         self.assertEqual(planning["model_profile"]["name"], "qwen3.8:27b")
         self.assertEqual(planning["short_instruction"]["attempted"], 20)
         self.assertEqual([s["attempted"] for s in planning["offline_model_trials"].values()], [36, 36])
+        prompt = planning["pdh_prompt_comparison"]
+        self.assertEqual(prompt["original"]["local_model_named"]["matched_distribution"], {"7": 1, "8": 2})
+        self.assertEqual([s["attempted"] for s in prompt["instruction"].values()], [20, 20, 20])
+        self.assertEqual(prompt["staged"]["attempted"], 3)
+        self.assertEqual([s["seed"] for s in prompt["staged_details"]], [41, 42, 43])
         for task in planning["two_input_selection"].values():
             self.assertEqual(sum(task[k] for k in ("correct", "swapped", "repeated", "invalid")), 12)
         selection = observations["S1"]["skill_selection"]

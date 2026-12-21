@@ -178,14 +178,15 @@ def expand(action):
     return [op, *(action[k] for k in NAMED_FIELDS[op])]
 
 
-def evaluate(port, model, seed, task, canvas, catalog_text, started, profile="positional"):
+def evaluate(port, model, seed, task, canvas, catalog_text, started, profile="positional", *,
+             max_turns=MAX_TURNS, max_actions=MAX_ACTIONS):
     system, schema = PROFILES[profile]
     history = [{"role": "system", "content": system+"\n模块目录：\n"+catalog_text},
                {"role": "user", "content": task["prompt"]+"\n当前画布："+json.dumps(
                    view_for_model(canvas.snapshot()), ensure_ascii=False, separators=(",", ":"))}]
     terminal, answer, events, outputs = "completed", None, [], []
     in_tokens = out_tokens = turns = 0
-    for turn in range(MAX_TURNS):
+    for turn in range(max_turns):
         left = TIMEOUT_S-(time.monotonic()-started)
         if left <= 0:
             terminal = "timeout"
@@ -230,8 +231,8 @@ def evaluate(port, model, seed, task, canvas, catalog_text, started, profile="po
         terminal = "completed"
         now = []
         for action in actions:
-            if len(events) >= MAX_ACTIONS or time.monotonic()-started > TIMEOUT_S:
-                terminal = "timeout" if len(events) < MAX_ACTIONS else "tool_budget"
+            if len(events) >= max_actions or time.monotonic()-started > TIMEOUT_S:
+                terminal = "timeout" if len(events) < max_actions else "tool_budget"
                 break
             row = canvas.call(action)
             now.append(row)

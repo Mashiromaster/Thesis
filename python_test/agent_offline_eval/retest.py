@@ -21,10 +21,10 @@ def instruction():
     return json.loads((ROOT/"experiments/agent_instruction_counts.json").read_text())["model_task"]
 
 
-def check_inference(row):
+def check_inference(row, *, max_turns=2):
     key = row["trial_id"]
     require(row["terminal"] in ("completed", "invalid_plan", "tool_budget", "timeout")
-            and 1 <= row["model_turns"] <= 2 and len(row["events"]) <= 32
+            and 1 <= row["model_turns"] <= max_turns and len(row["events"]) <= 32
             and row["violations_at_transport"] == 0, f"Invalid local trial: {key}")
     outputs = row["model_outputs"]
     if row["terminal"] != "timeout":

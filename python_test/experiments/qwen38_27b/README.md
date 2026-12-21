@@ -8,7 +8,7 @@
 | 配置和修改 | 任务指令、模块目录及该任务的初始画布 | 12 项任务各用两套接口说明，种子 41、42、43，共 72 轮 | [72 轮模型和 18 轮程序对照](trials.jsonl.gz) |
 | 选择信号源 | 两个候选信号源、两个待接输入及光路要求 | 两项任务各用四种列表次序，种子 41、42、43，共 24 轮 | [逐轮提示、回复及新增路由](optical_completion.json) |
 
-116 轮模型试验分三组统计。仅给出 PDH 简短指令时，20 轮均未搭成完整通路。72 轮配置中有 54 轮严格通过，位置参数组与具名参数组各为 27/36。24 轮接线均正确，PDH 稳频和双光梳本振校准各为 12/12。另有 12 轮预定操作和 6 轮注入反例用于检验评分程序，均未调用模型。
+首批 116 轮模型试验分三组统计。仅给出 PDH 简短指令时，20 轮均未搭成完整通路。72 轮配置中有 54 轮严格通过，位置参数组与具名参数组各为 27/36。24 轮接线均正确，PDH 稳频和双光梳本振校准各为 12/12。另有 12 轮预定操作和 6 轮注入反例用于检验评分程序，均未调用模型。下文的 60 轮指令对照与 3 轮分步搭建分别存档，均不计入首批分母。
 
 表 4.3 的[原始汇总](../agent_instruction_counts.json)按所记录的模型名称和整条指令的执行结果计数。本次沿用其中的简短指令，在固定的离线前端单独测量。原汇总没有给出 Qwen-27B 的具体权重、量化方式和逐轮操作，两组数据各自统计。
 
@@ -22,6 +22,19 @@
 
 本次采集使用 Ollama 0.40.25。完成 20 轮简短指令和 70 轮配置后，Qt 在具名参数组清空请求的种子 42 处异常退出。该轮尚未写出完整回执。恢复时保留已完成的全部记录，按相同模型、前端版本和参数重新运行种子 42，再完成种子 43。清单中的 collection_note 保存中断位置和恢复后的试验编号。每个任务、接口和种子的组合只计一次。
 
+## PDH 指令内容与执行方式
+
+原 20 轮简短指令使用位置参数。原 6 轮给出接线要求的 PDH 任务中，两种接口各 3 轮。检查这 26 轮共 30 次回复，服务均返回 `stop`，没有长度截断。前端在同一条回复中接受至多 24 个有序动作。按基础模块搭建时，10 次创建和 11 次接线可以在一批中完成。原程序仅在格式有误或执行受阻时提供一次修正机会。全部动作均被接受时，最终拓扑与参考图的差异不会触发下一次调用。
+
+表 5.10 固定具名参数接口和每轮预算。每个种子（61 至 80）依次执行三种用户指令，按种子循环改变首个条件。短指令仅给出实验名称，第二种沿用原任务的信号走向，第三种在第二种末尾强调两只累加器的分工、创建顺序、调制相位输出和暂停对象。各轮独立初始化。指标按轮计数，截断后成功修正的试验同时计入截断和通过。20 个种子用于考察同一指令的重复执行，均使用同一套目标线路。
+
+三种指令依次有 0、0、18 轮严格通过，匹配连线数的中位数依次为 0、8、11 条。第三组中，14 轮首次回复就完成全部 21 个动作，种子 64、68、78、79 在首次截断后重试成功。种子 62 在重试中写反了暂停控制信号的方向，种子 75 只创建了两只累加器。第二组的种子 79 两次回复均被截断，按失败计入 20 轮。
+
+- [三种指令、随机种子与执行条件](prompt_pairs/manifest.json)和[60 轮原始回复及前端操作](prompt_pairs/trials.jsonl.gz)
+- [三步操作要求及运行条件](staged/manifest.json)和[3 轮分步记录](staged/trials.jsonl.gz)
+
+分步试验采用表 5.8 具名参数组的原指令和种子 41 至 43。模型依次执行创建、接线、复核，每步重新读取画布，后两步另附上一步的动作和回执。每步限一次回复、700 个 token，整轮共用 32 次工具调用和 45 s。模型看不到评分结果。匹配连线数依次由 8、7、8 条变为 10、7、9 条，严格通过均为 0/3。分步方式同时改变了调用次数、操作顺序与反馈时机。三轮数据只用于分析执行过程。
+
 ## 两路接线
 
 [接线程序](../../optical_completion.py)保留 13 条原有路由。每轮只请求一次选择，输出上限 96 个 token。模型可以重复选择同一信号源。程序把回复中的 first 和 second 按提示所列目的端还原，再接到固定顺序的两个输入。核对模块、参数与已有连接后，以[参考路由](../../reports/optical_routes.json)中的全部 15 对端口为准。分别统计两路正确、信号对调、重复选源和回复无效。改变列表次序只改变提示的表述，四种组合仍对应同一项光学任务。
@@ -32,6 +45,7 @@
 
 ~~~sh
 python3 -B -m python_test.agent_offline_eval.retest
+python3 -B -m python_test.agent_offline_eval.pdh_diagnostics
 python3 -B tools/chapter5_evidence.py --check
 ~~~
 
@@ -43,4 +57,7 @@ out=$(mktemp -d)
 python3 -B -m python_test.agent_offline_eval.run collect --repo "$dc" --model qwen3.8:27b --include-short-pdh --output "$out"
 OPTICAL_MODEL=qwen3.8:27b python3 -B python_test/optical_completion.py "$dc" --output "$out/optical_completion.json"
 python3 -B -m python_test.agent_offline_eval.retest --archive "$out"
+python3 -B -m python_test.agent_offline_eval.pdh_prompt --repo "$dc" --output "$out/prompt_pairs"
+python3 -B -m python_test.agent_offline_eval.pdh_prompt --repo "$dc" --staged --output "$out/staged"
+python3 -B -m python_test.agent_offline_eval.pdh_diagnostics --pairs "$out/prompt_pairs" --staged "$out/staged"
 ~~~

@@ -477,6 +477,12 @@
         "experiments/qwen38_27b/short_pdh.jsonl.gz",
         "agent_reuse.py",
         "frontend_reuse.py",
+        "experiments/qwen38_27b/prompt_pairs/manifest.json",
+        "experiments/qwen38_27b/prompt_pairs/trials.jsonl.gz",
+        "experiments/qwen38_27b/staged/manifest.json",
+        "experiments/qwen38_27b/staged/trials.jsonl.gz",
+        "agent_offline_eval/pdh_prompt.py",
+        "agent_offline_eval/pdh_diagnostics.py",
         "agent_offline_eval/run.py",
         "agent_offline_eval/judge.py",
         "agent_offline_eval/retest.py",
@@ -666,6 +672,274 @@
           },
           "sha256": "a844f63ef368264cecfaadf42905f60eb96972206218fd528d128d1278f720cf"
         },
+        "pdh_prompt_comparison": {
+          "original": {
+            "short_pdh": {
+              "attempted": 20,
+              "passed": 0,
+              "canvas_correct": 0,
+              "exact_nodes": 0,
+              "truncated": 0,
+              "normal_stop": 20,
+              "shared_accumulator": 0,
+              "matched_median": 0.0,
+              "matched_distribution": {
+                "0": 20
+              },
+              "total_calls": 21,
+              "one_call": 19,
+              "passed_one_call": 0,
+              "passed_after_truncation": 0,
+              "passed_call_tokens": [],
+              "passed_call_actions": [],
+              "max_actions": 5,
+              "median_tokens_per_trial": 44.0,
+              "median_seconds": 1.31,
+              "termination": {
+                "completed": 20
+              }
+            },
+            "local_model": {
+              "attempted": 3,
+              "passed": 0,
+              "canvas_correct": 0,
+              "exact_nodes": 0,
+              "truncated": 0,
+              "normal_stop": 3,
+              "shared_accumulator": 0,
+              "matched_median": 0,
+              "matched_distribution": {
+                "0": 3
+              },
+              "total_calls": 6,
+              "one_call": 0,
+              "passed_one_call": 0,
+              "passed_after_truncation": 0,
+              "passed_call_tokens": [],
+              "passed_call_actions": [],
+              "max_actions": 28,
+              "median_tokens_per_trial": 527,
+              "median_seconds": 14.22,
+              "termination": {
+                "completed": 3
+              }
+            },
+            "local_model_named": {
+              "attempted": 3,
+              "passed": 0,
+              "canvas_correct": 0,
+              "exact_nodes": 0,
+              "truncated": 0,
+              "normal_stop": 3,
+              "shared_accumulator": 3,
+              "matched_median": 8,
+              "matched_distribution": {
+                "7": 1,
+                "8": 2
+              },
+              "total_calls": 3,
+              "one_call": 3,
+              "passed_one_call": 0,
+              "passed_after_truncation": 0,
+              "passed_call_tokens": [],
+              "passed_call_actions": [],
+              "max_actions": 20,
+              "median_tokens_per_trial": 567,
+              "median_seconds": 12.91,
+              "termination": {
+                "completed": 3
+              }
+            }
+          },
+          "instruction": {
+            "short": {
+              "attempted": 20,
+              "passed": 0,
+              "canvas_correct": 0,
+              "exact_nodes": 0,
+              "truncated": 0,
+              "normal_stop": 20,
+              "shared_accumulator": 0,
+              "matched_median": 0.0,
+              "matched_distribution": {
+                "0": 16,
+                "1": 4
+              },
+              "total_calls": 26,
+              "one_call": 14,
+              "passed_one_call": 0,
+              "passed_after_truncation": 0,
+              "passed_call_tokens": [],
+              "passed_call_actions": [],
+              "max_actions": 10,
+              "median_tokens_per_trial": 58.0,
+              "median_seconds": 2.57,
+              "termination": {
+                "completed": 20
+              }
+            },
+            "routing": {
+              "attempted": 20,
+              "passed": 0,
+              "canvas_correct": 0,
+              "exact_nodes": 3,
+              "truncated": 1,
+              "normal_stop": 19,
+              "shared_accumulator": 14,
+              "matched_median": 8.0,
+              "matched_distribution": {
+                "0": 1,
+                "10": 2,
+                "7": 2,
+                "8": 15
+              },
+              "total_calls": 23,
+              "one_call": 17,
+              "passed_one_call": 0,
+              "passed_after_truncation": 0,
+              "passed_call_tokens": [],
+              "passed_call_actions": [],
+              "max_actions": 24,
+              "median_tokens_per_trial": 567.0,
+              "median_seconds": 14.15,
+              "termination": {
+                "completed": 19,
+                "invalid_plan": 1
+              }
+            },
+            "independent": {
+              "attempted": 20,
+              "passed": 18,
+              "canvas_correct": 18,
+              "exact_nodes": 19,
+              "truncated": 5,
+              "normal_stop": 15,
+              "shared_accumulator": 0,
+              "matched_median": 11.0,
+              "matched_distribution": {
+                "0": 1,
+                "10": 1,
+                "11": 18
+              },
+              "total_calls": 25,
+              "one_call": 15,
+              "passed_one_call": 14,
+              "passed_after_truncation": 4,
+              "passed_call_tokens": [
+                581
+              ],
+              "passed_call_actions": [
+                21
+              ],
+              "max_actions": 21,
+              "median_tokens_per_trial": 581.0,
+              "median_seconds": 14.43,
+              "termination": {
+                "completed": 20
+              }
+            }
+          },
+          "paired": {
+            "short_to_routing": {
+              "gained": 0,
+              "lost": 0,
+              "both_pass": 0,
+              "both_fail": 20
+            },
+            "routing_to_independent": {
+              "gained": 18,
+              "lost": 0,
+              "both_pass": 0,
+              "both_fail": 2
+            },
+            "short_to_independent": {
+              "gained": 18,
+              "lost": 0,
+              "both_pass": 0,
+              "both_fail": 2
+            }
+          },
+          "staged": {
+            "attempted": 3,
+            "passed": 0,
+            "canvas_correct": 0,
+            "exact_nodes": 2,
+            "truncated": 0,
+            "normal_stop": 3,
+            "shared_accumulator": 1,
+            "matched_median": 9,
+            "matched_distribution": {
+              "10": 1,
+              "7": 1,
+              "9": 1
+            },
+            "total_calls": 9,
+            "one_call": 0,
+            "passed_one_call": 0,
+            "passed_after_truncation": 0,
+            "passed_call_tokens": [],
+            "passed_call_actions": [],
+            "max_actions": 30,
+            "median_tokens_per_trial": 874,
+            "median_seconds": 24.07,
+            "termination": {
+              "completed": 3
+            }
+          },
+          "staged_details": [
+            {
+              "seed": 41,
+              "passed": false,
+              "canvas_correct": false,
+              "exact_nodes": true,
+              "matched": 10,
+              "nodes": 10,
+              "links": 11,
+              "shared_accumulator": false,
+              "turns": 3,
+              "actions": 30,
+              "tokens": 1004,
+              "elapsed": 33.780724,
+              "truncated": false,
+              "normal_stop": true,
+              "terminal": "completed"
+            },
+            {
+              "seed": 42,
+              "passed": false,
+              "canvas_correct": false,
+              "exact_nodes": false,
+              "matched": 7,
+              "nodes": 9,
+              "links": 11,
+              "shared_accumulator": true,
+              "turns": 3,
+              "actions": 24,
+              "tokens": 797,
+              "elapsed": 24.070395,
+              "truncated": false,
+              "normal_stop": true,
+              "terminal": "completed"
+            },
+            {
+              "seed": 43,
+              "passed": false,
+              "canvas_correct": false,
+              "exact_nodes": true,
+              "matched": 9,
+              "nodes": 10,
+              "links": 10,
+              "shared_accumulator": false,
+              "turns": 3,
+              "actions": 27,
+              "tokens": 874,
+              "elapsed": 23.369004,
+              "truncated": false,
+              "normal_stop": true,
+              "terminal": "completed"
+            }
+          ]
+        },
         "offline_negative_controls_rejected": 6,
         "offline_model_trials": {
           "local_model": {
@@ -678,7 +952,7 @@
           }
         }
       },
-      "limitation": "第 4.3 节沿用三组汇总计数。第 5.6 节分开统计 Qwen3.8-27B 的 20 轮 PDH 简短指令、72 轮配置和 24 轮接线。预定操作与注入反例单列。"
+      "limitation": "第 4.3 节沿用三组汇总计数。第 5.6 节分开统计 Qwen3.8-27B 的 20 轮 PDH 简短指令、72 轮配置和 24 轮接线。另行对照三种指令各 20 轮和分步搭建 3 轮。预定操作与注入反例单列。"
     },
     {
       "id": "S2",
@@ -711,8 +985,10 @@
     "../tools/lab_readout.py": "92a84593590c83e5f7d76bc6de7aca55e83e79263080de172b127721bd43150d",
     "agent_offline_eval/host.py": "0d805e94162c9158f39c6e0bff74606b7dc6e493f16546fb2382e091628fe699",
     "agent_offline_eval/judge.py": "e948bae407f5e06cb09dd51dedb33eca39979590e0a9aee43b17ac39a9a22722",
-    "agent_offline_eval/local.py": "77cbd188f55ca46e3f0a87780ff628784a4b8e97ca1117f34f324331a112cb60",
-    "agent_offline_eval/retest.py": "7055abd02e5f9ff40f28e2144ce49483ba785098206fe870d740f28046c4ebc2",
+    "agent_offline_eval/local.py": "1216d00bae9164c6c903240470208e5c24a6a1a073f01ef3f1555f47c3f63700",
+    "agent_offline_eval/pdh_diagnostics.py": "b393e54bb762d306d0790674583c6608151f0d0b973d32407469c550f32f534b",
+    "agent_offline_eval/pdh_prompt.py": "7188c8e85745f725136f1a30b030d33f9692c2af3ba41b419989eb0339e8bc54",
+    "agent_offline_eval/retest.py": "7e229ce2c4644f00018fb0166ff0618898b2c1858a0a7220df374798c9920a38",
     "agent_offline_eval/run.py": "ea8ffa082d05bac05bb373d2fa7f2701e225980787b3bb53d254a3a771bcb85a",
     "agent_offline_eval/tasks.json": "359847425cf0c3bfa053f3f1ebf123278aa7f31c1b4324bdb39ffc9bcba13bd8",
     "agent_reuse.py": "062fc602c7db6997dfbec78437cc81b4484d6e973d24dc3497b614e96aa5286c",
@@ -725,7 +1001,11 @@
     "experiments/pdh-design/references/pdh-route.json": "7af9222a8623d3af06647eba38b6756a96aadb994cb46b288f0a0d615c3a3613",
     "experiments/qwen38_27b/manifest.json": "baa8139b1d621c078ba1381f06317d80e1226f03e124cf8a85589d4939bf2266",
     "experiments/qwen38_27b/optical_completion.json": "b53cbb3115b52347f6fd9ce3699d518072c59452e1e2a5fbb7679934ac7fdbdc",
+    "experiments/qwen38_27b/prompt_pairs/manifest.json": "e2a4847b088139f3eb9fd4df7c0d6ab9e265f2c68048ca382e5d0bdb8c29bf48",
+    "experiments/qwen38_27b/prompt_pairs/trials.jsonl.gz": "57615e17b48dcd3830ba9a31ad63c9682f8d7d5abe32690c0f6b66378df03214",
     "experiments/qwen38_27b/short_pdh.jsonl.gz": "a844f63ef368264cecfaadf42905f60eb96972206218fd528d128d1278f720cf",
+    "experiments/qwen38_27b/staged/manifest.json": "3838373d0d938a1bbf8a71d7d0960d7bcbaf59362056936339afa4d9dc821395",
+    "experiments/qwen38_27b/staged/trials.jsonl.gz": "a1f7c32c5811b1d77ee6c1d23ef2c414152952d7bbf342b43eb80702e90c7ca9",
     "experiments/qwen38_27b/trials.jsonl.gz": "6e9f454999ba2e19c3070545e0dbc8b96139e3f8fa0993079854dc9234cc6495",
     "frontend_reuse.py": "3ff1c35c5d9908bbe1b858184e85f0df09cdef2229d6076be73d364ab30d6409",
     "lab_observations.json": "cd3fbf0d388fc16f8520739a78da1328f4f8aeca114c413acc378a2e8595fc32",

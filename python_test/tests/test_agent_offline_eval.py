@@ -6,11 +6,14 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from agent_offline_eval.host import decode
 from agent_offline_eval.judge import MODEL_GROUPS, assess, catalog, read_archive, score_records, verify_report, ARCHIVE
 from agent_offline_eval.local import expand
+from agent_offline_eval import pdh_diagnostics as pdh
+from agent_offline_eval.pdh_prompt import ARCHIVE as PAIRS, STAGED, EXTRA, protocol
 from agent_offline_eval.retest import RETEST, SHORT, audit_retest, score_short
 
 
@@ -45,6 +48,64 @@ class OfflineJudgeTests(unittest.TestCase):
         self.assertEqual(sum(offline["summary"][g]["attempted"] for g in MODEL_GROUPS), 72)
         for g in MODEL_GROUPS:
             self.assertEqual(offline["by_task_local_model"][g]["pdh_internal"]["attempted"], 3)
+
+    def test_same_instruction_and_budget_in_every_paired_comparison(self):
+        metadata, rows = read_archive(PAIRS)
+        self.assertEqual(metadata, protocol())
+        self.assertEqual(metadata["prompts"]["short"], "搭建 PDH 实验光路")
+        self.assertEqual(metadata["prompts"]["routing"], self.tasks["pdh_internal"]["prompt"])
+        self.assertEqual(metadata["prompts"]["independent"], self.tasks["pdh_internal"]["prompt"] + EXTRA)
+        self.assertFalse(metadata["skill"])
+        self.assertEqual(metadata["model"], read_archive(RETEST)[0]["model_profiles"]["local_model_named"])
+        self.assertEqual(len(rows), 60)
+        for group in metadata["prompts"]:
+            self.assertEqual([r["seed"] for r in rows if r["condition"] == group], list(range(61,81)))
+        for mutation in ("seed", "model", "prompt", "action"):
+            plan, cases = deepcopy((metadata, rows))
+            if mutation == "seed":
+                cases[-1] = cases[0]
+            elif mutation == "model":
+                plan["model"]["max_output_tokens"] += 1
+            elif mutation == "prompt":
+                cases[0]["prompt_sha256"] = cases[1]["prompt_sha256"]
+            elif mutation == "action":
+                cases[0]["events"][0]["action"] = ["list"]
+            with self.subTest(mutation=mutation), patch.object(pdh, "read_archive", return_value=(plan,cases)):
+                with self.assertRaises(ValueError):
+                    pdh.read_comparison(PAIRS)
+
+    def test_staged_requests_reuse_actual_receipts_and_share_one_budget(self):
+        plan, rows = read_archive(STAGED)
+        self.assertEqual(plan, protocol(True))
+        self.assertEqual(plan["prompts"], {"routing": self.tasks["pdh_internal"]["prompt"]})
+        self.assertEqual(plan["seeds"], [41, 42, 43])
+        for key, value in protocol()["model"].items():
+            self.assertEqual(plan["model"][key], 3 if key == "max_turns" else value)
+        for row in rows:
+            self.assertLessEqual(len(row["events"]), 32)
+            self.assertEqual(len(row["steps"]), 3)
+            self.assertTrue(all(step["output_tokens"] <= 700 for step in row["steps"]))
+        rows[0]["events"][0]["detail"] += "!"
+        with patch.object(pdh, "read_archive", return_value=(plan,rows)):
+            with self.assertRaisesRegex(ValueError, "feedback"):
+                pdh.read_comparison(STAGED, True)
+
+    def test_completed_pdh_connection_list_is_checked_against_actual_canvas(self):
+        report = pdh.audit_prompts()
+        self.assertEqual(sum(g["normal_stop"] for g in report["original"].values()), 26)
+        self.assertEqual(sum(g["total_calls"] for g in report["original"].values()), 30)
+        self.assertEqual(report["original"]["short_pdh"]["one_call"], 19)
+        self.assertEqual(report["original"]["local_model_named"]["shared_accumulator"], 3)
+        for counts in report["paired"].values():
+            self.assertEqual(sum(counts.values()), 20)
+        for values in report["instruction"].values():
+            self.assertEqual(sum(values["matched_distribution"].values()), 20)
+            self.assertLessEqual(values["passed"], values["canvas_correct"])
+            self.assertLessEqual(values["passed_after_truncation"], values["truncated"])
+            self.assertLessEqual(values["canvas_correct"], values["exact_nodes"])
+        changed = report["paired"]["short_to_independent"]
+        groups = report["instruction"]
+        self.assertEqual(changed["gained"]-changed["lost"], groups["independent"]["passed"]-groups["short"]["passed"])
 
     def test_mutating_the_short_instruction_or_repeating_a_seed_is_detected(self):
         meta = json.loads((RETEST/"manifest.json").read_text())

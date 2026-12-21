@@ -14,6 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from python_test.agent_offline_eval.judge import MODEL_GROUPS
+from python_test.agent_offline_eval.pdh_diagnostics import audit_prompts, prompt_table
 from python_test.agent_offline_eval.retest import RETEST, SHORT, audit_retest, table_rows
 from tools.thesis_tables import data_tables
 
@@ -78,7 +79,7 @@ def parameter_readback(report_path, data_path):
 
 
 def optical_checks():
-    """Recalculate Tables 5.1 and 5.10 from recorded routes and raw model outputs."""
+    """Recalculate Tables 5.1 and 5.11 from recorded routes and raw model outputs."""
     routes, completion = read("reports/optical_routes.json"), read(RERUN+"optical_completion.json")
     old_inputs = read("reports/optical_completion.json")
     profile = read(RERUN+"manifest.json")["model_profiles"]["local_model"]
@@ -496,6 +497,7 @@ def audit():
          "passed_by_module": groups_ui, "included_in_suite": sum(groups_ui.values())},
         "片内时序取自已有 RTL 基准集。复合模块的离线复现单独记录，未计入软件全集。Qt 控件使用模拟设备接口，未测量前端至板卡的总延迟。")
     offline, short = audit_retest()
+    pdh_prompts = audit_prompts()
     groups = offline["summary"]
     require("S1", offline["source_commit"] == PINNED and offline["task_count"] == 12 and
             groups["reference"]["passed"] == 12 and groups["negative_control"]["passed"] == 0 and
@@ -531,6 +533,9 @@ def audit():
     add("S1", ["3.2", "4.1", "4.2.1", "4.2.2", "4.2.3", "4.3"], ["5.6.1", "5.6.2", "5.6.3"],
         [software_path, "agent_offline_eval/tasks.json", archive+"manifest.json",
          archive+"trials.jsonl.gz", archive+SHORT, "agent_reuse.py", "frontend_reuse.py",
+         archive+"prompt_pairs/manifest.json", archive+"prompt_pairs/trials.jsonl.gz",
+         archive+"staged/manifest.json", archive+"staged/trials.jsonl.gz",
+         "agent_offline_eval/pdh_prompt.py", "agent_offline_eval/pdh_diagnostics.py",
          "agent_offline_eval/run.py", "agent_offline_eval/judge.py", "agent_offline_eval/retest.py",
          "experiments/agent_offline_v1/manifest.json", archive+"optical_completion.json",
          "agent_offline_eval/host.py", reuse_trace, *route_files, "agent_offline_eval/local.py",
@@ -552,10 +557,11 @@ def audit():
          "offline_reference_passed": groups["reference"]["passed"],
          "model_profile": offline["local_model_metadata"]["local_model"],
          "short_instruction": {k: v for k, v in short.items() if k != "trials"},
+         "pdh_prompt_comparison": pdh_prompts,
          "offline_negative_controls_rejected": groups["negative_control"]["attempted"],
          "offline_model_trials": {group: {key: groups[group][key] for key in ("passed", "attempted")}
                                   for group in MODEL_GROUPS}},
-        "第 4.3 节沿用三组汇总计数。第 5.6 节分开统计 Qwen3.8-27B 的 20 轮 PDH 简短指令、72 轮配置和 24 轮接线。预定操作与注入反例单列。")
+        "第 4.3 节沿用三组汇总计数。第 5.6 节分开统计 Qwen3.8-27B 的 20 轮 PDH 简短指令、72 轮配置和 24 轮接线。另行对照三种指令各 20 轮和分步搭建 3 轮。预定操作与注入反例单列。")
 
     mcp_path = LATEST+"mcp_stdio.json"
     mcp = read(mcp_path)
@@ -579,9 +585,9 @@ def audit():
     targets = {".".join(v.split(".")[:2]) if v.startswith(("5.3.", "5.4.", "5.5.", "5.6.")) else v
                for row in entries for v in row["verification_sections"]}
     require("chapter5", listed == sorted(targets), "Section 5.1 does not match experimental order")
-    table = text.partition("\n表 5.11 ")[2].split("\n\n")[1].splitlines()[2:]
+    table = text.partition("\n表 5.12 ")[2].split("\n\n")[1].splitlines()[2:]
     require("A4", [[c.strip() for c in row.split("|")[1:-1]] for row in table] ==
-            [[name, *map(str, row)] for name, row in zip(labels, stats)], "Table 5.11 mismatch")
+            [[name, *map(str, row)] for name, row in zip(labels, stats)], "Table 5.12 mismatch")
     lock = text.partition("### 5.4.4 ")[2].partition("## 5.5 ")[0]
     comb = text.partition("### 5.5.3 ")[2].partition("## 5.6 ")[0]
     require("L1", all(term in lock for term in ("透射", "−11、−49 和 −40", "38 dB", "14–16 Hz",
@@ -604,7 +610,9 @@ def audit():
     expected = [(*order, f"{a}/3", f"{b}/3") for order, a, b in zip(
                 orders, pdh["correct_by_order"], sclo["correct_by_order"], strict=True)]
     expected.append(("合计", "四种组合", f"{pdh['correct']}/12", f"{sclo['correct']}/12"))
-    require("S1", tables["5.10"].rows[1:] == tuple(expected), "Table 5.10 differs from recorded connections")
+    require("S1", tables["5.10"].rows[1:] == prompt_table(pdh_prompts),
+            "Table 5.10 differs from paired PDH instructions")
+    require("S1", tables["5.11"].rows[1:] == tuple(expected), "Table 5.11 differs from recorded connections")
     headings = set(re.findall(r"^#{2,3} (5\.\d+(?:\.\d+)?) ", text, re.M))
     documents = tuple(CHAPTER.parent.glob("第*章*.md"))
     all_sections = set(re.findall(r"^#{2,3} (\d+\.\d+(?:\.\d+)?) ",
