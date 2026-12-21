@@ -124,7 +124,7 @@ def manuscript(doc):
             fmt = block(p, Align.LEFT, before=96 if t.startswith("KEY") else 165)
             fmt.keep_together = True
         elif section == "主要符号对照表":
-            fmt = block(p, Align.LEFT, spacing=25)
+            fmt = block(p, Align.LEFT, spacing=19)
             fmt.tab_stops.add_tab_stop(Cm(3.2))
             for r in p.runs:
                 if "　" in r.text:
