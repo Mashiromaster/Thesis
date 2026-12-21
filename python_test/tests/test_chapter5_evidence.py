@@ -75,6 +75,19 @@ class Chapter5Evidence(unittest.TestCase):
             a, b = zip(*(row[2:] for row in group))
             self.assertEqual(a[advance:]+a[:advance], b)
 
+    def test_dds_checks_the_reported_mismatches_in_both_chapters(self):
+        read = Path.read_text
+        for chapter, section in (("第四章_", "4.3"), ("第五章_", "5.6.4")):
+            def changed(path, *args, **kwargs):
+                text = read(path, *args, **kwargs)
+                if path.name.startswith(chapter):
+                    return text.replace("256 个样本中有 254 个", "256 个样本中有 0 个")
+                return text
+
+            with self.subTest(section=section), patch.object(Path, "read_text", changed):
+                with self.assertRaisesRegex(ValueError, f"S3: Sine experiment differs from Section {section}"):
+                    ledger.audit()
+
     def test_dds_rejects_ignored_offset_and_non_quadrature_outputs(self):
         sine = ledger.loop_sine
         core = sine.load_rows(sine.CORE_DATA, sine.CORE_FIELDS)

@@ -583,6 +583,8 @@ def audit():
     # Archived Vivado runs and supplementary GHDL sample checks have different scope.
     sine = loop_sine.audit()
     core, wrapper = sine["core"], sine["wrapper"]
+    chapter4 = next(CHAPTER.parent.glob("第四章_*.md")).read_text()
+    results = chapter4.partition("## 4.3 ")[2].partition("## 4.4 ")[0]
     section = text.partition("### 5.6.4 ")[2].partition("## 5.7 ")[0]
     vivado = (loop_sine.CASE / "original/vivado_excerpt.txt").read_text()
     stages = ('invalid command name "xvhdl"', "XSIM 43-4316", "compile DUT", "compile TB",
@@ -594,25 +596,32 @@ def audit():
     require("S3", all(item in original for item in ("tb_dds_sine", "xsim sim_snapshot",
             f'| 样本总数 | {core["valid"]} |', f'| 峰峰值 | {core["original_peak_to_peak_codes"]} |')),
             "Original run and replay summary disagree")
+    mismatches = f'{core["offset_samples"]} 个样本中有 {core["original_offset_mismatches"]} 个'
+    require("S3", all(term in results for term in (
+            "Vivado 2023.2", f'{core["valid"]} 个有效样本', f'{core["original_peak_to_peak_codes"]:,} 码',
+            "GHDL", mismatches, f'修正后的 {core["valid"]} 个样本',
+            f'{wrapper["sample_pairs"]} 对样本', "第 5.6.4 节")),
+            "Sine experiment differs from Section 4.3")
     first, last = core["offset_window_inclusive"]
-    require("S3", all(term in section for term in ("Vivado 2023.2", "GHDL", "图 5.12",
+    require("S3", all(term in section for term in ("第 4.3 节", "GHDL", "图 5.12",
             f'{core["frequency_hz"]/1000:g} kHz', f"{first} 至 {last}",
-            f'{core["offset_samples"]} 个样本中有 {core["original_offset_mismatches"]} 个',
+            mismatches,
             f'修正后的 {core["valid"]} 个有效样本均与式（5.11）一致',
             f'全部 {wrapper["sample_pairs"]} 对输出', 'RTL 仿真')),
             "Sine experiment differs from Section 5.6.4")
     artifacts = [*loop_sine.INPUTS, loop_sine.CORE_DATA, loop_sine.PAIR_DATA,
                  loop_sine.REPORT, Path(loop_sine.__file__)]
-    add("S3", ["2.2", "4.2.4"], ["5.6.4"],
+    add("S3", ["2.2", "4.2.4"], ["4.3", "5.6.4"],
         [p.relative_to(EVIDENCE).as_posix() for p in artifacts], sine,
-        "Vivado 记录对应原电路的批处理仿真。相位修正和双实例封装使用 GHDL 补充验证。"
+        "第 4.3 节报告智能体修正两处 Vivado 调用故障但漏检相位错误的结果。"
+        "第 5.6.4 节的逐拍校验、RTL 修正和双实例封装由作者完成。"
         "一项设计任务不用于估计自主开发成功率或跨任务改进幅度。")
 
     # Section 5.1 should follow the actual experimental sequence.
     plan = text.partition("## 5.1 ")[2].partition("## 5.2 ")[0]
     listed = re.findall(r"第 ([\d.]+) 节", plan)
     targets = {".".join(v.split(".")[:2]) if v.startswith(("5.3.", "5.4.", "5.5.", "5.6.")) else v
-               for row in entries for v in row["verification_sections"]}
+               for row in entries for v in row["verification_sections"] if v.startswith("5.")}
     require("chapter5", listed == sorted(targets), "Section 5.1 does not match experimental order")
     table = text.partition("\n表 5.12 ")[2].split("\n\n")[1].splitlines()[2:]
     require("A4", [[c.strip() for c in row.split("|")[1:-1]] for row in table] ==
@@ -646,8 +655,9 @@ def audit():
     documents = tuple(CHAPTER.parent.glob("第*章*.md"))
     all_sections = set(re.findall(r"^#{2,3} (\d+\.\d+(?:\.\d+)?) ",
                                   "\n".join(p.read_text() for p in documents), re.M))
+    result_sections = headings | {s for s in all_sections if s.startswith("4.")}
     for row in entries:
-        require(row["id"], set(row["verification_sections"]) <= headings and
+        require(row["id"], set(row["verification_sections"]) <= result_sections and
                 set(row["design_sections"]) <= all_sections, "Broken design/verification section link")
 
     missing = [("实现时序及资源", ["5.7.1"]), ("板级", ["5.7.1"]),

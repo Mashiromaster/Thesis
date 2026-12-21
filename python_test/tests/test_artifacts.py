@@ -566,7 +566,7 @@ class SimulationEvidence(unittest.TestCase):
         self.assertEqual({record["conclusion"] for record in evidence.values()}, {"6.1"})
         self.assertEqual(evidence["L1"]["validation"], ["5.4.4"])
         self.assertEqual(evidence["L2"]["validation"], ["5.5.3"])
-        self.assertEqual(evidence["S3"]["validation"], ["5.6.4"])
+        self.assertEqual(evidence["S3"]["validation"], ["4.3", "5.6.4"])
         self.assertEqual(evidence["A4"]["validation"], ["5.7.3"])
         self.assertTrue(all(row["design"] and row["validation"] for row in evidence.values()))
         self.assertEqual([f["number"] for f in report["figures"] if f["path"].startswith("实验图/")],

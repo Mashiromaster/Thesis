@@ -183,7 +183,7 @@ def audit():
         errors.append(f"Chapter 5 evidence: {exc}")
 
     findings = conclusion.partition("## 6.1 总结\n")[2].partition("## 6.2 ")[0]
-    cited = set(re.findall(r"第 (5\.\d+(?:\.\d+)?) 节", findings))
+    cited = set(re.findall(r"第 ([45]\.\d+(?:\.\d+)?) 节", findings))
     traceability = {}
     for row in chains:
         validation = row["verification_sections"]
