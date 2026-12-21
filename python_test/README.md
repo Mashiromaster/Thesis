@@ -274,6 +274,8 @@ python3 -B -m unittest -v tests.test_harness_runtime_integration tests.test_harn
 
 [图 3.4](figures/frontend_fir.png)展示图 3.1 中 FIR 节点的低通设计窗口。出图时采用 MHz 输入频率，放大字体并调整坐标标注间距。[设计记录](reports/frontend_fir_design.json)保留三组有效设计的有符号系数码和一组未通过归一化范围检查的设置。脚本将预览系数与驱动在模拟总线上写入的各参数字逐一比对。通带纹波与阻带抑制按 768 个等间隔频点计算，预览曲线另用对数频率网格绘制，均为离线结果。
 
+[FIR 归一化边界对照](tests/test_fir_normalization.py)核对图 2.6 的支路选择与定标码，重放图 3.4 的设计参数，并用归档驱动直接加载自定义系数。第 5.3.1 节的边界仿真将模拟总线写出的参数字传给原 FIR 内核，关闭端口缓冲，各组复位一拍后输入 15 拍恒定信号，比较最后四拍的输出。该对照独立于基准仿真。运行 `python3 -B -m unittest -v python_test/tests/test_fir_normalization.py` 可复核。缺少 GHDL 时，直接加载的 RTL 对照会标记为跳过。
+
 [图 3.2](figures/frontend_composite.png)是依据[离线画布记录](reports/frontend_reuse.json)绘制的示意图。`frontend_reuse.py` 在实际 Qt 工作台上定义解调反馈支路，记录两次调用、第三次调用的资源检查、调参及整图重载。模拟回调截取路由和参数请求，再将首次调参请求交给使用内存总线的 PID 驱动。记录中的连线按“源、目的”排列。两次创建与文件重载的实例分配顺序可能不同，核对时按各支路的参考信号、输出通道及参数逐项比较。此例未配置完整滤波器系数或实际执行器，未测量控制输出，也未计入既有软件测试总数。
 
 在论文仓库根目录运行下列命令。`dc` 指向含提交 `f2116d4d99a91e940784ed300508ca394c7a79ab` 与 PySide6 环境的 DClocking 仓库。脚本将该版本导出至临时目录，执行时禁止访问串口。不同平台的系统字体和 Qt 版本可能影响像素排列。

@@ -10,8 +10,8 @@
     },
     {
       "file": "全文.md",
-      "math_expressions": 630,
-      "rendered": 630,
+      "math_expressions": 640,
+      "rendered": 640,
       "numbered_displays": 70,
       "images": 28,
       "table_previews": 20
@@ -34,16 +34,16 @@
     },
     {
       "file": "第三章_上位机软件设计.md",
-      "math_expressions": 16,
-      "rendered": 16,
+      "math_expressions": 19,
+      "rendered": 19,
       "numbered_displays": 3,
       "images": 4,
       "table_previews": 1
     },
     {
       "file": "第二章_硬件架构与数字控制实现.md",
-      "math_expressions": 283,
-      "rendered": 283,
+      "math_expressions": 290,
+      "rendered": 290,
       "numbered_displays": 35,
       "images": 8,
       "table_previews": 4
