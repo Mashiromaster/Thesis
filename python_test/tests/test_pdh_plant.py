@@ -10,7 +10,7 @@ from scipy.special import jv
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pdh_plant import (
-    Cavity, Detector, PRESETS, DEFAULTS, characterize_optics, linear_metrics,
+    Cavity, Detector, PRESETS, DEFAULTS, STEP_S, TAIL_START_S, characterize_optics, linear_metrics,
     simulate, summarize, detector_readings, loop_gain,
 )
 from pdh_closed_loop import REPORT, verify_archive
@@ -58,6 +58,37 @@ class PdhPlantTests(unittest.TestCase):
         self.assertTrue(nominal["qualified_at_end"])
         self.assertFalse(opened["qualified_at_end"])
         self.assertGreater(opened["tail_rms_hz"], 4*nominal["tail_rms_hz"])
+
+    def test_initial_clipping_changes_capture_without_moving_the_actuator(self):
+        startup = simulate(PRESETS["range_limit"])
+        self.assertEqual(startup["scan_code"][0], -6000)
+        self.assertEqual(startup["detuning_hz"][0], -9500)
+        self.assertLess(startup["power_code"][0], DEFAULTS.power_code(DEFAULTS.capture_watts))
+        self.assertTrue(np.all(startup["dac_clipped"]))
+        np.testing.assert_array_equal(startup["dac_code"], -550)
+        np.testing.assert_allclose(startup["detuning_hz"], startup["free_hz"]-27500, rtol=0, atol=1e-6)
+        self.assertAlmostEqual(summarize(startup)["first_enable_s"]*1e6, 15.2)
+
+    def test_post_capture_limit_isolates_the_total_dac_range(self):
+        normal = simulate(PRESETS["nominal"])
+        limited = simulate(PRESETS["range_limit_after_capture"])
+        t = limited["time_s"]
+        pre = t < STEP_S
+        for field in normal:
+            np.testing.assert_array_equal(limited[field][pre], normal[field][pre], err_msg=field)
+        first = np.flatnonzero(limited["dac_clipped"])[0]
+        self.assertAlmostEqual((t[first]-STEP_S)*1e6, 1.6)
+        self.assertEqual((limited["scan_code"][first], limited["pi_code"][first]), (-1814, 694))
+        self.assertTrue(np.all(limited["controller_enable"][first:]))
+        np.testing.assert_array_equal(limited["dac_code"][first:], -550)
+        tail = t >= TAIL_START_S
+        free = limited["free_hz"][tail]
+        residual = limited["detuning_hz"][tail]
+        np.testing.assert_allclose(residual, free-27500, rtol=0, atol=1e-6)
+        self.assertGreater(residual.min(), DEFAULTS.true_lock_hz)
+        self.assertAlmostEqual(residual.mean(), 13372.19, places=2)
+        self.assertAlmostEqual(residual.std(), 3247.86, places=2)
+        self.assertEqual(np.count_nonzero(limited["pi_code"][tail] == -DEFAULTS.pi_limit_code), 2126)
 
     def test_ram_shifts_true_lock_point_and_polarity_matters(self):
         d = summarize(simulate(PRESETS["ram_bias"]))

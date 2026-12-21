@@ -14,6 +14,7 @@ from scipy.special import jv
 
 FPGA_CLOCK_HZ = 250_000_000
 CODE_LO, CODE_HI = -32768, 32767
+NOMINAL_DAC_LIMIT = 10000
 
 
 @dataclass(frozen=True)
@@ -115,7 +116,9 @@ class Preset:
     phase_deg: float = 90
     delay_s: float = 3.2e-6
     ram_watts: float = 0
-    dac_limit_code: int = 10000
+    dac_limit_code: int = NOMINAL_DAC_LIMIT
+    # Change only the post-sum clamp, leaving the actuator and pending commands intact.
+    dac_limit_from_s: float = 0.
 
 
 DEFAULTS = Parameters()
@@ -126,6 +129,7 @@ PRESETS = {
     "long_delay": Preset(delay_s=250e-6),
     "ram_bias": Preset(ram_watts=45e-6),
     "range_limit": Preset(dac_limit_code=550),
+    "range_limit_after_capture": Preset(dac_limit_code=550, dac_limit_from_s=.001),
 }
 STEP_S = .00125
 TAIL_START_S = .0024
@@ -194,7 +198,10 @@ def simulate(preset, params=DEFAULTS, *, dt=None):
     # the controller in both SCANNING and LOCKING as in setup_pdh.
     ramp = np.rint(p.scan_amplitude_code*(2*(times/p.scan_period_s % 1)-1)).astype(int)
     scan = int(ramp[0])
-    clip = preset.dac_limit_code
+    limit_step = round(preset.dac_limit_from_s/dt)
+    if limit_step < 0 or not np.isclose(limit_step*dt, preset.dac_limit_from_s, atol=1e-14, rtol=0):
+        raise ValueError("The DAC limit change must align to a nonnegative model step")
+    clip = preset.dac_limit_code if limit_step == 0 else NOMINAL_DAC_LIMIT
     start_code = max(-clip, min(clip, round(scan/2)))
     actu = start_code*p.dac_volts_per_code*p.actuator_hz_per_v
     pending = np.full(len(times)+delay_steps, start_code, dtype=int)
@@ -228,6 +235,8 @@ def simulate(preset, params=DEFAULTS, *, dt=None):
             pi_code = 0
             integ = 0.
         summed = round(.5*scan+.5*pi_code)
+        if n == limit_step:
+            clip = preset.dac_limit_code
         dac_code = max(-clip, min(clip, summed))
         rows[n] = (t, detuning, free_now, dc, power_code, error, error_code, scan, pi_code,
                    dac_code, actu, enabled, dac_code != summed)
@@ -270,7 +279,10 @@ def summarize(trace, params=DEFAULTS):
     rises = np.flatnonzero(enabled & ~np.r_[False, enabled[:-1]])
     drops = np.flatnonzero(~enabled & np.r_[False, enabled[:-1]])
     return {
+        "initial_dac_code": int(trace["dac_code"][0]),
+        "initial_detuning_hz": float(detuning[0]),
         "first_enable_s": float(t[rises[0]]) if len(rises) else None,
+        "scan_code_at_enable": int(trace["scan_code"][rises[0]]) if len(rises) else None,
         "feedback_release_events": t[rises].tolist(),
         "feedback_loss_events": t[drops].tolist(),
         "first_qualified_s": float(t[first]) if first is not None else None,
@@ -281,7 +293,9 @@ def summarize(trace, params=DEFAULTS):
         "tail_qualified_fraction": float(np.mean(valid[tail])),
         "tail_mean_hz": float(np.mean(detuning[tail])),
         "tail_rms_hz": float(np.sqrt(np.mean(detuning[tail]**2))),
+        "tail_centered_rms_hz": float(np.std(detuning[tail])),
         "tail_mean_err_code": float(np.mean(trace["err_code"][tail])),
+        "tail_pi_lower_limit_samples": int(np.count_nonzero(trace["pi_code"][tail] == -p.pi_limit_code)),
         "tail_dac_clipped_fraction": float(np.mean(trace["dac_clipped"][tail])),
     }
 

@@ -9,11 +9,11 @@
   },
   "artifact_sha256": {
     "toolchain.json": "c9b8de0def50b1d1f5a028c129f465a2b58d158458b375d52782acfecaedbed6",
-    "traces.csv.gz": "5126f0635288477f704b5518a36ee7018a6ac5134a0ae6d86314c1f38dd09161",
+    "traces.csv.gz": "30bcee4d8f0820f8cc531ba61c37c18aab589afbfb9ef17e27de3d706fabbb5b",
     "handoff_stimulus.txt.gz": "ae41b6790a84c9cb6dda604e154c921a95692d13ba39c82f49bfe849e274e98d",
     "handoff_rtl.csv.gz": "8fd3654b8fb7c8ac68b1c80f234099f254a3d94d3eb4832396be9fd4f15bd75c"
   },
-  "plant_model_sha256": "2ca37b4422e8b67d8e7f44704ce7feb9fb2814cc2498e0935e87407fccea3af8",
+  "plant_model_sha256": "ab9179208392729a32f7b9916053f5366fd7798fd17544e07094fdf4786304cb",
   "model_parameters": {
     "cavity": {
       "fsr_hz": 1500000000.0,
@@ -49,42 +49,56 @@
       "phase_deg": 90,
       "delay_s": 3.2e-06,
       "ram_watts": 0,
-      "dac_limit_code": 10000
+      "dac_limit_code": 10000,
+      "dac_limit_from_s": 0.0
     },
     "open_loop": {
       "use_pi": false,
       "phase_deg": 90,
       "delay_s": 3.2e-06,
       "ram_watts": 0,
-      "dac_limit_code": 10000
+      "dac_limit_code": 10000,
+      "dac_limit_from_s": 0.0
     },
     "wrong_phase": {
       "use_pi": true,
       "phase_deg": 270,
       "delay_s": 3.2e-06,
       "ram_watts": 0,
-      "dac_limit_code": 10000
+      "dac_limit_code": 10000,
+      "dac_limit_from_s": 0.0
     },
     "long_delay": {
       "use_pi": true,
       "phase_deg": 90,
       "delay_s": 0.00025,
       "ram_watts": 0,
-      "dac_limit_code": 10000
+      "dac_limit_code": 10000,
+      "dac_limit_from_s": 0.0
     },
     "ram_bias": {
       "use_pi": true,
       "phase_deg": 90,
       "delay_s": 3.2e-06,
       "ram_watts": 4.5e-05,
-      "dac_limit_code": 10000
+      "dac_limit_code": 10000,
+      "dac_limit_from_s": 0.0
     },
     "range_limit": {
       "use_pi": true,
       "phase_deg": 90,
       "delay_s": 3.2e-06,
       "ram_watts": 0,
-      "dac_limit_code": 550
+      "dac_limit_code": 550,
+      "dac_limit_from_s": 0.0
+    },
+    "range_limit_after_capture": {
+      "use_pi": true,
+      "phase_deg": 90,
+      "delay_s": 3.2e-06,
+      "ram_watts": 0,
+      "dac_limit_code": 550,
+      "dac_limit_from_s": 0.001
     }
   },
   "register_word_mapping": {
@@ -102,10 +116,38 @@
     ],
     "disturbance_step_time_s": 0.00125,
     "disturbance_step_hz": 28000,
+    "range_limit_comparison": {
+      "matched_pre_step_samples": 3125,
+      "dac_code_at_limit_change": -532,
+      "first_clip_s": 0.0012515999999999998,
+      "first_clip_pi_code": 694,
+      "first_clip_sum_code": -560,
+      "startup_clipped_samples": 10000,
+      "tail_samples": 4000,
+      "tail_free_mean_hz": 40872.187993196385,
+      "tail_free_min_hz": 36551.80828229615,
+      "tail_free_centered_rms_hz": 3247.8581984984535,
+      "rail_shift_hz": -27500.0,
+      "tail_min_detuning_hz": 9051.808282296359,
+      "pi_limit_only": {
+        "pi_limit_code": 32767,
+        "peak_abs_pi_code": 20101,
+        "dac_and_detuning_match": "range_limit_after_capture"
+      },
+      "dac_limit_only": {
+        "dac_limit_code": 1100,
+        "peak_abs_dac_after_change": 1074,
+        "dac_and_detuning_match": "nominal",
+        "step_to_qualified_s": 0.00021799999999999988
+      }
+    },
     "scenario_rms_reduction_db": 15.86819029983687,
     "half_time_step_s": 2e-07,
     "half_time_step_nominal": {
+      "initial_dac_code": -3000,
+      "initial_detuning_hz": -132000.0,
       "first_enable_s": 0.00034879999999999997,
+      "scan_code_at_enable": -1817,
       "feedback_release_events": [
         0.00034879999999999997
       ],
@@ -118,7 +160,9 @@
       "tail_qualified_fraction": 1.0,
       "tail_mean_hz": -530.8691047992844,
       "tail_rms_hz": 890.0909321314915,
+      "tail_centered_rms_hz": 714.4507408018511,
       "tail_mean_err_code": 26.053375,
+      "tail_pi_lower_limit_samples": 0,
       "tail_dac_clipped_fraction": 0.0
     },
     "scope": "Deterministic residual, not a noise PSD, linewidth or capture-probability measurement."
@@ -159,7 +203,10 @@
   },
   "cases": {
     "nominal": {
+      "initial_dac_code": -3000,
+      "initial_detuning_hz": -132000.0,
       "first_enable_s": 0.0003492,
+      "scan_code_at_enable": -1814,
       "feedback_release_events": [
         0.0003492
       ],
@@ -172,11 +219,16 @@
       "tail_qualified_fraction": 1.0,
       "tail_mean_hz": -531.0012889739887,
       "tail_rms_hz": 890.1164383873091,
+      "tail_centered_rms_hz": 714.384283838377,
       "tail_mean_err_code": 26.056,
+      "tail_pi_lower_limit_samples": 0,
       "tail_dac_clipped_fraction": 0.0
     },
     "open_loop": {
+      "initial_dac_code": -3000,
+      "initial_detuning_hz": -132000.0,
       "first_enable_s": 0.0003492,
+      "scan_code_at_enable": -1814,
       "feedback_release_events": [
         0.0003492
       ],
@@ -189,11 +241,16 @@
       "tail_qualified_fraction": 0.5845,
       "tail_mean_hz": -4477.812006803966,
       "tail_rms_hz": 5531.670927109763,
+      "tail_centered_rms_hz": 3247.8581984984535,
       "tail_mean_err_code": 216.10925,
+      "tail_pi_lower_limit_samples": 0,
       "tail_dac_clipped_fraction": 0.0
     },
     "wrong_phase": {
+      "initial_dac_code": -3000,
+      "initial_detuning_hz": -132000.0,
       "first_enable_s": 0.0003492,
+      "scan_code_at_enable": -1814,
       "feedback_release_events": [
         0.0003492
       ],
@@ -208,11 +265,16 @@
       "tail_qualified_fraction": 0.0,
       "tail_mean_hz": -4477.812006803966,
       "tail_rms_hz": 5531.670927109763,
+      "tail_centered_rms_hz": 3247.8581984984535,
       "tail_mean_err_code": -216.10925,
+      "tail_pi_lower_limit_samples": 0,
       "tail_dac_clipped_fraction": 0.0
     },
     "long_delay": {
+      "initial_dac_code": -3000,
+      "initial_detuning_hz": -132000.0,
       "first_enable_s": 0.0005964,
+      "scan_code_at_enable": 1152,
       "feedback_release_events": [
         0.0005964
       ],
@@ -225,11 +287,16 @@
       "tail_qualified_fraction": 0.04475,
       "tail_mean_hz": 9190.05717158196,
       "tail_rms_hz": 63726.259070700115,
+      "tail_centered_rms_hz": 63060.1216644009,
       "tail_mean_err_code": -275.795,
+      "tail_pi_lower_limit_samples": 0,
       "tail_dac_clipped_fraction": 0.0
     },
     "ram_bias": {
+      "initial_dac_code": -3000,
+      "initial_detuning_hz": -132000.0,
       "first_enable_s": 0.0003492,
+      "scan_code_at_enable": -1814,
       "feedback_release_events": [
         0.0003492
       ],
@@ -242,11 +309,16 @@
       "tail_qualified_fraction": 0.0,
       "tail_mean_hz": 18523.069529264318,
       "tail_rms_hz": 18538.854817153915,
+      "tail_centered_rms_hz": 764.8745946564912,
       "tail_mean_err_code": 26.36575,
+      "tail_pi_lower_limit_samples": 0,
       "tail_dac_clipped_fraction": 0.0
     },
     "range_limit": {
+      "initial_dac_code": -550,
+      "initial_detuning_hz": -9500.0,
       "first_enable_s": 1.52e-05,
+      "scan_code_at_enable": -5822,
       "feedback_release_events": [
         1.52e-05
       ],
@@ -259,7 +331,31 @@
       "tail_qualified_fraction": 0.0,
       "tail_mean_hz": 13372.187993196383,
       "tail_rms_hz": 13760.959072787737,
+      "tail_centered_rms_hz": 3247.8581984984535,
       "tail_mean_err_code": -640.29775,
+      "tail_pi_lower_limit_samples": 1457,
+      "tail_dac_clipped_fraction": 1.0
+    },
+    "range_limit_after_capture": {
+      "initial_dac_code": -3000,
+      "initial_detuning_hz": -132000.0,
+      "first_enable_s": 0.0003492,
+      "scan_code_at_enable": -1814,
+      "feedback_release_events": [
+        0.0003492
+      ],
+      "feedback_loss_events": [],
+      "first_qualified_s": 0.0005336,
+      "step_to_qualified_s": null,
+      "step_peak_abs_hz": 27320.176212751354,
+      "final_enable": true,
+      "qualified_at_end": false,
+      "tail_qualified_fraction": 0.0,
+      "tail_mean_hz": 13372.187993196592,
+      "tail_rms_hz": 13760.959072787939,
+      "tail_centered_rms_hz": 3247.8581984984535,
+      "tail_mean_err_code": -640.29775,
+      "tail_pi_lower_limit_samples": 2126,
       "tail_dac_clipped_fraction": 1.0
     }
   },

@@ -111,19 +111,24 @@
         "reports/pdh_events.json",
         "reports/pdh_configuration.json",
         "reports/boundary_validation.json",
-        "reports/pdh_closed_loop.json"
+        "reports/pdh_closed_loop.json",
+        "experiments/pdh_closed_loop/traces.csv.gz"
       ],
       "observations": {
         "data_routes": 13,
         "control_routes": 2,
         "handoff_cycle": 9253,
         "restart_measurement_done": 0,
-        "model_cases": 6,
+        "model_cases": 7,
         "model_rms_closed_hz": 890.1164383873091,
         "model_rms_open_hz": 5531.670927109763,
-        "rtl_replayed_port_samples": 17400
+        "rtl_replayed_port_samples": 17400,
+        "matched_pre_step_samples": 3125,
+        "limited_min_detuning_hz": 9051.808282296359,
+        "limited_mean_detuning_hz": 13372.187993196592,
+        "limited_centered_rms_hz": 3247.8581984984535
       },
-      "limitation": "PDH 归档路由、RTL 回放及假定参数的光学对象；不是板卡或光路实测。"
+      "limitation": "表 5.7 采用捕获后收窄输出范围的仿真，全程限幅另作初态对照。RTL 回放只核验标称组的反馈交接。"
     },
     {
       "id": "A2",
@@ -1092,6 +1097,7 @@
     "experiments/pdh-design/SKILL.md": "20cfa68d9551bcb3b62b1dcdc02eb11cd370ec7eb8b6d3637b32f84ec17273bb",
     "experiments/pdh-design/references/pdh-layout.md": "0f062a14a8f1955810717bac6937536f97ad3a403936dfa4bdcad14769db5aac",
     "experiments/pdh-design/references/pdh-route.json": "7af9222a8623d3af06647eba38b6756a96aadb994cb46b288f0a0d615c3a3613",
+    "experiments/pdh_closed_loop/traces.csv.gz": "30bcee4d8f0820f8cc531ba61c37c18aab589afbfb9ef17e27de3d706fabbb5b",
     "experiments/qwen38_27b/manifest.json": "baa8139b1d621c078ba1381f06317d80e1226f03e124cf8a85589d4939bf2266",
     "experiments/qwen38_27b/ollama-manifest.json": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
     "experiments/qwen38_27b/optical_completion.json": "b53cbb3115b52347f6fd9ce3699d518072c59452e1e2a5fbb7679934ac7fdbdc",
@@ -1135,7 +1141,7 @@
     "reports/loop_sine.json": "0a26dd770d806d7a2a8637257416cb5c9f90018010ad1eff70857c4fa5a87f42",
     "reports/optical_completion.json": "e7a116d5f9739e240ab0b2571938295f9913bad3da609965d2630586081bcd47",
     "reports/optical_routes.json": "a1e744e06d95ec6121a3d4b373c326ae5d7232511c25b2324c08c48734d61f66",
-    "reports/pdh_closed_loop.json": "bbf9a34e76bdf7429633a73805ddd4aa4ff64556418f897eb3aa822d524c271f",
+    "reports/pdh_closed_loop.json": "8901b473904ab91778d129ffe7a2c905ebaa340c4cea79f11405cc984c232b96",
     "reports/pdh_configuration.json": "27e7ac2ca19a9feb4645d5b9df19192f0092b02bfe5c14420e1efdac081b8b12",
     "reports/pdh_events.json": "ad72c8f2b581efe2737de51a6ba8876a91f1d71237faf00c68095332b6705596",
     "reports/pdh_replay.json": "7d6721f4367475e960765aa9072fb40f653069a502468d5d9db5a2922e3a62ff",

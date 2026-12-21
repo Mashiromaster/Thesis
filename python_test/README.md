@@ -153,7 +153,7 @@ python3 tools/audit_thesis.py
 
 ## PDH 数学对象与 FPGA 交接
 
-图 5.6、图 5.7 来自 [PDH 数学闭环与独立 RTL 回放](experiments/pdh_closed_loop/README.md)。[调研](experiments/pdh_closed_loop/PDH_理论与实验调研.md)给出光学鉴频与实验流程；[报告](reports/pdh_closed_loop.json)区分六组数学对象、基带定标、相位裕度与原版手动捕获门控的 4 ns 回放。运行 `python3 python_test/pdh_closed_loop.py --check` 可复核。该仿真独立于透射端的光路实验。
+图 5.6、图 5.7 和表 5.7 来自 [PDH 数学闭环与独立 RTL 回放](experiments/pdh_closed_loop/README.md)。[调研](experiments/pdh_closed_loop/PDH_理论与实验调研.md)给出光学鉴频与实验流程。[报告](reports/pdh_closed_loop.json)列出表中六种工况、全程限幅的初态对照、基带定标、相位裕度与标称捕获门控的 4 ns 回放。运行 `python3 python_test/pdh_closed_loop.py --check` 可复核。该仿真独立于透射端的光路实验。
 
 ## SCALO 数值精度与交接条件
 

@@ -281,6 +281,19 @@ class Chapter5Evidence(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "A2"):
                 ledger.audit()
 
+    def test_pdh_range_contrast_must_start_from_the_nominal_capture(self):
+        read = ledger.read
+
+        def changed(path):
+            content = read(path)
+            if path == "reports/pdh_closed_loop.json":
+                content["cases"]["range_limit_after_capture"] = content["cases"]["range_limit"]
+            return content
+
+        with patch.object(ledger, "read", side_effect=changed):
+            with self.assertRaisesRegex(ValueError, "A1"):
+                ledger.audit()
+
     def test_pdh_numerical_model_cannot_be_reported_as_physical_evidence(self):
         read = ledger.read
 

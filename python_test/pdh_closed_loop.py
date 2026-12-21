@@ -3,7 +3,7 @@
 
 import argparse
 import csv
-from dataclasses import asdict
+from dataclasses import asdict, replace
 import gzip
 import hashlib
 import io
@@ -128,6 +128,71 @@ def read_trace_cases(archive=ARCHIVE):
     return {name: dict(zip(TRACE_FIELDS, np.asarray(rows).T, strict=True)) for name, rows in traces.items()}
 
 
+def range_limit_analysis(traces):
+    """Separate a clipped scan from loss of correction after a common capture."""
+    nominal = traces["nominal"]
+    limited = traces["range_limit_after_capture"]
+    startup = traces["range_limit"]
+    settings = PRESETS["range_limit_after_capture"]
+    start = round(settings.dac_limit_from_s/DEFAULTS.dt)
+    t = nominal["time_s"]
+    before = t < STEP_S
+    tail = t >= TAIL_START_S-1e-12
+    require(all(np.array_equal(limited[k][before], nominal[k][before]) for k in TRACE_FIELDS),
+            "Limited and nominal cases differ before the frequency step")
+    require(all(np.array_equal(row["free_hz"], nominal["free_hz"]) for row in traces.values()),
+            "PDH cases must share the same free detuning")
+    first = np.flatnonzero(limited["dac_clipped"])
+    require(first.size and t[first[0]] > STEP_S and np.all(limited["dac_clipped"][first[0]:]),
+            "Expected sustained clipping only after the frequency step")
+    i = int(first[0])
+    rail = -settings.dac_limit_code
+    shift = rail*DEFAULTS.dac_volts_per_code*DEFAULTS.actuator_hz_per_v
+    require(np.all(limited["dac_code"][i:] == rail) and np.all(limited["controller_enable"][i:])
+            and np.all(startup["dac_code"] == rail) and np.all(startup["dac_clipped"]),
+            "Expected negative DAC saturation with feedback enabled after capture")
+    free = nominal["free_hz"][tail]
+    for trace in (limited, startup):
+        require(np.allclose(trace["detuning_hz"][tail], free+shift, rtol=0, atol=1e-6),
+                "Settled detuning must match free detuning plus the constant actuator shift")
+    # Independent perturbations of the PI and post-sum limits, with the same scan.
+    wider_pi = replace(DEFAULTS, pi_limit_code=32767)
+    wider_dac = replace(settings, dac_limit_code=1100)
+    pi_only = simulate(settings, wider_pi)
+    dac_only = simulate(wider_dac)
+    pi_peak = int(np.max(np.abs(pi_only["pi_code"])))
+    dac_peak = int(np.max(np.abs(dac_only["dac_code"][start:])))
+    require(DEFAULTS.pi_limit_code < pi_peak < wider_pi.pi_limit_code
+            and np.array_equal(pi_only["dac_code"], limited["dac_code"])
+            and np.array_equal(pi_only["detuning_hz"], limited["detuning_hz"]),
+            "Relaxing only the PI limit changed the saturated output")
+    require(not np.any(dac_only["dac_clipped"])
+            and np.array_equal(dac_only["dac_code"], nominal["dac_code"])
+            and np.array_equal(dac_only["detuning_hz"], nominal["detuning_hz"]),
+            "Wider DAC range failed to reproduce the nominal response")
+    return {
+        "matched_pre_step_samples": int(np.count_nonzero(before)),
+        "dac_code_at_limit_change": int(limited["dac_code"][start]),
+        "first_clip_s": float(t[i]),
+        "first_clip_pi_code": int(limited["pi_code"][i]),
+        "first_clip_sum_code": round(.5*(limited["scan_code"][i]+limited["pi_code"][i])),
+        "startup_clipped_samples": int(np.count_nonzero(startup["dac_clipped"])),
+        "tail_samples": int(free.size),
+        "tail_free_mean_hz": float(np.mean(free)),
+        "tail_free_min_hz": float(np.min(free)),
+        "tail_free_centered_rms_hz": float(np.std(free)),
+        "rail_shift_hz": shift,
+        "tail_min_detuning_hz": float(np.min(limited["detuning_hz"][tail])),
+        "pi_limit_only": {"pi_limit_code": wider_pi.pi_limit_code,
+                          "peak_abs_pi_code": pi_peak,
+                          "dac_and_detuning_match": "range_limit_after_capture"},
+        "dac_limit_only": {"dac_limit_code": wider_dac.dac_limit_code,
+                           "peak_abs_dac_after_change": dac_peak,
+                           "dac_and_detuning_match": "nominal",
+                           "step_to_qualified_s": summarize(dac_only)["step_to_qualified_s"]},
+    }
+
+
 def evaluate(archive, traces=None):
     _, hashes = sources()
     if traces is None:
@@ -154,6 +219,7 @@ def evaluate(archive, traces=None):
                                   "manual_loss_code": DEFAULTS.power_code(DEFAULTS.loss_watts)},
         "analysis": {"tail_window_s": [TAIL_START_S, DEFAULTS.end_s], "disturbance_step_time_s": STEP_S,
                      "disturbance_step_hz": 28000,
+                     "range_limit_comparison": range_limit_analysis(traces),
                      "scenario_rms_reduction_db": 20*log10(cases["open_loop"]["tail_rms_hz"]/nominal["tail_rms_hz"]),
                      "half_time_step_s": DEFAULTS.dt/2, "half_time_step_nominal": fine,
                      "scope": "Deterministic residual, not a noise PSD, linewidth or capture-probability measurement."},

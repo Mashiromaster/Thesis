@@ -494,7 +494,8 @@ class SimulationEvidence(unittest.TestCase):
 
         cases = report("pdh_closed_loop")["cases"]
         conditions = {"标称闭环": "nominal", "开环": "open_loop", "解调反相": "wrong_phase",
-                      "长延迟": "long_delay", "等效 RAM": "ram_bias", "行程受限": "range_limit"}
+                      "长延迟": "long_delay", "等效 RAM": "ram_bias",
+                      "总输出限幅（1 ms 起）": "range_limit_after_capture"}
         expected = {}
         for label, name in conditions.items():
             mean = cases[name]["tail_mean_hz"] / 1000

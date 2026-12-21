@@ -367,6 +367,27 @@ def audit():
     scenarios = optical["cases"]
     replay = optical["rtl_replay"]
     nominal, opened, ram = (scenarios[n] for n in ("nominal", "open_loop", "ram_bias"))
+    limited = scenarios["range_limit_after_capture"]
+    startup = scenarios["range_limit"]
+    bounds = optical["analysis"]["range_limit_comparison"]
+    change_s = optical["case_settings"]["range_limit_after_capture"]["dac_limit_from_s"]
+    step_s = optical["analysis"]["disturbance_step_time_s"]
+    trace_path = "experiments/pdh_closed_loop/traces.csv.gz"
+    require("A1", hashlib.sha256((EVIDENCE / trace_path).read_bytes()).hexdigest() ==
+            optical["artifact_sha256"]["traces.csv.gz"] and
+            nominal["first_enable_s"] == limited["first_enable_s"] != startup["first_enable_s"] and
+            nominal["scan_code_at_enable"] == limited["scan_code_at_enable"] and
+            nominal["first_qualified_s"] < change_s < step_s < bounds["first_clip_s"] and
+            bounds["matched_pre_step_samples"] == round(step_s / optical["model_parameters"]["dt"]) and
+            limited["tail_dac_clipped_fraction"] == 1 and limited["final_enable"] and
+            bounds["pi_limit_only"]["dac_and_detuning_match"] == "range_limit_after_capture" and
+            bounds["dac_limit_only"]["dac_and_detuning_match"] == "nominal" and
+            bounds["dac_limit_only"]["step_to_qualified_s"] == nominal["step_to_qualified_s"] and
+            bounds["tail_min_detuning_hz"] > optical["model_parameters"]["true_lock_hz"] and
+            abs(bounds["tail_free_mean_hz"] + bounds["rail_shift_hz"] - limited["tail_mean_hz"]) < 1e-6 and
+            all(abs(c["tail_centered_rms_hz"] - bounds["tail_free_centered_rms_hz"]) < 1e-6
+                for c in (limited, startup, opened, scenarios["wrong_phase"])),
+            "PDH comparison needs a common capture before clipping and a constant actuator shift in the tail")
     require("A1", optical["evidence_type"] == "numerical_plant_and_separate_rtl_replay" and
             not optical["physical_measurement"] and optical["passed"] and
             replay["source_commit"] == PINNED and replay["mismatch_samples"] == 0 and
@@ -377,13 +398,17 @@ def audit():
             optical["linear"]["long_delay"]["phase_margin_deg"],
             "PDH numerical and RTL evidence (not a physical measurement) no longer supports the stated contrast")
     add("A1", ["1.4.1", "2.3.2", "3.4"], ["5.4.1", "5.4.2", "5.4.3"],
-        [pdh_path, commands_path, border_path, optical_loop_path],
+        [pdh_path, commands_path, border_path, optical_loop_path, trace_path],
         {"data_routes": routes["data_routes"], "control_routes": routes["control_routes"],
          "handoff_cycle": pdh["events"]["pid_takeover"]["cycle"],
          "restart_measurement_done": border["findings"]["pdh_retained"]["measurement_done_at_enable"],
          "model_cases": len(scenarios), "model_rms_closed_hz": nominal["tail_rms_hz"],
-         "model_rms_open_hz": opened["tail_rms_hz"], "rtl_replayed_port_samples": replay["compared_port_samples"]},
-        "PDH 归档路由、RTL 回放及假定参数的光学对象；不是板卡或光路实测。")
+         "model_rms_open_hz": opened["tail_rms_hz"], "rtl_replayed_port_samples": replay["compared_port_samples"],
+         "matched_pre_step_samples": bounds["matched_pre_step_samples"],
+         "limited_min_detuning_hz": bounds["tail_min_detuning_hz"],
+         "limited_mean_detuning_hz": limited["tail_mean_hz"],
+         "limited_centered_rms_hz": limited["tail_centered_rms_hz"]},
+        "表 5.7 采用捕获后收窄输出范围的仿真，全程限幅另作初态对照。RTL 回放只核验标称组的反馈交接。")
 
     scalo_path, study_path = "reports/scalo_calibration.json", "reports/scalo_study.json"
     scalo = read(scalo_path)
@@ -660,6 +685,10 @@ def audit():
     require("L2", all(term in comb for term in ("单自由度", "3.7 GHz", "70 MHz", "8.75 MHz",
             "15 kHz", "18 kHz", "20%", "失锁")), "Missing single-beat comparison")
     tables = {t.number: t for t in data_tables(text)}
+    require("A1", tables["5.7"].rows[-1] == (
+            f"总输出限幅（{change_s*1000:g} ms 起）", f'{limited["tail_mean_hz"]/1000:+.3f}',
+            f'{limited["tail_rms_hz"]/1000:.3f}', f'{limited["tail_centered_rms_hz"]/1000:.3f}'),
+            "Table 5.7 must use the post-capture DAC limit experiment")
     require("5.1", [list(r[2:]) for r in tables["5.1"].rows[1:]] ==
             [[*map(str, row[:4]), "15/15"] for row in canvas_counts], "Optical routing counts differ")
     for n, expected in table_rows(offline, short).items():
