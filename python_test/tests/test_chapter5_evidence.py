@@ -17,7 +17,14 @@ class Chapter5Evidence(unittest.TestCase):
         self.assertEqual([e["id"] for e in report["chains"]],
                          ["F1", "F2", "R1", "R2", "A1", "A2", "A3", "A4", "L1", "L2", "U1", "S1", "S2"])
         observations = {row["id"]: row["observations"] for row in report["chains"]}
-        self.assertEqual(observations["L1"]["plot"]["free_minus_FPGA_dB"], 38)
+        plot = observations["L1"]["plot"]
+        self.assertEqual(plot["plot_columns"], 10)
+        self.assertEqual(plot["free_minus_FPGA_dB"], 38)
+        self.assertEqual(plot["paired_median_dB"], 37.9)
+        self.assertEqual(plot["paired_range_dB"], [37.4, 38.5])
+        self.assertEqual(plot["median_below_and_above_15_Hz_dB"], [37.8, 38.1])
+        self.assertEqual(plot["dB_per_vertical_pixel"], 0.24)
+        self.assertEqual(plot["opposite_one_pixel_shifts_dB"], 0.48)
         self.assertEqual(observations["L2"]["integral_increase_percent"], 20)
         self.assertEqual(observations["A4"]["unique_links"], 58)
         ram = observations["U1"]["baseline_parameter_ram"]

@@ -431,7 +431,7 @@ def audit():
             "Recheck plot calibration")
     add("L1", ["1.4.1", "3.4"], ["5.4.4"], [lab, "../tools/lab_readout.py"],
         {"setup": data["transmission_setup"], "plot": comparison, "images": data["images"]},
-        "透射端独立调试记录与相噪图分列。图读值只代表指定局部频段。")
+        "透射端调试与相噪谱采集条件分列。谱差按同一频偏逐列计算，范围与像素灵敏度均不代表测量不确定度。")
     beat = data["single_beat"]
     pi = beat["PI_corner_kHz"]
     add("L2", ["1.4.2", "2.5.3"], ["5.5.3"], [lab],
@@ -564,6 +564,12 @@ def audit():
     comb = text.partition("### 5.5.3 ")[2].partition("## 5.6 ")[0]
     require("L1", all(term in lock for term in ("透射", "−11、−49 和 −40", "38 dB", "14–16 Hz",
             "200 mA", "1.5 V", "100 μW", "图 5.8", "图 5.9")), "Missing measured transmission data")
+    low, high = comparison["paired_range_dB"]
+    left, right = comparison["median_below_and_above_15_Hz_dB"]
+    require("L1", all(term in lock for term in (
+        f"{comparison['plot_columns']} 个像素列", f"{low}–{high} dB", f"{comparison['paired_median_dB']} dB",
+        f"{left} dB 和 {right} dB", f"{comparison['dB_per_vertical_pixel']} dB",
+        f"{comparison['opposite_one_pixel_shifts_dB']} dB")), "Figure 5.9 readout differs from Section 5.4.4")
     require("L2", all(term in comb for term in ("单自由度", "3.7 GHz", "70 MHz", "8.75 MHz",
             "15 kHz", "18 kHz", "20%", "失锁")), "Missing single-beat comparison")
     for n, expected in (("5.1", [[*map(str, row[:4]), "15/15"] for row in canvas_counts]),

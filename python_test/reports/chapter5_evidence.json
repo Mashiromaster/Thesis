@@ -307,7 +307,18 @@
             "Moku": -40,
             "FPGA": -49
           },
-          "free_minus_FPGA_dB": 38
+          "free_minus_FPGA_dB": 38,
+          "paired_median_dB": 37.9,
+          "paired_range_dB": [
+            37.4,
+            38.5
+          ],
+          "median_below_and_above_15_Hz_dB": [
+            37.8,
+            38.1
+          ],
+          "dB_per_vertical_pixel": 0.24,
+          "opposite_one_pixel_shifts_dB": 0.48
         },
         "images": [
           {
@@ -324,7 +335,7 @@
           }
         ]
       },
-      "limitation": "透射端独立调试记录与相噪图分列。图读值只代表指定局部频段。"
+      "limitation": "透射端调试与相噪谱采集条件分列。谱差按同一频偏逐列计算，范围与像素灵敏度均不代表测量不确定度。"
     },
     {
       "id": "L2",
@@ -652,7 +663,7 @@
     }
   ],
   "evidence_sha256": {
-    "../tools/lab_readout.py": "d950855cf0af052f93615fe6de30ce4f1c820a69e3400a7f83a5589fb1bc47e6",
+    "../tools/lab_readout.py": "92a84593590c83e5f7d76bc6de7aca55e83e79263080de172b127721bd43150d",
     "agent_offline_eval/host.py": "0d805e94162c9158f39c6e0bff74606b7dc6e493f16546fb2382e091628fe699",
     "agent_offline_eval/local.py": "01add5206a7fff4d6dc399c196771c2825421e33f6c259e4a0833f3e133c6a74",
     "agent_offline_eval/tasks.json": "359847425cf0c3bfa053f3f1ebf123278aa7f31c1b4324bdb39ffc9bcba13bd8",
