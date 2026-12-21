@@ -27,6 +27,15 @@ LEGACY = "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c"
 LATEST = "latest_revision/results/"
 CHAPTER = ROOT / "毕业论文初稿/第五章_实验设计与验证.md"
 INSTRUCTION_COUNTS = "experiments/agent_instruction_counts.json"
+# Preserve the recorded labels. Display names do not identify deployment snapshots.
+INSTRUCTION_LABELS = {
+    "Qwen-1.5B": "Qwen（1.5B）",
+    "Qwen-7B": "Qwen（7B）",
+    "Qwen-27B": "Qwen（27B）",
+    "deepseek-v4 pro": "DeepSeek-V4-Pro",
+    "chatgpt-6.3Astra": "GPT-6.3 Astra",
+    "claude-Fable5": "Claude Fable 5",
+}
 RERUN = RETEST.relative_to(EVIDENCE).as_posix()+"/"
 
 
@@ -204,7 +213,8 @@ def instruction_comparison_check():
     require("S1", n == 20 and data["instruction_model"] == "Qwen-27B"
             and data["model_task"] == tasks[0]["task"] == "搭建 PDH 实验光路"
             and len(tasks) == len({t["task"] for t in tasks}) == 6
-            and len(models) == len({m["model"] for m in models}) == 6,
+            and len(models) == len(INSTRUCTION_LABELS)
+            and {m["model"] for m in models} == INSTRUCTION_LABELS.keys(),
             "Instruction comparison design mismatch")
     chapter = next(CHAPTER.parent.glob("第四章_*.md")).read_text()
     tables = {t.number: t for t in data_tables(chapter)}
@@ -225,13 +235,14 @@ def instruction_comparison_check():
             gains = [t[condition]["correct"] - t["without_skill"]["correct"] for t in tasks]
             deltas = [f"{100 * gain / n:g}" for gain in gains] + [f"{100 * sum(gains) / total:.2f}"]
             rows = [(*r, change) for r, change in zip(rows, deltas)]
-        require("S1", number in tables and data["instruction_model"] in tables[number].title
+        require("S1", number in tables and INSTRUCTION_LABELS[data["instruction_model"]] in tables[number].title
                 and tables[number].rows[1:] == tuple(rows), f"Table {number} differs from instruction counts")
         summary[condition] = {"correct": correct, "incorrect": total - correct, "attempted": total}
-    expected = tuple(row(m["model"], m) for m in models)
+    expected = tuple(row(INSTRUCTION_LABELS[m["model"]], m) for m in models)
     require("S1", "4.3" in tables and tables["4.3"].rows[1:] == expected,
             "Table 4.3 differs from PDH model counts")
     return {"model": data["instruction_model"], "per_condition": n, **summary,
+            "manuscript_labels": INSTRUCTION_LABELS,
             "pdh_correct_by_model": {m["model"]: m["correct"] for m in models}}
 
 
@@ -499,6 +510,14 @@ def audit():
         "片内时序取自已有 RTL 基准集。复合模块的离线复现单独记录，未计入软件全集。Qt 控件使用模拟设备接口，未测量前端至板卡的总延迟。")
     offline, short = audit_retest()
     pdh_prompts = audit_prompts()
+    profile = offline["local_model_metadata"]["local_model"]
+    model_manifest = RERUN + "ollama-manifest.json"
+    chapter = CHAPTER.read_text()
+    section = chapter.partition("### 5.6.2 ")[2].partition("### 5.6.3 ")[0]
+    require("S1", hashlib.sha256((EVIDENCE / model_manifest).read_bytes()).hexdigest() == profile["weights_digest"]
+            and f'[{profile["name"]}](https://ollama.com/library/{profile["name"]})' in chapter
+            and all(term in section for term in ("Qwen3.8-27B", profile["runtime"], profile["quantization"])),
+            "Section 5.6.2 or the Ollama manifest differs from the recorded local model")
     groups = offline["summary"]
     require("S1", offline["source_commit"] == PINNED and offline["task_count"] == 12 and
             groups["reference"]["passed"] == 12 and groups["negative_control"]["passed"] == 0 and
@@ -532,7 +551,7 @@ def audit():
     diagram_path = "experiments/pdh-design/references/pdh-layout.md"
     pdh_trace = "reports/pdh_replay.json"
     add("S1", ["3.2", "4.1", "4.2.1", "4.2.2", "4.2.3", "4.3"], ["5.6.1", "5.6.2", "5.6.3"],
-        [software_path, "agent_offline_eval/tasks.json", archive+"manifest.json",
+        [software_path, "agent_offline_eval/tasks.json", archive+"manifest.json", model_manifest,
          archive+"trials.jsonl.gz", archive+SHORT, "agent_reuse.py", "frontend_reuse.py",
          archive+"prompt_pairs/manifest.json", archive+"prompt_pairs/trials.jsonl.gz",
          archive+"staged/manifest.json", archive+"staged/trials.jsonl.gz",
@@ -556,13 +575,15 @@ def audit():
          "separate_native_replay": {k: edit[k] for k in ("model_inference", "hardware_tested", "new_edges",
                                                           "reference_hz", "pi_hz", "output_b_via_qt")},
          "offline_reference_passed": groups["reference"]["passed"],
-         "model_profile": offline["local_model_metadata"]["local_model"],
+         "model_profile": profile,
          "short_instruction": {k: v for k, v in short.items() if k != "trials"},
          "pdh_prompt_comparison": pdh_prompts,
          "offline_negative_controls_rejected": groups["negative_control"]["attempted"],
          "offline_model_trials": {group: {key: groups[group][key] for key in ("passed", "attempted")}
                                   for group in MODEL_GROUPS}},
-        "第 4.3 节沿用三组汇总计数。第 5.6 节分开统计 Qwen3.8-27B 的 20 轮 PDH 简短指令、72 轮配置和 24 轮接线。另行对照三种指令各 20 轮和分步搭建 3 轮。预定操作与注入反例单列。")
+        "第 4.3 节按原始汇总分组，公开名称仅用于规范标注，具体部署版本未记录。"
+        "第 5.6 节的 Qwen3.8-27B 由 Ollama 清单和运行参数确认，分开统计 20 轮 PDH 简短指令、72 轮配置和 24 轮接线。"
+        "另行对照三种指令各 20 轮和分步搭建 3 轮。预定操作与注入反例单列。")
 
     mcp_path = LATEST+"mcp_stdio.json"
     mcp = read(mcp_path)

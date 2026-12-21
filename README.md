@@ -17,7 +17,7 @@
 
 ## 论文方法与验证依据
 
-[PDH 实验技能](python_test/experiments/pdh-design/SKILL.md)附有光路图、端口清单和分步调频示例。[第四章三组实验计数](python_test/experiments/agent_instruction_counts.json)分别记录 Qwen-27B 未启用和启用实验技能时对六条指令的执行结果，以及六个模型搭建 PDH 实验光路的结果。第 5.6 节进一步检验操作权限、逐步搭建和关键输入的选择。
+[PDH 实验技能](python_test/experiments/pdh-design/SKILL.md)附有光路图、端口清单和分步调频示例。[第四章三组实验计数](python_test/experiments/agent_instruction_counts.json)分别记录 Qwen（27B）组未启用和启用实验技能时对六条指令的执行结果，以及六组模型搭建 PDH 实验光路的结果。第四章按汇总标记分组，第五章的 [Qwen3.8-27B 本地量化版本](python_test/experiments/qwen38_27b/README.md)有独立的运行清单。第 5.6 节进一步检验操作权限、逐步搭建和关键输入的选择。
 
 [复现资料索引](python_test/README.md#论文方法与复现资料索引)汇集各章使用的硬件配置、参考模型、软件测试与原始数据。两项光学实验的[数据摘要](python_test/lab_observations.json)和[实测图](毕业论文初稿/实验图/)与硬件仿真分开保存。进一步的独立测量方法见[附录 B](毕业论文初稿/附录B_板级与光学性能测量方案.md)。
 

@@ -222,7 +222,7 @@ dc=/path/to/DClocking
 
 [图 4.1](figures/agent_reuse.png)说明智能体如何使用工具和实验技能。[图 4.2](figures/agent_gateway.png)依据离线画布生成，保留 10 个节点、9 条数值连接和 2 条控制连接。配套的 [PDH 实验技能](experiments/pdh-design/SKILL.md)包括[光路与控制接线图](experiments/pdh-design/references/pdh-layout.md)和[端口清单](experiments/pdh-design/references/pdh-route.json)。清单用信号用途标识模块，可适应不同的实例分配。
 
-表 4.1 至表 4.3 使用[作者提供的三组汇总计数](experiments/agent_instruction_counts.json)。前两组用 Qwen-27B 执行相同的六条指令，每条在两种实验技能设置下各重复 20 次。每组总正确率的分母为 120。表 4.2 的百分点变化先按正确次数之差计算，再四舍五入，合计为 (119 − 103) / 120 × 100 ≈ 13.33。表 4.3 沿用记录中的模型标识，每个模型单独统计 20 次 PDH 搭建结果。三组数据分表报告，不跨表累加试次。运行 `python3 -B tools/chapter5_evidence.py --check` 可以从汇总计数复核三个表中的次数与百分比。原始材料为汇总表，未包含逐轮调用记录。
+表 4.1 至表 4.3 使用[作者提供的三组汇总计数](experiments/agent_instruction_counts.json)。前两组用原记录中标注为 27B 的 Qwen 模型执行相同的六条指令，每条在两种实验技能设置下各重复 20 次。每组总正确率的分母为 120。表 4.2 的百分点变化先按正确次数之差计算，再四舍五入，合计为 (119 − 103) / 120 × 100 ≈ 13.33。表 4.3 按原始标识分组，每组单独统计 20 次 PDH 搭建结果。原始汇总保留原拼写。[核对程序](../tools/chapter5_evidence.py)用 INSTRUCTION_LABELS 将各组映射到论文中的名称，再逐行核对次数与百分比。三组数据分表报告，不跨表累加试次。运行 `python3 -B tools/chapter5_evidence.py --check` 可以从汇总计数复核三个表中的次数与百分比。汇总未提供逐轮调用时的实际模型标识。公开名称只用于统一写法，不据此推断服务端快照、Qwen 代际或量化格式。
 
 图 4.2 对应的[单轮方案选择试验](agent_skill_selection.py)使用[固定的操作说明和指令](experiments/pdh-design-cases.json)。在论文仓库根目录使用能导入 PySide6 和 mcp 的 Python 环境。需安装 Ollama 并已缓存与离线评价清单摘要相符的 `qwen2.5:1.5b-instruct` 模型，`dc` 指向含提交 `4b1c77a` 的 DClocking 仓库。
 

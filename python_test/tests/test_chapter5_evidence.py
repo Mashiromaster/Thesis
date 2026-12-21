@@ -55,6 +55,11 @@ class Chapter5Evidence(unittest.TestCase):
             "Qwen-1.5B": 2, "Qwen-7B": 4, "Qwen-27B": 15,
             "deepseek-v4 pro": 17, "chatgpt-6.3Astra": 20, "claude-Fable5": 20,
         })
+        self.assertEqual(comparison["manuscript_labels"], {
+            "Qwen-1.5B": "Qwen（1.5B）", "Qwen-7B": "Qwen（7B）", "Qwen-27B": "Qwen（27B）",
+            "deepseek-v4 pro": "DeepSeek-V4-Pro", "chatgpt-6.3Astra": "GPT-6.3 Astra",
+            "claude-Fable5": "Claude Fable 5",
+        })
         self.assertEqual({row["domain"] for row in report["unmeasured"]},
                          {"实现时序及资源", "板级", "独立频率稳定度", "人机任务对照", "新模块的板级验证与跨任务改进"})
         self.assertTrue(all(row["status"] == "not_measured_here" for row in report["unmeasured"]))
@@ -102,7 +107,9 @@ class Chapter5Evidence(unittest.TestCase):
         for before, after in (
             ("| 搭建 PDH 实验光路 | 15 | 5 | 75 |", "| 搭建 PDH 实验光路 | 14 | 6 | 70 |"),
             ("| 合计 | 119 | 1 | 99.17 | 13.33 |", "| 合计 | 119 | 1 | 99.17 | 13.34 |"),
-            ("| Qwen-27B | 15 | 5 | 75 |", "| Qwen-27B | 19 | 1 | 95 |"),
+            ("| Qwen（27B） | 15 | 5 | 75 |", "| Qwen（27B） | 19 | 1 | 95 |"),
+            ("| Qwen（27B） |", "| Qwen3.8-27B |"),
+            ("| GPT-6.3 Astra |", "| chatgpt-6.3Astra |"),
         ):
             def changed(path):
                 text = original(path)

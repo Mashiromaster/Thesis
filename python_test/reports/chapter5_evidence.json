@@ -473,6 +473,7 @@
         "latest_revision/results/software_suite.json",
         "agent_offline_eval/tasks.json",
         "experiments/qwen38_27b/manifest.json",
+        "experiments/qwen38_27b/ollama-manifest.json",
         "experiments/qwen38_27b/trials.jsonl.gz",
         "experiments/qwen38_27b/short_pdh.jsonl.gz",
         "agent_reuse.py",
@@ -551,6 +552,14 @@
             "correct": 119,
             "incorrect": 1,
             "attempted": 120
+          },
+          "manuscript_labels": {
+            "Qwen-1.5B": "Qwen（1.5B）",
+            "Qwen-7B": "Qwen（7B）",
+            "Qwen-27B": "Qwen（27B）",
+            "deepseek-v4 pro": "DeepSeek-V4-Pro",
+            "chatgpt-6.3Astra": "GPT-6.3 Astra",
+            "claude-Fable5": "Claude Fable 5"
           },
           "pdh_correct_by_model": {
             "Qwen-1.5B": 2,
@@ -952,7 +961,7 @@
           }
         }
       },
-      "limitation": "第 4.3 节沿用三组汇总计数。第 5.6 节分开统计 Qwen3.8-27B 的 20 轮 PDH 简短指令、72 轮配置和 24 轮接线。另行对照三种指令各 20 轮和分步搭建 3 轮。预定操作与注入反例单列。"
+      "limitation": "第 4.3 节按原始汇总分组，公开名称仅用于规范标注，具体部署版本未记录。第 5.6 节的 Qwen3.8-27B 由 Ollama 清单和运行参数确认，分开统计 20 轮 PDH 简短指令、72 轮配置和 24 轮接线。另行对照三种指令各 20 轮和分步搭建 3 轮。预定操作与注入反例单列。"
     },
     {
       "id": "S2",
@@ -1084,6 +1093,7 @@
     "experiments/pdh-design/references/pdh-layout.md": "0f062a14a8f1955810717bac6937536f97ad3a403936dfa4bdcad14769db5aac",
     "experiments/pdh-design/references/pdh-route.json": "7af9222a8623d3af06647eba38b6756a96aadb994cb46b288f0a0d615c3a3613",
     "experiments/qwen38_27b/manifest.json": "baa8139b1d621c078ba1381f06317d80e1226f03e124cf8a85589d4939bf2266",
+    "experiments/qwen38_27b/ollama-manifest.json": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
     "experiments/qwen38_27b/optical_completion.json": "b53cbb3115b52347f6fd9ce3699d518072c59452e1e2a5fbb7679934ac7fdbdc",
     "experiments/qwen38_27b/prompt_pairs/manifest.json": "e2a4847b088139f3eb9fd4df7c0d6ab9e265f2c68048ca382e5d0bdb8c29bf48",
     "experiments/qwen38_27b/prompt_pairs/trials.jsonl.gz": "57615e17b48dcd3830ba9a31ad63c9682f8d7d5abe32690c0f6b66378df03214",

@@ -13,7 +13,7 @@
 | 带积分时的状态交接 | 图 5.4（c）、（d）、§5.3.4 | [PI 三组对照](../reports/runtime_pi.json)；路由恢复与状态恢复分别核对，不推导光学闭环无扰切换 |
 | IIR 系数生成与算术误差 | 图 5.3、§5.3.2 | [IIR 四组对照](../reports/iir_fixed_point.json)分离浮点构造、系数舍入、递归截断和输出取位；历史极点与状态记录保留 |
 | 设计与结论的对应 | §5.1、§5.8 | [十三组验证依据](../reports/chapter5_evidence.json)明确已测对象和待测口径 |
-| 指令执行与模型比较 | 表 4.1 至表 4.3 | [三组汇总计数](../experiments/agent_instruction_counts.json)核对 Qwen-27B 启用技能前后的执行结果与六个模型的 PDH 搭建结果 |
+| 指令执行与模型比较 | 表 4.1 至表 4.3 | [三组汇总计数](../experiments/agent_instruction_counts.json)核对 Qwen（27B）组启用技能前后的执行结果与六组 PDH 搭建结果。原始写法与正文名称的对应关系见[核对程序](../../tools/chapter5_evidence.py) |
 | 实验技能与通用工具的选择 | 图 4.1、图 4.2 | [单轮试验](../reports/agent_skill_selection.json)按六种排列记录选项和对应的画布结果，稳频方案仅生成 11 条内部连线 |
 | 接线复现与调参 | §4.2.2、§4.2.3、§5.6.1 | [预设程序](../reports/pdh_replay.json)模拟补接四条板卡连线，分别按信号用途及旧实例名调节参考频率 |
 | 复用支路与独立调参 | 图 3.2、§5.6.1 | [双路扩展记录](../reports/agent_reuse.json)保存预设调用、Qt 画布连接和人工补接输出的模拟结果 |
