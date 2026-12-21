@@ -202,6 +202,14 @@
 
 对应依据：[lab_feedback_layout](../reports/lab_feedback_layout.json)
 
+## 正弦波发生器的相位校验与双实例仿真
+
+![正弦波发生器的相位校验与双实例仿真](loop_sine.png)
+
+[PNG](loop_sine.png) · [SVG](loop_sine.svg) · [PDF](loop_sine.pdf)
+
+对应依据：[loop_sine](../reports/loop_sine.json)
+
 ## 补充核对图件
 
 以下图件仅供复核，数据来源见[核对清单](verification_catalog.json)。

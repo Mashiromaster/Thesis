@@ -17,6 +17,7 @@ from python_test.agent_offline_eval.judge import MODEL_GROUPS
 from python_test.agent_offline_eval.pdh_diagnostics import audit_prompts, prompt_table
 from python_test.agent_offline_eval.retest import RETEST, SHORT, audit_retest, table_rows
 from tools.thesis_tables import data_tables
+from python_test import loop_sine
 
 EVIDENCE = ROOT / "python_test"
 REPORT = EVIDENCE / "reports/chapter5_evidence.json"
@@ -579,6 +580,34 @@ def audit():
         "独立服务采用 stdio。实时 MCP 权限对照使用本机 HTTP 和模拟画布接口，未核验设备写入或光学效果。")
 
     text = CHAPTER.read_text()
+    # Archived Vivado runs and supplementary GHDL sample checks have different scope.
+    sine = loop_sine.audit()
+    core, wrapper = sine["core"], sine["wrapper"]
+    section = text.partition("### 5.6.4 ")[2].partition("## 5.7 ")[0]
+    vivado = (loop_sine.CASE / "original/vivado_excerpt.txt").read_text()
+    stages = ('invalid command name "xvhdl"', "XSIM 43-4316", "compile DUT", "compile TB",
+              "elaborate", "simulate", "done")
+    require("S3", all(stage in vivado for stage in stages) and
+            [vivado.index(stage) for stage in stages] == sorted(vivado.index(stage) for stage in stages),
+            "Missing or reordered Vivado diagnostics")
+    original = (loop_sine.CASE / "original/report_excerpt.txt").read_text()
+    require("S3", all(item in original for item in ("tb_dds_sine", "xsim sim_snapshot",
+            f'| 样本总数 | {core["valid"]} |', f'| 峰峰值 | {core["original_peak_to_peak_codes"]} |')),
+            "Original run and replay summary disagree")
+    first, last = core["offset_window_inclusive"]
+    require("S3", all(term in section for term in ("Vivado 2023.2", "GHDL", "图 5.12",
+            f'{core["frequency_hz"]/1000:g} kHz', f"{first} 至 {last}",
+            f'{core["offset_samples"]} 个样本中有 {core["original_offset_mismatches"]} 个',
+            f'修正后的 {core["valid"]} 个有效样本均与式（5.11）一致',
+            f'全部 {wrapper["sample_pairs"]} 对输出', 'RTL 仿真')),
+            "Sine experiment differs from Section 5.6.4")
+    artifacts = [*loop_sine.INPUTS, loop_sine.CORE_DATA, loop_sine.PAIR_DATA,
+                 loop_sine.REPORT, Path(loop_sine.__file__)]
+    add("S3", ["2.2", "4.2.4"], ["5.6.4"],
+        [p.relative_to(EVIDENCE).as_posix() for p in artifacts], sine,
+        "Vivado 记录对应原电路的批处理仿真。相位修正和双实例封装使用 GHDL 补充验证。"
+        "一项设计任务不用于估计自主开发成功率或跨任务改进幅度。")
+
     # Section 5.1 should follow the actual experimental sequence.
     plan = text.partition("## 5.1 ")[2].partition("## 5.2 ")[0]
     listed = re.findall(r"第 ([\d.]+) 节", plan)
@@ -622,7 +651,8 @@ def audit():
                 set(row["design_sections"]) <= all_sections, "Broken design/verification section link")
 
     missing = [("实现时序及资源", ["5.7.1"]), ("板级", ["5.7.1"]),
-               ("独立频率稳定度", ["5.7.2"]), ("人机任务与新 RTL", ["5.6.2"])]
+               ("独立频率稳定度", ["5.7.2"]), ("人机任务对照", ["5.6.2"]),
+               ("新模块的板级验证与跨任务改进", ["5.6.4"])]
     for name, sections in missing:
         require("chapter5", set(sections) <= headings, f"Missing protocol sections: {name}")
     artifacts = sorted({path for row in entries for path in row["evidence"]})

@@ -2,13 +2,13 @@
   "passed": true,
   "chapters": 6,
   "appendices": 2,
-  "sections": 75,
+  "sections": 76,
   "keyword_counts": {
     "关键词": 5,
     "KEY WORDS": 5
   },
-  "numbered_equations": 69,
-  "equation_references": 87,
+  "numbered_equations": 70,
+  "equation_references": 89,
   "figures": [
     {
       "number": "1.1",
@@ -144,11 +144,16 @@
       "number": "5.11",
       "path": "../python_test/figures/lab_feedback.png",
       "file": "第五章_实验设计与验证.md"
+    },
+    {
+      "number": "5.12",
+      "path": "../python_test/figures/loop_sine.png",
+      "file": "第五章_实验设计与验证.md"
     }
   ],
-  "figure_count": 27,
+  "figure_count": 28,
   "numbered_tables": 20,
-  "visual_references": 201,
+  "visual_references": 204,
   "research_traceability": {
     "F1": {
       "design": [
@@ -292,6 +297,16 @@
         "5.6.1"
       ],
       "conclusion": "6.1"
+    },
+    "S3": {
+      "design": [
+        "2.2",
+        "4.2.4"
+      ],
+      "validation": [
+        "5.6.4"
+      ],
+      "conclusion": "6.1"
     }
   },
   "bibliography_entries": 61,
@@ -358,7 +373,7 @@
     60,
     61
   ],
-  "explicit_section_references": 74,
-  "chapter5_evidence_chains": 13,
+  "explicit_section_references": 85,
+  "chapter5_evidence_chains": 14,
   "errors": []
 }

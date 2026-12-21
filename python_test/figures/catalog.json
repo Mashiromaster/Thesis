@@ -242,5 +242,13 @@
     ],
     "png_sha256": "5a6061ea36c081fe14a43e625b82cde543f8c3c2798904a7ed48f3a8d142f6a4",
     "evidence_type": "laboratory_setup"
+  },
+  {
+    "id": "loop_sine",
+    "title": "正弦波发生器的相位校验与双实例仿真",
+    "cases": [
+      "loop_sine"
+    ],
+    "png_sha256": "3b05ba778bfcaf88d784cc32c73e92743e7476993813e78f308359d632384615"
   }
 ]

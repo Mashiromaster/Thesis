@@ -1,0 +1,45 @@
+{
+  "scope": "supplementary_ghdl_rtl_replay",
+  "core": {
+    "clock_hz": 100000000,
+    "frequency_word": 16777216,
+    "offset_word": 1073741824,
+    "frequency_hz": 390625.0,
+    "valid": 896,
+    "offset_window_inclusive": [
+      513,
+      768
+    ],
+    "offset_samples": 256,
+    "original_offset_mismatches": 254,
+    "original_offset_matches_at": [
+      543,
+      671
+    ],
+    "original_peak_absolute_error_codes": 46340,
+    "original_peak_to_peak_codes": 65534,
+    "corrected_mismatches": 0
+  },
+  "wrapper": {
+    "clock_hz": 250000000,
+    "instances": 2,
+    "frequency_words": [
+      16777216,
+      33554432
+    ],
+    "offset_words": [
+      0,
+      1073741824
+    ],
+    "sample_pairs": 512,
+    "period_samples": [
+      256,
+      128
+    ],
+    "quarter_period_samples": [
+      64,
+      32
+    ],
+    "mismatched_pairs": 0
+  }
+}

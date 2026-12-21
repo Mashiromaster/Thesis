@@ -37,6 +37,8 @@
 
 [软件测试全集](latest_revision/results/software_suite.json)在 macOS、Python 3.14、PySide6 6.11.1 和 Qt 离屏模式下运行。536 项中 524 项通过，11 项跳过，1 项未通过。64 项前端调参与采集检查及 19 项受控运行时集成检查已计入全集。未通过项涉及 MCP 依赖声明所在的文件，具体原因与跳过项见[环境及测试说明](latest_revision/README.md#结果与统计单位)。这些测试与模型配置试验分别统计。
 
+第 5.6.4 节的[正弦波发生器开发试验](experiments/loop_sine/README.md)将 Vivado 原始运行记录同 GHDL 补充仿真分开保存。图 5.12 取自补充仿真的逐拍输出。
+
 从论文根目录复核各组数据、同步全文并检查结构可依次运行下列命令。
 
 ```sh
@@ -46,6 +48,7 @@ python3 python_test/runtime_pi.py --check
 python3 python_test/iir_experiment.py --check
 python3 python_test/pdh_closed_loop.py --check
 python3 python_test/scalo_study.py --check
+python3 python_test/loop_sine.py --check
 python3 tools/chapter5_evidence.py --check
 python3 python_test/audit_pdh.py
 python3 python_test/plot_results.py
@@ -100,7 +103,7 @@ python3 python_test/plot_results.py
 | `data/*.vcd.gz` | 仿真器直接生成的原始 VCD，gzip 无损压缩，可供 GTKWave 打开 |
 | `reports/*.json` | 比较样本数、差异、独立数学检查和原始数据校验和 |
 | `reports/*.log.gz` | 原始仿真命令和仿真器日志 |
-| `figures/` | [25 张生成插图](figures/catalog.json)及[12 组补充核对图件](figures/verification_catalog.json)，均提供 PNG、SVG、PDF |
+| `figures/` | [26 张生成插图](figures/catalog.json)及[12 组补充核对图件](figures/verification_catalog.json)，均提供 PNG、SVG、PDF |
 
 CSV 中 16 位数据端口按有符号码保存；1 位控制端口为 0/1；大于 64 位的总线为完整十六进制字符串，64 位控制总线使用精确整数。参数总线以 `parameter_id` 关联同名 `*_parameters.json`。`X` 原样保留初始化期间的不定值。
 
@@ -144,7 +147,7 @@ python3 tools/audit_thesis.py
 
 ## 第五章验证索引与 IIR 定点对照
 
-第 5.1 节说明两项光学实验的设计、测量方法和评价指标。[机器可读证据索引](reports/chapter5_evidence.json)逐项绑定设计章节、第五章结果位置、数据来源、指标和结论边界，并把实现后时序、板级时延、独立频率稳定度及人机/新 RTL 的待测项目单列。运行 `python3 tools/chapter5_evidence.py --check` 可检查正文和归档是否一致。
+第 5.1 节说明两项光学实验的设计、测量方法和评价指标。[机器可读证据索引](reports/chapter5_evidence.json)逐项绑定设计章节、第五章结果位置、数据来源、指标和结论边界，并把实现后时序、板级时延、独立频率稳定度、人机任务对照以及新模块的板级验证与跨任务改进单列为待测项目。运行 `python3 tools/chapter5_evidence.py --check` 可检查正文和归档是否一致。
 
 图 5.3 对比多项式分解法与共轭极点法生成的 IIR 系数，用四组独立 RTL 仿真区分浮点分解、系数舍入、递归运算与输出取位误差。[报告](reports/iir_fixed_point.json) · [原始数据与复现步骤](experiments/iir_fixed_point/README.md)。运行 `python3 python_test/iir_experiment.py --check` 可从保留的波形重算指标；该补充组不计入 82 个基准场景。生成和筛查不改变上位机或 FPGA 行为。
 

@@ -23,7 +23,7 @@
 
 ## 模块仿真与论文插图
 
-[`python_test/`](python_test/README.md) 保存原始 RTL 快照、Python 定点模型、VHDL 测试平台、逐周期激励、CSV 数据、VCD 波形和[25 张生成插图](python_test/figures/README.md)。另有 [12 组核对图件](python_test/figures/verification_catalog.json)供复核。82 个基准场景覆盖 13 类核心模块、8 档参数存储器及信号发生链路，结果见 [RTL 复跑结果](python_test/latest_revision/results/rtl_replay.json)。
+[`python_test/`](python_test/README.md) 保存原始 RTL 快照、Python 定点模型、VHDL 测试平台、逐周期激励、CSV 数据、VCD 波形和[26 张生成插图](python_test/figures/README.md)。另有 [12 组核对图件](python_test/figures/verification_catalog.json)供复核。82 个基准场景覆盖 13 类核心模块、8 档参数存储器及信号发生链路，结果见 [RTL 复跑结果](python_test/latest_revision/results/rtl_replay.json)。
 
 [带积分的运行时重配](python_test/experiments/runtime_pi/README.md) 单列三组同版 RTL 对照：恒 FIR、切换并保留积分、切换且显式复位。用 `python3 python_test/runtime_pi.py --check` 从归档波形复核数据与报告；这组三个工况不并入 82 个基准场景。
 
@@ -54,7 +54,7 @@ python3 tools/sync_thesis.py --check
 
 ## 写作与验证状态
 
-第五章分别报告 FPGA 片内重配、PDH／双光梳数字控制交接、前端参数读写和智能体配置接口的验证。器件实现、板级时延、光学闭环及人机任务对照按各自的测量条件评价，不由 RTL 或软件回归替代。第 4.2.3 节的 ReAct 循环作用于前端配置。第 4.2.4 节介绍 Loop Engineer 根据 Vivado 仿真结果迭代开发模块的方法。
+第五章分别报告 FPGA 片内重配、PDH／双光梳数字控制交接、前端参数读写和智能体配置接口的验证。器件实现、板级时延、光学闭环及人机任务对照按各自的测量条件评价，不由 RTL 或软件回归替代。第 4.2.3 节的 ReAct 循环作用于前端配置。第 4.2.4 节和第 5.6.4 节介绍 Loop Engineer 在缺少正弦波发生器时的[模块开发与封装试验](python_test/experiments/loop_sine/README.md)。原试验使用 Vivado，补充验证用 GHDL 对照相位修正前后的输出及两路封装实例。
 
 中英文摘要各列 5 个关键词，目录从第一章起列。图、表和独立公式按章分别编号，如图 1.1、表 2.1 和式（1.3）。附录按字母分别编号，如式（A-1）和式（B-1）。独立公式在结束的 `$$` 前单列 `\qquad\text{(1.3)}`，多行推导共用一个编号。GitHub 预览将编号放在公式右侧。避免使用 `\tag`，它在 GitHub 的浏览器预览中可能使公式逐字符竖排。增删公式后需核对同章后续编号和正文引用。
 

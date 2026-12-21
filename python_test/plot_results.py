@@ -870,6 +870,31 @@ def scalo_accuracy_convergence():
     CATALOG[-1].update({"source_commit": report["source_commit"], "evidence_root": "experiments/scalo_study"})
 
 
+def loop_sine():
+    from loop_sine import CORE_DATA, PAIR_DATA, audit
+    audit()
+    core = np.genfromtxt(CORE_DATA, delimiter=",", names=True, dtype=int)
+    pairs = np.genfromtxt(PAIR_DATA, delimiter=",", names=True, dtype=int)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(9.6, 2.95))
+    ns = core["n"]
+    window = ns[core["offset_active"] == 1]
+    a.axvspan(window[0]-.5, window[-1]+.5, color="0.92", zorder=0)
+    a.plot(ns, core["original"], color=COLORS[1], ls="--", label="原设计")
+    a.plot(ns, core["corrected"], color=COLORS[0], label="修正后")
+    a.plot(ns[::16], core["reference"][::16], "o", mfc="white", mec="0.2",
+           mew=.8, ms=3.8, label="期望值")
+    a.set(xlim=(448, 832), xticks=range(448, 833, 64))
+    bdata = pairs[pairs["address_step"] == 2]
+    b.plot(bdata["n"], bdata["sine"], label="实例一")
+    b.plot(bdata["n"], bdata["quadrature"], ls="--", label="实例二")
+    b.set(xlim=(0, 256), xticks=range(0, 257, 32))
+    for ax, label in ((a, "(a) 相位偏置修正前后的输出"), (b, "(b) 封装后两路正交参考信号")):
+        ax.set(ylim=(-36700, 36700), yticks=[-32000,-16000,0,16000,32000])
+        ax.legend()
+        style(ax, label, xlabel="有效样本序号", ylabel="幅度 / 码")
+    save(fig, "loop_sine", "正弦波发生器的相位校验与双实例仿真", ["loop_sine"])
+
+
 def parameter_ram():
     d=load("parameter_ram256_atomic");q=slice(180,520)
     raw=[int(x,16) for x in d["rtl_ram_data_out"]]
@@ -924,7 +949,7 @@ def make_all(selected=None):
     configure()
     CATALOG.clear()
     WAVEFORM_LAYOUTS.clear()
-    functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,pdh_optical_loop,scalo,scalo_accuracy_convergence,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,hardware_architecture,agent_gateway,research_overview,optical_workflows,frontend_figures,frontend_composite,agent_reuse,laboratory_paths)
+    functions=(generators,cordics,dds_control,fir,iir,iir_fixed_point_study,mixer_and_linear,scaler_unwrap,pid,router,pdh,pdh_optical_loop,scalo,scalo_accuracy_convergence,parameter_ram,runtime_reconfiguration,runtime_pi_reconfiguration,pdh_wiring,boundary_figures,system_architecture,hardware_architecture,agent_gateway,research_overview,optical_workflows,frontend_figures,frontend_composite,agent_reuse,laboratory_paths,loop_sine)
     catalog = ROOT/"figures/catalog.json"
     supplement = ROOT/"figures/verification_catalog.json"
     previous = []

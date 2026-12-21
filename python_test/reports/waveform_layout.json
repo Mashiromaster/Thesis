@@ -1,7 +1,7 @@
 {
   "passed": true,
   "scope": "Layout checks cover manuscript and supplementary plots. Manuscript explanations follow each numbered figure.",
-  "figure_count": 24,
+  "figure_count": 25,
   "figures": {
     "generator_chain": {
       "passed": true,
@@ -982,6 +982,38 @@
       "figure_size_inches": [
         10.4,
         3.733
+      ]
+    },
+    "loop_sine": {
+      "passed": true,
+      "legend_and_subcaption_below_plot": true,
+      "information_items_checked": 4,
+      "panels": [
+        {
+          "row": 1,
+          "column": 1,
+          "subcaption": "(a) 相位偏置修正前后的输出",
+          "legend_labels": [
+            "原设计",
+            "修正后",
+            "期望值"
+          ],
+          "legend_columns": 3
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "subcaption": "(b) 封装后两路正交参考信号",
+          "legend_labels": [
+            "实例一",
+            "实例二"
+          ],
+          "legend_columns": 2
+        }
+      ],
+      "figure_size_inches": [
+        9.6,
+        3.543
       ]
     }
   }

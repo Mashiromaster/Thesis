@@ -15,7 +15,7 @@ class Chapter5Evidence(unittest.TestCase):
         report = ledger.audit()
         self.assertEqual(report, json.loads(ledger.REPORT.read_text()))
         self.assertEqual([e["id"] for e in report["chains"]],
-                         ["F1", "F2", "R1", "R2", "A1", "A2", "A3", "A4", "L1", "L2", "U1", "S1", "S2"])
+                         ["F1", "F2", "R1", "R2", "A1", "A2", "A3", "A4", "L1", "L2", "U1", "S1", "S2", "S3"])
         observations = {row["id"]: row["observations"] for row in report["chains"]}
         plot = observations["L1"]["plot"]
         self.assertEqual(plot["plot_columns"], 10)
@@ -56,8 +56,33 @@ class Chapter5Evidence(unittest.TestCase):
             "deepseek-v4 pro": 17, "chatgpt-6.3Astra": 20, "claude-Fable5": 20,
         })
         self.assertEqual({row["domain"] for row in report["unmeasured"]},
-                         {"实现时序及资源", "板级", "独立频率稳定度", "人机任务与新 RTL"})
+                         {"实现时序及资源", "板级", "独立频率稳定度", "人机任务对照", "新模块的板级验证与跨任务改进"})
         self.assertTrue(all(row["status"] == "not_measured_here" for row in report["unmeasured"]))
+
+    def test_dds_offset_timing_and_independent_implementations(self):
+        sine = ledger.loop_sine
+        core = sine.load_rows(sine.CORE_DATA, sine.CORE_FIELDS)
+        pairs = sine.load_rows(sine.PAIR_DATA, sine.PAIR_FIELDS)
+        report = sine.evaluate(core, pairs)
+        self.assertEqual(report["core"]["original_offset_matches_at"], [543, 671])
+        self.assertEqual(report["core"]["original_peak_absolute_error_codes"], 46340)
+        self.assertEqual(report["wrapper"]["period_samples"], [256, 128])
+        self.assertEqual(report["wrapper"]["quarter_period_samples"], [64, 32])
+        self.assertEqual(core[0], (0, 0, 804, 804, 804))
+        self.assertEqual(core[575], (575, 1, 32767, 0, 0))
+        self.assertEqual([core[n][1] for n in (512, 513, 768, 769)], [0, 1, 1, 0])
+        for group, advance in ((pairs[:256], 64), (pairs[256:], 32)):
+            a, b = zip(*(row[2:] for row in group))
+            self.assertEqual(a[advance:]+a[:advance], b)
+
+    def test_dds_rejects_ignored_offset_and_non_quadrature_outputs(self):
+        sine = ledger.loop_sine
+        core = sine.load_rows(sine.CORE_DATA, sine.CORE_FIELDS)
+        pairs = sine.load_rows(sine.PAIR_DATA, sine.PAIR_FIELDS)
+        with self.assertRaisesRegex(ValueError, "corrected sample"):
+            sine.evaluate([(n, flag, a, a, ref) for n, flag, a, b, ref in core], pairs)
+        with self.assertRaisesRegex(ValueError, "quadrature mismatch"):
+            sine.evaluate(core, [(step, n, a, a) for step, n, a, b in pairs])
 
     def test_instruction_counts_and_percentages_must_match_all_three_tables(self):
         original = Path.read_text

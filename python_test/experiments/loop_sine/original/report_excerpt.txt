@@ -1,0 +1,8 @@
+✓ xvhdl -2008 dds_sine.vhd     → 编译通过
+✓ xvhdl -2008 tb_dds_sine.vhd  → 编译通过
+✓ xelab tb_dds_sine             → 精化通过, sim_snapshot 构建
+✓ xsim sim_snapshot             → 仿真通过, 耗时 ~5秒
+| 样本总数 | 896 | 896 | ✓ |
+| 峰峰值 | 65534 | 65534 | ✓ |
+| 最大幅值 | +32767 | +32767 | ✓ |
+| 最小幅值 | -32767 | -32767 | ✓ |

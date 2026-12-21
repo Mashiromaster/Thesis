@@ -369,8 +369,8 @@ class SimulationEvidence(unittest.TestCase):
     def test_figures_have_sources_and_export_formats(self):
         catalog=json.loads((ROOT/"figures/catalog.json").read_text())
         extra = json.loads((ROOT/"figures/verification_catalog.json").read_text())
-        self.assertEqual((len(catalog), len(extra)), (25, 12))
-        self.assertEqual(len({e["id"] for e in catalog + extra}), 37)
+        self.assertEqual((len(catalog), len(extra)), (26, 12))
+        self.assertEqual(len({e["id"] for e in catalog + extra}), 38)
         for entry in catalog + extra:
             for ext in ("png","svg","pdf"):
                 self.assertGreater((ROOT/"figures"/(entry["id"]+"."+ext)).stat().st_size,1000)
@@ -535,7 +535,7 @@ class SimulationEvidence(unittest.TestCase):
         report=audit_manuscript()
         self.assertTrue(report["passed"],report["errors"])
         self.assertEqual(report["keyword_counts"], {"关键词": 5, "KEY WORDS": 5})
-        self.assertEqual(report["figure_count"],27)
+        self.assertEqual(report["figure_count"],28)
         self.assertEqual(report["numbered_tables"],20)
         design = next((ROOT.parent/"毕业论文初稿").glob("第四章_*.md")).read_text()
         methods = design.partition("### 4.2.1 ")[2].partition("### 4.2.3 ")[0]
@@ -551,7 +551,7 @@ class SimulationEvidence(unittest.TestCase):
         tooling = chapter.partition("### 5.6.1 ")[2].partition("### 5.6.2 ")[0]
         self.assertIn("只读 MCP 服务", tooling)
         self.assertNotRegex(tooling, r"(?m)^\s*\|")
-        self.assertEqual(report["chapter5_evidence_chains"],13)
+        self.assertEqual(report["chapter5_evidence_chains"],14)
         intro = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("1.")]
         self.assertEqual(intro, ["system_architecture", "research_roadmap"])
         hardware = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("2.")]
@@ -561,11 +561,12 @@ class SimulationEvidence(unittest.TestCase):
         agent = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("4.")]
         self.assertEqual(agent, ["agent_reuse", "agent_gateway"])
         self.assertEqual(report["appendices"],2)
-        self.assertEqual(report["numbered_equations"],69)
+        self.assertEqual(report["numbered_equations"],70)
         evidence = report["research_traceability"]
         self.assertEqual({record["conclusion"] for record in evidence.values()}, {"6.1"})
         self.assertEqual(evidence["L1"]["validation"], ["5.4.4"])
         self.assertEqual(evidence["L2"]["validation"], ["5.5.3"])
+        self.assertEqual(evidence["S3"]["validation"], ["5.6.4"])
         self.assertEqual(evidence["A4"]["validation"], ["5.7.3"])
         self.assertTrue(all(row["design"] and row["validation"] for row in evidence.values()))
         self.assertEqual([f["number"] for f in report["figures"] if f["path"].startswith("实验图/")],

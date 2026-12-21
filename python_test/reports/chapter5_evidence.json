@@ -979,6 +979,80 @@
         }
       },
       "limitation": "独立服务采用 stdio。实时 MCP 权限对照使用本机 HTTP 和模拟画布接口，未核验设备写入或光学效果。"
+    },
+    {
+      "id": "S3",
+      "design_sections": [
+        "2.2",
+        "4.2.4"
+      ],
+      "verification_sections": [
+        "5.6.4"
+      ],
+      "evidence": [
+        "experiments/loop_sine/original/dds_sine.vhd",
+        "experiments/loop_sine/original/tb_dds_sine.vhd",
+        "experiments/loop_sine/original/vivado_excerpt.txt",
+        "experiments/loop_sine/original/report_excerpt.txt",
+        "experiments/loop_sine/dds_sine.vhd",
+        "experiments/loop_sine/sine_module.vhd",
+        "experiments/loop_sine/tb_sine_module.vhd",
+        "latest_revision/sources/packages/mypak.vhdl",
+        "latest_revision/sources/packages/bus_protocol.vhdl",
+        "latest_revision/sources/bus_handler.vhdl",
+        "latest_revision/sources/parameter_ram.vhdl",
+        "latest_revision/sources/readback_ram.vhdl",
+        "experiments/loop_sine/replay.csv",
+        "experiments/loop_sine/pair.csv",
+        "reports/loop_sine.json",
+        "loop_sine.py"
+      ],
+      "observations": {
+        "scope": "supplementary_ghdl_rtl_replay",
+        "core": {
+          "clock_hz": 100000000,
+          "frequency_word": 16777216,
+          "offset_word": 1073741824,
+          "frequency_hz": 390625.0,
+          "valid": 896,
+          "offset_window_inclusive": [
+            513,
+            768
+          ],
+          "offset_samples": 256,
+          "original_offset_mismatches": 254,
+          "original_offset_matches_at": [
+            543,
+            671
+          ],
+          "original_peak_absolute_error_codes": 46340,
+          "original_peak_to_peak_codes": 65534,
+          "corrected_mismatches": 0
+        },
+        "wrapper": {
+          "clock_hz": 250000000,
+          "instances": 2,
+          "frequency_words": [
+            16777216,
+            33554432
+          ],
+          "offset_words": [
+            0,
+            1073741824
+          ],
+          "sample_pairs": 512,
+          "period_samples": [
+            256,
+            128
+          ],
+          "quarter_period_samples": [
+            64,
+            32
+          ],
+          "mismatched_pairs": 0
+        }
+      },
+      "limitation": "Vivado 记录对应原电路的批处理仿真。相位修正和双实例封装使用 GHDL 补充验证。一项设计任务不用于估计自主开发成功率或跨任务改进幅度。"
     }
   ],
   "evidence_sha256": {
@@ -995,6 +1069,15 @@
     "agent_skill_selection.py": "3f468df80c33a6b104ec3e2492315b14022e3c2030ed88c68d52fedd84cb73ed",
     "experiments/agent_instruction_counts.json": "7dc5a077077fc6bd20f7d8a0760d13a1d77ade96928429623fa6470119f5976c",
     "experiments/agent_offline_v1/manifest.json": "4f81234a3d7a9956647960bc1e79d17ac91f8f102e1807d783a96b047ad0cbc5",
+    "experiments/loop_sine/dds_sine.vhd": "5660cb1045db8dddc4043d994b3ba9673faef0c803f113440366015157247b1f",
+    "experiments/loop_sine/original/dds_sine.vhd": "730adf70c1fb3d178f3a6ad5d056e4633ed5ae111f5e73e52634890a6e2e57c0",
+    "experiments/loop_sine/original/report_excerpt.txt": "40df8a1a7d89341030aaaf3e243e2785fe9360c055cce4f634cfb5659fcc3271",
+    "experiments/loop_sine/original/tb_dds_sine.vhd": "860baad8aed418bc749666216aa188e49249a007973983ae03dac490b72d76ad",
+    "experiments/loop_sine/original/vivado_excerpt.txt": "5bd36ab2bcd51b6bb52b8ad5e278646033dc0ebee3411214a4dbcd11a637099d",
+    "experiments/loop_sine/pair.csv": "5314e1dbf36910326f7051c6c9d48f5628555eebf3d64fc76c4e39f0be0a3ec9",
+    "experiments/loop_sine/replay.csv": "3fb564cf6837281e3832e7e5dcfb8610dd57c721852d78791744371e9586fc71",
+    "experiments/loop_sine/sine_module.vhd": "3a0e2013402f6887a0872151d4a7fb17d403ae78e25b577464b14566433d70d3",
+    "experiments/loop_sine/tb_sine_module.vhd": "e6376555d0ff0f6555c6827b0ef4f7c3f697112eb82474b2ac7081021003dbff",
     "experiments/pdh-design-cases.json": "2d90e8046bbdc1eeb50fd1c131fd2b7f3491ced534d5df412aef030dd7189967",
     "experiments/pdh-design/SKILL.md": "20cfa68d9551bcb3b62b1dcdc02eb11cd370ec7eb8b6d3637b32f84ec17273bb",
     "experiments/pdh-design/references/pdh-layout.md": "0f062a14a8f1955810717bac6937536f97ad3a403936dfa4bdcad14769db5aac",
@@ -1017,9 +1100,15 @@
     "latest_revision/results/rtl_replay.json": "1d6586030d794ca2f663faa99cc6d43247656fde3587b4061f9c42a1a90db5f8",
     "latest_revision/results/software_suite.json": "6ff6b4418d629a7c60e1e62d2882566b09cdd26c3232ade87985a1f2f447e310",
     "latest_revision/results/software_suite.log": "d9a12b2a62925e372a5a695486a0e38865c8f7e8f0dc8173d0ce246ac8ceab3b",
+    "latest_revision/sources/bus_handler.vhdl": "bac23b540c639e6be0f52a3be98d484c5229308fb291c481fd0ce9eeff372d06",
+    "latest_revision/sources/packages/bus_protocol.vhdl": "5e04a4d3825bb3fc0eac1e040d15bbdb0cf15debc469061d2c5accb1d254763a",
+    "latest_revision/sources/packages/mypak.vhdl": "019b8fc72ee8c870f44d9919e6b8f38b3dde827411405af936b595184d5a92a9",
+    "latest_revision/sources/parameter_ram.vhdl": "bc520bdf4c09a2720b5dc5d31ce001d9f552f7e4f647c364142530e9476bf1f1",
     "latest_revision/sources/python control/module_general_state_machine.py": "b67fcfd5bedbc6cfdfbe7c10f6f19062e56924cf3d942871b27c2a9fb1cf5b7b",
     "latest_revision/sources/python control/qt_oscilloscope_workbench.py": "d1530da9b009ed2c287cb3950c8f4557be7624b275cc8783da96c1969713e57b",
     "latest_revision/sources/python control/qt_ui_mainwindow.py": "ef671a679cd7ee5fbbbcc065eb9c53a86b106b7f5c6826468b9137f612ab4a89",
+    "latest_revision/sources/readback_ram.vhdl": "312cfd40950c4891b8b1c3820c8b7b774d1e087e54343f286e1025852c2bf6e3",
+    "loop_sine.py": "1557cc9ab30f7ff51f6f0f8245b5c5d10a609f9b3e85bd4ad23c440d72719d7f",
     "optical_completion.py": "b9a07ddac5a604adcd94e220f3ff920e45fe68f94120a48aa65b4199a1884714",
     "optical_routes.py": "82ddf8cb2927f29a6a8fff64bec1e8d9c120bb8626a4cf3f47255883096e236c",
     "paper_audit/sources/env.py": "968c05405ba7bcae1520d536a9fb8b4736527d32bb73131aa475bc55ec9e38f2",
@@ -1032,6 +1121,7 @@
     "reports/boundary_validation.json": "75ed470d7ec1f3eab7b257268abca15235aea269686d7a36d852782c8193fc9d",
     "reports/frontend_reuse.json": "1929fb01b483e50b26966fd8da1517ecc8809a8c8aa29e631531e75d293a4da5",
     "reports/iir_fixed_point.json": "d402baf8a7f56a2d8fd9485353544e99c0bfea4b47ebbd805fa64f523eecd93c",
+    "reports/loop_sine.json": "0a26dd770d806d7a2a8637257416cb5c9f90018010ad1eff70857c4fa5a87f42",
     "reports/optical_completion.json": "e7a116d5f9739e240ab0b2571938295f9913bad3da609965d2630586081bcd47",
     "reports/optical_routes.json": "a1e744e06d95ec6121a3d4b373c326ae5d7232511c25b2324c08c48734d61f66",
     "reports/pdh_closed_loop.json": "bbf9a34e76bdf7429633a73805ddd4aa4ff64556418f897eb3aa822d524c271f",
@@ -1065,9 +1155,16 @@
       "status": "not_measured_here"
     },
     {
-      "domain": "人机任务与新 RTL",
+      "domain": "人机任务对照",
       "protocol_sections": [
         "5.6.2"
+      ],
+      "status": "not_measured_here"
+    },
+    {
+      "domain": "新模块的板级验证与跨任务改进",
+      "protocol_sections": [
+        "5.6.4"
       ],
       "status": "not_measured_here"
     }

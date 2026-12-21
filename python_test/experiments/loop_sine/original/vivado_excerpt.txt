@@ -1,0 +1,25 @@
+# Vivado v2023.2 (64-bit)
+# Start of session at: Thu Jun  4 17:44:37 2026
+source run_sim.tcl -notrace
+=== 编译 DUT ===
+WARNING: [Common 17-259] Unknown Tcl command 'xvhdl -2008 <original-path>/dds_sine.vhd' sending command to the OS shell for execution. It is recommended to use 'exec' to send the command to the OS shell.
+invalid command name "xvhdl"
+INFO: [Common 17-206] Exiting Vivado at Thu Jun  4 17:45:01 2026...
+
+# Vivado v2023.2 (64-bit)
+# Start of session at: Thu Jun  4 17:55:07 2026
+source run_sim.tcl -notrace
+=== 编译 DUT ===
+ERROR: [XSIM 43-4316] Can not find file: <original-path>/dds_sine.vhd
+child process exited abnormally
+INFO: [Common 17-206] Exiting Vivado at Thu Jun  4 17:55:24 2026...
+
+# Vivado v2023.2 (64-bit)
+# Start of session at: Thu Jun  4 18:01:50 2026
+source D:/test_auto_fpga/run_sim.tcl -notrace
+=== compile DUT ===
+=== compile TB ===
+=== elaborate ===
+=== simulate ===
+=== done ===
+INFO: [Common 17-206] Exiting Vivado at Thu Jun  4 18:02:29 2026...
