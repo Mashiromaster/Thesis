@@ -153,7 +153,7 @@
   ],
   "figure_count": 28,
   "numbered_tables": 20,
-  "visual_references": 208,
+  "visual_references": 209,
   "research_traceability": {
     "F1": {
       "design": [
@@ -374,7 +374,7 @@
     60,
     61
   ],
-  "explicit_section_references": 91,
+  "explicit_section_references": 92,
   "chapter5_evidence_chains": 14,
   "errors": []
 }
