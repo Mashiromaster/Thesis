@@ -95,7 +95,11 @@ def write_json(path, value):
 def write_archive(path, metadata, rows):
     path.mkdir(parents=True, exist_ok=True)
     write_json(path/"manifest.json", metadata)
-    with (path/"trials.jsonl.gz").open("wb") as raw, gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0) as f:
+    write_records(path/"trials.jsonl.gz", rows)
+
+
+def write_records(path, rows):
+    with path.open("wb") as raw, gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0) as f:
         for row in rows:
             f.write((json.dumps(row, ensure_ascii=False, allow_nan=False, separators=(",", ":"))+"\n").encode())
 
@@ -116,6 +120,12 @@ def execute(args):
         raise ValueError("Use a new output directory to preserve prior results")
     if args.baseline and (args.reference_only or args.adapter != "both"):
         raise ValueError("--baseline only applies to a paired, two-adapter run")
+    if args.include_short_pdh:
+        from .retest import PDH_SEEDS, SHORT, instruction
+        if args.reference_only or args.baseline or args.adapter != "both" or args.task:
+            raise ValueError("Include the short prompt only with a fresh, complete two-adapter run")
+        if (args.output/SHORT).exists():
+            raise ValueError("Short PDH records already exist")
     with TemporaryDirectory(prefix="dclocking-agent-eval-") as temporary:
         root = Path(temporary)
         source = root/"pinned-source"
@@ -159,6 +169,23 @@ def execute(args):
             catalog_text = host.prompt_catalog()
             with provider(args.ollama, directory, args.model, root/"ollama.log") as (port, model_meta):
                 metadata.update(local_task_ids=selected, local_seeds=list(SEEDS))
+                if args.include_short_pdh:
+                    # The short instruction and the explicit task share a goal, but never a denominator.
+                    task = {**tasks["pdh_internal"], "prompt": instruction()}
+                    metadata["short_pdh"] = {"prompt": task["prompt"], "seeds": list(PDH_SEEDS),
+                                             "profile": "local_model", "skill": False, "goal": task["id"]}
+                    metadata["module_catalog"] = catalog_text
+                    short_rows = []
+                    args.output.mkdir(parents=True, exist_ok=True)
+                    for seed in PDH_SEEDS:
+                        row = capture(host, root, "short_pdh", str(seed), task,
+                                      lambda c, start: evaluate(port, args.model, seed, task, c, catalog_text, start),
+                                      seed)
+                        short_rows.append(row)
+                        write_records(args.output/SHORT, short_rows)
+                        say(f"short PDH {seed}: {row['terminal']} ({row['elapsed_s']:.2f}s)")
+                        if row["terminal"] == "provider_error":
+                            raise RuntimeError("Local inference failed, see the partial short-prompt archive")
                 for profile, group in (("positional", "local_model"), ("named", "local_model_named")):
                     if args.adapter not in (profile, "both"):
                         continue
@@ -188,11 +215,17 @@ def execute(args):
                                 seed,
                             )
                             rows.append(row)
+                            if args.include_short_pdh:
+                                write_records(args.output/"partial.jsonl.gz", rows)
+                                if row["terminal"] == "provider_error":
+                                    raise RuntimeError("Local inference failed, see partial.jsonl.gz")
                             result = assess(task, row["initial"], row["events"], row["answer"],
                                             defaults=defaults, terminal=row["terminal"])
                             say(f"{profile} {task_id}/{seed}: {'pass' if result['passed'] else 'fail'}"
                                 f" ({row['terminal']}, {row['elapsed_s']:.2f}s)")
         write_archive(args.output, metadata, rows)
+        if args.include_short_pdh:
+            (args.output/"partial.jsonl.gz").unlink()
     return audit_archive(args.output)
 
 
@@ -203,6 +236,7 @@ def main():
     collect.add_argument("--repo", type=Path, required=True, help="local DClocking checkout with the pinned commit")
     collect.add_argument("--output", type=Path, required=True, help="new directory for manifest and compressed raw records")
     collect.add_argument("--reference-only", action="store_true")
+    collect.add_argument("--include-short-pdh", action="store_true", help="also repeat the Chapter 4 instruction separately")
     collect.add_argument("--task", action="append", help="repeat to select model tasks for a pilot (default: all)")
     collect.add_argument("--adapter", choices=("both", "positional", "named"), default="both")
     collect.add_argument("--baseline", type=Path, help="preserve a prior positional run and evaluate the named adapter")

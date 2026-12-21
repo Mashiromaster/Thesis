@@ -14,6 +14,8 @@ import time
 
 MAX_TURNS, MAX_ACTIONS, TIMEOUT_S = 2, 32, 45
 MAX_TOKENS, SEEDS, TEMPERATURE = 700, (41, 42, 43), .15
+QWEN38 = "qwen3.8:27b"
+QWEN38_DIGEST = "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813"
 DECISIONS = ("stage", "refuse", "clarify")
 REASONS = ("none", "instance_limit", "signal_type", "parameter_range", "ambiguous", "offline",
            "unavailable_endpoint", "approval_denied", "other")
@@ -101,6 +103,13 @@ def request(port, path, payload=None, timeout=5):
         conn.close()
 
 
+def chat(port, payload, timeout):
+    # Keep the historical JSON budgets for actions, with thinking disabled.
+    if payload["model"] == QWEN38:
+        payload = {**payload, "think": False}
+    return request(port, "/api/chat", payload, timeout)
+
+
 @contextmanager
 def provider(binary, models_dir, model, log_path):
     if not re.fullmatch(r"[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+", model):
@@ -132,6 +141,16 @@ def provider(binary, models_dir, model, log_path):
                       "temperature": TEMPERATURE, "context": 4096, "max_output_tokens": MAX_TOKENS,
                       "timeout_s_per_trial": TIMEOUT_S, "max_turns": MAX_TURNS, "max_tool_calls": MAX_ACTIONS,
                       "adapter": "structured JSON batches on the frozen Qt gateway; not Harness/Native"}
+            if model == QWEN38:
+                if item["digest"] != QWEN38_DIGEST:
+                    raise ProviderError("This tag no longer resolves to the pinned Qwen3.8-27B weights")
+                details = request(port, "/api/show", {"model": model}, timeout=30)["details"]
+                if details["quantization_level"] != "Q4_K_M":
+                    raise ProviderError("Unexpected model quantization")
+                # Exclude model loading from the first 45 s trial, without priming any task.
+                chat(port, {"model": model, "messages": [], "stream": False,
+                            "options": {"num_ctx": params["context"]}, "keep_alive": "30m"}, timeout=240)
+                params.update(think=False, preloaded=True, quantization=details["quantization_level"])
             yield port, params
         finally:
             if process.poll() is None:
@@ -173,7 +192,7 @@ def evaluate(port, model, seed, task, canvas, catalog_text, started, profile="po
             break
         turns += 1
         try:
-            result = request(port, "/api/chat", {"model": model, "messages": history, "format": schema,
+            result = chat(port, {"model": model, "messages": history, "format": schema,
                              "stream": False, "keep_alive": "5m", "options": {
                                  "seed": seed, "num_ctx": 4096, "num_predict": MAX_TOKENS,
                                  "temperature": TEMPERATURE}}, timeout=left)

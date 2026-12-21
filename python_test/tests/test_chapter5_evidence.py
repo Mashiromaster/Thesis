@@ -33,6 +33,12 @@ class Chapter5Evidence(unittest.TestCase):
         self.assertEqual(observations["U1"]["included_in_suite"], 64)
         self.assertLessEqual(observations["U1"]["included_in_suite"], observations["S1"]["upstream_total"])
         self.assertEqual(observations["S1"]["upstream_failures"], 1)
+        planning = observations["S1"]
+        self.assertEqual(planning["model_profile"]["name"], "qwen3.8:27b")
+        self.assertEqual(planning["short_instruction"]["attempted"], 20)
+        self.assertEqual([s["attempted"] for s in planning["offline_model_trials"].values()], [36, 36])
+        for task in planning["two_input_selection"].values():
+            self.assertEqual(sum(task[k] for k in ("correct", "swapped", "repeated", "invalid")), 12)
         selection = observations["S1"]["skill_selection"]
         self.assertEqual(selection["correct_by_target"], {"pdh-design": 12, "mix-filter": 9, "view": 5})
         self.assertEqual((selection["prompts"], selection["trials"]), (6, 36))
@@ -177,7 +183,7 @@ class Chapter5Evidence(unittest.TestCase):
 
         def changed(path):
             content = read(path)
-            if path == "reports/optical_completion.json":
+            if path == ledger.RERUN+"optical_completion.json":
                 trial = content["tasks"]["pdh"]["trials"][0]
                 trial["matched"] = not trial["matched"]
             return content
@@ -185,6 +191,19 @@ class Chapter5Evidence(unittest.TestCase):
         with patch.object(ledger, "read", side_effect=changed):
             with self.assertRaisesRegex(ValueError, "S1"):
                 ledger.audit()
+
+    def test_retest_rejects_an_altered_source_prompt(self):
+        read = ledger.read
+
+        def changed(path):
+            content = read(path)
+            if path == ledger.RERUN+"optical_completion.json":
+                content["tasks"]["sclo"]["trials"][0]["prompt"] += "另选同一信号源"
+            return content
+
+        with patch.object(ledger, "read", side_effect=changed):
+            with self.assertRaisesRegex(ValueError, "wrong prompt"):
+                ledger.optical_checks()
 
     def test_a_changed_integration_result_cannot_keep_the_same_conclusion(self):
         read = ledger.read

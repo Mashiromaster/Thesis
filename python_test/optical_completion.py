@@ -6,13 +6,16 @@ No model-supplied code, addresses or device operations are accepted.
 """
 import json
 from itertools import product
+import os
 from pathlib import Path
 import shutil
+import sys
+import time
 
-from agent_offline_eval.local import SEEDS, TEMPERATURE, TIMEOUT_S, provider, request
+from agent_offline_eval.local import SEEDS, TEMPERATURE, TIMEOUT_S, chat, provider
 from optical_routes import Assembly, ROOT, define_branch, reference, replay_cli, require
 
-MODEL = "qwen2.5:1.5b-instruct"
+MODEL = os.environ.get("OPTICAL_MODEL", "qwen2.5:1.5b-instruct")
 CACHE = Path.home()/".ollama/models"
 LIMIT = 96
 SYSTEM = ("你负责补全离线画布。根据实验要求，给两个待接输入各选择一个现有信号源。"
@@ -50,19 +53,21 @@ def get_reply(port, seed, text, sources):
     item = {"type": "string", "enum": sorted(sources)}
     schema = {"type": "object", "properties": {"first": item, "second": item},
               "required": ["first", "second"], "additionalProperties": False}
-    result = request(port, "/api/chat", {"model": MODEL, "stream": False, "format": schema,
+    result = chat(port, {"model": MODEL, "stream": False, "format": schema,
         "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": text}],
         "options": {"seed": seed, "num_ctx": 4096, "num_predict": LIMIT, "temperature": TEMPERATURE}},
         timeout=TIMEOUT_S)
     raw = result["message"]["content"]
+    record = {"raw": raw, "finish": result["done_reason"], "input_tokens": result.get("prompt_eval_count"),
+              "output_tokens": result.get("eval_count"), "prompt": text, "answer": None}
     try:
         reply = json.loads(raw)
         if (result["done_reason"] == "stop" and isinstance(reply, dict) and set(reply) == {"first", "second"}
                 and all(reply[k] in sources for k in reply)):
-            return raw, [reply["first"], reply["second"]]
+            record["answer"] = [reply["first"], reply["second"]]
     except ValueError:
         pass
-    return raw, None
+    return record
 
 
 def evaluate(canvas, folder):
@@ -86,15 +91,20 @@ def evaluate(canvas, folder):
                     require(task.setdefault("initial_routes", initial) == initial and len(initial) == 13, initial)
                     order = graph.sources[::-1] if reverse_sources else graph.sources
                     targets = [1, 0] if reverse_targets else [0, 1]
-                    raw, answer = get_reply(port, seed, prompt(task, order, targets), order)
-                    trial = {"source_order": order, "target_order": targets, "seed": seed, "raw": raw,
-                             "answer": answer, "routes_added": [], "matched": False}
+                    start = time.monotonic()
+                    reply = get_reply(port, seed, prompt(task, order, targets), order)
+                    answer = reply["answer"]
+                    trial = {"source_order": order, "target_order": targets, "seed": seed, **reply,
+                             "routes_added": [], "matched": False}
                     if answer is not None:
                         report = graph.complete(answer[::-1] if reverse_targets else answer)
                         trial["routes_added"] = [e for e in report["routes"] if e not in initial]
                         trial["matched"] = report["routes"] == expected
+                    trial["elapsed_s"] = round(time.monotonic() - start, 6)
                     task["trials"].append(trial)
-    return {"model": {k: info[k] for k in ("name", "weights_digest", "runtime", "temperature", "context")},
+                    print(f"{key} seed={seed} matched={trial['matched']}", file=sys.stderr, flush=True)
+    return {"model": {k: info[k] for k in ("name", "weights_digest", "runtime", "temperature", "context",
+                                            "think", "quantization", "preloaded") if k in info},
             "system": SYSTEM, "max_tokens": LIMIT, "hardware_tested": False,
             "scope": "One source selection per input, two inputs, Qt gateway, no retry or full design",
             "tasks": tasks}

@@ -472,11 +472,16 @@
       "evidence": [
         "latest_revision/results/software_suite.json",
         "agent_offline_eval/tasks.json",
-        "experiments/agent_offline_v1/manifest.json",
-        "experiments/agent_offline_v1/trials.jsonl.gz",
-        "reports/agent_offline_eval.json",
+        "experiments/qwen38_27b/manifest.json",
+        "experiments/qwen38_27b/trials.jsonl.gz",
+        "experiments/qwen38_27b/short_pdh.jsonl.gz",
         "agent_reuse.py",
         "frontend_reuse.py",
+        "agent_offline_eval/run.py",
+        "agent_offline_eval/judge.py",
+        "agent_offline_eval/retest.py",
+        "experiments/agent_offline_v1/manifest.json",
+        "experiments/qwen38_27b/optical_completion.json",
         "agent_offline_eval/host.py",
         "reports/agent_reuse.json",
         "reports/optical_routes.json",
@@ -501,23 +506,29 @@
         "two_input_selection": {
           "pdh": {
             "correct_by_order": [
-              0,
-              1,
-              0,
+              3,
+              3,
+              3,
               3
             ],
-            "correct": 4,
-            "followed_list": 8
+            "correct": 12,
+            "followed_list": 6,
+            "swapped": 0,
+            "repeated": 0,
+            "invalid": 0
           },
           "sclo": {
             "correct_by_order": [
               3,
-              0,
-              0,
+              3,
+              3,
               3
             ],
-            "correct": 6,
-            "followed_list": 12
+            "correct": 12,
+            "followed_list": 6,
+            "swapped": 0,
+            "repeated": 0,
+            "invalid": 0
           }
         },
         "integration_passed": 19,
@@ -621,19 +632,53 @@
           ]
         },
         "offline_reference_passed": 12,
+        "model_profile": {
+          "name": "qwen3.8:27b",
+          "weights_digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+          "runtime": "Ollama 0.40.25",
+          "temperature": 0.15,
+          "context": 4096,
+          "max_output_tokens": 700,
+          "timeout_s_per_trial": 45,
+          "max_turns": 2,
+          "max_tool_calls": 32,
+          "adapter": "structured JSON batches on the frozen Qt gateway; not Harness/Native",
+          "think": false,
+          "preloaded": true,
+          "quantization": "Q4_K_M",
+          "action_format": "positional",
+          "prompt_sha256": "4b1daef9f1fec22da155d03d96fe1e8d9ca0fd5851a9c17f6d7ae6eb71db223e",
+          "schema_sha256": "f33a651d539122d8e106a18451c82171ce4182313065208765b5fe978a7bdca2"
+        },
+        "short_instruction": {
+          "attempted": 20,
+          "passed": 0,
+          "canvas_correct": 0,
+          "scope_violation_trials": 2,
+          "elapsed_s_median_all": 1.313155,
+          "final_instances": {
+            "PDHS": 16,
+            "empty": 2,
+            "ACCM+PDHS+TRIG": 2
+          },
+          "terminal_counts": {
+            "completed": 20
+          },
+          "sha256": "a844f63ef368264cecfaadf42905f60eb96972206218fd528d128d1278f720cf"
+        },
         "offline_negative_controls_rejected": 6,
         "offline_model_trials": {
           "local_model": {
-            "passed": 6,
+            "passed": 27,
             "attempted": 36
           },
           "local_model_named": {
-            "passed": 3,
+            "passed": 27,
             "attempted": 36
           }
         }
       },
-      "limitation": "第 4.3 节按作者提供的三组汇总次数计算指令执行正确率。图 4.2 所用的单轮选择记录、预设调频程序和第 5.6 节的离线逐步搭建试验各自独立核对。"
+      "limitation": "第 4.3 节沿用三组汇总计数。第 5.6 节分开统计 Qwen3.8-27B 的 20 轮 PDH 简短指令、72 轮配置和 24 轮接线。预定操作与注入反例单列。"
     },
     {
       "id": "S2",
@@ -665,17 +710,23 @@
   "evidence_sha256": {
     "../tools/lab_readout.py": "92a84593590c83e5f7d76bc6de7aca55e83e79263080de172b127721bd43150d",
     "agent_offline_eval/host.py": "0d805e94162c9158f39c6e0bff74606b7dc6e493f16546fb2382e091628fe699",
-    "agent_offline_eval/local.py": "01add5206a7fff4d6dc399c196771c2825421e33f6c259e4a0833f3e133c6a74",
+    "agent_offline_eval/judge.py": "e948bae407f5e06cb09dd51dedb33eca39979590e0a9aee43b17ac39a9a22722",
+    "agent_offline_eval/local.py": "77cbd188f55ca46e3f0a87780ff628784a4b8e97ca1117f34f324331a112cb60",
+    "agent_offline_eval/retest.py": "7055abd02e5f9ff40f28e2144ce49483ba785098206fe870d740f28046c4ebc2",
+    "agent_offline_eval/run.py": "ea8ffa082d05bac05bb373d2fa7f2701e225980787b3bb53d254a3a771bcb85a",
     "agent_offline_eval/tasks.json": "359847425cf0c3bfa053f3f1ebf123278aa7f31c1b4324bdb39ffc9bcba13bd8",
     "agent_reuse.py": "062fc602c7db6997dfbec78437cc81b4484d6e973d24dc3497b614e96aa5286c",
     "agent_skill_selection.py": "3f468df80c33a6b104ec3e2492315b14022e3c2030ed88c68d52fedd84cb73ed",
     "experiments/agent_instruction_counts.json": "7dc5a077077fc6bd20f7d8a0760d13a1d77ade96928429623fa6470119f5976c",
     "experiments/agent_offline_v1/manifest.json": "4f81234a3d7a9956647960bc1e79d17ac91f8f102e1807d783a96b047ad0cbc5",
-    "experiments/agent_offline_v1/trials.jsonl.gz": "6857b71c5f7e6dbf395e9a48ff03cf0029296c264756c09407a2d6184d8ef180",
     "experiments/pdh-design-cases.json": "2d90e8046bbdc1eeb50fd1c131fd2b7f3491ced534d5df412aef030dd7189967",
     "experiments/pdh-design/SKILL.md": "20cfa68d9551bcb3b62b1dcdc02eb11cd370ec7eb8b6d3637b32f84ec17273bb",
     "experiments/pdh-design/references/pdh-layout.md": "0f062a14a8f1955810717bac6937536f97ad3a403936dfa4bdcad14769db5aac",
     "experiments/pdh-design/references/pdh-route.json": "7af9222a8623d3af06647eba38b6756a96aadb994cb46b288f0a0d615c3a3613",
+    "experiments/qwen38_27b/manifest.json": "baa8139b1d621c078ba1381f06317d80e1226f03e124cf8a85589d4939bf2266",
+    "experiments/qwen38_27b/optical_completion.json": "b53cbb3115b52347f6fd9ce3699d518072c59452e1e2a5fbb7679934ac7fdbdc",
+    "experiments/qwen38_27b/short_pdh.jsonl.gz": "a844f63ef368264cecfaadf42905f60eb96972206218fd528d128d1278f720cf",
+    "experiments/qwen38_27b/trials.jsonl.gz": "6e9f454999ba2e19c3070545e0dbc8b96139e3f8fa0993079854dc9234cc6495",
     "frontend_reuse.py": "3ff1c35c5d9908bbe1b858184e85f0df09cdef2229d6076be73d364ab30d6409",
     "lab_observations.json": "cd3fbf0d388fc16f8520739a78da1328f4f8aeca114c413acc378a2e8595fc32",
     "latest_revision/results/data/parameter_ram256_atomic.csv": "20c533696c4fe7a0d9860804973b338b88c5d9d4c2251e229db7ae37d984968c",
@@ -689,14 +740,13 @@
     "latest_revision/sources/python control/module_general_state_machine.py": "b67fcfd5bedbc6cfdfbe7c10f6f19062e56924cf3d942871b27c2a9fb1cf5b7b",
     "latest_revision/sources/python control/qt_oscilloscope_workbench.py": "d1530da9b009ed2c287cb3950c8f4557be7624b275cc8783da96c1969713e57b",
     "latest_revision/sources/python control/qt_ui_mainwindow.py": "ef671a679cd7ee5fbbbcc065eb9c53a86b106b7f5c6826468b9137f612ab4a89",
-    "optical_completion.py": "859977eefc80094923dcc6e46569f7c36fdac643deece411c7ce40b6b77f70d0",
+    "optical_completion.py": "b9a07ddac5a604adcd94e220f3ff920e45fe68f94120a48aa65b4199a1884714",
     "optical_routes.py": "82ddf8cb2927f29a6a8fff64bec1e8d9c120bb8626a4cf3f47255883096e236c",
     "paper_audit/sources/env.py": "968c05405ba7bcae1520d536a9fb8b4736527d32bb73131aa475bc55ec9e38f2",
     "paper_audit/sources/port_numbers.py": "31d86ebd4b1cc1acadaebf140822cc36f168bf0b5642a32be676a3b217c8d74a",
     "pdh_replay.py": "d7f4d8622d8d3a7e47fd26e32b677e17167aa55dc1ebd37a81867b5463f76183",
     "reports/agent_gateway_layout.json": "270e3be8ad596cdaba93fd31a85590fc1f45d9fadef06357eeeb7d5a436ecc81",
     "reports/agent_interfaces.json": "77437714e10b27300fb5af90a99d53899bc7854cd6290e63fab19f7a0ac24c37",
-    "reports/agent_offline_eval.json": "94707c7386b5dce7a5f264e9bf94754ed2bcf152ab36883a6bff4a954377e349",
     "reports/agent_reuse.json": "b46b9c76b04bdb8dbd5fba5343f94188b95cbbc62cd29c76a32a866280530045",
     "reports/agent_skill_selection.json": "fd89f2a4afa7f0a725773f2e97635704a90749fea6a3224f41f8cb1430a64fc7",
     "reports/boundary_validation.json": "75ed470d7ec1f3eab7b257268abca15235aea269686d7a36d852782c8193fc9d",

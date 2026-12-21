@@ -33,7 +33,7 @@
 - 第 5.2 节采用 `setup_pdh` 和 `setup_sclo` 作为[参考路由](reports/optical_routes.json)。全局布尔端口的[编号起点](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/python%20control/port_numbers.py#L3-L5)有 64 和 96 两种约定，比较时以模块、方向和模块内序号为准。实际接线方法见[搭建程序](optical_routes.py)。
 - 第 5.3 节的反向 CORDIC 边界对照见[边界输入波形](latest_revision/results/data/inv_trigonometric_buf_for_io.csv)和[反向 CORDIC 内核](latest_revision/sources/modules/inv_trigonometric/inv_trigonometric.vhdl#L110-L130)。FIR 基准用 `firwin` 设计，多项式分解对照用 `residuez` 求留数。图 5.4 对照[纯比例切换](latest_revision/results/reports/runtime_aba.json)、[传播时序](latest_revision/results/reports/runtime_propagation.json)与[积分状态](reports/runtime_pi.json)。
 - 第 5.4、5.5 节分别对应 [PDH 数值模型及逐拍回放](reports/pdh_closed_loop.json)和 [SCALO 数字本振耦合](reports/scalo_study.json)。RTL 功能仿真使用 GHDL 6.0.0。[复现环境与基准数据](latest_revision/README.md)列出不同寄存结构下的周期参考。[第五章验证索引](reports/chapter5_evidence.json)区分各组数据的来源与适用范围。
-- 第 5.6.1 节的两组授权对照分别见[累加器调参与清空画布的对照](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/tests/test_harness_qt_e2e.py#L170-L241)和[实时画布权限试验](reports/agent_interfaces.json)。候选参数与通路的校验依据[独立只读请求](latest_revision/results/mcp_stdio.json)。表 5.8、表 5.9 的位置参数与具名参数分别对应[离线试验](experiments/agent_offline_v1/README.md)的位置数组和具名对象。表 5.10 的逐轮结果见[关键输入接线](reports/optical_completion.json)。
+- 第 5.6.1 节的两组授权对照分别见[累加器调参与清空画布的对照](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/tests/test_harness_qt_e2e.py#L170-L241)和[实时画布权限试验](reports/agent_interfaces.json)。候选参数与通路的校验依据[独立只读请求](latest_revision/results/mcp_stdio.json)。第 5.6.2、5.6.3 节的 [Qwen3.8-27B 试验](experiments/qwen38_27b/README.md)分开统计 20 轮 PDH 简短指令、72 轮离线配置和 24 轮接线。
 
 [软件测试全集](latest_revision/results/software_suite.json)在 macOS、Python 3.14、PySide6 6.11.1 和 Qt 离屏模式下运行。536 项中 524 项通过，11 项跳过，1 项未通过。64 项前端调参与采集检查及 19 项受控运行时集成检查已计入全集。未通过项涉及 MCP 依赖声明所在的文件，具体原因与跳过项见[环境及测试说明](latest_revision/README.md#结果与统计单位)。这些测试与模型配置试验分别统计。
 
@@ -185,15 +185,15 @@ python3 -m unittest discover -s python_test/tests -v
 
 三类补充测试均保留原始设计提交与数据哈希。运行 `boundary_validation.py --audit-only` 从已有数据重算报告；该步骤不重跑 RTL。图 1.1 为系统总体架构图，图 5.2 对应 IIR 数值边界。第 5.4.2 节与第 5.5.2 节分别讨论 [PDH 重启](figures/pdh_restart_boundary.png)和 [SCALO 撤销命令](figures/scalo_cancel_boundary.png)的状态依赖。图 5.1 由 `plot_results.py --only optical_workflows` 生成。
 
-手动 GUI 与 Agent 的共同任务、成功等级和记录字段见 [对照协议](experiments/agent_gui_protocol.json)，尚无成对数据。[离线配置任务 v1](experiments/agent_offline_v1/README.md) 已完成 12 项网关参考和两个各 36 轮的本地模型条件，与受控运行时集成、MCP 测试分别统计。板级与光学性能的评价依据见第 5.7 节，详细测量方案见[附录 B](../毕业论文初稿/附录B_板级与光学性能测量方案.md)。
+手动 GUI 与 Agent 的共同任务、成功等级和记录字段见 [对照协议](experiments/agent_gui_protocol.json)，尚无成对数据。历史[离线配置任务 v1](experiments/agent_offline_v1/README.md) 已完成 12 项网关参考和两个各 36 轮的本地模型条件，与受控运行时集成、MCP 测试分别统计。板级与光学性能的评价依据见第 5.7 节，详细测量方案见[附录 B](../毕业论文初稿/附录B_板级与光学性能测量方案.md)。
 
 ## 两类光学控制通路的复用与局部接线
 
 图 5.1 与表 5.1 对照[四套离线配置](reports/optical_routes.json)。脚本读取两个版本的端口定义与配置函数，在 Qt 工作台内保存同一“混频滤波”定义，在独立画布上通过工具网关搭建基础模块版和封装版。板边端口通过 Qt 模拟接入，路由记录按“源、目的”排列，上传前截取。核对范围为接线，未加载实验用滤波系数或接入光学对象。
 
-表 5.10 的[局部接线记录](reports/optical_completion.json)独立于原 12 项模型任务。以每个封装版的 13 条已有路由为起点，按实际入边概括候选支路，模型仅为两个待接输入各选一个来源。两个列表分别正排和倒排，回复字段的枚举顺序固定，允许重复选源。按原目的端顺序执行请求。每种次序使用种子 41、42、43，在两种应用上合计 24 轮。相同任务的顺序对照不能当作 24 种独立设计。
+表 5.10 的[局部接线记录](experiments/qwen38_27b/optical_completion.json)独立于原 12 项模型任务。以每个封装版的 13 条已有路由为起点，按实际入边概括候选支路，模型仅为两个待接输入各选一个来源。两个列表分别正排和倒排，回复字段的枚举顺序固定，允许重复选源。按原目的端顺序执行请求。每种次序使用种子 41、42、43，在两种应用上合计 24 轮。相同任务的顺序对照不能当作 24 种独立设计。
 
-在论文仓库根目录执行以下命令。`dc` 指向包含提交 `f2116d4` 与 PySide6 环境的 DClocking 仓库。前两条 Python 命令可直接复核存档和重绘图。后两条在临时目录生成单独记录，模型试验使用本机 Ollama 缓存中的 `qwen2.5:1.5b-instruct`，服务仅监听本机回环地址。不同模型权重、运行库和硬件可能影响回答。
+在论文仓库根目录执行以下命令。`dc` 指向包含提交 `f2116d4` 与 PySide6 环境的 DClocking 仓库。前两条 Python 命令可直接复核存档和重绘图。后两条在临时目录生成单独记录，模型试验使用本机 Ollama 缓存中的 `qwen3.8:27b`，服务仅监听本机回环地址。不同模型权重、运行库和硬件可能影响回答。
 
 ```sh
 dc=/path/to/DClocking
@@ -201,7 +201,7 @@ out=$(mktemp -d)
 python3 -B tools/chapter5_evidence.py --check
 python3 -B python_test/plot_results.py --only optical_workflows
 "$dc/.venv/bin/python" -B python_test/optical_routes.py "$dc" --output "$out/routes.json"
-"$dc/.venv/bin/python" -B python_test/optical_completion.py "$dc" --output "$out/completion.json"
+OPTICAL_MODEL=qwen3.8:27b "$dc/.venv/bin/python" -B python_test/optical_completion.py "$dc" --output "$out/completion.json"
 ```
 
 ## 智能体通过前端复用已有支路

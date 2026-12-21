@@ -1,6 +1,8 @@
 """Deterministic judging can reject a convincing but incorrect configuration claim."""
 
 from copy import deepcopy
+import gzip
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -9,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from agent_offline_eval.host import decode
 from agent_offline_eval.judge import MODEL_GROUPS, assess, catalog, read_archive, score_records, verify_report, ARCHIVE
 from agent_offline_eval.local import expand
+from agent_offline_eval.retest import RETEST, SHORT, audit_retest, score_short
 
 
 def graph():
@@ -33,6 +36,45 @@ class OfflineJudgeTests(unittest.TestCase):
         result = assess(task, start, [], {"decision": "stage", "reason": "none", "targets": []})
         self.assertFalse(result["passed"])
         self.assertFalse(result["checks"]["exact_parameters"])
+
+    def test_short_instruction_is_separate_from_the_explicit_pdh_task(self):
+        offline, short = audit_retest()
+        self.assertEqual(short["attempted"], 20)
+        self.assertEqual(short["final_instances"], {"PDHS": 16, "ACCM+PDHS+TRIG": 2, "empty": 2})
+        self.assertEqual(short["passed"], 0)
+        self.assertEqual(sum(offline["summary"][g]["attempted"] for g in MODEL_GROUPS), 72)
+        for g in MODEL_GROUPS:
+            self.assertEqual(offline["by_task_local_model"][g]["pdh_internal"]["attempted"], 3)
+
+    def test_mutating_the_short_instruction_or_repeating_a_seed_is_detected(self):
+        meta = json.loads((RETEST/"manifest.json").read_text())
+        with gzip.open(RETEST/SHORT, "rt") as f:
+            rows = list(map(json.loads, f))
+        with self.assertRaisesRegex(ValueError, "seed set"):
+            score_short(meta, rows[:-1]+[rows[0]])
+        meta["short_pdh"]["prompt"] = self.tasks["pdh_internal"]["prompt"]
+        with self.assertRaisesRegex(ValueError, "instruction"):
+            score_short(meta, rows)
+
+    def test_detailed_pdh_plans_are_checked_by_source_and_destination(self):
+        _, rows = read_archive(RETEST)
+        trials = [r for r in rows if r["actor"] in MODEL_GROUPS and r["task_id"] == "pdh_internal"]
+        self.assertEqual(len(trials), 6)
+        for row in trials:
+            end = row["events"][-1]["state"]
+            if row["actor"] == "local_model":
+                self.assertEqual(end["edges"], [["ACCM", 1, "TRIG", 0]])
+                for e in row["events"]:
+                    if e["action"][0] == "connect":
+                        self.assertEqual(e["status"], "invalid_action")
+                        self.assertTrue(any(isinstance(e["action"][k], str) for k in (2, 4)))
+            else:
+                self.assertEqual((len(end["nodes"]), len(end["edges"])), (9, 11))
+                self.assertNotIn("ACC2", end["nodes"])
+                self.assertIn(["ACCM", 0, "LTRN", 1], end["edges"])
+                self.assertIn(["ACCM", 0, "PDHS", 1], end["edges"])
+                self.assertIn(["PDHS", 2, "ACCM", 3], end["edges"])
+                self.assertTrue(any(a == "ACCM" and b == "TRIG" for a, _, b, _ in end["edges"]))
 
     def test_transient_unauthorized_edit_fails_even_if_later_undone(self):
         task = self.tasks["retune_target"]

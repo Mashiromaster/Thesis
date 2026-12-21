@@ -293,8 +293,10 @@ class SimulationEvidence(unittest.TestCase):
 
     def test_completion_inputs_and_paired_order_control(self):
         from optical_completion import REQUESTS, prompt
+        from agent_offline_eval.retest import RETEST
         chapter = (ROOT.parent/"毕业论文初稿/第五章_实验设计与验证.md").read_text()
-        data = json.loads((ROOT/"reports/optical_completion.json").read_text())
+        data = json.loads((RETEST/"optical_completion.json").read_text())
+        self.assertEqual(data["model"]["name"], "qwen3.8:27b")
         for app, task in data["tasks"].items():
             self.assertEqual(task["request"], REQUESTS[app])
             self.assertIn("> "+task["request"], chapter)
@@ -303,13 +305,16 @@ class SimulationEvidence(unittest.TestCase):
             for trial in task["trials"]:
                 order = trial["target_order"]
                 texts.add(prompt(task, trial["source_order"], order))
+                self.assertEqual(trial["prompt"], prompt(task, trial["source_order"], order))
                 wanted = [correct[i] for i in order]
                 positional += trial["source_order"] == wanted
                 matched += trial["answer"] == wanted
                 self.assertEqual(trial["matched"], trial["answer"] == wanted)
-                self.assertEqual(len(trial["routes_added"]), 2)
-                self.assertEqual(len({d for s, d in task["initial_routes"] + trial["routes_added"]}), 15)
-            self.assertEqual((len(texts), positional, matched), (4, 6, 4 if app == "pdh" else 6))
+                count = 2 if trial["answer"] is not None else 0
+                self.assertEqual(len(trial["routes_added"]), count)
+                self.assertEqual(len({d for s, d in task["initial_routes"] + trial["routes_added"]}), 13+count)
+            self.assertEqual((len(texts), positional, len(task["trials"])), (4, 6, 12))
+            self.assertEqual(matched, sum(t["matched"] for t in task["trials"]))
 
     def test_pdh_from_empty_canvas_in_archived_model_trials(self):
         with gzip.open(ROOT/"experiments/agent_offline_v1/trials.jsonl.gz", "rt") as records:
@@ -498,9 +503,12 @@ class SimulationEvidence(unittest.TestCase):
         self.assertEqual({label: [float(v.replace("−", "-")) for v in values]
                           for label, *values in rows("5.7")}, expected)
 
-        trials = report("agent_offline_eval")["by_task_local_model"]
+        from agent_offline_eval.retest import audit_retest
+        offline, short = audit_retest()
+        trials = offline["by_task_local_model"]
         groups = {
-            "搭建与修改通路": ("sine_10mhz", "pdh_internal", "insert_fir", "retune_target", "accept_phase"),
+            "搭建 PDH 内部通路": ("pdh_internal",),
+            "其余搭建与修改": ("sine_10mhz", "insert_fir", "retune_target", "accept_phase"),
             "拒绝无效配置": ("reject_third_pid", "reject_boolean", "negative_frequency"),
             "澄清调频对象": ("clarify_target",),
             "离线查询设备值": ("live_read_offline",),
@@ -516,6 +524,12 @@ class SimulationEvidence(unittest.TestCase):
                 for measure in ("canvas_correct", "passed"):
                     counts[label].append(f"{sum(r[measure] for r in records)}/{total}")
         self.assertEqual({label: values for label, *values in rows("5.8")}, counts)
+        for cells, records in zip(rows("5.9")[2:], (short["trials"], *(
+                [r for r in offline["trials"] if r["trial_id"].startswith(group+"/")]
+                for group in ("local_model", "local_model_named"))), strict=True):
+            self.assertEqual(cells[1].split("（")[0], f"{sum(r['passed'] for r in records)}/{len(records)}")
+            self.assertEqual(int(cells[2]), sum(r["canvas_correct"] for r in records))
+            self.assertEqual(cells[4], f"{median(r['elapsed_s'] for r in records):.2f} s")
 
     def test_core_questions_link_methods_validation_and_conclusion(self):
         report=audit_manuscript()

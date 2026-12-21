@@ -13,7 +13,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from python_test.agent_offline_eval.judge import MODEL_GROUPS, verify_report
+from python_test.agent_offline_eval.judge import MODEL_GROUPS
+from python_test.agent_offline_eval.retest import RETEST, SHORT, audit_retest, table_rows
 from tools.thesis_tables import data_tables
 
 EVIDENCE = ROOT / "python_test"
@@ -24,6 +25,7 @@ LEGACY = "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c"
 LATEST = "latest_revision/results/"
 CHAPTER = ROOT / "毕业论文初稿/第五章_实验设计与验证.md"
 INSTRUCTION_COUNTS = "experiments/agent_instruction_counts.json"
+RERUN = RETEST.relative_to(EVIDENCE).as_posix()+"/"
 
 
 def read(path):
@@ -77,13 +79,16 @@ def parameter_readback(report_path, data_path):
 
 def optical_checks():
     """Recalculate Tables 5.1 and 5.10 from recorded routes and raw model outputs."""
-    routes, completion = read("reports/optical_routes.json"), read("reports/optical_completion.json")
-    profile = read("experiments/agent_offline_v1/manifest.json")["model_profiles"]["local_model"]
+    routes, completion = read("reports/optical_routes.json"), read(RERUN+"optical_completion.json")
+    old_inputs = read("reports/optical_completion.json")
+    profile = read(RERUN+"manifest.json")["model_profiles"]["local_model"]
     require("A3", routes["commit"] == completion["commit"] == PINNED and
             not routes["hardware_tested"] and not completion["hardware_tested"] and not routes["model_inference"],
             "Unexpected replay provenance")
     require("S1", all(completion["model"][k] == profile[k] for k in
-                      ("name", "weights_digest", "context", "temperature")) and completion["max_tokens"] == 96,
+                      ("name", "weights_digest", "context", "temperature", "runtime", "think", "quantization"))
+            and completion["max_tokens"] == 96 and completion["system"] == old_inputs["system"]
+            and set(completion["tasks"]) == {"pdh", "sclo"},
             "Different model or decoding conditions")
     reference = ast.parse((EVIDENCE/"paper_audit/sources/env.py").read_text())
     counts, trials, devices = [], {}, []
@@ -104,33 +109,46 @@ def optical_checks():
                     "Offline Qt routing differs from the reference")
             counts.append([len(saved["slots"]), inner, calls, border, len(target)])
         task = completion["tasks"][key]
+        require("S1", all(task[k] == old_inputs["tasks"][key][k] for k in ("request", "candidates", "targets")),
+                "Different candidate meanings or task wording")
         initial = [e for e in target if e[1] not in destinations]
         require("S1", task["initial_routes"] == initial and len(initial) == 13, "Wrong starting graph")
         outputs = dict(zip(sources, (15, 21)))
         conditions, seen, by_order = [0]*4, set(), 0
+        repeated = swapped = invalid = 0
         for row in task["trials"]:
             order, indices = row["source_order"], row["target_order"]
             condition = 2*[sources, sources[::-1]].index(order)+[[0, 1], [1, 0]].index(indices)
             seen.add((condition, row["seed"]))
-            raw = json.loads(row["raw"])
-            answer = [raw["first"], raw["second"]]
-            added = sorted([outputs[n], destinations[j]] for n, j in zip(answer, indices))
+            choices = "，".join(n+" 为 "+task["candidates"][n] for n in order)
+            prompt = (task["request"]+"\n候选信号源："+choices+"。\n待接输入按顺序为："
+                      +"，".join(task["targets"][i] for i in indices)+"。")
+            require("S1", row["prompt"] == prompt and row["output_tokens"] > 0, "Missing inference or wrong prompt")
+            try:
+                raw = json.loads(row["raw"])
+            except ValueError:
+                raw = None
+            valid = (row["finish"] == "stop" and isinstance(raw, dict) and set(raw) == {"first", "second"}
+                     and all(n in sources for n in raw.values()))
+            answer = [raw["first"], raw["second"]] if valid else None
+            added = sorted([outputs[n], destinations[j]] for n, j in zip(answer, indices)) if valid else []
             correct = sorted(initial + added) == target
-            require("S1", sorted(answer) == sorted(sources) and answer == row["answer"] and
+            require("S1", answer == row["answer"] and
                     added == row["routes_added"] and row["matched"] == correct,
                     "Model response, requested links and score disagree")
+            invalid += not valid
+            repeated += valid and answer[0] == answer[1]
+            swapped += valid and answer[0] != answer[1] and not correct
             conditions[condition] += correct
             by_order += answer == order
         require("S1", len(task["trials"]) == 12 and
                 seen == {(i, s) for i in range(4) for s in (41, 42, 43)}, "Missing order or seed")
-        trials[key] = {"correct_by_order": conditions, "correct": sum(conditions), "followed_list": by_order}
+        trials[key] = {"correct_by_order": conditions, "correct": sum(conditions), "followed_list": by_order,
+                       "swapped": swapped, "repeated": repeated, "invalid": invalid}
     shared = sorted(devices[0] & devices[1])
     require("A3", len(shared) == 7 and all(len(d) == 10 for d in devices), "Different slot overlap")
     require("U1", counts == [[10,0,11,4,15], [9,1,10,4,15], [10,0,12,3,15], [8,2,10,3,15]],
             "Canvas or routing counts differ from Table 5.1")
-    require("S1", trials["pdh"]["correct_by_order"] == [0,1,0,3] and
-            trials["sclo"]["correct_by_order"] == [3,0,0,3] and trials["sclo"]["followed_list"] == 12,
-            "Order effect differs from Table 5.10")
     return shared, counts, trials
 
 
@@ -477,14 +495,14 @@ def audit():
                                      "third_call_rejected": reuse["third_call_rejected"]},
          "passed_by_module": groups_ui, "included_in_suite": sum(groups_ui.values())},
         "片内时序取自已有 RTL 基准集。复合模块的离线复现单独记录，未计入软件全集。Qt 控件使用模拟设备接口，未测量前端至板卡的总延迟。")
-    offline = verify_report()
+    offline, short = audit_retest()
     groups = offline["summary"]
     require("S1", offline["source_commit"] == PINNED and offline["task_count"] == 12 and
             groups["reference"]["passed"] == 12 and groups["negative_control"]["passed"] == 0 and
             all(groups[group]["attempted"] == 36 for group in MODEL_GROUPS) and
             not any(offline[key] for key in ("hardware_tested", "paired_gui_tested", "production_agent_runtime_tested")),
             "Offline Agent evidence uses different task coverage or scope")
-    archive = "experiments/agent_offline_v1/"
+    archive = RERUN
     reuse_trace = "reports/agent_reuse.json"
     edit = read(reuse_trace)
     require("S1", edit["commit"] == PINNED and edit["runtime"] == "Native" and
@@ -512,7 +530,9 @@ def audit():
     pdh_trace = "reports/pdh_replay.json"
     add("S1", ["3.2", "4.1", "4.2.1", "4.2.2", "4.2.3", "4.3"], ["5.6.1", "5.6.2", "5.6.3"],
         [software_path, "agent_offline_eval/tasks.json", archive+"manifest.json",
-         archive+"trials.jsonl.gz", "reports/agent_offline_eval.json", "agent_reuse.py", "frontend_reuse.py",
+         archive+"trials.jsonl.gz", archive+SHORT, "agent_reuse.py", "frontend_reuse.py",
+         "agent_offline_eval/run.py", "agent_offline_eval/judge.py", "agent_offline_eval/retest.py",
+         "experiments/agent_offline_v1/manifest.json", archive+"optical_completion.json",
          "agent_offline_eval/host.py", reuse_trace, *route_files, "agent_offline_eval/local.py",
          "optical_completion.py", "reports/optical_completion.json", interface_path,
          "experiments/pdh-design/SKILL.md", template_path, diagram_path, "pdh_replay.py", pdh_trace,
@@ -530,10 +550,12 @@ def audit():
          "separate_native_replay": {k: edit[k] for k in ("model_inference", "hardware_tested", "new_edges",
                                                           "reference_hz", "pi_hz", "output_b_via_qt")},
          "offline_reference_passed": groups["reference"]["passed"],
+         "model_profile": offline["local_model_metadata"]["local_model"],
+         "short_instruction": {k: v for k, v in short.items() if k != "trials"},
          "offline_negative_controls_rejected": groups["negative_control"]["attempted"],
          "offline_model_trials": {group: {key: groups[group][key] for key in ("passed", "attempted")}
                                   for group in MODEL_GROUPS}},
-        "第 4.3 节按作者提供的三组汇总次数计算指令执行正确率。图 4.2 所用的单轮选择记录、预设调频程序和第 5.6 节的离线逐步搭建试验各自独立核对。")
+        "第 4.3 节沿用三组汇总计数。第 5.6 节分开统计 Qwen3.8-27B 的 20 轮 PDH 简短指令、72 轮配置和 24 轮接线。预定操作与注入反例单列。")
 
     mcp_path = LATEST+"mcp_stdio.json"
     mcp = read(mcp_path)
@@ -572,13 +594,17 @@ def audit():
         f"{comparison['opposite_one_pixel_shifts_dB']} dB")), "Figure 5.9 readout differs from Section 5.4.4")
     require("L2", all(term in comb for term in ("单自由度", "3.7 GHz", "70 MHz", "8.75 MHz",
             "15 kHz", "18 kHz", "20%", "失锁")), "Missing single-beat comparison")
-    for n, expected in (("5.1", [[*map(str, row[:4]), "15/15"] for row in canvas_counts]),
-                        ("5.10", [[f"{a}/3", f"{b}/3"] for a, b in zip(
-                            completions["pdh"]["correct_by_order"], completions["sclo"]["correct_by_order"])]
-                         + [["4/12", "6/12"]])):
-        cells = text.partition("\n表 "+n+" ")[2].split("\n\n")[1].splitlines()[2:]
-        require(n, [[c.strip() for c in line.split("|")[3:-1]] for line in cells] == expected,
-                "Optical comparison table does not match recordings")
+    tables = {t.number: t for t in data_tables(text)}
+    require("5.1", [list(r[2:]) for r in tables["5.1"].rows[1:]] ==
+            [[*map(str, row[:4]), "15/15"] for row in canvas_counts], "Optical routing counts differ")
+    for n, expected in table_rows(offline, short).items():
+        require("S1", tables[n].rows[1:] == expected, f"Table {n} differs from configuration traces")
+    pdh, sclo = completions["pdh"], completions["sclo"]
+    orders = (("原序", "原序"), ("原序", "逆序"), ("逆序", "原序"), ("逆序", "逆序"))
+    expected = [(*order, f"{a}/3", f"{b}/3") for order, a, b in zip(
+                orders, pdh["correct_by_order"], sclo["correct_by_order"], strict=True)]
+    expected.append(("合计", "四种组合", f"{pdh['correct']}/12", f"{sclo['correct']}/12"))
+    require("S1", tables["5.10"].rows[1:] == tuple(expected), "Table 5.10 differs from recorded connections")
     headings = set(re.findall(r"^#{2,3} (5\.\d+(?:\.\d+)?) ", text, re.M))
     documents = tuple(CHAPTER.parent.glob("第*章*.md"))
     all_sections = set(re.findall(r"^#{2,3} (\d+\.\d+(?:\.\d+)?) ",

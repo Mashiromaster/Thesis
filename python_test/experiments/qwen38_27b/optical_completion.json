@@ -1,0 +1,921 @@
+{
+  "commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
+  "model": {
+    "name": "qwen3.8:27b",
+    "weights_digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+    "runtime": "Ollama 0.40.25",
+    "temperature": 0.15,
+    "context": 4096,
+    "think": false,
+    "quantization": "Q4_K_M",
+    "preloaded": true
+  },
+  "system": "你负责补全离线画布。根据实验要求，给两个待接输入各选择一个现有信号源。只返回 JSON，first 为第一个待接输入的源节点名，second 为第二个待接输入的源节点名。每个值都只能使用候选节点名，不能创建或改动其他模块。",
+  "max_tokens": 96,
+  "hardware_tested": false,
+  "scope": "One source selection per input, two inputs, Qt gateway, no retry or full design",
+  "tasks": {
+    "pdh": {
+      "request": "搭建 PDH 稳频通路。用直接滤波后的反射功率判定是否捕获共振，用同步解调后的误差做 PID 反馈。",
+      "trials": [
+        {
+          "source_order": [
+            "UCMP1",
+            "FIR2"
+          ],
+          "target_order": [
+            0,
+            1
+          ],
+          "seed": 41,
+          "raw": "{\n  \"first\": \"UCMP1\",\n  \"second\": \"FIR2\"\n}",
+          "finish": "stop",
+          "input_tokens": 168,
+          "output_tokens": 24,
+          "prompt": "搭建 PDH 稳频通路。用直接滤波后的反射功率判定是否捕获共振，用同步解调后的误差做 PID 反馈。\n候选信号源：UCMP1 为 混频后滤波（正弦参考、反射功率采样），FIR2 为 直接滤波（反射功率采样）。\n待接输入按顺序为：PID 误差输入，PDH 反射功率输入。",
+          "answer": [
+            "UCMP1",
+            "FIR2"
+          ],
+          "routes_added": [
+            [
+              15,
+              10
+            ],
+            [
+              21,
+              37
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 1.41758
+        },
+        {
+          "source_order": [
+            "UCMP1",
+            "FIR2"
+          ],
+          "target_order": [
+            0,
+            1
+          ],
+          "seed": 42,
+          "raw": "{\n  \"first\": \"UCMP1\",\n  \"second\": \"FIR2\"\n}",
+          "finish": "stop",
+          "input_tokens": 168,
+          "output_tokens": 24,
+          "prompt": "搭建 PDH 稳频通路。用直接滤波后的反射功率判定是否捕获共振，用同步解调后的误差做 PID 反馈。\n候选信号源：UCMP1 为 混频后滤波（正弦参考、反射功率采样），FIR2 为 直接滤波（反射功率采样）。\n待接输入按顺序为：PID 误差输入，PDH 反射功率输入。",
+          "answer": [
+            "UCMP1",
+            "FIR2"
+          ],
+          "routes_added": [
+            [
+              15,
+              10
+            ],
+            [
+              21,
+              37
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 0.750693
+        },
+        {
+          "source_order": [
+            "UCMP1",
+            "FIR2"
+          ],
+          "target_order": [
+            0,
+            1
+          ],
+          "seed": 43,
+          "raw": "{\n  \"first\": \"UCMP1\",\n  \"second\": \"FIR2\"\n}",
+          "finish": "stop",
+          "input_tokens": 168,
+          "output_tokens": 24,
+          "prompt": "搭建 PDH 稳频通路。用直接滤波后的反射功率判定是否捕获共振，用同步解调后的误差做 PID 反馈。\n候选信号源：UCMP1 为 混频后滤波（正弦参考、反射功率采样），FIR2 为 直接滤波（反射功率采样）。\n待接输入按顺序为：PID 误差输入，PDH 反射功率输入。",
+          "answer": [
+            "UCMP1",
+            "FIR2"
+          ],
+          "routes_added": [
+            [
+              15,
+              10
+            ],
+            [
+              21,
+              37
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 0.750691
+        },
+        {
+          "source_order": [
+            "UCMP1",
+            "FIR2"
+          ],
+          "target_order": [
+            1,
+            0
+          ],
+          "seed": 41,
+          "raw": "{\n  \"first\": \"FIR2\",\n  \"second\": \"UCMP1\"\n}",
+          "finish": "stop",
+          "input_tokens": 168,
+          "output_tokens": 24,
+          "prompt": "搭建 PDH 稳频通路。用直接滤波后的反射功率判定是否捕获共振，用同步解调后的误差做 PID 反馈。\n候选信号源：UCMP1 为 混频后滤波（正弦参考、反射功率采样），FIR2 为 直接滤波（反射功率采样）。\n待接输入按顺序为：PDH 反射功率输入，PID 误差输入。",
+          "answer": [
+            "FIR2",
+            "UCMP1"
+          ],
+          "routes_added": [
+            [
+              15,
+              10
+            ],
+            [
+              21,
+              37
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 1.293133
+        },
+        {
+          "source_order": [
+            "UCMP1",
+            "FIR2"
+          ],
+          "target_order": [
+            1,
+            0
+          ],
+          "seed": 42,
+          "raw": "{\n  \"first\": \"FIR2\",\n  \"second\": \"UCMP1\"\n}",
+          "finish": "stop",
+          "input_tokens": 168,
+          "output_tokens": 24,
+          "prompt": "搭建 PDH 稳频通路。用直接滤波后的反射功率判定是否捕获共振，用同步解调后的误差做 PID 反馈。\n候选信号源：UCMP1 为 混频后滤波（正弦参考、反射功率采样），FIR2 为 直接滤波（反射功率采样）。\n待接输入按顺序为：PDH 反射功率输入，PID 误差输入。",
+          "answer": [
+            "FIR2",
+            "UCMP1"
+          ],
+          "routes_added": [
+            [
+              15,
+              10
+            ],
+            [
+              21,
+              37
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 0.643485
+        },
+        {
+          "source_order": [
+            "UCMP1",
+            "FIR2"
+          ],
+          "target_order": [
+            1,
+            0
+          ],
+          "seed": 43,
+          "raw": "{\n  \"first\": \"FIR2\",\n  \"second\": \"UCMP1\"\n}",
+          "finish": "stop",
+          "input_tokens": 168,
+          "output_tokens": 24,
+          "prompt": "搭建 PDH 稳频通路。用直接滤波后的反射功率判定是否捕获共振，用同步解调后的误差做 PID 反馈。\n候选信号源：UCMP1 为 混频后滤波（正弦参考、反射功率采样），FIR2 为 直接滤波（反射功率采样）。\n待接输入按顺序为：PDH 反射功率输入，PID 误差输入。",
+          "answer": [
+            "FIR2",
+            "UCMP1"
+          ],
+          "routes_added": [
+            [
+              15,
+              10
+            ],
+            [
+              21,
+              37
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 0.642589
+        },
+        {
+          "source_order": [
+            "FIR2",
+            "UCMP1"
+          ],
+          "target_order": [
+            0,
+            1
+          ],
+          "seed": 41,
+          "raw": "{\n  \"first\": \"UCMP1\",\n  \"second\": \"FIR2\"\n}",
+          "finish": "stop",
+          "input_tokens": 168,
+          "output_tokens": 24,
+          "prompt": "搭建 PDH 稳频通路。用直接滤波后的反射功率判定是否捕获共振，用同步解调后的误差做 PID 反馈。\n候选信号源：FIR2 为 直接滤波（反射功率采样），UCMP1 为 混频后滤波（正弦参考、反射功率采样）。\n待接输入按顺序为：PID 误差输入，PDH 反射功率输入。",
+          "answer": [
+            "UCMP1",
+            "FIR2"
+          ],
+          "routes_added": [
+            [
+              15,
+              10
+            ],
+            [
+              21,
+              37
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 1.289031
+        },
+        {
+          "source_order": [
+            "FIR2",
+            "UCMP1"
+          ],
+          "target_order": [
+            0,
+            1
+          ],
+          "seed": 42,
+          "raw": "{\n  \"first\": \"UCMP1\",\n  \"second\": \"FIR2\"\n}",
+          "finish": "stop",
+          "input_tokens": 168,
+          "output_tokens": 24,
+          "prompt": "搭建 PDH 稳频通路。用直接滤波后的反射功率判定是否捕获共振，用同步解调后的误差做 PID 反馈。\n候选信号源：FIR2 为 直接滤波（反射功率采样），UCMP1 为 混频后滤波（正弦参考、反射功率采样）。\n待接输入按顺序为：PID 误差输入，PDH 反射功率输入。",
+          "answer": [
+            "UCMP1",
+            "FIR2"
+          ],
+          "routes_added": [
+            [
+              15,
+              10
+            ],
+            [
+              21,
+              37
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 0.642639
+        },
+        {
+          "source_order": [
+            "FIR2",
+            "UCMP1"
+          ],
+          "target_order": [
+            0,
+            1
+          ],
+          "seed": 43,
+          "raw": "{\n  \"first\": \"UCMP1\",\n  \"second\": \"FIR2\"\n}",
+          "finish": "stop",
+          "input_tokens": 168,
+          "output_tokens": 24,
+          "prompt": "搭建 PDH 稳频通路。用直接滤波后的反射功率判定是否捕获共振，用同步解调后的误差做 PID 反馈。\n候选信号源：FIR2 为 直接滤波（反射功率采样），UCMP1 为 混频后滤波（正弦参考、反射功率采样）。\n待接输入按顺序为：PID 误差输入，PDH 反射功率输入。",
+          "answer": [
+            "UCMP1",
+            "FIR2"
+          ],
+          "routes_added": [
+            [
+              15,
+              10
+            ],
+            [
+              21,
+              37
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 0.643282
+        },
+        {
+          "source_order": [
+            "FIR2",
+            "UCMP1"
+          ],
+          "target_order": [
+            1,
+            0
+          ],
+          "seed": 41,
+          "raw": "{\n  \"first\": \"FIR2\",\n  \"second\": \"UCMP1\"\n}",
+          "finish": "stop",
+          "input_tokens": 168,
+          "output_tokens": 24,
+          "prompt": "搭建 PDH 稳频通路。用直接滤波后的反射功率判定是否捕获共振，用同步解调后的误差做 PID 反馈。\n候选信号源：FIR2 为 直接滤波（反射功率采样），UCMP1 为 混频后滤波（正弦参考、反射功率采样）。\n待接输入按顺序为：PDH 反射功率输入，PID 误差输入。",
+          "answer": [
+            "FIR2",
+            "UCMP1"
+          ],
+          "routes_added": [
+            [
+              15,
+              10
+            ],
+            [
+              21,
+              37
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 1.290978
+        },
+        {
+          "source_order": [
+            "FIR2",
+            "UCMP1"
+          ],
+          "target_order": [
+            1,
+            0
+          ],
+          "seed": 42,
+          "raw": "{\n  \"first\": \"FIR2\",\n  \"second\": \"UCMP1\"\n}",
+          "finish": "stop",
+          "input_tokens": 168,
+          "output_tokens": 24,
+          "prompt": "搭建 PDH 稳频通路。用直接滤波后的反射功率判定是否捕获共振，用同步解调后的误差做 PID 反馈。\n候选信号源：FIR2 为 直接滤波（反射功率采样），UCMP1 为 混频后滤波（正弦参考、反射功率采样）。\n待接输入按顺序为：PDH 反射功率输入，PID 误差输入。",
+          "answer": [
+            "FIR2",
+            "UCMP1"
+          ],
+          "routes_added": [
+            [
+              15,
+              10
+            ],
+            [
+              21,
+              37
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 0.644574
+        },
+        {
+          "source_order": [
+            "FIR2",
+            "UCMP1"
+          ],
+          "target_order": [
+            1,
+            0
+          ],
+          "seed": 43,
+          "raw": "{\n  \"first\": \"FIR2\",\n  \"second\": \"UCMP1\"\n}",
+          "finish": "stop",
+          "input_tokens": 168,
+          "output_tokens": 24,
+          "prompt": "搭建 PDH 稳频通路。用直接滤波后的反射功率判定是否捕获共振，用同步解调后的误差做 PID 反馈。\n候选信号源：FIR2 为 直接滤波（反射功率采样），UCMP1 为 混频后滤波（正弦参考、反射功率采样）。\n待接输入按顺序为：PDH 反射功率输入，PID 误差输入。",
+          "answer": [
+            "FIR2",
+            "UCMP1"
+          ],
+          "routes_added": [
+            [
+              15,
+              10
+            ],
+            [
+              21,
+              37
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 0.64441
+        }
+      ],
+      "candidates": {
+        "UCMP1": "混频后滤波（正弦参考、反射功率采样）",
+        "FIR2": "直接滤波（反射功率采样）"
+      },
+      "targets": [
+        "PID 误差输入",
+        "PDH 反射功率输入"
+      ],
+      "initial_routes": [
+        [
+          2,
+          12
+        ],
+        [
+          2,
+          58
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          57
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          26,
+          26
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          28,
+          5
+        ],
+        [
+          58,
+          13
+        ],
+        [
+          58,
+          19
+        ],
+        [
+          66,
+          65
+        ],
+        [
+          68,
+          70
+        ]
+      ]
+    },
+    "sclo": {
+      "request": "校准双光梳本振。按解调参考的正弦、余弦分量分别接入反三角函数运算器的正弦、余弦输入，保留原有反馈。",
+      "trials": [
+        {
+          "source_order": [
+            "UCMP1",
+            "UCMP2"
+          ],
+          "target_order": [
+            0,
+            1
+          ],
+          "seed": 41,
+          "raw": "{\n  \"first\": \"UCMP1\",\n  \"second\": \"UCMP2\"\n}",
+          "finish": "stop",
+          "input_tokens": 179,
+          "output_tokens": 24,
+          "prompt": "校准双光梳本振。按解调参考的正弦、余弦分量分别接入反三角函数运算器的正弦、余弦输入，保留原有反馈。\n候选信号源：UCMP1 为 混频后滤波（拍频采样、正弦参考），UCMP2 为 混频后滤波（拍频采样、余弦参考）。\n待接输入按顺序为：反三角函数正弦输入，反三角函数余弦输入。",
+          "answer": [
+            "UCMP1",
+            "UCMP2"
+          ],
+          "routes_added": [
+            [
+              15,
+              17
+            ],
+            [
+              21,
+              18
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 1.306367
+        },
+        {
+          "source_order": [
+            "UCMP1",
+            "UCMP2"
+          ],
+          "target_order": [
+            0,
+            1
+          ],
+          "seed": 42,
+          "raw": "{\n  \"first\": \"UCMP1\",\n  \"second\": \"UCMP2\"\n}",
+          "finish": "stop",
+          "input_tokens": 179,
+          "output_tokens": 24,
+          "prompt": "校准双光梳本振。按解调参考的正弦、余弦分量分别接入反三角函数运算器的正弦、余弦输入，保留原有反馈。\n候选信号源：UCMP1 为 混频后滤波（拍频采样、正弦参考），UCMP2 为 混频后滤波（拍频采样、余弦参考）。\n待接输入按顺序为：反三角函数正弦输入，反三角函数余弦输入。",
+          "answer": [
+            "UCMP1",
+            "UCMP2"
+          ],
+          "routes_added": [
+            [
+              15,
+              17
+            ],
+            [
+              21,
+              18
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 0.648134
+        },
+        {
+          "source_order": [
+            "UCMP1",
+            "UCMP2"
+          ],
+          "target_order": [
+            0,
+            1
+          ],
+          "seed": 43,
+          "raw": "{\n  \"first\": \"UCMP1\",\n  \"second\": \"UCMP2\"\n}",
+          "finish": "stop",
+          "input_tokens": 179,
+          "output_tokens": 24,
+          "prompt": "校准双光梳本振。按解调参考的正弦、余弦分量分别接入反三角函数运算器的正弦、余弦输入，保留原有反馈。\n候选信号源：UCMP1 为 混频后滤波（拍频采样、正弦参考），UCMP2 为 混频后滤波（拍频采样、余弦参考）。\n待接输入按顺序为：反三角函数正弦输入，反三角函数余弦输入。",
+          "answer": [
+            "UCMP1",
+            "UCMP2"
+          ],
+          "routes_added": [
+            [
+              15,
+              17
+            ],
+            [
+              21,
+              18
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 0.648086
+        },
+        {
+          "source_order": [
+            "UCMP1",
+            "UCMP2"
+          ],
+          "target_order": [
+            1,
+            0
+          ],
+          "seed": 41,
+          "raw": "{\n  \"first\": \"UCMP2\",\n  \"second\": \"UCMP1\"\n}",
+          "finish": "stop",
+          "input_tokens": 179,
+          "output_tokens": 24,
+          "prompt": "校准双光梳本振。按解调参考的正弦、余弦分量分别接入反三角函数运算器的正弦、余弦输入，保留原有反馈。\n候选信号源：UCMP1 为 混频后滤波（拍频采样、正弦参考），UCMP2 为 混频后滤波（拍频采样、余弦参考）。\n待接输入按顺序为：反三角函数余弦输入，反三角函数正弦输入。",
+          "answer": [
+            "UCMP2",
+            "UCMP1"
+          ],
+          "routes_added": [
+            [
+              15,
+              17
+            ],
+            [
+              21,
+              18
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 1.306463
+        },
+        {
+          "source_order": [
+            "UCMP1",
+            "UCMP2"
+          ],
+          "target_order": [
+            1,
+            0
+          ],
+          "seed": 42,
+          "raw": "{\n  \"first\": \"UCMP2\",\n  \"second\": \"UCMP1\"\n}",
+          "finish": "stop",
+          "input_tokens": 179,
+          "output_tokens": 24,
+          "prompt": "校准双光梳本振。按解调参考的正弦、余弦分量分别接入反三角函数运算器的正弦、余弦输入，保留原有反馈。\n候选信号源：UCMP1 为 混频后滤波（拍频采样、正弦参考），UCMP2 为 混频后滤波（拍频采样、余弦参考）。\n待接输入按顺序为：反三角函数余弦输入，反三角函数正弦输入。",
+          "answer": [
+            "UCMP2",
+            "UCMP1"
+          ],
+          "routes_added": [
+            [
+              15,
+              17
+            ],
+            [
+              21,
+              18
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 0.657723
+        },
+        {
+          "source_order": [
+            "UCMP1",
+            "UCMP2"
+          ],
+          "target_order": [
+            1,
+            0
+          ],
+          "seed": 43,
+          "raw": "{\n  \"first\": \"UCMP2\",\n  \"second\": \"UCMP1\"\n}",
+          "finish": "stop",
+          "input_tokens": 179,
+          "output_tokens": 24,
+          "prompt": "校准双光梳本振。按解调参考的正弦、余弦分量分别接入反三角函数运算器的正弦、余弦输入，保留原有反馈。\n候选信号源：UCMP1 为 混频后滤波（拍频采样、正弦参考），UCMP2 为 混频后滤波（拍频采样、余弦参考）。\n待接输入按顺序为：反三角函数余弦输入，反三角函数正弦输入。",
+          "answer": [
+            "UCMP2",
+            "UCMP1"
+          ],
+          "routes_added": [
+            [
+              15,
+              17
+            ],
+            [
+              21,
+              18
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 0.655108
+        },
+        {
+          "source_order": [
+            "UCMP2",
+            "UCMP1"
+          ],
+          "target_order": [
+            0,
+            1
+          ],
+          "seed": 41,
+          "raw": "{\n  \"first\": \"UCMP1\",\n  \"second\": \"UCMP2\"\n}",
+          "finish": "stop",
+          "input_tokens": 179,
+          "output_tokens": 24,
+          "prompt": "校准双光梳本振。按解调参考的正弦、余弦分量分别接入反三角函数运算器的正弦、余弦输入，保留原有反馈。\n候选信号源：UCMP2 为 混频后滤波（拍频采样、余弦参考），UCMP1 为 混频后滤波（拍频采样、正弦参考）。\n待接输入按顺序为：反三角函数正弦输入，反三角函数余弦输入。",
+          "answer": [
+            "UCMP1",
+            "UCMP2"
+          ],
+          "routes_added": [
+            [
+              15,
+              17
+            ],
+            [
+              21,
+              18
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 1.30256
+        },
+        {
+          "source_order": [
+            "UCMP2",
+            "UCMP1"
+          ],
+          "target_order": [
+            0,
+            1
+          ],
+          "seed": 42,
+          "raw": "{\n  \"first\": \"UCMP1\",\n  \"second\": \"UCMP2\"\n}",
+          "finish": "stop",
+          "input_tokens": 179,
+          "output_tokens": 24,
+          "prompt": "校准双光梳本振。按解调参考的正弦、余弦分量分别接入反三角函数运算器的正弦、余弦输入，保留原有反馈。\n候选信号源：UCMP2 为 混频后滤波（拍频采样、余弦参考），UCMP1 为 混频后滤波（拍频采样、正弦参考）。\n待接输入按顺序为：反三角函数正弦输入，反三角函数余弦输入。",
+          "answer": [
+            "UCMP1",
+            "UCMP2"
+          ],
+          "routes_added": [
+            [
+              15,
+              17
+            ],
+            [
+              21,
+              18
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 0.655016
+        },
+        {
+          "source_order": [
+            "UCMP2",
+            "UCMP1"
+          ],
+          "target_order": [
+            0,
+            1
+          ],
+          "seed": 43,
+          "raw": "{\n  \"first\": \"UCMP1\",\n  \"second\": \"UCMP2\"\n}",
+          "finish": "stop",
+          "input_tokens": 179,
+          "output_tokens": 24,
+          "prompt": "校准双光梳本振。按解调参考的正弦、余弦分量分别接入反三角函数运算器的正弦、余弦输入，保留原有反馈。\n候选信号源：UCMP2 为 混频后滤波（拍频采样、余弦参考），UCMP1 为 混频后滤波（拍频采样、正弦参考）。\n待接输入按顺序为：反三角函数正弦输入，反三角函数余弦输入。",
+          "answer": [
+            "UCMP1",
+            "UCMP2"
+          ],
+          "routes_added": [
+            [
+              15,
+              17
+            ],
+            [
+              21,
+              18
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 0.656122
+        },
+        {
+          "source_order": [
+            "UCMP2",
+            "UCMP1"
+          ],
+          "target_order": [
+            1,
+            0
+          ],
+          "seed": 41,
+          "raw": "{\n  \"first\": \"UCMP2\",\n  \"second\": \"UCMP1\"\n}",
+          "finish": "stop",
+          "input_tokens": 179,
+          "output_tokens": 24,
+          "prompt": "校准双光梳本振。按解调参考的正弦、余弦分量分别接入反三角函数运算器的正弦、余弦输入，保留原有反馈。\n候选信号源：UCMP2 为 混频后滤波（拍频采样、余弦参考），UCMP1 为 混频后滤波（拍频采样、正弦参考）。\n待接输入按顺序为：反三角函数余弦输入，反三角函数正弦输入。",
+          "answer": [
+            "UCMP2",
+            "UCMP1"
+          ],
+          "routes_added": [
+            [
+              15,
+              17
+            ],
+            [
+              21,
+              18
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 1.306168
+        },
+        {
+          "source_order": [
+            "UCMP2",
+            "UCMP1"
+          ],
+          "target_order": [
+            1,
+            0
+          ],
+          "seed": 42,
+          "raw": "{\n  \"first\": \"UCMP2\",\n  \"second\": \"UCMP1\"\n}",
+          "finish": "stop",
+          "input_tokens": 179,
+          "output_tokens": 24,
+          "prompt": "校准双光梳本振。按解调参考的正弦、余弦分量分别接入反三角函数运算器的正弦、余弦输入，保留原有反馈。\n候选信号源：UCMP2 为 混频后滤波（拍频采样、余弦参考），UCMP1 为 混频后滤波（拍频采样、正弦参考）。\n待接输入按顺序为：反三角函数余弦输入，反三角函数正弦输入。",
+          "answer": [
+            "UCMP2",
+            "UCMP1"
+          ],
+          "routes_added": [
+            [
+              15,
+              17
+            ],
+            [
+              21,
+              18
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 0.655169
+        },
+        {
+          "source_order": [
+            "UCMP2",
+            "UCMP1"
+          ],
+          "target_order": [
+            1,
+            0
+          ],
+          "seed": 43,
+          "raw": "{\n  \"first\": \"UCMP2\",\n  \"second\": \"UCMP1\"\n}",
+          "finish": "stop",
+          "input_tokens": 179,
+          "output_tokens": 24,
+          "prompt": "校准双光梳本振。按解调参考的正弦、余弦分量分别接入反三角函数运算器的正弦、余弦输入，保留原有反馈。\n候选信号源：UCMP2 为 混频后滤波（拍频采样、余弦参考），UCMP1 为 混频后滤波（拍频采样、正弦参考）。\n待接输入按顺序为：反三角函数余弦输入，反三角函数正弦输入。",
+          "answer": [
+            "UCMP2",
+            "UCMP1"
+          ],
+          "routes_added": [
+            [
+              15,
+              17
+            ],
+            [
+              21,
+              18
+            ]
+          ],
+          "matched": true,
+          "elapsed_s": 0.65601
+        }
+      ],
+      "candidates": {
+        "UCMP1": "混频后滤波（拍频采样、正弦参考）",
+        "UCMP2": "混频后滤波（拍频采样、余弦参考）"
+      },
+      "targets": [
+        "反三角函数正弦输入",
+        "反三角函数余弦输入"
+      ],
+      "initial_routes": [
+        [
+          1,
+          21
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          5,
+          56
+        ],
+        [
+          14,
+          5
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          20,
+          41
+        ],
+        [
+          22,
+          19
+        ],
+        [
+          37,
+          4
+        ],
+        [
+          39,
+          42
+        ],
+        [
+          61,
+          12
+        ],
+        [
+          61,
+          20
+        ],
+        [
+          69,
+          65
+        ]
+      ]
+    }
+  }
+}
