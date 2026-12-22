@@ -66,9 +66,9 @@
 
 对应依据：[iir_pole_sweep](../reports/iir_pole_sweep.json)、[iir_unitroot_seeded](../reports/iir_unitroot_seeded.json)
 
-## 基于 FPGA 的智能微纳光学控制系统总体架构
+## 基于 FPGA 的智能控制系统总体架构
 
-![基于 FPGA 的智能微纳光学控制系统总体架构](system_architecture.png)
+![基于 FPGA 的智能控制系统总体架构](system_architecture.png)
 
 [PNG](system_architecture.png) · [SVG](system_architecture.svg) · [PDF](system_architecture.pdf)
 
@@ -178,9 +178,9 @@
 
 对应依据：[frontend_composite_layout](../reports/frontend_composite_layout.json)
 
-## 光学控制系统中智能体与实验技能、前端工具及 FPGA 的关系
+## 智能控制系统中智能体与实验技能、前端工具及 FPGA 的关系
 
-![光学控制系统中智能体与实验技能、前端工具及 FPGA 的关系](agent_reuse.png)
+![智能控制系统中智能体与实验技能、前端工具及 FPGA 的关系](agent_reuse.png)
 
 [PNG](agent_reuse.png) · [SVG](agent_reuse.svg) · [PDF](agent_reuse.pdf)
 

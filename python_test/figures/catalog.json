@@ -80,7 +80,7 @@
   },
   {
     "id": "system_architecture",
-    "title": "基于 FPGA 的智能微纳光学控制系统总体架构",
+    "title": "基于 FPGA 的智能控制系统总体架构",
     "cases": [
       "system_architecture",
       "system_architecture_layout"
@@ -219,7 +219,7 @@
   },
   {
     "id": "agent_reuse",
-    "title": "光学控制系统中智能体与实验技能、前端工具及 FPGA 的关系",
+    "title": "智能控制系统中智能体与实验技能、前端工具及 FPGA 的关系",
     "cases": [
       "agent_reuse_layout"
     ],

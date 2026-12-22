@@ -664,14 +664,14 @@ def system_architecture():
     }
     (ROOT/"reports/system_architecture.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     (ROOT/"reports/system_architecture_layout.json").write_text(json.dumps(layout,ensure_ascii=False,indent=2)+"\n")
-    save(fig,"system_architecture","基于 FPGA 的智能微纳光学控制系统总体架构",
+    save(fig,"system_architecture","基于 FPGA 的智能控制系统总体架构",
          ["system_architecture","system_architecture_layout"],layout=False)
 
 
 def agent_reuse():
     from academic_diagrams import agent_reuse_figure
     source = json.loads((ROOT/"reports/agent_skill_selection.json").read_text())
-    save_diagrams([(agent_reuse_figure, "agent_reuse", "光学控制系统中智能体与实验技能、前端工具及 FPGA 的关系",
+    save_diagrams([(agent_reuse_figure, "agent_reuse", "智能控制系统中智能体与实验技能、前端工具及 FPGA 的关系",
                     {"evidence_type": "design_overview", "source_commit": source["source_commit"],
                      "evidence": ["reports/agent_interfaces.json", "experiments/pdh-design/SKILL.md",
                                   "reports/agent_skill_selection.json"]})])
