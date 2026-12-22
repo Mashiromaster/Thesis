@@ -10,11 +10,19 @@
     },
     {
       "file": "全文.md",
-      "math_expressions": 647,
-      "rendered": 647,
-      "numbered_displays": 70,
-      "images": 28,
+      "math_expressions": 610,
+      "rendered": 610,
+      "numbered_displays": 68,
+      "images": 26,
       "table_previews": 20
+    },
+    {
+      "file": "双光梳实验_暂存.md",
+      "math_expressions": 37,
+      "rendered": 37,
+      "numbered_displays": 2,
+      "images": 2,
+      "table_previews": 0
     },
     {
       "file": "摘要.md",
@@ -50,10 +58,10 @@
     },
     {
       "file": "第五章_实验设计与验证.md",
-      "math_expressions": 182,
-      "rendered": 182,
-      "numbered_displays": 11,
-      "images": 12,
+      "math_expressions": 145,
+      "rendered": 145,
+      "numbered_displays": 9,
+      "images": 10,
       "table_previews": 12
     },
     {

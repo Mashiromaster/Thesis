@@ -1,4 +1,5 @@
-"""The chapter's traceability rows distinguish results from measurement plans."""
+"""The chapter's traceability rows distinguish active results, archived studies and measurement plans."""
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -16,6 +17,19 @@ class Chapter5Evidence(unittest.TestCase):
         self.assertEqual(report, json.loads(ledger.REPORT.read_text()))
         self.assertEqual([e["id"] for e in report["chains"]],
                          ["F1", "F2", "R1", "R2", "A1", "A2", "A3", "A4", "L1", "L2", "U1", "S1", "S2", "S3"])
+        archived = {row["id"]: row for row in report["chains"] if row.get("status") == "deferred"}
+        self.assertEqual(set(archived), {"A2", "L2"})
+        for mark, section in (("A2", "5.5.1"), ("L2", "5.5.2")):
+            self.assertEqual(archived[mark]["verification_sections"], [])
+            self.assertEqual(archived[mark]["archived_verification_sections"], [section])
+            self.assertEqual(archived[mark]["deferred_to"], "毕业论文初稿/双光梳实验_暂存.md")
+        for row in report["chains"]:
+            if row["id"] not in archived:
+                self.assertTrue(row["verification_sections"])
+            self.assertTrue(row["evidence"])
+            for path in row["evidence"]:
+                self.assertEqual(report["evidence_sha256"][path],
+                                 hashlib.sha256((ledger.EVIDENCE / path).read_bytes()).hexdigest())
         observations = {row["id"]: row["observations"] for row in report["chains"]}
         plot = observations["L1"]["plot"]
         self.assertEqual(plot["plot_columns"], 10)
@@ -64,6 +78,27 @@ class Chapter5Evidence(unittest.TestCase):
                          {"实现时序及资源", "板级", "独立频率稳定度", "人机任务对照", "新模块的板级验证与跨任务改进"})
         self.assertTrue(all(row["status"] == "not_measured_here" for row in report["unmeasured"]))
 
+    def test_deferred_chapter_matches_original_study(self):
+        text = ledger.DEFERRED.read_text()
+        start = text.index("## 5.5 双光梳本振校准与单自由度锁定\n")
+        end = text.index("## 已从正文分离的关联论述（恢复清单）\n")
+        # Original section between the 5.5 and 5.6 headings in a5a5120, including trailing newlines.
+        self.assertEqual(hashlib.sha256(text[start:end].encode()).hexdigest(),
+                         "881421e92b83bda5ea6d77b6e4f968351f9d227eabcbd378e3ada45513d2cbb2")
+
+    def test_recovery_notes_cannot_supply_missing_evidence(self):
+        read = Path.read_text
+        for mark, term in (("A2", r"\frac{S[n]}{256}"), ("L2", "3.7 GHz")):
+            def changed(path, *args, **kwargs):
+                text = read(path, *args, **kwargs)
+                if path == ledger.DEFERRED:
+                    return text.replace(term, "") + "\n" + term
+                return text
+
+            with self.subTest(chain=mark), patch.object(Path, "read_text", changed):
+                with self.assertRaisesRegex(ValueError, "^" + mark + ":"):
+                    ledger.audit()
+
     def test_dds_offset_timing_and_independent_implementations(self):
         sine = ledger.loop_sine
         core = sine.load_rows(sine.CORE_DATA, sine.CORE_FIELDS)
@@ -82,7 +117,7 @@ class Chapter5Evidence(unittest.TestCase):
 
     def test_dds_checks_the_reported_mismatches_in_both_chapters(self):
         read = Path.read_text
-        for chapter, section in (("第四章_", "4.3"), ("第五章_", "5.6.2")):
+        for chapter, section in (("第四章_", "4.3"), ("第五章_", "5.5.2")):
             def changed(path, *args, **kwargs):
                 text = read(path, *args, **kwargs)
                 if path.name.startswith(chapter):
@@ -201,7 +236,7 @@ class Chapter5Evidence(unittest.TestCase):
                 ledger.audit()
 
     def test_experiment_plan_cannot_omit_configuration_comparison(self):
-        text = ledger.CHAPTER.read_text().replace("第 5.7 节", "第 5.6 节", 1)
+        text = ledger.CHAPTER.read_text().replace("第 5.6 节", "第 5.5 节", 1)
         with patch.object(ledger, "CHAPTER", wraps=ledger.CHAPTER) as chapter:
             chapter.read_text.return_value = text
             with self.assertRaisesRegex(ValueError, r"Section 5\.1"):

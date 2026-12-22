@@ -7,7 +7,7 @@ const root=path.join(__dirname,'..','毕业论文初稿')+path.sep;
 const unsafeTeX=/\\(?:operatorname|tag)\b|(?<!\\)\\[,;!{}]|\*|\\\\[ \t]+\S/;
 const cjkPunctuation=/[，。；：、（）／]/;
 let results=[],errors=[];
-for(const file of fs.readdirSync(root).filter(x=>x.endsWith('.md')&&(x.startsWith('第')||x.startsWith('附录')||x==='全文.md'||x==='摘要.md'||x==='主要符号对照表.md'))){
+for(const file of fs.readdirSync(root).filter(x=>x.endsWith('.md')&&(x.startsWith('第')||x.startsWith('附录')||x==='全文.md'||x==='摘要.md'||x==='主要符号对照表.md'||x==='双光梳实验_暂存.md'))){
  const src=fs.readFileSync(root+file,'utf8');
  const formulas=[...src.matchAll(/\$\$([\s\S]*?)\$\$|(?<!\$)\$(?!\$)([^$\n]+?)\$(?!\$)/g)];
  for(const math of formulas){

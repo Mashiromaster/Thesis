@@ -26,6 +26,7 @@ AGENT_INTERFACES = "4b1c77a84d4e904642195ad7b66ef0aa493562f9"
 LEGACY = "273b291c2c6ca2fb14f41b2c5c47f4dc7e29417c"
 LATEST = "latest_revision/results/"
 CHAPTER = ROOT / "毕业论文初稿/第五章_实验设计与验证.md"
+DEFERRED = ROOT / "毕业论文初稿/双光梳实验_暂存.md"
 INSTRUCTION_COUNTS = "experiments/agent_instruction_counts.json"
 # Preserve the recorded labels. Display names do not identify deployment snapshots.
 INSTRUCTION_LABELS = {
@@ -299,20 +300,24 @@ def skill_selection_check():
 
 
 def agent_trial_sections(chapter):
-    """Keep the scripted, offline design and signal-selection trials separate within 5.6.1."""
-    trials = chapter.partition("### 5.6.1 ")[2].partition("### 5.6.2 ")[0]
+    """Keep the scripted, offline design and signal-selection trials separate within 5.5.1."""
+    trials = chapter.partition("### 5.5.1 ")[2].partition("### 5.5.2 ")[0]
     parts = re.split(r"\n\n(?=[^\n]*(?:“搭建 PDH 实验光路”给出|预先搭建表 5\.1 ))", trials)
-    require("S1", len(parts) == 3, "Missing trial boundaries in Section 5.6.1")
+    require("S1", len(parts) == 3, "Missing trial boundaries in Section 5.5.1")
     return parts
 
 
 def audit():
     entries = []
 
-    def add(mark, design, verification, evidence, observations, limitation):
-        entries.append({"id": mark, "design_sections": design,
-                        "verification_sections": verification, "evidence": evidence,
-                        "observations": observations, "limitation": limitation})
+    def add(mark, design, verification, evidence, observations, limitation, *, deferred=False):
+        row = {"id": mark, "design_sections": design,
+               "verification_sections": [] if deferred else verification, "evidence": evidence,
+               "observations": observations, "limitation": limitation}
+        if deferred:
+            row.update(status="deferred", deferred_to=DEFERRED.relative_to(ROOT).as_posix(),
+                       archived_verification_sections=verification)
+        entries.append(row)
 
     replay_path = LATEST+"rtl_replay.json"
     replay = read(replay_path)
@@ -449,7 +454,7 @@ def audit():
          "digital_residue_slopes": {"positive": pos, "negative": neg},
          "early_gate_cycle": early["feedback_release_cycles"][0],
          "full_window_command_cycle": early["first_full_request_cycle"]},
-        "指定数字相位与单位增益本振，固定等待不表示 PID 或光学闭环收敛。")
+        "指定数字相位与单位增益本振，固定等待不表示 PID 或光学闭环收敛。", deferred=True)
 
     env = "paper_audit/sources/env.py"
     source = ast.parse((EVIDENCE / env).read_text())
@@ -462,7 +467,7 @@ def audit():
             p["PID_RESET"] != s["PID_RESET"], "Archived source does not show the stated reuse")
     add("A3", ["2.1", "2.3.1"], ["5.2"], [env, pdh_path, scalo_path, *route_files],
         {"shared_instances": slots, "same_source_destinations": shared, "fir2_sources": [p["FIR2_IN"], s["FIR2_IN"]]},
-        "对照 A1、A2 和源码，不是第三项应用实验。")
+        "仅核对两套参考配置的实例和连线，双光梳实验结果另行暂存。")
 
     # Slots are physical module instances, links are ordered pairs of ports.
     names = ["setup_pll", "setup_duallock", "setup_pdh", "setup_sclo", "setup_sclodpllpid"]
@@ -481,8 +486,8 @@ def audit():
     joint = sorted([src, dst] for dst, src in set.intersection(*links))
     unique = [len(set.union(*modules)), len(set.union(*links))]
     require("A4", len(common) == 7 and joint == [["MIXER_OUT", "FIR_IN"]] and unique == [24, 58],
-            "Five-configuration intersection or union differs from Section 5.7")
-    add("A4", ["1.3", "2.1", "3.2"], ["5.7"], [env],
+            "Five-configuration intersection or union differs from Section 5.6")
+    add("A4", ["1.3", "2.1", "3.2"], ["5.6"], [env],
         {"configurations": dict(zip(names, stats)), "common_instances": common, "common_links": joint,
          "unique_instances": unique[0], "unique_links": unique[1]},
         "按工程配置中实际接线统计，共用实例不要求参数相同。")
@@ -501,7 +506,7 @@ def audit():
     add("L2", ["1.4.2", "2.5.3"], ["5.5.2"], [lab],
         {"setup": beat, "nominal_divided_MHz": beat["IF_MHz_approx"]/beat["division"],
          "integral_increase_percent": round(100*(pi["lost"]/pi["lock"]-1), 2)},
-        "单个泵浦梳齿拍频的稳定观测。转折频率与闭环带宽分开。")
+        "单个泵浦梳齿拍频的稳定观测。转折频率与闭环带宽分开。", deferred=True)
 
     software_path = LATEST+"software_suite.json"
     software = read(software_path)
@@ -550,7 +555,7 @@ def audit():
     require("S1", hashlib.sha256((EVIDENCE / model_manifest).read_bytes()).hexdigest() == profile["weights_digest"]
             and f'[{profile["name"]}](https://ollama.com/library/{profile["name"]})' in text
             and all(term in configuration for term in ("Qwen3.8-27B", profile["runtime"], profile["quantization"])),
-            "Section 5.6.1 or the Ollama manifest differs from the recorded local model")
+            "Section 5.5.1 or the Ollama manifest differs from the recorded local model")
     groups = offline["summary"]
     require("S1", offline["source_commit"] == PINNED and offline["task_count"] == 12 and
             groups["reference"]["passed"] == 12 and groups["negative_control"]["passed"] == 0 and
@@ -567,7 +572,7 @@ def audit():
             edit["reference_hz"] == [10_000_000, 6_000_000] and
             [round(value, 3) for value in edit["pi_hz"]] == [303.564, 1000] and
             edit["staged_routes"] == [[5, 20], [21, 24], [22, 19], [24, 21], [27, 15], [38, 23]] and
-            edit["output_b_via_qt"] == [18, 57], "Scripted branch reuse differs from Section 5.6.1")
+            edit["output_b_via_qt"] == [18, 57], "Scripted branch reuse differs from Section 5.5.1")
     interface_path = "reports/agent_interfaces.json"
     interfaces = read(interface_path)
     groups_checked = interfaces["groups"]
@@ -584,7 +589,7 @@ def audit():
     template_path = "experiments/pdh-design/references/pdh-route.json"
     diagram_path = "experiments/pdh-design/references/pdh-layout.md"
     pdh_trace = "reports/pdh_replay.json"
-    add("S1", ["3.2", "4.1", "4.2.1", "4.2.2", "4.2.3", "4.3"], ["5.6.1"],
+    add("S1", ["3.2", "4.1", "4.2.1", "4.2.2", "4.2.3", "4.3"], ["5.5.1"],
         [software_path, "agent_offline_eval/tasks.json", archive+"manifest.json", model_manifest,
          archive+"trials.jsonl.gz", archive+SHORT, "agent_reuse.py", "frontend_reuse.py",
          archive+"prompt_pairs/manifest.json", archive+"prompt_pairs/trials.jsonl.gz",
@@ -616,7 +621,7 @@ def audit():
          "offline_model_trials": {group: {key: groups[group][key] for key in ("passed", "attempted")}
                                   for group in MODEL_GROUPS}},
         "第 4.3 节按原始汇总分组，公开名称仅用于规范标注，具体部署版本未记录。"
-        "第 5.6 节的 Qwen3.8-27B 由 Ollama 清单和运行参数确认，分开统计 20 轮 PDH 简短指令、72 轮配置和 24 轮接线。"
+        "第 5.5 节的 Qwen3.8-27B 由 Ollama 清单和运行参数确认，分开统计 20 轮 PDH 简短指令、72 轮配置和 24 轮接线。"
         "另行对照三种指令各 20 轮和分步搭建 3 轮。预定操作与注入反例单列。")
 
     mcp_path = LATEST+"mcp_stdio.json"
@@ -628,7 +633,7 @@ def audit():
         "test_read_only_host_exposes_catalog_and_live_tools", "test_write_enabled_host_applies_canvas_writes")}
     require("S2", policy_cases.issubset(groups_checked["mcp"]["passed"]),
             "Live MCP needs both the default refusal and the opt-in write check")
-    add("S2", ["4.2.3"], ["5.6.1"], [mcp_path, interface_path],
+    add("S2", ["4.2.3"], ["5.5.1"], [mcp_path, interface_path],
         {"tools": len(mcp["tools"]), "requests": len(mcp["calls"]),
          "separate_mcp_checks": {"commit": AGENT_INTERFACES, "passed": len(groups_checked["mcp"]["passed"]),
                                  "live_write_policy_cases": sorted(policy_cases)}},
@@ -639,7 +644,7 @@ def audit():
     core, wrapper = sine["core"], sine["wrapper"]
     chapter4 = next(CHAPTER.parent.glob("第四章_*.md")).read_text()
     results = chapter4.partition("## 4.3 ")[2].partition("## 4.4 ")[0]
-    section = text.partition("### 5.6.2 ")[2].partition("## 5.7 ")[0]
+    section = text.partition("### 5.5.2 ")[2].partition("## 5.6 ")[0]
     vivado = (loop_sine.CASE / "original/vivado_excerpt.txt").read_text()
     stages = ('invalid command name "xvhdl"', "XSIM 43-4316", "compile DUT", "compile TB",
               "elaborate", "simulate", "done")
@@ -654,35 +659,34 @@ def audit():
     require("S3", all(term in results for term in (
             "Vivado 2023.2", f'{core["valid"]} 个有效样本', f'{core["original_peak_to_peak_codes"]:,} 码',
             "GHDL", mismatches, f'修正后的 {core["valid"]} 个样本',
-            f'{wrapper["sample_pairs"]} 对样本', "第 5.6.2 节")),
+            f'{wrapper["sample_pairs"]} 对样本', "第 5.5.2 节")),
             "Sine experiment differs from Section 4.3")
     first, last = core["offset_window_inclusive"]
-    require("S3", all(term in section for term in ("第 4.3 节", "GHDL", "图 5.12",
+    require("S3", all(term in section for term in ("第 4.3 节", "GHDL", "图 5.10",
             f'{core["frequency_hz"]/1000:g} kHz', f"{first} 至 {last}",
             mismatches,
-            f'修正后的 {core["valid"]} 个有效样本均与式（5.11）一致',
+            f'修正后的 {core["valid"]} 个有效样本均与式（5.9）一致',
             f'全部 {wrapper["sample_pairs"]} 对输出', 'RTL 仿真')),
-            "Sine experiment differs from Section 5.6.2")
+            "Sine experiment differs from Section 5.5.2")
     artifacts = [*loop_sine.INPUTS, loop_sine.CORE_DATA, loop_sine.PAIR_DATA,
                  loop_sine.REPORT, Path(loop_sine.__file__)]
-    add("S3", ["2.2", "4.2.4"], ["4.3", "5.6.2"],
+    add("S3", ["2.2", "4.2.4"], ["4.3", "5.5.2"],
         [p.relative_to(EVIDENCE).as_posix() for p in artifacts], sine,
         "第 4.3 节报告智能体修正两处 Vivado 调用故障但漏检相位错误的结果。"
-        "第 5.6.2 节的逐拍校验、RTL 修正和双实例封装由作者完成。"
+        "第 5.5.2 节的逐拍校验、RTL 修正和双实例封装由作者完成。"
         "一项设计任务不用于估计自主开发成功率或跨任务改进幅度。")
 
     # Section 5.1 should follow the actual experimental sequence.
     plan = text.partition("## 5.1 ")[2].partition("## 5.2 ")[0]
     listed = re.findall(r"第 ([\d.]+) 节", plan)
-    targets = {".".join(v.split(".")[:2]) if v.startswith(("5.3.", "5.4.", "5.5.", "5.6.")) else v
+    targets = {".".join(v.split(".")[:2])
                for row in entries for v in row["verification_sections"] if v.startswith("5.")}
     require("chapter5", listed == sorted(targets), "Section 5.1 does not match experimental order")
-    comparison_text = text.partition("## 5.7 ")[2].partition("## 5.8 ")[0]
+    comparison_text = text.partition("## 5.6 ")[2].partition("## 5.7 ")[0]
     table = comparison_text.partition("\n表 5.12 ")[2].split("\n\n")[1].splitlines()[2:]
     require("A4", [[c.strip() for c in row.split("|")[1:-1]] for row in table] ==
             [[name, *map(str, row)] for name, row in zip(labels, stats)], "Table 5.12 mismatch")
     lock = text.partition("### 5.4.3 ")[2].partition("## 5.5 ")[0]
-    comb = text.partition("### 5.5.2 ")[2].partition("## 5.6 ")[0]
     require("L1", all(term in lock for term in ("透射", "−11、−49 和 −40", "38 dB", "14–16 Hz",
             "200 mA", "1.5 V", "100 μW", "图 5.8", "图 5.9")), "Missing measured transmission data")
     low, high = comparison["paired_range_dB"]
@@ -691,7 +695,20 @@ def audit():
         f"{comparison['plot_columns']} 个像素列", f"{low}–{high} dB", f"{comparison['paired_median_dB']} dB",
         f"{left} dB 和 {right} dB", f"{comparison['dB_per_vertical_pixel']} dB",
         f"{comparison['opposite_one_pixel_shifts_dB']} dB")), "Figure 5.9 readout differs from Section 5.4.3")
-    require("L2", all(term in comb for term in ("单自由度", "3.7 GHz", "70 MHz", "8.75 MHz",
+    # The two archived section numbers are now reused by the active agent trials.
+    # Neither the recovery notes nor the new sections can stand in for the original results.
+    archive, end, _ = DEFERRED.read_text().partition("\n## 已从正文分离的关联论述（恢复清单）")
+    original = archive.partition("\n## 5.5 双光梳本振校准与单自由度锁定\n")[2]
+    calibration, lock_title, comb = original.partition("\n### 5.5.2 双光梳泵浦梳齿拍频的锁定\n")
+    require("A2", end and lock_title and "### 5.5.1 正交解调频偏估计与校准残差验证" in calibration
+            and all(term in calibration for term in (
+                r"S[n]=S[n-1]+d[n]-d[n-255]", r"\hat d[n]=\left\lfloor\frac{S[n]}{256}\right\rfloor",
+                r"r=m+\hat d=\left\lfloor\frac{m}{256}\right\rfloor",
+                r"\qquad\text{(5.9)}", r"\qquad\text{(5.10)}", "图 5.10 SCALO",
+                "scalo_accuracy_convergence.png", "0 和 −1 码/拍", "29,228", "43,842")),
+            "Deferred SCALO equations, samples or residuals differ from original Section 5.5.1")
+    require("L2", all(term in comb for term in ("图 5.11", "lab_feedback.png",
+            "单自由度", "3.7 GHz", "70 MHz", "8.75 MHz",
             "15 kHz", "18 kHz", "20%", "失锁")), "Missing single-beat comparison")
     tables = {t.number: t for t in data_tables(text)}
     require("A1", tables["5.7"].rows[-1] == (
@@ -702,7 +719,7 @@ def audit():
             [[*map(str, row[:4]), "15/15"] for row in canvas_counts], "Optical routing counts differ")
     require("S1", [t.number for t in data_tables(configuration)] == ["5.8", "5.9", "5.10"]
             and [t.number for t in data_tables(selection)] == ["5.11"],
-            "Configuration or signal selection tables misplaced in Section 5.6.1")
+            "Configuration or signal selection tables misplaced in Section 5.5.1")
     for n, expected in table_rows(offline, short).items():
         require("S1", tables[n].rows[1:] == expected, f"Table {n} differs from configuration traces")
     pdh, sclo = completions["pdh"], completions["sclo"]
@@ -718,13 +735,20 @@ def audit():
     all_sections = set(re.findall(r"^#{2,3} (\d+\.\d+(?:\.\d+)?) ",
                                   "\n".join(p.read_text() for p in documents), re.M))
     result_sections = headings | {s for s in all_sections if s.startswith("4.")}
+    archived_sections = set(re.findall(r"^### (5\.5\.\d+) ", original, re.M))
     for row in entries:
-        require(row["id"], set(row["verification_sections"]) <= result_sections and
+        if row.get("status") == "deferred":
+            verified = row["archived_verification_sections"]
+            available = archived_sections
+        else:
+            verified = row["verification_sections"]
+            available = result_sections
+        require(row["id"], verified and set(verified) <= available and
                 set(row["design_sections"]) <= all_sections, "Broken design/verification section link")
 
-    missing = [("实现时序及资源", ["5.7"]), ("板级", ["5.7"]),
-               ("独立频率稳定度", ["5.7"]), ("人机任务对照", ["5.6.1"]),
-               ("新模块的板级验证与跨任务改进", ["5.6.2"])]
+    missing = [("实现时序及资源", ["5.6"]), ("板级", ["5.6"]),
+               ("独立频率稳定度", ["5.6"]), ("人机任务对照", ["5.5.1"]),
+               ("新模块的板级验证与跨任务改进", ["5.5.2"])]
     for name, sections in missing:
         require("chapter5", set(sections) <= headings, f"Missing protocol sections: {name}")
     artifacts = sorted({path for row in entries for path in row["evidence"]})
@@ -744,7 +768,10 @@ def main():
         require("chapter5", json.loads(REPORT.read_text()) == result, "Saved ledger is stale")
     else:
         REPORT.write_text(json.dumps(result, indent=2, ensure_ascii=False)+"\n")
-    print(f"Chapter 5: {len(result['chains'])} evidence chains; {len(result['unmeasured'])} evaluation domains remain unmeasured.")
+    total = len(result["chains"])
+    deferred = sum(row.get("status") == "deferred" for row in result["chains"])
+    print(f"Chapter 5 has {total} evidence chains ({total - deferred} active, {deferred} deferred). "
+          f"{len(result['unmeasured'])} evaluation domains remain unmeasured.")
 
 
 if __name__ == "__main__":

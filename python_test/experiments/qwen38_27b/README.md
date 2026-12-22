@@ -1,4 +1,4 @@
-# 第 5.6 节的 Qwen3.8-27B 离线试验
+# 第 5.5 节的 Qwen3.8-27B 离线试验
 
 [模型说明](https://huggingface.co/Qwen/Qwen3.8-27B) · [本机所用的 Q4_K_M 版本](https://ollama.com/library/qwen3.8:27b) · [运行环境、模型摘要及模块目录](manifest.json)
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the research thread, numbered references, bibliography and generated text."""
 
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -59,6 +60,31 @@ def manuscript_tables(lines, name):
         else:
             errors.append(f"{name}:{n+1}: table needs numbered caption")
     return tables, errors
+
+
+def catalog_paths(catalog, deferred_files, errors):
+    """Check each deferred PNG against its own Markdown file and the recorded image hash."""
+    expected = set()
+    for entry in catalog:
+        path = "../python_test/figures/" + entry["id"] + ".png"
+        if "deferred_to" not in entry:
+            expected.add(path)
+            continue
+        target = entry["deferred_to"]
+        if target not in deferred_files:
+            errors.append(f"Unknown deferred figure destination: {target}")
+            continue
+        archive = THESIS.parent / target
+        if not archive.is_file():
+            errors.append(f"Missing deferred manuscript: {target}")
+            continue
+        sources = re.findall(r"^!\[[^\n]*?\]\(([^)]+)\)$", archive.read_text(), re.M)
+        image = archive.parent / path
+        if sources.count(path) != 1 or not image.is_file():
+            errors.append(f"{target}: missing or duplicate deferred image {path}")
+        elif hashlib.sha256(image.read_bytes()).hexdigest() != entry["png_sha256"]:
+            errors.append(f"{target}: deferred image hash mismatch for {path}")
+    return expected
 
 
 def audit():
@@ -185,15 +211,24 @@ def audit():
     findings = conclusion.partition("## 6.1 总结\n")[2].partition("## 6.2 ")[0]
     cited = set(re.findall(r"第 ([45]\.\d+(?:\.\d+)?) 节", findings))
     traceability = {}
+    deferred_files = set()
     for row in chains:
         validation = row["verification_sections"]
-        if any(not any(section == ref or section.startswith(ref+".") for ref in cited) for section in validation):
+        if row.get("status") == "deferred":
+            deferred_files.add(row["deferred_to"])
+            traceability[row["id"]] = {
+                "design": row["design_sections"], "validation": validation, "conclusion": None,
+                "status": "deferred", "deferred_to": row["deferred_to"],
+                "archived_verification_sections": row["archived_verification_sections"]}
+            continue
+        if not validation or any(not any(section == ref or section.startswith(ref+".")
+                                         for ref in cited) for section in validation):
             errors.append(f"Section 6.1 omits the findings for {row['id']}")
         traceability[row["id"]] = {"design": row["design_sections"], "validation": validation, "conclusion": "6.1"}
     for name,text in generated().items():
         if not (THESIS/name).is_file() or (THESIS/name).read_text()!=text: errors.append(f"Generated manuscript is stale: {name}")
     catalog=json.loads((THESIS.parent/"python_test/figures/catalog.json").read_text())
-    expected = {"../python_test/figures/"+x["id"]+".png" for x in catalog}
+    expected = catalog_paths(catalog, deferred_files, errors)
     lab = json.loads((THESIS.parent/"python_test/lab_observations.json").read_text())
     expected.update(x["path"] for x in lab["images"])
     if {x["path"] for x in figures} != expected or len(figures) != len(expected):

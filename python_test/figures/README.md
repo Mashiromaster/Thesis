@@ -1,6 +1,6 @@
 # 论文图件与数据索引
 
-正文插图收录在[插图清单](catalog.json)，供逐拍核对的其他图件列在文末。三张前端界面图由离线 Qt 控件生成。
+正文与暂存稿共用[插图清单](catalog.json)，供逐拍核对的其他图件列在文末。三张前端界面图由离线 Qt 控件生成。
 
 ## DDS 正弦、余弦与扫描锯齿波的 RTL 仿真
 
@@ -112,7 +112,7 @@
 
 [PNG](scalo_accuracy_convergence.png) · [SVG](scalo_accuracy_convergence.svg) · [PDF](scalo_accuracy_convergence.pdf)
 
-对应依据：[scalo_study](../reports/scalo_study.json)
+该图随[双光梳实验](../../毕业论文初稿/双光梳实验_暂存.md)暂存，未列入正文。对应依据：[scalo_study](../reports/scalo_study.json)
 
 ## PDH 鉴频、反馈交接与解调相位对照
 
@@ -200,7 +200,7 @@
 
 [PNG](lab_feedback.png) · [SVG](lab_feedback.svg) · [PDF](lab_feedback.pdf)
 
-对应依据：[lab_feedback_layout](../reports/lab_feedback_layout.json)
+该图随[双光梳实验](../../毕业论文初稿/双光梳实验_暂存.md)暂存，未列入正文。对应依据：[lab_feedback_layout](../reports/lab_feedback_layout.json)
 
 ## 正弦波发生器的相位校验与双实例仿真
 

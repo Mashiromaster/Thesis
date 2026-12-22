@@ -8,8 +8,8 @@
 | 第二章 面向微纳光学控制的运行时可重构 FPGA 架构 | 模块划分、统一接口、数据与控制互联及可复用运算模块的定点实现 | [第二章](毕业论文初稿/第二章_硬件架构与数字控制实现.md) |
 | 第三章 光学控制系统的可视化设计 | 自由组合硬件模块、封装并复用解调反馈支路、在线调参和观测波形 | [第三章](毕业论文初稿/第三章_上位机软件设计.md) |
 | 第四章 面向复杂光学控制系统的智能体辅助设计方法 | 从自然语言目标生成控制线路，按需调用通用工具或整套实验技能，比较启用实验技能前后的指令执行结果和六个模型搭建 PDH 实验光路的表现 | [第四章](毕业论文初稿/第四章_Agent辅助设计系统.md) |
-| 第五章 通用光学控制系统的实验研究 | 结合螺旋微腔稳频与双光梳单自由度锁定实验，比较五套配置中的资源复用，评价辅助设计 | [第五章](毕业论文初稿/第五章_实验设计与验证.md) |
-| 第六章 总结与展望 | 从两项光路实验和五套配置归纳通用系统的适用条件，并讨论微腔光梳和多自由度控制 | [第六章](毕业论文初稿/第六章_总结与展望.md) |
+| 第五章 通用光学控制系统的实验研究 | 考察螺旋微腔稳频效果，比较五套配置中的资源复用，评价智能体辅助设计 | [第五章](毕业论文初稿/第五章_实验设计与验证.md) |
+| 第六章 总结与展望 | 结合微腔稳频实验和五套配置的离线比较归纳通用系统的适用条件，并讨论微腔光梳和多自由度控制 | [第六章](毕业论文初稿/第六章_总结与展望.md) |
 
 [附录 A](毕业论文初稿/附录A_PDH反射光场与同步解调.md) 推导 PDH 反射光场与同步解调公式。[附录 B](毕业论文初稿/附录B_板级与光学性能测量方案.md) 给出板级与光学性能的测量方案。
 
@@ -17,25 +17,25 @@
 
 ## 论文方法与验证依据
 
-[PDH 实验技能](python_test/experiments/pdh-design/SKILL.md)附有光路图、端口清单和分步调频示例。[第四章三组实验计数](python_test/experiments/agent_instruction_counts.json)分别记录 Qwen（27B）组未启用和启用实验技能时对六条指令的执行结果，以及六组模型搭建 PDH 实验光路的结果。第四章按汇总标记分组，第五章的 [Qwen3.8-27B 本地量化版本](python_test/experiments/qwen38_27b/README.md)有独立的运行清单。第 5.6 节进一步检验操作权限、逐步搭建和关键输入的选择。
+[PDH 实验技能](python_test/experiments/pdh-design/SKILL.md)附有光路图、端口清单和分步调频示例。[第四章三组实验计数](python_test/experiments/agent_instruction_counts.json)分别记录 Qwen（27B）组未启用和启用实验技能时对六条指令的执行结果，以及六组模型搭建 PDH 实验光路的结果。第四章按汇总标记分组，第五章的 [Qwen3.8-27B 本地量化版本](python_test/experiments/qwen38_27b/README.md)有独立的运行清单。第 5.5 节进一步检验操作权限、逐步搭建和关键输入的选择。
 
 [复现资料索引](python_test/README.md#论文方法与复现资料索引)汇集各章使用的硬件配置、参考模型、软件测试与原始数据。两项光学实验的[数据摘要](python_test/lab_observations.json)和[实测图](毕业论文初稿/实验图/)与硬件仿真分开保存。进一步的独立测量方法见[附录 B](毕业论文初稿/附录B_板级与光学性能测量方案.md)。
 
 ## 模块仿真与论文插图
 
-[`python_test/`](python_test/README.md) 保存原始 RTL 快照、Python 定点模型、VHDL 测试平台、逐周期激励、CSV 数据、VCD 波形和[26 张生成插图](python_test/figures/README.md)。另有 [12 组核对图件](python_test/figures/verification_catalog.json)供复核。82 个基准场景覆盖 13 类核心模块、8 档参数存储器及信号发生链路，结果见 [RTL 复跑结果](python_test/latest_revision/results/rtl_replay.json)。
+[`python_test/`](python_test/README.md) 保存原始 RTL 快照、Python 定点模型、VHDL 测试平台、逐周期激励、CSV 数据、VCD 波形和[26 张生成插图](python_test/figures/README.md)，其中 24 张用于正文、2 张用于暂存稿。正文另含稳频实验的两张实测图。另有 [12 组核对图件](python_test/figures/verification_catalog.json)供复核。82 个基准场景覆盖 13 类核心模块、8 档参数存储器及信号发生链路，结果见 [RTL 复跑结果](python_test/latest_revision/results/rtl_replay.json)。
 
 [带积分的运行时重配](python_test/experiments/runtime_pi/README.md) 单列三组同版 RTL 对照：恒 FIR、切换并保留积分、切换且显式复位。用 `python3 python_test/runtime_pi.py --check` 从归档波形复核数据与报告；这组三个工况不并入 82 个基准场景。
 
 [IIR 系数与定点误差](python_test/experiments/iir_fixed_point/README.md) 提供离线系数生成、量化筛查和四组固定 RTL 对照。[第五章证据索引](python_test/reports/chapter5_evidence.json) 将十四组验证对象对应到判据、归档文件和结论边界，可用 `python3 tools/chapter5_evidence.py --check` 复核。
 
-[SCALO 精度与边界](python_test/experiments/scalo_study/README.md) 单列 12 组直接相位和数字本振耦合对照，区分估计窗、反馈释放与残差收敛。
+数字本振校准仿真和双光梳拍频锁定实验已移至[双光梳实验暂存稿](毕业论文初稿/双光梳实验_暂存.md)。证据索引保留正文的 12 条记录和暂存的 A2、L2 两条记录。[SCALO 精度与边界](python_test/experiments/scalo_study/README.md) 单列 12 组直接相位和数字本振耦合对照，区分估计窗、反馈释放与残差收敛。
 
 [PDH 理论调研和数学闭环](python_test/experiments/pdh_closed_loop/README.md) 包含光腔复包络、分离的功率／误差支路、执行器，以及原版采样门控的独立 RTL 回放。仿真结果不作为物理光路实测。
 
 [前端配置与模拟回读](毕业论文初稿/第三章_上位机软件设计.md)通过[双路复用示例](python_test/figures/frontend_composite.png)说明复合模块的端口与参数映射，用三张 Qt 离线界面图展示接线、PID 调参与 [FIR 滤波器设计](python_test/figures/frontend_fir.png)。[离线复现记录](python_test/reports/frontend_reuse.json)列出两条支路重载前后的实例、路由与模拟总线访问。第 5.2 节通过[参数存储器波形](python_test/latest_revision/results/data/parameter_ram256_atomic.csv)核对片内提交和读回时序，并依据[软件测试日志](python_test/latest_revision/results/software_suite.log)分析其中 64 项前端测试，已计入软件全集。实机通信时延和光学性能另行评价。
 
-[两项实验的通路对照](python_test/reports/optical_routes.json)比较逐个放置基础模块与调用同一“混频滤波”支路的结果。四套离线画布各产生 15 条与参考一致的选源请求。[局部接线试验](python_test/reports/optical_completion.json)从每项实验中留出两个输入，分别调换候选信号源与待接输入的列举顺序，单独评价本地模型的选择。
+[两套参考配置的离线对照](python_test/reports/optical_routes.json)比较逐个放置基础模块与调用同一“混频滤波”支路的结果。四套离线画布各产生 15 条与参考一致的选源请求。[局部接线试验](python_test/reports/optical_completion.json)从每套参考配置中留出两个输入，分别调换候选信号源与待接输入的列举顺序，单独评价本地模型的选择。
 
 [双路扩展离线复现](python_test/reports/agent_reuse.json)通过预设工具调用在 Native 运行时和 Qt 画布上增加第二路解调反馈，核对已有连接、新支路的独立调参和人工补接输出。此例单独记录，未调用语言模型。
 
@@ -54,7 +54,7 @@ python3 tools/sync_thesis.py --check
 
 ## 写作与验证状态
 
-第五章分别报告 FPGA 片内重配、PDH／双光梳数字控制交接、前端参数读写和智能体配置接口的验证。器件实现、板级时延、光学闭环及人机任务对照按各自的测量条件评价，不由 RTL 或软件回归替代。第 4.2.3 节的 ReAct 循环作用于前端配置。第 4.2.4 节介绍 Loop Engineer 的[正弦波发生器开发试验](python_test/experiments/loop_sine/README.md)。第 4.3 节报告智能体排除两处 Vivado 调用故障但未检出相位错误的结果，第 5.6.2 节给出作者用 GHDL 逐拍校验、手动修正电路及封装复用的过程。
+第五章报告 FPGA 片内重配、PDH 捕获与反馈接管、微腔稳频实验、前端参数读写和智能体辅助设计的验证结果。器件实现、板级时延、光学闭环及人机任务对照按各自的测量条件评价，不由 RTL 或软件回归替代。第 4.2.3 节的 ReAct 循环作用于前端配置。第 4.2.4 节介绍 Loop Engineer 的[正弦波发生器开发试验](python_test/experiments/loop_sine/README.md)。第 4.3 节报告智能体排除两处 Vivado 调用故障但未检出相位错误的结果，第 5.5.2 节给出作者用 GHDL 逐拍校验、手动修正电路及封装复用的过程。
 
 中英文摘要各列 5 个关键词，目录从第一章起列。图、表和独立公式按章分别编号，如图 1.1、表 2.1 和式（1.3）。附录按字母分别编号，如式（A-1）和式（B-1）。独立公式在结束的 `$$` 前单列 `\qquad\text{(1.3)}`，多行推导共用一个编号。GitHub 预览将编号放在公式右侧。避免使用 `\tag`，它在 GitHub 的浏览器预览中可能使公式逐字符竖排。增删公式后需核对同章后续编号和正文引用。
 

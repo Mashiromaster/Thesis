@@ -21,6 +21,8 @@ LATEST_CASES={"router_switch", "parameter_ram256_atomic", "runtime_aba"}
 COLORS=["#17659A","#D36A2C","#368062","#9B477E"]
 CATALOG=[]
 WAVEFORM_LAYOUTS={}
+DEFERRED_FIGURES = {"scalo_accuracy_convergence", "lab_feedback"}
+DEFERRED_FILE = "毕业论文初稿/双光梳实验_暂存.md"
 
 # Retain the individual diagnostic plots for reproducibility, separately
 # from the numbered figures. Partial rebuilds must preserve both sets.
@@ -964,11 +966,15 @@ def make_all(selected=None):
         merged=[changed.pop(entry["id"],entry) for entry in previous]
         merged.extend(changed.values());CATALOG[:]=merged
     manuscript = [entry for entry in CATALOG if entry["id"] not in SUPPLEMENTARY]
+    # Keep the archived plots reproducible on both partial and full gallery rebuilds.
+    for entry in manuscript:
+        if entry["id"] in DEFERRED_FIGURES:
+            entry["deferred_to"] = DEFERRED_FILE
     verification = [entry for entry in CATALOG if entry["id"] in SUPPLEMENTARY]
     for path, entries in ((catalog, manuscript), (supplement, verification)):
         path.write_text(json.dumps(entries, ensure_ascii=False, indent=2)+"\n")
     gallery = ["# 论文图件与数据索引", "",
-               "正文插图收录在[插图清单](catalog.json)，供逐拍核对的其他图件列在文末。三张前端界面图由离线 Qt 控件生成。", ""]
+               "正文与暂存稿共用[插图清单](catalog.json)，供逐拍核对的其他图件列在文末。三张前端界面图由离线 Qt 控件生成。", ""]
     for entry in manuscript:
         name=entry["id"]
         if name == "frontend_fir":
@@ -981,6 +987,8 @@ def make_all(selected=None):
                 folder = "latest_revision/results/" if case in LATEST_CASES or case == "runtime_propagation" else ""
                 sources.append(f"[{case}](../{folder}reports/{case}.json)")
             basis = "对应依据："+"、".join(sources)
+        if "deferred_to" in entry:
+            basis = f"该图随[双光梳实验](../../{entry['deferred_to']})暂存，未列入正文。"+basis
         gallery += ["## "+entry["title"],"",f"![{entry['title']}]({name}.png)","",f"[PNG]({name}.png) · [SVG]({name}.svg) · [PDF]({name}.pdf)","",basis,""]
     gallery += ["## 补充核对图件", "", "以下图件仅供复核，数据来源见[核对清单](verification_catalog.json)。", ""]
     for entry in verification:
@@ -994,7 +1002,9 @@ def make_all(selected=None):
         layout_path.write_text(json.dumps({"passed":all(x["passed"] for x in retained.values()),
             "scope":"Layout checks cover manuscript and supplementary plots. Manuscript explanations follow each numbered figure.",
             "figure_count":len(retained),"figures":retained},ensure_ascii=False,indent=2)+"\n")
-    print(f"{len(manuscript)} manuscript figures and {len(verification)} supplementary figures in PNG, SVG and PDF")
+    deferred_count = sum("deferred_to" in entry for entry in manuscript)
+    print(f"{len(manuscript) - deferred_count} manuscript, {deferred_count} deferred and "
+          f"{len(verification)} supplementary figures in PNG, SVG and PDF")
 
 
 if __name__=="__main__":

@@ -135,9 +135,7 @@
         "1.4.2",
         "2.3.2"
       ],
-      "verification_sections": [
-        "5.5.1"
-      ],
+      "verification_sections": [],
       "evidence": [
         "reports/scalo_calibration.json",
         "reports/boundary_validation.json",
@@ -166,7 +164,12 @@
         "early_gate_cycle": 409,
         "full_window_command_cycle": 417
       },
-      "limitation": "指定数字相位与单位增益本振，固定等待不表示 PID 或光学闭环收敛。"
+      "limitation": "指定数字相位与单位增益本振，固定等待不表示 PID 或光学闭环收敛。",
+      "status": "deferred",
+      "deferred_to": "毕业论文初稿/双光梳实验_暂存.md",
+      "archived_verification_sections": [
+        "5.5.1"
+      ]
     },
     {
       "id": "A3",
@@ -204,7 +207,7 @@
           "MIXER2_OUT"
         ]
       },
-      "limitation": "对照 A1、A2 和源码，不是第三项应用实验。"
+      "limitation": "仅核对两套参考配置的实例和连线，双光梳实验结果另行暂存。"
     },
     {
       "id": "A4",
@@ -214,7 +217,7 @@
         "3.2"
       ],
       "verification_sections": [
-        "5.7"
+        "5.6"
       ],
       "evidence": [
         "paper_audit/sources/env.py"
@@ -346,9 +349,7 @@
         "1.4.2",
         "2.5.3"
       ],
-      "verification_sections": [
-        "5.5.2"
-      ],
+      "verification_sections": [],
       "evidence": [
         "lab_observations.json"
       ],
@@ -376,7 +377,12 @@
         "nominal_divided_MHz": 8.75,
         "integral_increase_percent": 20.0
       },
-      "limitation": "单个泵浦梳齿拍频的稳定观测。转折频率与闭环带宽分开。"
+      "limitation": "单个泵浦梳齿拍频的稳定观测。转折频率与闭环带宽分开。",
+      "status": "deferred",
+      "deferred_to": "毕业论文初稿/双光梳实验_暂存.md",
+      "archived_verification_sections": [
+        "5.5.2"
+      ]
     },
     {
       "id": "U1",
@@ -468,7 +474,7 @@
         "4.3"
       ],
       "verification_sections": [
-        "5.6.1"
+        "5.5.1"
       ],
       "evidence": [
         "latest_revision/results/software_suite.json",
@@ -962,7 +968,7 @@
           }
         }
       },
-      "limitation": "第 4.3 节按原始汇总分组，公开名称仅用于规范标注，具体部署版本未记录。第 5.6 节的 Qwen3.8-27B 由 Ollama 清单和运行参数确认，分开统计 20 轮 PDH 简短指令、72 轮配置和 24 轮接线。另行对照三种指令各 20 轮和分步搭建 3 轮。预定操作与注入反例单列。"
+      "limitation": "第 4.3 节按原始汇总分组，公开名称仅用于规范标注，具体部署版本未记录。第 5.5 节的 Qwen3.8-27B 由 Ollama 清单和运行参数确认，分开统计 20 轮 PDH 简短指令、72 轮配置和 24 轮接线。另行对照三种指令各 20 轮和分步搭建 3 轮。预定操作与注入反例单列。"
     },
     {
       "id": "S2",
@@ -970,7 +976,7 @@
         "4.2.3"
       ],
       "verification_sections": [
-        "5.6.1"
+        "5.5.1"
       ],
       "evidence": [
         "latest_revision/results/mcp_stdio.json",
@@ -998,7 +1004,7 @@
       ],
       "verification_sections": [
         "4.3",
-        "5.6.2"
+        "5.5.2"
       ],
       "evidence": [
         "experiments/loop_sine/original/dds_sine.vhd",
@@ -1063,7 +1069,7 @@
           "mismatched_pairs": 0
         }
       },
-      "limitation": "第 4.3 节报告智能体修正两处 Vivado 调用故障但漏检相位错误的结果。第 5.6.2 节的逐拍校验、RTL 修正和双实例封装由作者完成。一项设计任务不用于估计自主开发成功率或跨任务改进幅度。"
+      "limitation": "第 4.3 节报告智能体修正两处 Vivado 调用故障但漏检相位错误的结果。第 5.5.2 节的逐拍校验、RTL 修正和双实例封装由作者完成。一项设计任务不用于估计自主开发成功率或跨任务改进幅度。"
     }
   ],
   "evidence_sha256": {
@@ -1149,35 +1155,35 @@
     {
       "domain": "实现时序及资源",
       "protocol_sections": [
-        "5.7"
+        "5.6"
       ],
       "status": "not_measured_here"
     },
     {
       "domain": "板级",
       "protocol_sections": [
-        "5.7"
+        "5.6"
       ],
       "status": "not_measured_here"
     },
     {
       "domain": "独立频率稳定度",
       "protocol_sections": [
-        "5.7"
+        "5.6"
       ],
       "status": "not_measured_here"
     },
     {
       "domain": "人机任务对照",
       "protocol_sections": [
-        "5.6.1"
+        "5.5.1"
       ],
       "status": "not_measured_here"
     },
     {
       "domain": "新模块的板级验证与跨任务改进",
       "protocol_sections": [
-        "5.6.2"
+        "5.5.2"
       ],
       "status": "not_measured_here"
     }

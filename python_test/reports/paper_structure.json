@@ -2,13 +2,13 @@
   "passed": true,
   "chapters": 6,
   "appendices": 2,
-  "sections": 65,
+  "sections": 62,
   "keyword_counts": {
     "关键词": 5,
     "KEY WORDS": 5
   },
-  "numbered_equations": 70,
-  "equation_references": 90,
+  "numbered_equations": 68,
+  "equation_references": 81,
   "figures": [
     {
       "number": "1.1",
@@ -137,23 +137,13 @@
     },
     {
       "number": "5.10",
-      "path": "../python_test/figures/scalo_accuracy_convergence.png",
-      "file": "第五章_实验设计与验证.md"
-    },
-    {
-      "number": "5.11",
-      "path": "../python_test/figures/lab_feedback.png",
-      "file": "第五章_实验设计与验证.md"
-    },
-    {
-      "number": "5.12",
       "path": "../python_test/figures/loop_sine.png",
       "file": "第五章_实验设计与验证.md"
     }
   ],
-  "figure_count": 28,
+  "figure_count": 26,
   "numbered_tables": 20,
-  "visual_references": 210,
+  "visual_references": 202,
   "research_traceability": {
     "F1": {
       "design": [
@@ -213,10 +203,13 @@
         "1.4.2",
         "2.3.2"
       ],
-      "validation": [
+      "validation": [],
+      "conclusion": null,
+      "status": "deferred",
+      "deferred_to": "毕业论文初稿/双光梳实验_暂存.md",
+      "archived_verification_sections": [
         "5.5.1"
-      ],
-      "conclusion": "6.1"
+      ]
     },
     "A3": {
       "design": [
@@ -235,7 +228,7 @@
         "3.2"
       ],
       "validation": [
-        "5.7"
+        "5.6"
       ],
       "conclusion": "6.1"
     },
@@ -254,10 +247,13 @@
         "1.4.2",
         "2.5.3"
       ],
-      "validation": [
+      "validation": [],
+      "conclusion": null,
+      "status": "deferred",
+      "deferred_to": "毕业论文初稿/双光梳实验_暂存.md",
+      "archived_verification_sections": [
         "5.5.2"
-      ],
-      "conclusion": "6.1"
+      ]
     },
     "U1": {
       "design": [
@@ -281,7 +277,7 @@
         "4.3"
       ],
       "validation": [
-        "5.6.1"
+        "5.5.1"
       ],
       "conclusion": "6.1"
     },
@@ -290,7 +286,7 @@
         "4.2.3"
       ],
       "validation": [
-        "5.6.1"
+        "5.5.1"
       ],
       "conclusion": "6.1"
     },
@@ -301,7 +297,7 @@
       ],
       "validation": [
         "4.3",
-        "5.6.2"
+        "5.5.2"
       ],
       "conclusion": "6.1"
     }
@@ -370,7 +366,7 @@
     60,
     61
   ],
-  "explicit_section_references": 89,
+  "explicit_section_references": 82,
   "chapter5_evidence_chains": 14,
   "errors": []
 }

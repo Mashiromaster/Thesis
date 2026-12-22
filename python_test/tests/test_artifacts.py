@@ -15,8 +15,8 @@ import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT.parent/"tools"))
-from chapter5_evidence import agent_trial_sections
-from audit_thesis import audit as audit_manuscript, front_matter, manuscript_equations, manuscript_tables
+from chapter5_evidence import DEFERRED, agent_trial_sections
+from audit_thesis import audit as audit_manuscript, catalog_paths, front_matter, manuscript_equations, manuscript_tables
 from check_github_math import compare as compare_github_math
 from thesis_tables import data_tables, plain_tables, preview_tables
 from cases import SPECS,all_cases
@@ -421,27 +421,52 @@ class SimulationEvidence(unittest.TestCase):
                     self.assertEqual(row[0].get("x"), rules[0].get("x1"))
                     self.assertTrue(all(c.get("text-anchor", "middle") == "middle" for c in row[1:]))
 
+    def test_deferred_figure_must_be_linked_and_unchanged(self):
+        catalog = json.loads((ROOT / "figures/catalog.json").read_text())
+        entry = next(row for row in catalog if row["id"] == "lab_feedback")
+        destinations = {DEFERRED.relative_to(ROOT.parent).as_posix()}
+        for change, message in (
+            ({"id": "loop_sine"}, "missing or duplicate deferred image"),
+            ({"png_sha256": "0" * 64}, "deferred image hash mismatch"),
+        ):
+            with self.subTest(change=change):
+                errors = []
+                self.assertEqual(catalog_paths([{**entry, **change}], destinations, errors), set())
+                self.assertEqual(len(errors), 1)
+                self.assertIn(message, errors[0])
+
     def test_figure_captions_match_subpanels(self):
         text = (ROOT.parent / "毕业论文初稿" / "全文.md").read_text()
-        pairs = re.findall(r"(?m)^!\[[^\n]*\]\(\.\./python_test/figures/(\w+)\.png\)\n\n(图 \d+\.\d+ [^\n]+)$", text)
+        archived = DEFERRED.read_text().partition("\n## 已从正文分离的关联论述")[0]
+        caption_pattern = r"(?m)^!\[[^\n]*\]\(\.\./python_test/figures/(\w+)\.png\)\n\n(图 \d+\.\d+ [^\n]+)$"
+        pairs = re.findall(caption_pattern, text)
+        deferred_pairs = re.findall(caption_pattern, archived)
         catalog = {entry["id"]: entry for entry in json.loads((ROOT/"figures/catalog.json").read_text())}
-        self.assertCountEqual([name for name, _ in pairs], catalog.keys())
+        deferred = {name for name, entry in catalog.items() if "deferred_to" in entry}
+        self.assertEqual(deferred, {"scalo_accuracy_convergence", "lab_feedback"})
+        for name in deferred:
+            self.assertEqual(catalog[name]["deferred_to"], DEFERRED.relative_to(ROOT.parent).as_posix())
+        self.assertCountEqual([name for name, _ in pairs], catalog.keys() - deferred)
+        self.assertCountEqual([name for name, _ in deferred_pairs], deferred)
         self.assertEqual(catalog["cordic_precision"]["cases"], ["cordic_sine", "cordic_atan2"])
         layouts = json.loads((ROOT/"reports/waveform_layout.json").read_text())["figures"]
-        subpanels = {}
-        for name, caption in pairs:
+        subpanels, archived_panels = {}, {}
+        for name, caption in pairs + deferred_pairs:
             svg = (ROOT/"figures"/(name+".svg")).read_text()
             panels = re.findall(r"<!-- \(([a-z])\) ", svg)
             self.assertEqual(panels, list("abcdefghijklmnopqrstuvwxyz"[:len(panels)]), name)
             self.assertEqual(re.findall(r"\*\*（([a-z])）\*\* ", caption), panels, name)
-            subpanels[caption.split()[1]] = panels
+            target = archived_panels if name in deferred else subpanels
+            target[caption.split()[1]] = panels
             if name in layouts:
                 layout = layouts[name]
                 self.assertTrue(layout["legend_and_subcaption_below_plot"], name)
                 self.assertEqual(len(layout["panels"]), len(panels), name)
-        for number, refs in re.findall(r"图 (\d+\.\d+)((?:、?（[a-z]）)+)", text):
-            for label in re.findall(r"（([a-z])）", refs):
-                self.assertIn(label, subpanels[number], f"图 {number}（{label}）")
+        # The archived study cites Figure 5.1 in the main text but has its own Figure 5.10.
+        for document, lookup in ((text, subpanels), (archived, {**subpanels, **archived_panels})):
+            for number, refs in re.findall(r"图 (\d+\.\d+)((?:、?（[a-z]）)+)", document):
+                for label in re.findall(r"（([a-z])）", refs):
+                    self.assertIn(label, lookup[number], f"图 {number}（{label}）")
         for name in ("cordic_precision", "runtime_pi", "iir_fixed_point", "pdh_optical_loop"):
             self.assertEqual([(p["row"],p["column"]) for p in layouts[name]["panels"]],
                              [(1,1), (1,2), (2,1), (2,2)])
@@ -537,7 +562,7 @@ class SimulationEvidence(unittest.TestCase):
         report=audit_manuscript()
         self.assertTrue(report["passed"],report["errors"])
         self.assertEqual(report["keyword_counts"], {"关键词": 5, "KEY WORDS": 5})
-        self.assertEqual(report["figure_count"],28)
+        self.assertEqual(report["figure_count"],26)
         self.assertEqual(report["numbered_tables"],20)
         design = next((ROOT.parent/"毕业论文初稿").glob("第四章_*.md")).read_text()
         methods = design.partition("### 4.2.1 ")[2].partition("### 4.2.3 ")[0]
@@ -547,7 +572,17 @@ class SimulationEvidence(unittest.TestCase):
         plan = chapter.partition("## 5.1 ")[2].partition("## 5.2 ")[0]
         self.assertNotRegex(plan, r"(?m)^\s*\|")
         self.assertIn("\n表 5.1 两类光学通路在不同搭建方式下的离线配置结果\n", chapter)
-        dual_comb = chapter.partition("### 5.5.1 ")[2].partition("## 5.6 ")[0]
+        archived = DEFERRED.read_text()
+        title = "## 5.5 双光梳本振校准与单自由度锁定"
+        dual_comb = archived[archived.index(title):archived.index("\n## 已从正文分离的关联论述")]
+        self.assertNotIn(title, chapter)
+        for fragment in ("正交解调频偏估计与校准残差验证", "双光梳泵浦梳齿拍频的锁定",
+                         "图 5.10 SCALO", "图 5.11 两项光学实验中的信号处理和反馈"):
+            self.assertIn(fragment, dual_comb)
+            self.assertNotIn(fragment, chapter)
+        self.assertIn("图 5.10 正弦波发生器的相位校验与双实例仿真", chapter)
+        self.assertIn("SCALO 校准命令撤销", chapter)
+        self.assertIn("> 校准双光梳本振。", chapter)
         calibration, heading, locking = dual_comb.partition("### 5.5.2 ")
         self.assertTrue(heading and locking)
         self.assertIn("图 5.10", calibration)
@@ -565,14 +600,24 @@ class SimulationEvidence(unittest.TestCase):
         agent = [Path(f["path"]).stem for f in report["figures"] if f["number"].startswith("4.")]
         self.assertEqual(agent, ["agent_reuse", "agent_gateway"])
         self.assertEqual(report["appendices"],2)
-        self.assertEqual(report["numbered_equations"],70)
+        self.assertEqual(report["numbered_equations"],68)
         evidence = report["research_traceability"]
-        self.assertEqual({record["conclusion"] for record in evidence.values()}, {"6.1"})
+        deferred = {k: v for k, v in evidence.items() if v.get("status") == "deferred"}
+        self.assertEqual(set(deferred), {"A2", "L2"})
+        active = {k: v for k, v in evidence.items() if k not in deferred}
+        self.assertEqual(len(active), 12)
+        self.assertEqual({record["conclusion"] for record in active.values()}, {"6.1"})
+        for mark, old_section in (("A2", "5.5.1"), ("L2", "5.5.2")):
+            row = deferred[mark]
+            self.assertEqual(row["archived_verification_sections"], [old_section])
+            self.assertEqual(row["deferred_to"], DEFERRED.relative_to(ROOT.parent).as_posix())
+            self.assertEqual(row["validation"], [])
+            self.assertIsNone(row["conclusion"])
         self.assertEqual(evidence["L1"]["validation"], ["5.4.3"])
-        self.assertEqual(evidence["L2"]["validation"], ["5.5.2"])
-        self.assertEqual(evidence["S3"]["validation"], ["4.3", "5.6.2"])
-        self.assertEqual(evidence["A4"]["validation"], ["5.7"])
-        self.assertTrue(all(row["design"] and row["validation"] for row in evidence.values()))
+        self.assertEqual(evidence["S3"]["validation"], ["4.3", "5.5.2"])
+        self.assertEqual(evidence["A4"]["validation"], ["5.6"])
+        self.assertTrue(all(row["design"] for row in evidence.values()))
+        self.assertTrue(all(row["validation"] for row in active.values()))
         self.assertEqual([f["number"] for f in report["figures"] if f["path"].startswith("实验图/")],
                          ["5.8", "5.9"])
 

@@ -140,7 +140,8 @@
     ],
     "png_sha256": "236f2cf9b5d21613e89ae6b526a18a244a0b1e872740731a41ad720e22b6445d",
     "source_commit": "f2116d4d99a91e940784ed300508ca394c7a79ab",
-    "evidence_root": "experiments/scalo_study"
+    "evidence_root": "experiments/scalo_study",
+    "deferred_to": "毕业论文初稿/双光梳实验_暂存.md"
   },
   {
     "id": "pdh_optical_loop",
@@ -241,7 +242,8 @@
       "lab_feedback_layout"
     ],
     "png_sha256": "5a6061ea36c081fe14a43e625b82cde543f8c3c2798904a7ed48f3a8d142f6a4",
-    "evidence_type": "laboratory_setup"
+    "evidence_type": "laboratory_setup",
+    "deferred_to": "毕业论文初稿/双光梳实验_暂存.md"
   },
   {
     "id": "loop_sine",
