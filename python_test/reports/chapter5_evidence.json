@@ -27,7 +27,7 @@
         "3.3.3"
       ],
       "verification_sections": [
-        "5.3.2"
+        "5.3.1"
       ],
       "evidence": [
         "reports/iir_fixed_point.json",
@@ -49,7 +49,7 @@
         "3.1"
       ],
       "verification_sections": [
-        "5.3.3"
+        "5.3.2"
       ],
       "evidence": [
         "latest_revision/results/reports/runtime_aba.json",
@@ -82,7 +82,7 @@
         "2.5.3"
       ],
       "verification_sections": [
-        "5.3.4"
+        "5.3.2"
       ],
       "evidence": [
         "reports/runtime_pi.json"
@@ -104,8 +104,7 @@
       ],
       "verification_sections": [
         "5.4.1",
-        "5.4.2",
-        "5.4.3"
+        "5.4.2"
       ],
       "evidence": [
         "reports/pdh_events.json",
@@ -137,8 +136,7 @@
         "2.3.2"
       ],
       "verification_sections": [
-        "5.5.1",
-        "5.5.2"
+        "5.5.1"
       ],
       "evidence": [
         "reports/scalo_calibration.json",
@@ -177,7 +175,7 @@
         "2.3.1"
       ],
       "verification_sections": [
-        "5.2.1"
+        "5.2"
       ],
       "evidence": [
         "paper_audit/sources/env.py",
@@ -216,7 +214,7 @@
         "3.2"
       ],
       "verification_sections": [
-        "5.7.3"
+        "5.7"
       ],
       "evidence": [
         "paper_audit/sources/env.py"
@@ -286,7 +284,7 @@
         "3.4"
       ],
       "verification_sections": [
-        "5.4.4"
+        "5.4.3"
       ],
       "evidence": [
         "lab_observations.json",
@@ -349,7 +347,7 @@
         "2.5.3"
       ],
       "verification_sections": [
-        "5.5.3"
+        "5.5.2"
       ],
       "evidence": [
         "lab_observations.json"
@@ -389,7 +387,7 @@
         "3.4"
       ],
       "verification_sections": [
-        "5.2.2"
+        "5.2"
       ],
       "evidence": [
         "reports/optical_routes.json",
@@ -470,9 +468,7 @@
         "4.3"
       ],
       "verification_sections": [
-        "5.6.1",
-        "5.6.2",
-        "5.6.3"
+        "5.6.1"
       ],
       "evidence": [
         "latest_revision/results/software_suite.json",
@@ -1002,7 +998,7 @@
       ],
       "verification_sections": [
         "4.3",
-        "5.6.4"
+        "5.6.2"
       ],
       "evidence": [
         "experiments/loop_sine/original/dds_sine.vhd",
@@ -1067,7 +1063,7 @@
           "mismatched_pairs": 0
         }
       },
-      "limitation": "第 4.3 节报告智能体修正两处 Vivado 调用故障但漏检相位错误的结果。第 5.6.4 节的逐拍校验、RTL 修正和双实例封装由作者完成。一项设计任务不用于估计自主开发成功率或跨任务改进幅度。"
+      "limitation": "第 4.3 节报告智能体修正两处 Vivado 调用故障但漏检相位错误的结果。第 5.6.2 节的逐拍校验、RTL 修正和双实例封装由作者完成。一项设计任务不用于估计自主开发成功率或跨任务改进幅度。"
     }
   ],
   "evidence_sha256": {
@@ -1153,35 +1149,35 @@
     {
       "domain": "实现时序及资源",
       "protocol_sections": [
-        "5.7.1"
+        "5.7"
       ],
       "status": "not_measured_here"
     },
     {
       "domain": "板级",
       "protocol_sections": [
-        "5.7.1"
+        "5.7"
       ],
       "status": "not_measured_here"
     },
     {
       "domain": "独立频率稳定度",
       "protocol_sections": [
-        "5.7.2"
+        "5.7"
       ],
       "status": "not_measured_here"
     },
     {
       "domain": "人机任务对照",
       "protocol_sections": [
-        "5.6.2"
+        "5.6.1"
       ],
       "status": "not_measured_here"
     },
     {
       "domain": "新模块的板级验证与跨任务改进",
       "protocol_sections": [
-        "5.6.4"
+        "5.6.2"
       ],
       "status": "not_measured_here"
     }

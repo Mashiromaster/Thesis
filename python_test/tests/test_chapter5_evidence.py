@@ -82,7 +82,7 @@ class Chapter5Evidence(unittest.TestCase):
 
     def test_dds_checks_the_reported_mismatches_in_both_chapters(self):
         read = Path.read_text
-        for chapter, section in (("第四章_", "4.3"), ("第五章_", "5.6.4")):
+        for chapter, section in (("第四章_", "4.3"), ("第五章_", "5.6.2")):
             def changed(path, *args, **kwargs):
                 text = read(path, *args, **kwargs)
                 if path.name.startswith(chapter):
@@ -201,14 +201,14 @@ class Chapter5Evidence(unittest.TestCase):
                 ledger.audit()
 
     def test_experiment_plan_cannot_omit_configuration_comparison(self):
-        text = ledger.CHAPTER.read_text().replace("第 5.7.3 节", "第 5.6 节")
+        text = ledger.CHAPTER.read_text().replace("第 5.7 节", "第 5.6 节", 1)
         with patch.object(ledger, "CHAPTER", wraps=ledger.CHAPTER) as chapter:
             chapter.read_text.return_value = text
             with self.assertRaisesRegex(ValueError, r"Section 5\.1"):
                 ledger.audit()
 
     def test_stale_frontend_section_in_prose_is_detected(self):
-        text = ledger.CHAPTER.read_text().replace("第 5.2.2 节", "第 5.2.1 节")
+        text = ledger.CHAPTER.read_text().replace("第 5.2 节", "第 5.3 节", 1)
         with patch.object(ledger, "CHAPTER", wraps=ledger.CHAPTER) as chapter:
             chapter.read_text.return_value = text
             with self.assertRaisesRegex(ValueError, r"Section 5\.1"):

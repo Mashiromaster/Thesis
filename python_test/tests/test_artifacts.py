@@ -15,6 +15,7 @@ import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT.parent/"tools"))
+from chapter5_evidence import agent_trial_sections
 from audit_thesis import audit as audit_manuscript, front_matter, manuscript_equations, manuscript_tables
 from check_github_math import compare as compare_github_math
 from thesis_tables import data_tables, plain_tables, preview_tables
@@ -234,7 +235,7 @@ class SimulationEvidence(unittest.TestCase):
     def test_scripted_agent_reuses_a_branch_without_writing_to_the_first(self):
         edit = json.loads((ROOT/"reports/agent_reuse.json").read_text())
         chapter = (ROOT.parent/"毕业论文初稿/第五章_实验设计与验证.md").read_text()
-        section = chapter.partition("### 5.6.1 ")[2].partition("### 5.6.2 ")[0]
+        section, _, _ = agent_trial_sections(chapter)
         self.assertIn("> " + edit["instruction"], section)
         self.assertFalse(edit["model_inference"] or edit["hardware_tested"])
         calls = edit["scripted_calls"]
@@ -546,10 +547,12 @@ class SimulationEvidence(unittest.TestCase):
         plan = chapter.partition("## 5.1 ")[2].partition("## 5.2 ")[0]
         self.assertNotRegex(plan, r"(?m)^\s*\|")
         self.assertIn("\n表 5.1 两类光学通路在不同搭建方式下的离线配置结果\n", chapter)
-        calibration = chapter.partition("### 5.5.2 ")[2].partition("## 5.6 ")[0]
+        dual_comb = chapter.partition("### 5.5.1 ")[2].partition("## 5.6 ")[0]
+        calibration, heading, locking = dual_comb.partition("### 5.5.2 ")
+        self.assertTrue(heading and locking)
         self.assertIn("图 5.10", calibration)
-        self.assertNotRegex(calibration, r"(?m)^\s*\|")
-        tooling = chapter.partition("### 5.6.1 ")[2].partition("### 5.6.2 ")[0]
+        self.assertNotRegex(dual_comb, r"(?m)^\s*\|")
+        tooling, _, _ = agent_trial_sections(chapter)
         self.assertIn("只读 MCP 服务", tooling)
         self.assertNotRegex(tooling, r"(?m)^\s*\|")
         self.assertEqual(report["chapter5_evidence_chains"],14)
@@ -565,10 +568,10 @@ class SimulationEvidence(unittest.TestCase):
         self.assertEqual(report["numbered_equations"],70)
         evidence = report["research_traceability"]
         self.assertEqual({record["conclusion"] for record in evidence.values()}, {"6.1"})
-        self.assertEqual(evidence["L1"]["validation"], ["5.4.4"])
-        self.assertEqual(evidence["L2"]["validation"], ["5.5.3"])
-        self.assertEqual(evidence["S3"]["validation"], ["4.3", "5.6.4"])
-        self.assertEqual(evidence["A4"]["validation"], ["5.7.3"])
+        self.assertEqual(evidence["L1"]["validation"], ["5.4.3"])
+        self.assertEqual(evidence["L2"]["validation"], ["5.5.2"])
+        self.assertEqual(evidence["S3"]["validation"], ["4.3", "5.6.2"])
+        self.assertEqual(evidence["A4"]["validation"], ["5.7"])
         self.assertTrue(all(row["design"] and row["validation"] for row in evidence.values()))
         self.assertEqual([f["number"] for f in report["figures"] if f["path"].startswith("实验图/")],
                          ["5.8", "5.9"])

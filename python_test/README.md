@@ -33,11 +33,11 @@
 - 第 5.2 节采用 `setup_pdh` 和 `setup_sclo` 作为[参考路由](reports/optical_routes.json)。全局布尔端口的[编号起点](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/python%20control/port_numbers.py#L3-L5)有 64 和 96 两种约定，比较时以模块、方向和模块内序号为准。实际接线方法见[搭建程序](optical_routes.py)。
 - 第 5.3 节的反向 CORDIC 边界对照见[边界输入波形](latest_revision/results/data/inv_trigonometric_buf_for_io.csv)和[反向 CORDIC 内核](latest_revision/sources/modules/inv_trigonometric/inv_trigonometric.vhdl#L110-L130)。FIR 基准用 `firwin` 设计，多项式分解对照用 `residuez` 求留数。图 5.4 对照[纯比例切换](latest_revision/results/reports/runtime_aba.json)、[传播时序](latest_revision/results/reports/runtime_propagation.json)与[积分状态](reports/runtime_pi.json)。
 - 第 5.4、5.5 节分别对应 [PDH 数值模型及逐拍回放](reports/pdh_closed_loop.json)和 [SCALO 数字本振耦合](reports/scalo_study.json)。RTL 功能仿真使用 GHDL 6.0.0。[复现环境与基准数据](latest_revision/README.md)列出不同寄存结构下的周期参考。[第五章验证索引](reports/chapter5_evidence.json)区分各组数据的来源与适用范围。
-- 第 5.6.1 节的两组授权对照分别见[累加器调参与清空画布的对照](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/tests/test_harness_qt_e2e.py#L170-L241)和[实时画布权限试验](reports/agent_interfaces.json)。候选参数与通路的校验依据[独立只读请求](latest_revision/results/mcp_stdio.json)。第 5.6.2、5.6.3 节的 [Qwen3.8-27B 试验](experiments/qwen38_27b/README.md)分开统计 20 轮 PDH 简短指令、72 轮离线配置和 24 轮接线。另用相同的具名参数接口和判据比较[三种指令](experiments/qwen38_27b/prompt_pairs/manifest.json)，每种 20 轮。针对原具名参数组的 3 个种子，另做[分步搭建](experiments/qwen38_27b/staged/manifest.json)，检查实际取得前端回执后的接线结果。
+- 第 5.6.1 节的两组授权对照分别见[累加器调参与清空画布的对照](https://github.com/hosinonisiki/DClocking/blob/4b1c77a84d4e904642195ad7b66ef0aa493562f9/tests/test_harness_qt_e2e.py#L170-L241)和[实时画布权限试验](reports/agent_interfaces.json)。候选参数与通路的校验依据[独立只读请求](latest_revision/results/mcp_stdio.json)。第 5.6.1 节的 [Qwen3.8-27B 试验](experiments/qwen38_27b/README.md)分开统计 20 轮 PDH 简短指令、72 轮离线配置和 24 轮接线。另用相同的具名参数接口和判据比较[三种指令](experiments/qwen38_27b/prompt_pairs/manifest.json)，每种 20 轮。针对原具名参数组的 3 个种子，另做[分步搭建](experiments/qwen38_27b/staged/manifest.json)，检查实际取得前端回执后的接线结果。
 
 [软件测试全集](latest_revision/results/software_suite.json)在 macOS、Python 3.14、PySide6 6.11.1 和 Qt 离屏模式下运行。536 项中 524 项通过，11 项跳过，1 项未通过。64 项前端调参与采集检查及 19 项受控运行时集成检查已计入全集。未通过项涉及 MCP 依赖声明所在的文件，具体原因与跳过项见[环境及测试说明](latest_revision/README.md#结果与统计单位)。这些测试与模型配置试验分别统计。
 
-[正弦波发生器开发试验](experiments/loop_sine/README.md)的设计与结果见第 4.2.4 节和第 4.3 节。第 5.6.4 节给出作者进行的 GHDL 补充仿真、相位修正和接口封装。图 5.12 取自补充仿真的逐拍输出。
+[正弦波发生器开发试验](experiments/loop_sine/README.md)的设计与结果见第 4.2.4 节和第 4.3 节。第 5.6.2 节给出作者进行的 GHDL 补充仿真、相位修正和接口封装。图 5.12 取自补充仿真的逐拍输出。
 
 从论文根目录复核各组数据、同步全文并检查结构可依次运行下列命令。
 
@@ -186,7 +186,7 @@ python3 -m unittest discover -s python_test/tests -v
 - `boundary_validation.json` 汇总 584720 次端口、1241224 次内部状态比对（其中 719936 次为 IIR 递归状态）。CSV、VCD、激励、参数和仿真日志均按场景原名保存。
 - `agent_contracts.json` 为执行归档 Python 方法的隔离源码合约检查，覆盖 5 项调用路径。它使用替身对象，不是模型效果、手动 GUI 用时或实际设备试验。
 
-三类补充测试均保留原始设计提交与数据哈希。运行 `boundary_validation.py --audit-only` 从已有数据重算报告；该步骤不重跑 RTL。图 1.1 为系统总体架构图，图 5.2 对应 IIR 数值边界。第 5.4.2 节与第 5.5.2 节分别讨论 [PDH 重启](figures/pdh_restart_boundary.png)和 [SCALO 撤销命令](figures/scalo_cancel_boundary.png)的状态依赖。图 5.1 由 `plot_results.py --only optical_workflows` 生成。
+三类补充测试均保留原始设计提交与数据哈希。运行 `boundary_validation.py --audit-only` 从已有数据重算报告；该步骤不重跑 RTL。图 1.1 为系统总体架构图，图 5.2 对应 IIR 数值边界。第 5.4.1 节与第 5.5.1 节分别讨论 [PDH 重启](figures/pdh_restart_boundary.png)和 [SCALO 撤销命令](figures/scalo_cancel_boundary.png)的状态依赖。图 5.1 由 `plot_results.py --only optical_workflows` 生成。
 
 手动 GUI 与 Agent 的共同任务、成功等级和记录字段见 [对照协议](experiments/agent_gui_protocol.json)，尚无成对数据。历史[离线配置任务 v1](experiments/agent_offline_v1/README.md) 已完成 12 项网关参考和两个各 36 轮的本地模型条件，与受控运行时集成、MCP 测试分别统计。板级与光学性能的评价依据见第 5.7 节，详细测量方案见[附录 B](../毕业论文初稿/附录B_板级与光学性能测量方案.md)。
 
@@ -216,7 +216,7 @@ dc=/path/to/DClocking
 "$dc/.venv/bin/python" -B python_test/agent_reuse.py "$dc" --output python_test/reports/agent_reuse.json
 ```
 
-脚本向 Native 运行时发送第 5.6.1 节的双路扩展指令。预设程序按既定顺序请求工具，根据前端返回的节点名、端口序号和参数字段调整调用参数。脚本核对原有节点及连线、复合模块的内部路由和两路 PID 的交点设定值，最后在 Qt 画布上模拟实验者补接输出 B。记录以 `<PI交点频率>` 代替每次封装时随机生成的参数标识，便于比较。运行中不访问串口，不调用语言模型。该记录独立于软件测试全集和第 5.6.2 节的离线模型评价。
+脚本向 Native 运行时发送第 5.6.1 节的双路扩展指令。预设程序按既定顺序请求工具，根据前端返回的节点名、端口序号和参数字段调整调用参数。脚本核对原有节点及连线、复合模块的内部路由和两路 PID 的交点设定值，最后在 Qt 画布上模拟实验者补接输出 B。记录以 `<PI交点频率>` 代替每次封装时随机生成的参数标识，便于比较。运行中不访问串口，不调用语言模型。该记录独立于软件测试全集和第 5.6.1 节的离线模型评价。
 
 ## 第四章的智能体接口检查
 
@@ -288,7 +288,7 @@ python3 -B python_test/plot_results.py --only frontend_figures
 python3 -B python_test/plot_results.py --only frontend_composite
 ```
 
-第 5.2.2 节的片内参数更新与读回时序来自[参数存储器仿真](latest_revision/results/data/parameter_ram256_atomic.csv)，属于已有 RTL 基准集。该节的前端读写结果（含 PDH 手动捕获阈值的模拟回读对照）取自[软件全集日志](latest_revision/results/software_suite.log)中的四组测试。使用上述提交的干净工作目录，从 DClocking 根目录复跑这 64 项软件测试。测试使用内存总线与模拟回调，既不连接板卡，也不测量串口延迟。
+第 5.2 节的片内参数更新与读回时序来自[参数存储器仿真](latest_revision/results/data/parameter_ram256_atomic.csv)，属于已有 RTL 基准集。该节的前端读写结果（含 PDH 手动捕获阈值的模拟回读对照）取自[软件全集日志](latest_revision/results/software_suite.log)中的四组测试。使用上述提交的干净工作目录，从 DClocking 根目录复跑这 64 项软件测试。测试使用内存总线与模拟回调，既不连接板卡，也不测量串口延迟。
 
 ```sh
 cd "$dc"

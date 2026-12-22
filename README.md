@@ -33,7 +33,7 @@
 
 [PDH 理论调研和数学闭环](python_test/experiments/pdh_closed_loop/README.md) 包含光腔复包络、分离的功率／误差支路、执行器，以及原版采样门控的独立 RTL 回放。仿真结果不作为物理光路实测。
 
-[前端配置与模拟回读](毕业论文初稿/第三章_上位机软件设计.md)通过[双路复用示例](python_test/figures/frontend_composite.png)说明复合模块的端口与参数映射，用三张 Qt 离线界面图展示接线、PID 调参与 [FIR 滤波器设计](python_test/figures/frontend_fir.png)。[离线复现记录](python_test/reports/frontend_reuse.json)列出两条支路重载前后的实例、路由与模拟总线访问。第 5.2.2 节通过[参数存储器波形](python_test/latest_revision/results/data/parameter_ram256_atomic.csv)核对片内提交和读回时序，并依据[软件测试日志](python_test/latest_revision/results/software_suite.log)分析其中 64 项前端测试，已计入软件全集。实机通信时延和光学性能另行评价。
+[前端配置与模拟回读](毕业论文初稿/第三章_上位机软件设计.md)通过[双路复用示例](python_test/figures/frontend_composite.png)说明复合模块的端口与参数映射，用三张 Qt 离线界面图展示接线、PID 调参与 [FIR 滤波器设计](python_test/figures/frontend_fir.png)。[离线复现记录](python_test/reports/frontend_reuse.json)列出两条支路重载前后的实例、路由与模拟总线访问。第 5.2 节通过[参数存储器波形](python_test/latest_revision/results/data/parameter_ram256_atomic.csv)核对片内提交和读回时序，并依据[软件测试日志](python_test/latest_revision/results/software_suite.log)分析其中 64 项前端测试，已计入软件全集。实机通信时延和光学性能另行评价。
 
 [两项实验的通路对照](python_test/reports/optical_routes.json)比较逐个放置基础模块与调用同一“混频滤波”支路的结果。四套离线画布各产生 15 条与参考一致的选源请求。[局部接线试验](python_test/reports/optical_completion.json)从每项实验中留出两个输入，分别调换候选信号源与待接输入的列举顺序，单独评价本地模型的选择。
 
@@ -54,7 +54,7 @@ python3 tools/sync_thesis.py --check
 
 ## 写作与验证状态
 
-第五章分别报告 FPGA 片内重配、PDH／双光梳数字控制交接、前端参数读写和智能体配置接口的验证。器件实现、板级时延、光学闭环及人机任务对照按各自的测量条件评价，不由 RTL 或软件回归替代。第 4.2.3 节的 ReAct 循环作用于前端配置。第 4.2.4 节介绍 Loop Engineer 的[正弦波发生器开发试验](python_test/experiments/loop_sine/README.md)。第 4.3 节报告智能体排除两处 Vivado 调用故障但未检出相位错误的结果，第 5.6.4 节给出作者用 GHDL 逐拍校验、手动修正电路及封装复用的过程。
+第五章分别报告 FPGA 片内重配、PDH／双光梳数字控制交接、前端参数读写和智能体配置接口的验证。器件实现、板级时延、光学闭环及人机任务对照按各自的测量条件评价，不由 RTL 或软件回归替代。第 4.2.3 节的 ReAct 循环作用于前端配置。第 4.2.4 节介绍 Loop Engineer 的[正弦波发生器开发试验](python_test/experiments/loop_sine/README.md)。第 4.3 节报告智能体排除两处 Vivado 调用故障但未检出相位错误的结果，第 5.6.2 节给出作者用 GHDL 逐拍校验、手动修正电路及封装复用的过程。
 
 中英文摘要各列 5 个关键词，目录从第一章起列。图、表和独立公式按章分别编号，如图 1.1、表 2.1 和式（1.3）。附录按字母分别编号，如式（A-1）和式（B-1）。独立公式在结束的 `$$` 前单列 `\qquad\text{(1.3)}`，多行推导共用一个编号。GitHub 预览将编号放在公式右侧。避免使用 `\tag`，它在 GitHub 的浏览器预览中可能使公式逐字符竖排。增删公式后需核对同章后续编号和正文引用。
 

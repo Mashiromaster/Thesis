@@ -2,7 +2,7 @@
   "passed": true,
   "chapters": 6,
   "appendices": 2,
-  "sections": 76,
+  "sections": 65,
   "keyword_counts": {
     "关键词": 5,
     "KEY WORDS": 5
@@ -171,7 +171,7 @@
         "3.3.3"
       ],
       "validation": [
-        "5.3.2"
+        "5.3.1"
       ],
       "conclusion": "6.1"
     },
@@ -182,7 +182,7 @@
         "3.1"
       ],
       "validation": [
-        "5.3.3"
+        "5.3.2"
       ],
       "conclusion": "6.1"
     },
@@ -192,7 +192,7 @@
         "2.5.3"
       ],
       "validation": [
-        "5.3.4"
+        "5.3.2"
       ],
       "conclusion": "6.1"
     },
@@ -204,8 +204,7 @@
       ],
       "validation": [
         "5.4.1",
-        "5.4.2",
-        "5.4.3"
+        "5.4.2"
       ],
       "conclusion": "6.1"
     },
@@ -215,8 +214,7 @@
         "2.3.2"
       ],
       "validation": [
-        "5.5.1",
-        "5.5.2"
+        "5.5.1"
       ],
       "conclusion": "6.1"
     },
@@ -226,7 +224,7 @@
         "2.3.1"
       ],
       "validation": [
-        "5.2.1"
+        "5.2"
       ],
       "conclusion": "6.1"
     },
@@ -237,7 +235,7 @@
         "3.2"
       ],
       "validation": [
-        "5.7.3"
+        "5.7"
       ],
       "conclusion": "6.1"
     },
@@ -247,7 +245,7 @@
         "3.4"
       ],
       "validation": [
-        "5.4.4"
+        "5.4.3"
       ],
       "conclusion": "6.1"
     },
@@ -257,7 +255,7 @@
         "2.5.3"
       ],
       "validation": [
-        "5.5.3"
+        "5.5.2"
       ],
       "conclusion": "6.1"
     },
@@ -269,7 +267,7 @@
         "3.4"
       ],
       "validation": [
-        "5.2.2"
+        "5.2"
       ],
       "conclusion": "6.1"
     },
@@ -283,9 +281,7 @@
         "4.3"
       ],
       "validation": [
-        "5.6.1",
-        "5.6.2",
-        "5.6.3"
+        "5.6.1"
       ],
       "conclusion": "6.1"
     },
@@ -305,7 +301,7 @@
       ],
       "validation": [
         "4.3",
-        "5.6.4"
+        "5.6.2"
       ],
       "conclusion": "6.1"
     }
@@ -374,7 +370,7 @@
     60,
     61
   ],
-  "explicit_section_references": 92,
+  "explicit_section_references": 89,
   "chapter5_evidence_chains": 14,
   "errors": []
 }
