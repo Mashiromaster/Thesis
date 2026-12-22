@@ -116,7 +116,7 @@ def word_document(papers, settings):
         paragraph._p.append(hyperlink)
 
     document.core_properties.title = "参考文献"
-    document.core_properties.subject = "基于 FPGA的智能微纳光学控制系统"
+    document.core_properties.subject = "基于 FPGA 的智能控制系统"
     document.core_properties.author = ""
     output = THESIS / "参考文献_北大硕士格式.docx"
     document.save(output)

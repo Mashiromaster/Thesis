@@ -49,7 +49,7 @@ def generated():
     parts=["摘要.md","目录.md","主要符号对照表.md",*body]
     files["目录.md"] = contents
     text = (files[p] if p in files else (THESIS/p).read_text() for p in parts)
-    files["全文.md"] = "# 基于 FPGA 的智能微纳光学控制系统\n\n" + "\n\n".join(p.strip() for p in text) + "\n"
+    files["全文.md"] = "# 基于 FPGA 的智能控制系统\n\n" + "\n\n".join(p.strip() for p in text) + "\n"
     return files
 
 
